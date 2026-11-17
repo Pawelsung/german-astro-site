@@ -15,7 +15,8 @@ import { changedKeys, hashProgress, mergeReviewValues, readSyncState, shouldDown
 import { ACTIVITY_KEY } from '../lib/dailyActivity.mjs';
 
 const provider = new GoogleAuthProvider();
-const PROGRESS_DOCS = ['lesson1Words', 'lesson1Stats', 'lesson2', 'lesson3', 'lesson4', 'lesson5', 'lesson6', 'lesson7', 'lesson8', 'lesson9', 'review', 'activity'];
+// Every progress key syncs, plus the daily activity record, which has no storage key of its own in PROGRESS_KEYS.
+const PROGRESS_DOCS = [...Object.keys(PROGRESS_KEYS), 'activity'];
 const REVIEW_SYNC_DELAY = 5000;
 const LESSON_SYNC_DELAY = 700;
 const PULL_GAP = 30000;

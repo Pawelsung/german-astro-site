@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { changedKeys, hashProgress, hashValue, readSyncState, mergeReviewValues, shouldDownload, stableStringify, writeSyncState } from '../src/lib/cloudSync.mjs';
 import { RATINGS, applyLessonAnswer, decodeReview, emptyRecord, emptyReview, encodeReview, mergeReview } from '../src/lib/reviewStore.mjs';
-import { PROGRESS_KEYS, collectLocalProgress, mergeRemoteProgress } from '../src/lib/progressStorage.ts';
+import { MERGED_LESSON_KEYS, PROGRESS_KEYS, collectLocalProgress, mergeRemoteProgress } from '../src/lib/progressStorage.ts';
 
 const data = new Map();
 const localStorage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) };
@@ -109,4 +109,34 @@ test('article mistakes never lower the box', () => {
   assert.equal(typed.me, 0);
   assert.equal(applyLessonAnswer('x', modeWrong, { mode: 'article', correct: true }, opts).aw, 0);
   assert.equal(RATINGS.KNOW, 'know');
+});
+
+// lesson1Words, lesson1Stats and review have their own merge rules; every other key is a lesson.
+const OWN_RULES = ['lesson1Words', 'lesson1Stats', 'review'];
+
+test('every lesson with a progress key is merged on sync', () => {
+  const lessons = Object.keys(PROGRESS_KEYS).filter((key) => !OWN_RULES.includes(key));
+  assert.deepEqual([...MERGED_LESSON_KEYS].sort(), lessons.sort());
+});
+
+test('sign-in keeps what only the other device has, for every lesson', () => {
+  data.clear();
+  const at = '2026-11-17T00:00:00.000Z';
+  const remote = {};
+  for (const key of MERGED_LESSON_KEYS) {
+    data.set(PROGRESS_KEYS[key], JSON.stringify(key === 'lesson2'
+      ? { starred: ['local'], srs: {}, history: [] }
+      : key === 'lesson5' ? { answers: { local: { correct: true, updatedAt: at } } } : { local: { updatedAt: at } }));
+    remote[key] = key === 'lesson2'
+      ? { starred: ['remote'], srs: {}, history: [] }
+      : key === 'lesson5' ? { answers: { remote: { correct: false, updatedAt: at } } } : { remote: { updatedAt: at } };
+  }
+  const merged = mergeRemoteProgress(remote);
+  for (const key of MERGED_LESSON_KEYS) {
+    const stored = JSON.parse(data.get(PROGRESS_KEYS[key]));
+    assert.deepEqual(stored, merged[key], key);
+    const ids = key === 'lesson2' ? stored.starred : Object.keys(key === 'lesson5' ? stored.answers : stored);
+    assert.deepEqual([...ids].sort(), ['local', 'remote'], key);
+    assert.deepEqual(collectLocalProgress()[key], stored, key);
+  }
 });

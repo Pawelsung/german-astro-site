@@ -265,10 +265,24 @@ function mergeLesson5(local: any = {}, remote: any = {}) {
   };
 }
 
+// The one list of lessons that sync. Reading, uploading and downloading all walk it,
+// so a new lesson needs a key in PROGRESS_KEYS and a line here, nothing more.
 const LESSON_MERGERS: Record<string, (local: any, remote: any) => any> = {
   lesson2: mergeLesson2, lesson3: mergeObjects, lesson4: mergeObjects, lesson5: mergeLesson5, lesson6: mergeObjects, lesson7: mergeObjects, lesson8: mergeObjects, lesson9: mergeObjects
 };
 export const MERGED_LESSON_KEYS = Object.keys(LESSON_MERGERS);
+
+function storageKey(key: string) {
+  return (PROGRESS_KEYS as Record<string, string>)[key];
+}
+
+function readLesson(key: string) {
+  return key === 'lesson2' ? loadLesson2Progress() : readJSON(storageKey(key), {});
+}
+
+function mapLessons(fn: (key: string) => any) {
+  return Object.fromEntries(MERGED_LESSON_KEYS.map((key) => [key, fn(key)]));
+}
 
 // An upload replaces the cloud copy, so it must first take in what other devices put there.
 export function mergeLessonValue(key: string, local: any, remote: any) {
@@ -303,14 +317,7 @@ export function collectLocalProgress() {
   return {
     lesson1Words: readJSON(PROGRESS_KEYS.lesson1Words, []),
     lesson1Stats: readJSON(PROGRESS_KEYS.lesson1Stats, null),
-    lesson2: loadLesson2Progress(),
-    lesson3: readJSON(PROGRESS_KEYS.lesson3, {}),
-    lesson4: readJSON(PROGRESS_KEYS.lesson4, {}),
-    lesson5: readJSON(PROGRESS_KEYS.lesson5, {}),
-    lesson6: readJSON(PROGRESS_KEYS.lesson6, {}),
-    lesson7: readJSON(PROGRESS_KEYS.lesson7, {}),
-    lesson8: readJSON(PROGRESS_KEYS.lesson8, {}),
-    lesson9: readJSON(PROGRESS_KEYS.lesson9, {}),
+    ...mapLessons(readLesson),
     activity: localActivity(),
     review: readJSON(PROGRESS_KEYS.review, null),
     updatedAt: new Date().toISOString()
@@ -318,19 +325,12 @@ export function collectLocalProgress() {
 }
 
 export function mergeRemoteProgress(remoteProgress: any = {}) {
-  const local = collectLocalProgress();
-  const merged = {
+  const local: Record<string, any> = collectLocalProgress();
+  const merged: Record<string, any> = {
     activity: mergeRemoteActivity(remoteProgress.activity),
     lesson1Words: mergeLesson1Words(local.lesson1Words, remoteProgress.lesson1Words),
     lesson1Stats: local.lesson1Stats || remoteProgress.lesson1Stats || null,
-    lesson2: mergeLesson2(local.lesson2, remoteProgress.lesson2),
-    lesson3: mergeObjects(local.lesson3, remoteProgress.lesson3),
-    lesson4: mergeObjects(local.lesson4, remoteProgress.lesson4),
-    lesson5: mergeLesson5(local.lesson5, remoteProgress.lesson5),
-    lesson6: mergeObjects(local.lesson6, remoteProgress.lesson6),
-    lesson7: mergeObjects(local.lesson7, remoteProgress.lesson7),
-    lesson8: mergeObjects(local.lesson8, remoteProgress.lesson8),
-    lesson9: mergeObjects(local.lesson9, remoteProgress.lesson9),
+    ...mapLessons((key) => LESSON_MERGERS[key](local[key], remoteProgress[key])),
     review: local.review || remoteProgress.review
       ? encodeReview(mergeReview(decodeReview(local.review), decodeReview(remoteProgress.review)))
       : null,
@@ -339,14 +339,7 @@ export function mergeRemoteProgress(remoteProgress: any = {}) {
 
   writeJSON(PROGRESS_KEYS.lesson1Words, merged.lesson1Words);
   if (merged.lesson1Stats) writeJSON(PROGRESS_KEYS.lesson1Stats, merged.lesson1Stats);
-  writeJSON(PROGRESS_KEYS.lesson2, merged.lesson2);
-  writeJSON(PROGRESS_KEYS.lesson3, merged.lesson3);
-  writeJSON(PROGRESS_KEYS.lesson4, merged.lesson4);
-  writeJSON(PROGRESS_KEYS.lesson5, merged.lesson5);
-  writeJSON(PROGRESS_KEYS.lesson6, merged.lesson6);
-  writeJSON(PROGRESS_KEYS.lesson7, merged.lesson7);
-  writeJSON(PROGRESS_KEYS.lesson8, merged.lesson8);
-  writeJSON(PROGRESS_KEYS.lesson9, merged.lesson9);
+  MERGED_LESSON_KEYS.forEach((key) => writeJSON(storageKey(key), merged[key]));
   if (merged.review) writeJSON(PROGRESS_KEYS.review, merged.review);
 
   return merged;
