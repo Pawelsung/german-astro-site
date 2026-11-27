@@ -112,6 +112,49 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-27 三項設計決策的方案（product-planner 規劃、Claude Code 整理，只規劃）
+
+- 方案在 `docs/reviews/2026-11-27-design-options.md`：冠詞色與對錯色、三個今日進度、/writing 入口與登入牆。每項有現況、2–3 個方案、建議和要使用者回答的問題。
+- 順帶確認：`dailyActivity.mjs` 的 `DAILY_GOAL` 沒人用；上方「answerCue …首頁的每日目標才會計數」已過時，首頁目標只算 /review。
+- 還沒做：等使用者選方案，尚未實作任何一項。
+
+### 2026-11-27 介面修正：單頁問題＋跨課一致（Claude Code 實作、ux-reviewer 檢查，未 commit、未部署）
+
+- 新共用元件 `src/components/lesson/UmlautKeys.jsx`（ä ö ü ß，插在游標位置，`field` 回傳輸入框、`onChange` 收新值）：第 1 課輸入題、第 3 課拼寫、第 5 課整句打字都用它。之後有打德文的輸入框都要加。
+- 新 `src/lib/wordSize.mjs`：字卡大字（`.calm-word`）依最長的一段字母數加 `data-size="long|xlong"` 縮字級，/review、第 2、3 課字卡已接上。
+- 第 3 課拼寫：回饋加圖示、「正確答案如下」、寫錯的那格標「這一格寫錯了」、桌面自動聚焦。第 5 課：題幹拿掉「高強度」、待改正句改中性底加「待改正」小標、答錯文字統一。第 8 課「動作還是狀態」選項改單欄；第 8、9 課程度篩選移到範圍面板最上方。
+- `LessonApp`：結算畫面加「回首頁」和「待複習 N 題」（N 是整課待複習數，和開始畫面同一個按鈕）；範圍面板裡沒有題目的組合顯示「這個組合沒有題目」並變淡。`.calm-primary:disabled` 不再有黃框。
+- 首頁：問候語載入前留白、「文法有 N 題待複習」那行固定佔位、今日進度條不再從 0 長出來、課程列標題加 `min-w-0`（第 9 課有待複習時不再撐出橫向捲動）。
+- 第 1 課：進頁不再跳「已載入…」提示（切換字庫才有）、搜尋框只在字典模式或有搜尋字時出現、測驗模式用「上一題／下一題」。
+- 課名以各課 frontmatter 為準：第 8 課 h1「Passiv 被動語態」、第 9 課「時態：過去完成式與未來式」。
+- 驗證：`npm test` 178 全過（新增 `tests/wordSize.test.mjs`）、建置 13 頁。ux-reviewer 在 375px 淺色與深色、1280px 抽查逐項操作，提出 4 條重要、8 條次要，已修其中 6 條（游標位置插入、按鈕文字、首頁橫向捲動、錯誤格紅框、停用變音鍵樣式、第 9 課標題換行）；這 6 條修完後只由我自己驗了游標插入和首頁寬度，沒有再請代理複查。
+- 沒驗證到：第 5 課改錯題的「待改正」畫面（沒抽到題）、15 字母以上單字、第 6、7 課、多數頁面的桌面寬度、切換字庫時的提示條、真實手機。
+- 還沒做：
+  - 第 2 課測驗答錯不會進待複習（它用 SRS 到期判斷），所以結算沒有「待複習」按鈕。
+  - 首頁載入瞬間仍先顯示「今日複習／開始複習」再換成實際狀態（版面不跳）。
+  - 結算畫面錯題多時按鈕被推到畫面下方；第 1 課控制列在手機仍佔兩列模式鈕；第 7–9 課題卡沒有收藏與「複習」鈕；作答後其他選項消失造成的跳動。
+  - 需要使用者先決定的三項：冠詞色與對錯色衝突、三個「今日進度」統一、/writing 入口與登入牆說明。
+
+### 2026-11-27 內容修正：總檢視的必改＋小範圍應改（Claude Code 修正、german-reviewer 複查，未 commit、未部署）
+
+- 第 1 課：`course-notes.json`、`schritte-b1-1-merged.json` 釋義裡的德文、變化形、縮寫搬到新欄位 `note`，釋義只留中文；`VocabularyTrainer.jsx` 在字卡背面、作答回饋、字典顯示「補充：note」，填空提示不再顯示德文原字。另修 circa、Langeweile haben 例句、rechts／links 改副詞、Ausstrahlung、Höhe 例句、27 筆複數補 die、per du／per Sie。`a1-b1-part1.json` 刪 24 筆重複（466 → 442，index.json 同步）、Polizei 改「警察」。
+- 進度不受影響：有 id 的字庫靠 id 對應；改過釋義的詞條都加了 `legacyKeys`（舊的 冠詞|單字|釋義 鍵），`a1-b1-part1` 沒有 id，完全靠 `legacyKeys`。之後改釋義都要照做。
+- 第 2 課：`alsoPreps` 新欄位，列出「也成立、不可當干擾選項」的介系詞（7 筆）；streiten 兩句例句改寫。第 3 課：母音表 laufen 換 halten、加情態動詞完成式說明、binden／schlingen／scheiden／rinnen 換例句、schaffen 加註。第 4 課：kasus-a1-pron-003 選項、五題疑問詞。第 5 課：lc5-q132、q123 換題，五題補 acceptedAnswers，q073 改題幹。第 6 課：eine schöne Stadt、Dativ miniRule 依題型顯示。主字庫 die-hoehe 換例句（graded、draft、site/B1 三處手動同步，沒有重跑 build）。
+- 驗證：`npm test` 177 全過、建置 13 頁；音檔補 13 段。german-reviewer 複查全部 diff，提出必改 1、應改 4、可選 5，已套用其中 8 條。複查後才寫的 scheiden 新例句（Er ist im Mai aus dem Amt geschieden.）和 streiten 新例句沒有再複查。沒有在瀏覽器實際操作第 1 課的 note 顯示。
+- 還沒做：
+  - Studierenden、Firenze、Franken 只改了釋義，詞條沒改名（改名要同步主字庫的 lemma 對應）。
+  - 主字庫 `src/data/lexicon/` 沒有同步這次的釋義清理（Langeweile haben 例句、2. OG、See、Laden、BAMF、KZ、Kfz、Studierenden、Auszubildende、teuer 等舊文字還在），/review 會看到舊版。
+  - kasus-a2-prep-010 的 Worum? 用在 Wir sitzen um den Tisch. 偏怪，複查建議換成抽象用法的例句。
+  - 另外三項大量重寫：主字庫 423 句缺中文、21 句截斷的課本式例句、第 5 課題材單一。可選項目也都沒做。
+  - 使用者抽查、commit、部署。
+
+### 2026-11-27 課程總檢視：內容＋介面（Claude Code 統籌、german-reviewer 與 ux-reviewer 檢查，只回報）
+
+- 完整報告在 `docs/reviews/2026-11-27-course-review.md`，沒有改任何程式或內容。
+- 重點：第 1 課約 36 筆 `meaning` 夾帶德文會露出答案、填空提示直接給答案；第 3 課母音表 laufen 分錯組；第 6 課 eine gute Stadt 翻譯錯；第 4、5 課共 3 題正解不唯一或題目本身錯；手機長單字斷行（/review、第 8 課）；首頁載入閃動；今日進度三處數字不一致；冠詞色和對錯色衝突；跨課回饋樣式與用語不一致；/writing 沒有入口。
+- 驗證：內容為抽樣（第 8、9 課各約 10 句，主字庫 88/4,598），介面在本機 375px 與 1280px 操作；深色模式和桌面只看了部分頁面，報告第四節列出沒看到的範圍。
+- 還沒做：所有修正都還沒動手，等使用者決定先改哪些；缺的 A1–A2 文法主題（現在式、語序、可分動詞等）只列出，未規劃。
+
 ### 2026-11-22 新增第 9 課 時態（Claude Code 統籌與實作、content-writer 撰寫、german-reviewer 校對，未部署）
 
 - 範圍：Plusquamperfekt（形式、haben／sein、nachdem、先後順序）、Futur I（形式、用法）、Futur II、時態綜合，8 個範圍 94 題，A2 15／B1 59／B2 20。草稿 `tools/lessons/lesson9-tenses.json`，用 `node tools/lessons/build-lesson9.mjs` 產生 `src/data/lesson9-tenses.ts`（改題目改草稿再重跑，不要直接改 .ts）。
