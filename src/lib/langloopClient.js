@@ -14,14 +14,22 @@ export class LangLoopError extends Error {
   }
 }
 
-async function call(user, path, { method = 'GET', json, form } = {}) {
-  const headers = { Authorization: `Bearer ${await user.getIdToken()}` };
-  if (json !== undefined) headers['Content-Type'] = 'application/json';
+// timeoutMs gives up on a server that never answers; freshToken asks Firebase for a new ID token first.
+async function call(user, path, { method = 'GET', json, form, timeoutMs, freshToken = false } = {}) {
+  // AbortController rather than AbortSignal.timeout, which older iOS Safari lacks. The timer also covers fetching the token.
+  const controller = timeoutMs ? new AbortController() : null;
+  let timer;
+  const expired = new Promise((_, reject) => { if (timeoutMs) timer = setTimeout(() => { controller.abort(); reject(new Error('timeout')); }, timeoutMs); });
+  expired.catch(() => {}); // already reported through the race or the aborted fetch
   let response;
   try {
-    response = await fetch(`${LANGLOOP_URL}${path}`, { method, headers, body: json !== undefined ? JSON.stringify(json) : form });
+    const headers = { Authorization: `Bearer ${await Promise.race([user.getIdToken(freshToken), expired])}` };
+    if (json !== undefined) headers['Content-Type'] = 'application/json';
+    response = await fetch(`${LANGLOOP_URL}${path}`, { method, headers, body: json !== undefined ? JSON.stringify(json) : form, signal: controller?.signal });
   } catch {
     throw new LangLoopError('連不上 LangLoop，請確認網路後再試。', 'NETWORK', 0);
+  } finally {
+    clearTimeout(timer);
   }
   const data = await response.json().catch(() => null);
   if (!response.ok) throw new LangLoopError(data?.error?.message || '發生錯誤，請稍後再試。', data?.error?.code || 'HTTP', response.status);
@@ -29,10 +37,13 @@ async function call(user, path, { method = 'GET', json, form } = {}) {
 }
 
 // 'ok' | 'denied' | 'error'. Only LangLoop saying no counts as denied; a dropped connection or a server fault is 'error'.
-export async function checkAccess(user) {
+const ACCESS_TIMEOUT_MS = 10000;
+// A 401 can just mean the saved ID token went stale, so that one is asked again with a fresh token before it counts as denied.
+export async function checkAccess(user, freshToken = false) {
   try {
-    return (await call(user, '/api/auth/access'))?.allowed === true ? 'ok' : 'denied';
+    return (await call(user, '/api/auth/access', { timeoutMs: ACCESS_TIMEOUT_MS, freshToken }))?.allowed === true ? 'ok' : 'denied';
   } catch (error) {
+    if (error?.status === 401 && !freshToken) return checkAccess(user, true);
     return error?.status === 401 || error?.status === 403 ? 'denied' : 'error';
   }
 }
