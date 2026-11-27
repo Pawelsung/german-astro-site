@@ -373,14 +373,14 @@ button:disabled { cursor: default; }
 /* Article (gender) and case color system. Gender: der blue, die red, das green, plural purple.
    Cases use hues that do not collide with gender: Nom amber, Akk cyan, Dat magenta. */
 :root {
-  --g-der: #2563eb; --g-die: #b91c1c; --g-das: #15803d; --g-pl: #9333ea;
+  --g-der: #2563eb; --g-die: #b91c1c; --g-das: #15803d; --g-pl: #6b5d4f;
   --case-nom: #b45309; --case-nom-bg: #fef3c7;
   --case-akk: #0e7490; --case-akk-bg: #cffafe;
   --case-dat: #a21caf; --case-dat-bg: #fae8ff;
   --case-gen: #475569; --case-gen-bg: #e2e8f0;
 }
 :root.dark {
-  --g-der: #60a5fa; --g-die: #f87171; --g-das: #4ade80; --g-pl: #c084fc;
+  --g-der: #60a5fa; --g-die: #f87171; --g-das: #4ade80; --g-pl: #bfb3a3;
   --case-nom: #fbbf24; --case-nom-bg: rgb(120 53 15 / 0.45);
   --case-akk: #22d3ee; --case-akk-bg: rgb(22 78 99 / 0.5);
   --case-dat: #e879f9; --case-dat-bg: rgb(112 26 117 / 0.45);
@@ -388,7 +388,7 @@ button:disabled { cursor: default; }
 }
 .g-der { color: var(--g-der) !important; } .g-die { color: var(--g-die) !important; } .g-das { color: var(--g-das) !important; } .g-pl { color: var(--g-pl) !important; }
 .g-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 999px; background: currentColor; vertical-align: middle; margin-right: 0.3rem; flex-shrink: 0; }
-.g-dot.g-der { background: var(--g-der); } .g-dot.g-die { background: var(--g-die); } .g-dot.g-das { background: var(--g-das); } .g-dot.g-pl { background: var(--g-pl); }
+.g-dot.g-der { background: var(--g-der); } .g-dot.g-die { background: var(--g-die); } .g-dot.g-das { background: var(--g-das); } .g-dot.g-pl { background: transparent; border: 2px solid var(--g-pl); }
 .case-tone-nom { background: var(--case-nom-bg) !important; color: var(--case-nom) !important; border-color: var(--case-nom) !important; }
 .case-tone-akk { background: var(--case-akk-bg) !important; color: var(--case-akk) !important; border-color: var(--case-akk) !important; }
 .case-tone-dat { background: var(--case-dat-bg) !important; color: var(--case-dat) !important; border-color: var(--case-dat) !important; }
@@ -398,8 +398,17 @@ button:disabled { cursor: default; }
 .flip-front[data-gender] { border-top: 5px solid var(--gender-color, var(--border)); }
 .flip-front[data-gender="der"] { --gender-color: var(--g-der); } .flip-front[data-gender="die"] { --gender-color: var(--g-die); }
 .flip-front[data-gender="das"] { --gender-color: var(--g-das); } .flip-front[data-gender="pl"] { --gender-color: var(--g-pl); }
-.vocab-answers button.g-btn:not(.is-correct):not(.is-wrong) { border-width: 2px; border-color: color-mix(in srgb, var(--btn-g) 45%, var(--border)); color: var(--btn-g); }
+.vocab-answers button.g-btn:not(:disabled) { border-width: 2px; border-color: color-mix(in srgb, var(--btn-g) 45%, var(--border)); color: var(--btn-g); }
 .vocab-answers button.g-btn:hover:not(:disabled) { border-color: var(--btn-g); color: var(--btn-g); background: color-mix(in srgb, var(--btn-g) 8%, var(--surface)); }
+/* Once answered, the article colour goes: right and wrong are told apart by icon, label and border style, not hue. */
+.vocab-answers button.g-btn.is-correct, .vocab-answers button.g-btn.is-wrong { border-width: 2px; background: var(--surface); color: var(--text); }
+.vocab-answers button.g-btn.is-wrong { border-style: dashed; }
+.vocab-answers button.g-btn svg { flex: none; }
+.vocab-answers button.g-btn.is-correct svg { color: var(--good-strong); } .vocab-answers button.g-btn.is-wrong svg { color: var(--bad-strong); }
+/* The label sits on its own line, so the answered buttons keep their width and all three still fit a phone. */
+.vocab-answers button.g-btn { flex: 1 1 0; min-width: 0; max-width: 140px; }
+.vocab-answers button.g-btn.is-correct, .vocab-answers button.g-btn.is-wrong { flex-wrap: wrap; gap: 2px 6px; padding: 6px 8px; }
+.vocab-answers button.g-btn small { flex-basis: 100%; font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--text-muted); }
 .vocab-answers button.g-btn[data-g="der"] { --btn-g: var(--g-der); } .vocab-answers button.g-btn[data-g="die"] { --btn-g: var(--g-die); } .vocab-answers button.g-btn[data-g="das"] { --btn-g: var(--g-das); }
 .gender-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
 .gender-legend span { display: inline-flex; align-items: center; }
@@ -544,7 +553,7 @@ a.langloop-card:focus-visible, .langloop-card-link:focus-visible, .langloop-card
   --calm-accent: #7a5a0c; --calm-on-accent: #ffffff; --calm-soft: #f8ecc2;
   --calm-fill: #f3d36b; --calm-on-fill: #2b2722; --calm-fill-line: #dcb94a;
   --calm-card: #faeec4; --calm-card-line: #ecd590; --calm-cta: #2b2722; --calm-on-cta: #f3d36b;
-  --calm-der: #2563eb; --calm-die: #e11d48; --calm-das: #059669;
+  --calm-der: var(--g-der); --calm-die: var(--g-die); --calm-das: var(--g-das);
   --calm-good: #1f7a4d; --calm-good-soft: #e0f3e7; --calm-bad: #b42d45; --calm-bad-soft: #fbe5e9;
 }
 .dark {
@@ -552,7 +561,7 @@ a.langloop-card:focus-visible, .langloop-card-link:focus-visible, .langloop-card
   --calm-accent: #ebcb6b; --calm-on-accent: #221e17; --calm-soft: #3a3220;
   --calm-fill: #e9c85f; --calm-on-fill: #221e17; --calm-fill-line: #e9c85f;
   --calm-card: #2f2a1c; --calm-card-line: #4a4126; --calm-cta: #e9c85f; --calm-on-cta: #221e17;
-  --calm-der: #7fb0ff; --calm-die: #fb8fa5; --calm-das: #5fd7a8;
+  --calm-der: var(--g-der); --calm-die: var(--g-die); --calm-das: var(--g-das);
   --calm-good: #7fdcab; --calm-good-soft: #1b3a2b; --calm-bad: #fb9db0; --calm-bad-soft: #43202a;
 }
 body:has(.calm-page) { background: var(--calm-bg); }
@@ -658,7 +667,7 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .picker-bar { display: block; height: 4px; border-radius: 999px; background: var(--calm-line); overflow: hidden; }
 .picker-bar b { display: block; height: 100%; background: var(--calm-accent); }
 .picker-status { padding: 4px 4px 8px; font-size: 14px; line-height: 1.5; color: var(--calm-muted); }
-.picker-error { color: var(--calm-die); }
+.picker-error { color: var(--calm-bad); }
 .picker-trigger:focus-visible, .picker-row:focus-visible, .picker-tabs button:focus-visible { outline: 3px solid var(--calm-accent); outline-offset: 2px; }
 /* Listening and writing pages (LangLoop materials). Same calm column, sheet and buttons as review. */
 /* Listening player: LangLoop's layout (one large sentence, neighbours small, footer controls, full transcript on demand). */
@@ -762,6 +771,8 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .lf-start .picker-trigger { margin-top: 12px; }
 .lf-kicker { font-weight: 800; }
 .lf-score { font-size: 20px; }
+.lf-today strong { font-weight: 800; color: var(--calm-ink); }
+.lf-today-sub { font-size: 14px; color: var(--calm-muted); }
 .lf-score strong { font-size: 56px; font-weight: 800; color: var(--calm-accent); }
 .lf-mistakes { padding: 14px 16px; border-radius: 18px; background: var(--calm-surface); border: 1px solid var(--calm-line); text-align: left; }
 .lf-mistakes p { font-size: 14px; font-weight: 800; color: var(--calm-muted); }
@@ -771,8 +782,6 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .lf-records div { padding: 10px; border-radius: 14px; background: var(--calm-bg); text-align: center; }
 .lf-records dt { font-size: 13px; color: var(--calm-muted); }
 .lf-records dd { margin-top: 2px; font-size: 16px; font-weight: 800; }
-.lf-today strong { font-weight: 800; color: var(--calm-ink); }
-.lf-today-sub { font-size: 14px; color: var(--calm-muted); }
 .lf-lessons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .lf-lessons a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--calm-ink); background: var(--calm-bg); }
 .lf-lessons a[aria-current="page"] { background: var(--calm-soft); color: var(--calm-accent); }

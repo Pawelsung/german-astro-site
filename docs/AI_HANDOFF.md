@@ -112,6 +112,17 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-27 實作三項設計決策（Claude Code 實作、ux-reviewer 檢查，未 commit、未部署）
+
+- 使用者的決定：複數改灰色空心點；第 1 課作答不算進今日複習；寫作入口先不做（`/writing` 仍沒有入口）。
+- 冠詞色（方案一）：第 1 課冠詞題作答後不再帶冠詞色，正解是實線框加打勾和「正解」，選錯是虛線框加叉叉和「你選的」，沒選的變灰；三個按鈕等寬排一列。/review 的 `--calm-der/die/das` 改指向 `--g-*`。`--g-pl` 改暖灰（淺 #6b5d4f、深 #bfb3a3），`.g-dot.g-pl` 改空心。顏色規則裡的「複數紫」從此是「複數灰」。
+- 今日進度（方案 B）：唯一的每日目標是今日複習。新 `src/lib/todayReview.js` 的 `readTodayReview()`，首頁、`LessonApp` 結算、第 1 課 `RoundSummary` 都讀它；結算顯示「今日複習 x / N」和小字「今天共作答 M 題」，未達標時有「去完成今日複習」連到 /review。第 1 課膠囊改成「本輪 N/10」。`dailyActivity.mjs` 的 `DAILY_GOAL` 沒有畫面在用。上方「重要慣例」裡「answerCue …首頁的每日目標才會計數」已過時：answerCue 只影響「今天共作答」和連續天數。
+- 登入牆（方案 A）：新 `src/components/lesson/LangLoopGate.jsx`，/listening 和 /writing 共用，可以就地用 Google 登入。`checkAccess` 改回傳 `'ok' | 'denied' | 'error'`（只有 401／403 或 `allowed` 不是 true 算沒受邀，其餘算連不上）；`useLangLoopAccess` 多了 `email` 和 `retry()`。
+- 首頁根格線加 `grid-cols-[minmax(0,1fr)]`，修掉 375px 的 2px 橫向溢出。
+- 驗證：`npm test` 178 全過、建置 13 頁。ux-reviewer 在 375px 淺色與深色、1280px 抽查後提出 1 條嚴重、3 條重要，已修：冠詞按鈕換行、膠囊被擠成兩行、換帳號沒有帳號選擇器、結算數字封頂和首頁不一致。修完後我只在 375px 深色重看了冠詞題和膠囊，沒有再請代理複查。
+- 沒看過畫面：登入牆的「沒受邀」「連不上」兩個狀態（只讀程式）、「去完成今日複習」連結（測試瀏覽器已達標）、/review 的 die 和 das 卡片顏色、第 4 課圖解裡的複數 chip、第 3、5、7、8、9 課結算、真機 Google 登入彈窗。
+- 還沒做：`checkAccess` 沒有逾時（LangLoop 不回應會停在「確認帳號…」）、401 可能是 token 過期卻顯示沒受邀、登入失敗沒有區分彈窗被擋；冠詞色方案二（全站回饋去色相、兩套對錯色合併）；commit、部署。
+
 ### 2026-11-27 三項設計決策的方案（product-planner 規劃、Claude Code 整理，只規劃）
 
 - 方案在 `docs/reviews/2026-11-27-design-options.md`：冠詞色與對錯色、三個今日進度、/writing 入口與登入牆。每項有現況、2–3 個方案、建議和要使用者回答的問題。
