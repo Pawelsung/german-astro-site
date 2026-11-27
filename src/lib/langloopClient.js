@@ -28,11 +28,12 @@ async function call(user, path, { method = 'GET', json, form } = {}) {
   return data;
 }
 
+// 'ok' | 'denied' | 'error'. Only LangLoop saying no counts as denied; a dropped connection or a server fault is 'error'.
 export async function checkAccess(user) {
   try {
-    return (await call(user, '/api/auth/access'))?.allowed === true;
-  } catch {
-    return false;
+    return (await call(user, '/api/auth/access'))?.allowed === true ? 'ok' : 'denied';
+  } catch (error) {
+    return error?.status === 401 || error?.status === 403 ? 'denied' : 'error';
   }
 }
 
@@ -65,19 +66,21 @@ export function openLangLoop(idToken) {
   form.submit();
 }
 
-// 'loading' → 'signed-out' | 'denied' | 'ok' (with the Firebase user).
+// 'loading' → 'signed-out' | 'denied' | 'error' | 'ok' (with the Firebase user). email is the signed-in address; retry() asks LangLoop again.
 export function useLangLoopAccess() {
-  const [state, setState] = useState({ status: 'loading', user: null });
+  const [state, setState] = useState({ status: 'loading', user: null, email: '' });
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const services = getFirebaseServices();
-    if (!services) { setState({ status: 'signed-out', user: null }); return undefined; }
+    if (!services) { setState({ status: 'signed-out', user: null, email: '' }); return undefined; }
     let cancelled = false;
     const unsubscribe = onAuthStateChanged(services.auth, async user => {
-      if (!user) { if (!cancelled) setState({ status: 'signed-out', user: null }); return; }
-      const allowed = await checkAccess(user);
-      if (!cancelled) setState({ status: allowed ? 'ok' : 'denied', user: allowed ? user : null });
+      if (!user) { if (!cancelled) setState({ status: 'signed-out', user: null, email: '' }); return; }
+      if (!cancelled) setState({ status: 'loading', user: null, email: user.email || '' });
+      const status = await checkAccess(user);
+      if (!cancelled) setState({ status, user: status === 'ok' ? user : null, email: user.email || '' });
     });
     return () => { cancelled = true; unsubscribe(); };
-  }, []);
-  return state;
+  }, [attempt]);
+  return { ...state, retry: () => setAttempt(count => count + 1) };
 }

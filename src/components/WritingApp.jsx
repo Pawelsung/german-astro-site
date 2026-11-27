@@ -5,6 +5,7 @@ import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { useRecorder } from '../hooks/useRecorder';
 import { correctText, transcribe, useLangLoopAccess } from '../lib/langloopClient';
+import LangLoopGate from './lesson/LangLoopGate.jsx';
 import { sameText } from '../lib/listening.mjs';
 
 const DRAFT_KEY = 'gw-writing-draft-v1';
@@ -42,16 +43,6 @@ function PageFrame({ children }) {
         <div className="calm-bar-side calm-bar-end"/>
       </header>
       <main className="calm-main">{children}</main>
-    </div>
-  );
-}
-
-function Notice({ title, body, children }) {
-  return (
-    <div className="calm-notice fx-enter">
-      <h1>{title}</h1>
-      {body && <p>{body}</p>}
-      {children && <div className="calm-stack">{children}</div>}
     </div>
   );
 }
@@ -205,8 +196,6 @@ function Writer({ user }) {
 
 export default function WritingApp() {
   const access = useLangLoopAccess();
-  if (access.status === 'loading') return <PageFrame><p className="calm-loading">確認帳號…</p></PageFrame>;
-  if (access.status === 'signed-out') return <PageFrame><Notice title="請先登入" body="寫作與口說批改要用受邀的 Google 帳號登入。"><a className="calm-primary" href="/">回首頁登入</a></Notice></PageFrame>;
-  if (access.status === 'denied') return <PageFrame><Notice title="這個功能還沒開放" body="AI 批改目前只開放給受邀的帳號。單字和文法練習都可以照常使用。"><a className="calm-primary" href="/">回首頁</a></Notice></PageFrame>;
+  if (access.status !== 'ok') return <PageFrame><LangLoopGate access={access} feature="寫作批改"/></PageFrame>;
   return <PageFrame><Writer user={access.user}/></PageFrame>;
 }

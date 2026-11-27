@@ -3,6 +3,7 @@ import { ArrowLeft, Check, ListMusic, Pause, Play, Repeat2, SkipBack, SkipForwar
 import LangLoopWordSheet from './LangLoopWordSheet.jsx';
 import { BottomSheet } from './lesson/BottomSheet.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
+import LangLoopGate from './lesson/LangLoopGate.jsx';
 import { getProject, listChoices, listProjects, openLangLoop, setShowOnSite, useLangLoopAccess } from '../lib/langloopClient';
 import { segmentAt, splitWords } from '../lib/listening.mjs';
 
@@ -424,9 +425,7 @@ export default function ListeningApp() {
   const open = id => { history.pushState(null, '', `?p=${encodeURIComponent(id)}`); setProjectId(id); };
   const back = () => { history.pushState(null, '', location.pathname); setProjectId(null); };
 
-  if (access.status === 'loading') return <PageFrame><p className="calm-loading">確認帳號…</p></PageFrame>;
-  if (access.status === 'signed-out') return <PageFrame><Notice title="請先登入" body="聽力練習要用受邀的 Google 帳號登入。"><a className="calm-primary" href="/">回首頁登入</a></Notice></PageFrame>;
-  if (access.status === 'denied') return <PageFrame><Notice title="這個功能還沒開放" body="聽力練習目前只開放給受邀的帳號。單字和文法練習都可以照常使用。"><a className="calm-primary" href="/">回首頁</a></Notice></PageFrame>;
+  if (access.status !== 'ok') return <PageFrame><LangLoopGate access={access} feature="聽力練習"/></PageFrame>;
   if (projectId) return <Player key={projectId} user={access.user} projectId={projectId} onBack={back}/>;
   return <PageFrame title="聽力練習"><ProjectList user={access.user} onOpen={open}/></PageFrame>;
 }
