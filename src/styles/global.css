@@ -482,8 +482,9 @@ button:disabled { cursor: default; }
 }
 
 /* Round progress pill and end-of-round summary */
-.round-pill { display: inline-flex; align-items: center; gap: 6px; width: 74px; min-height: 2rem; padding: 0 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 11px; font-weight: 800; color: var(--text-muted); }
-.round-pill-bar { flex: 1; height: 5px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+.round-pill { display: inline-flex; align-items: center; gap: 6px; width: 104px; min-height: 2rem; padding: 0 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 11px; font-weight: 800; color: var(--text-muted); }
+.round-pill > span { white-space: nowrap; }
+.round-pill-bar { flex: 1; min-width: 14px; height: 5px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
 .round-pill-bar span { display: block; height: 100%; background: var(--calm-accent); transform-origin: left center; transition: transform var(--motion-300) var(--ease-out); }
 .round-overlay { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--shadow) 55%, transparent); backdrop-filter: blur(4px); }
 .round-modal { width: min(100%, 440px); max-height: calc(100vh - 32px); overflow-y: auto; padding: 24px; border-radius: 24px; background: var(--surface); color: var(--text); box-shadow: 0 24px 60px color-mix(in srgb, var(--shadow) 35%, transparent); animation: fx-enter var(--motion-300) var(--ease-out); }
@@ -497,14 +498,14 @@ button:disabled { cursor: default; }
 .round-ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1; }
 .round-ring-label strong { font-size: 30px; font-weight: 900; } .round-ring-label span { font-size: 12px; font-weight: 700; color: var(--text-faint); }
 .round-stats { display: grid; gap: 6px; font-size: 13px; color: var(--text-muted); }
-.round-stats strong { display: inline-block; min-width: 2.6em; font-size: 16px; color: var(--text); }
+.round-stats strong { display: inline-block; min-width: 4.2em; font-size: 16px; color: var(--text); }
 .round-mistakes { padding: 12px 14px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); }
 .round-mistakes p { font-size: 13px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
 .round-mistakes ul { display: grid; gap: 4px; padding-left: 1.1em; list-style: disc; font-size: 14px; font-weight: 700; }
 .round-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
 .round-actions .round-primary { grid-column: 1 / -1; min-height: 48px; border-radius: 14px; background: var(--calm-fill); color: var(--calm-on-fill); border: 1px solid var(--calm-fill-line); font-size: 15px; font-weight: 900; }
 .round-actions .round-secondary { display: grid; place-items: center; min-height: 42px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft); font-size: 13px; font-weight: 800; color: var(--text-muted); }
-@media (max-width: 640px) { .round-pill { width: 62px; } }
+@media (max-width: 640px) { .round-pill { width: 96px; } }
 
 /* Learn / Practice / Review entrances shared by every lesson */
 
@@ -770,6 +771,8 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .lf-records div { padding: 10px; border-radius: 14px; background: var(--calm-bg); text-align: center; }
 .lf-records dt { font-size: 13px; color: var(--calm-muted); }
 .lf-records dd { margin-top: 2px; font-size: 16px; font-weight: 800; }
+.lf-today strong { font-weight: 800; color: var(--calm-ink); }
+.lf-today-sub { font-size: 14px; color: var(--calm-muted); }
 .lf-lessons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .lf-lessons a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--calm-ink); background: var(--calm-bg); }
 .lf-lessons a[aria-current="page"] { background: var(--calm-soft); color: var(--calm-accent); }

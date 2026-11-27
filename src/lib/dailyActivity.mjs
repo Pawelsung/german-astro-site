@@ -3,6 +3,7 @@
 export const ACTIVITY_KEY = 'gw-daily-activity-v1';
 export const DEVICE_ID_KEY = 'gw-device-id-v1';
 export const LAST_LESSON_KEY = 'gw-last-lesson-v1';
+// Not shown anywhere: the site's one daily target is the review goal (src/lib/todayReview.js). getActivity() still returns it as goal.
 export const DAILY_GOAL = 10;
 const KEEP_DAYS = 60;
 

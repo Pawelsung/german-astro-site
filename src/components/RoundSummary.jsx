@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ROUND_EVENT, ROUND_PROGRESS_EVENT, playAnswerSound, roundProgress } from '../lib/answerFeedback';
 import { getActivity } from '../lib/dailyActivity.mjs';
+import { readTodayReview } from '../lib/todayReview';
 import { roundVerdict as verdict } from '../lib/lessonRound.mjs';
 
 // Delay so the explanation of the tenth answer can be seen before the summary covers it.
@@ -24,6 +25,7 @@ export default function RoundSummary() {
   const [progress, setProgress] = useState(() => roundProgress());
   const [summary, setSummary] = useState(null);
   const [activity, setActivity] = useState(null);
+  const [today, setToday] = useState(null);
   const primary = useRef(null);
   const modal = useRef(null);
 
@@ -35,6 +37,7 @@ export default function RoundSummary() {
       timer = setTimeout(() => {
         setSummary(event.detail);
         setActivity(getActivity());
+        setToday(readTodayReview());
         if (event.detail.correct / event.detail.total >= 0.8) {
           playAnswerSound(true);
           setTimeout(() => playAnswerSound(true), 160);
@@ -77,7 +80,8 @@ export default function RoundSummary() {
 
   return (
     <>
-      <span className="round-pill" title="每 10 題為一輪，做完會顯示結算" aria-label={`本輪進度 ${progress.answered} / ${progress.size}`}>
+      <span className="round-pill" title="每 10 題為一輪，做完會顯示結算；重新整理會重新開始一輪" aria-label={`本輪進度 ${progress.answered} / ${progress.size}`}>
+        <span>本輪</span>
         <span className="round-pill-bar"><span style={{ transform: `scaleX(${progress.answered / progress.size})` }} /></span>
         <span>{progress.answered}/{progress.size}</span>
       </span>
@@ -91,7 +95,8 @@ export default function RoundSummary() {
               {activity && (
                 <ul className="round-stats">
                   <li><strong>{Math.round((summary.correct / summary.total) * 100)}%</strong> 本輪正確率</li>
-                  <li><strong>{activity.todayAnswered}</strong> 今天已作答</li>
+                  {today && <li><strong>{today.done} / {today.goal}</strong> 今日複習</li>}
+                  <li><strong>{activity.todayAnswered}</strong> 今天共作答</li>
                   <li><strong>{activity.streak || 1}</strong> 天連續學習</li>
                 </ul>
               )}
@@ -107,6 +112,7 @@ export default function RoundSummary() {
             <div className="round-actions">
               <button ref={primary} type="button" className="round-primary" onClick={() => setSummary(null)}>再來一輪</button>
               {document.getElementById('lesson-concept') && <button type="button" className="round-secondary" onClick={openConcept}>看重點卡</button>}
+              {today && !today.reached && <a className="round-secondary" href="/review/">去完成今日複習</a>}
               <a className="round-secondary" href="/">回首頁</a>
             </div>
           </section>

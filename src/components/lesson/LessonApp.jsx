@@ -4,6 +4,7 @@ import { BottomSheet, PickerRow } from './BottomSheet.jsx';
 import { LessonMenu, openConcept } from './LessonMenu.jsx';
 import { answerCue, playAnswerSound } from '../../lib/answerFeedback';
 import { getActivity } from '../../lib/dailyActivity.mjs';
+import { readTodayReview } from '../../lib/todayReview';
 import { isReviewRequested, readJSON, writeJSON } from '../../lib/progressStorage';
 import { cleanSelection, emptySelection, roundVerdict, takeRound } from '../../lib/lessonRound.mjs';
 import { ROUND_SIZE } from '../../lib/roundTracker.mjs';
@@ -24,6 +25,7 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
   const [phase, setPhase] = useState('start');
   const [run, setRun] = useState(null);
   const [activity, setActivity] = useState(null);
+  const [today, setToday] = useState(null);
   const queue = useRef([]);
   const rounds = useRef(0);
   const scopeSheet = useRef(null);
@@ -73,6 +75,7 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
     if (run.pos + 1 < run.items.length) { setRun({ ...run, pos: run.pos + 1 }); return; }
     if (!results.length) { setPhase('start'); return; }
     setActivity(getActivity());
+    setToday(readTodayReview());
     setPhase('result');
     const scored = results.filter(item => item.correct !== null);
     if (scored.length && scored.filter(item => item.correct).length / scored.length >= 0.8) {
@@ -139,7 +142,8 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
         <p className="lf-kicker">{run.review ? '複習完成' : '這一輪完成'}</p>
         <h1>{scored.length ? roundVerdict(correctCount, scored.length) : `看完 ${results.length} 張字卡`}</h1>
         {scored.length > 0 && <p className="lf-score"><strong>{correctCount}</strong> / {scored.length}</p>}
-        {activity && scored.length > 0 && <p>今天已作答 {activity.todayAnswered} 題 · 連續 {activity.streak || 1} 天</p>}
+        {today && scored.length > 0 && <p className="lf-today">今日複習 <strong>{today.done} / {today.goal}</strong> 個字{today.reached ? '，今天的目標完成了' : ''}</p>}
+        {activity && scored.length > 0 && <p className="lf-today-sub">今天共作答 {activity.todayAnswered} 題 · 連續 {activity.streak || 1} 天</p>}
         {mistakes.length > 0 && <div className="lf-mistakes">
           <p>這幾題再看一次：</p>
           <ul>{mistakes.map((item, index) => <li key={`${item.label}-${index}`} lang="de">{item.label}</li>)}</ul>
@@ -148,6 +152,7 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
         {!run.review && reviewCount > 0 && <button type="button" className="calm-secondary" onClick={() => begin(true)}>待複習 {reviewCount} 題</button>}
         <div className="lf-links">
           <button type="button" className="calm-link" onClick={openConcept}>看 1 分鐘重點</button>
+          {today && !today.reached && <a className="calm-link" href="/review/">去完成今日複習</a>}
           <a className="calm-link" href="/">回首頁</a>
         </div>
       </section>}

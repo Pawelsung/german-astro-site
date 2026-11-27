@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronRight, Flame } from 'lucide-react';
-import { PROGRESS_KEYS, getLearningSummary, getReviewAction, readJSON } from '../lib/progressStorage';
-import { dayNumber, decodeReview } from '../lib/reviewStore.mjs';
-import { TODAY_KEY, getReviewSnapshot } from '../lib/reviewQueue.mjs';
+import { getLearningSummary, getReviewAction } from '../lib/progressStorage';
+import { readTodayReview } from '../lib/todayReview';
 import { getActivity, getLastLesson } from '../lib/dailyActivity.mjs';
 import LangLoopCard from './LangLoopCard.jsx';
 
@@ -115,7 +114,6 @@ function LessonCard({ lesson, stats, ready }) {
 }
 
 const EMPTY_ACTIVITY = { streak: 0 };
-const readSnapshot = () => getReviewSnapshot(readJSON(TODAY_KEY, null), decodeReview(readJSON(PROGRESS_KEYS.review, null)), dayNumber());
 
 export default function LearningDashboard({ lessons = [] }) {
   // Start empty so the server render and first client render match; real data loads after mount.
@@ -130,7 +128,7 @@ export default function LearningDashboard({ lessons = [] }) {
       setSummary(getLearningSummary());
       setActivity(getActivity());
       setLastLesson(getLastLesson());
-      setToday(readSnapshot());
+      setToday(readTodayReview());
     };
     refresh();
     setHello(greeting(new Date()));
@@ -155,7 +153,7 @@ export default function LearningDashboard({ lessons = [] }) {
   const cta = today?.reached ? '再做幾個' : done ? '繼續複習' : '開始複習';
 
   return (
-    <div className="grid gap-6 md:gap-8">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:gap-8">
       <section className="today-card">
         <div className="today-top">
           <p>{hello}</p>
