@@ -341,7 +341,7 @@ export const LESSON6_CONCEPT_CARDS: ConceptCard[] = [
     examples: [
       { german: "ein guter Film", chinese: "一部好電影", highlight: "guter" },
       { german: "ein gutes Buch", chinese: "一本好書", highlight: "gutes" },
-      { german: "eine gute Stadt", chinese: "一座美麗的城市", highlight: "gute" },
+      { german: "eine schöne Stadt", chinese: "一座美麗的城市", highlight: "schöne" },
     ],
   },
   {
@@ -1026,7 +1026,9 @@ function buildExercise(params: {
         : params.pattern.caseName === "genitiv"
           ? "wegen／trotz／während 和「誰的……」用 Genitiv：des …(e)s／der …；有冠詞時形容詞一律 -en。"
           : params.pattern.caseName === "dativ"
-            ? "看到 mit / aus / bei / nach / von / zu，要先想到 Dativ。"
+            ? /(^|\s)(mit|aus|bei|nach|von|zu)$/i.test(params.pattern.prefix.trim())
+              ? "看到 mit / aus / bei / nach / von / zu，要先想到 Dativ。"
+              : params.pattern.caseReason
             : params.pattern.caseName === "akkusativ"
               ? "直接受詞多半使用 Akkusativ，陽性名詞變化最明顯。"
               : "主詞或 Das ist ... 後面常用 Nominativ。",

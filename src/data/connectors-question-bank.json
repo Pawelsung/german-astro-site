@@ -1603,7 +1603,10 @@
       "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich bleibe zu Hause, denn ich krank bin.",
       "answer": "Ich bleibe zu Hause, denn ich bin krank.",
-      "explanationZh": "denn 後面維持主句語序：ich bin krank，不是把動詞放句尾。"
+      "explanationZh": "denn 後面維持主句語序：ich bin krank，不是把動詞放句尾。",
+      "acceptedAnswers": [
+        "Ich bleibe zu Hause, weil ich krank bin."
+      ]
     },
     {
       "id": "lc5-q039",
@@ -1623,7 +1626,10 @@
       "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Bevor ich antworte, ich lese den Satz.",
       "answer": "Bevor ich antworte, lese ich den Satz.",
-      "explanationZh": "子句放句首時，後面主句要倒裝：lese ich。"
+      "explanationZh": "子句放句首時，後面主句要倒裝：lese ich。",
+      "acceptedAnswers": [
+        "Ich lese den Satz, bevor ich antworte."
+      ]
     },
     {
       "id": "lc5-q041",
@@ -1633,7 +1639,10 @@
       "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich lerne Deutsch, damit in Deutschland zu arbeiten.",
       "answer": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
-      "explanationZh": "主詞相同時用 um ... zu；damit 後面需要完整子句。"
+      "explanationZh": "主詞相同時用 um ... zu；damit 後面需要完整子句。",
+      "acceptedAnswers": [
+        "Ich lerne Deutsch, damit ich in Deutschland arbeiten kann."
+      ]
     },
     {
       "id": "lc5-q042",
@@ -1780,7 +1789,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A1",
-      "promptZh": "高強度分類：看到「und」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「und」時，第一反應應該是哪一種語序？",
       "promptDe": "und",
       "options": [
         {
@@ -1812,7 +1821,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A1",
-      "promptZh": "高強度分類：看到「aber」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「aber」時，第一反應應該是哪一種語序？",
       "promptDe": "aber",
       "options": [
         {
@@ -1844,7 +1853,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「denn」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「denn」時，第一反應應該是哪一種語序？",
       "promptDe": "denn",
       "options": [
         {
@@ -1876,7 +1885,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「sondern」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「sondern」時，第一反應應該是哪一種語序？",
       "promptDe": "sondern",
       "options": [
         {
@@ -1908,7 +1917,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「deshalb」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「deshalb」時，第一反應應該是哪一種語序？",
       "promptDe": "deshalb",
       "options": [
         {
@@ -1940,7 +1949,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「trotzdem」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「trotzdem」時，第一反應應該是哪一種語序？",
       "promptDe": "trotzdem",
       "options": [
         {
@@ -1972,7 +1981,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「weil」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「weil」時，第一反應應該是哪一種語序？",
       "promptDe": "weil",
       "options": [
         {
@@ -2004,7 +2013,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「obwohl」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「obwohl」時，第一反應應該是哪一種語序？",
       "promptDe": "obwohl",
       "options": [
         {
@@ -2036,7 +2045,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「wenn」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「wenn」時，第一反應應該是哪一種語序？",
       "promptDe": "wenn",
       "options": [
         {
@@ -2068,7 +2077,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「als」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「als」時，第一反應應該是哪一種語序？",
       "promptDe": "als",
       "options": [
         {
@@ -2100,7 +2109,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「damit」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「damit」時，第一反應應該是哪一種語序？",
       "promptDe": "damit",
       "options": [
         {
@@ -2132,7 +2141,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「um ... zu」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「um ... zu」時，第一反應應該是哪一種語序？",
       "promptDe": "um ... zu",
       "options": [
         {
@@ -2164,7 +2173,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「nicht nur ... sondern auch」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「nicht nur ... sondern auch」時，第一反應應該是哪一種語序？",
       "promptDe": "nicht nur ... sondern auch",
       "options": [
         {
@@ -2196,7 +2205,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「je ... desto」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「je ... desto」時，第一反應應該是哪一種語序？",
       "promptDe": "je ... desto",
       "options": [
         {
@@ -2228,7 +2237,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A1",
-      "promptZh": "高強度分類：看到「oder」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「oder」時，第一反應應該是哪一種語序？",
       "promptDe": "oder",
       "options": [
         {
@@ -2260,7 +2269,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「dass」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「dass」時，第一反應應該是哪一種語序？",
       "promptDe": "dass",
       "options": [
         {
@@ -2292,7 +2301,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「da」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「da」時，第一反應應該是哪一種語序？",
       "promptDe": "da",
       "options": [
         {
@@ -2324,7 +2333,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「deswegen」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「deswegen」時，第一反應應該是哪一種語序？",
       "promptDe": "deswegen",
       "options": [
         {
@@ -2356,7 +2365,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「darum」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「darum」時，第一反應應該是哪一種語序？",
       "promptDe": "darum",
       "options": [
         {
@@ -2388,7 +2397,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「jedoch」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「jedoch」時，第一反應應該是哪一種語序？",
       "promptDe": "jedoch",
       "options": [
         {
@@ -2420,7 +2429,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「dennoch」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「dennoch」時，第一反應應該是哪一種語序？",
       "promptDe": "dennoch",
       "options": [
         {
@@ -2452,7 +2461,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「bevor」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「bevor」時，第一反應應該是哪一種語序？",
       "promptDe": "bevor",
       "options": [
         {
@@ -2484,7 +2493,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「nachdem」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「nachdem」時，第一反應應該是哪一種語序？",
       "promptDe": "nachdem",
       "options": [
         {
@@ -2516,7 +2525,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「während」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「während」時，第一反應應該是哪一種語序？",
       "promptDe": "während",
       "options": [
         {
@@ -2548,7 +2557,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「seitdem」時，第一反應應該是哪一種語序？",
+      "promptZh": "「seitdem」引導子句時，是哪一種語序？",
       "promptDe": "seitdem",
       "options": [
         {
@@ -2573,14 +2582,14 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "seitdem：表示從過去某點到現在的持續影響。 例句：Seitdem ich jeden Tag lese, verstehe ich schneller.",
+      "explanationZh": "seitdem 引導子句時，動詞放最後：Seitdem ich jeden Tag lese, verstehe ich schneller. 它也能當連接副詞（從那時起），這時後面主句倒裝：Seitdem lerne ich jeden Tag.",
       "id": "lc5-q073"
     },
     {
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "A2",
-      "promptZh": "高強度分類：看到「bis」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「bis」時，第一反應應該是哪一種語序？",
       "promptDe": "bis",
       "options": [
         {
@@ -2612,7 +2621,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「sobald」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「sobald」時，第一反應應該是哪一種語序？",
       "promptDe": "sobald",
       "options": [
         {
@@ -2644,7 +2653,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「falls」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「falls」時，第一反應應該是哪一種語序？",
       "promptDe": "falls",
       "options": [
         {
@@ -2676,7 +2685,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B2",
-      "promptZh": "高強度分類：看到「sofern」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「sofern」時，第一反應應該是哪一種語序？",
       "promptDe": "sofern",
       "options": [
         {
@@ -2708,7 +2717,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「indem」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「indem」時，第一反應應該是哪一種語序？",
       "promptDe": "indem",
       "options": [
         {
@@ -2740,7 +2749,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「ohne ... zu」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「ohne ... zu」時，第一反應應該是哪一種語序？",
       "promptDe": "ohne ... zu",
       "options": [
         {
@@ -2772,7 +2781,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「anstatt ... zu」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「anstatt ... zu」時，第一反應應該是哪一種語序？",
       "promptDe": "anstatt ... zu",
       "options": [
         {
@@ -2804,7 +2813,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「sowohl ... als auch」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「sowohl ... als auch」時，第一反應應該是哪一種語序？",
       "promptDe": "sowohl ... als auch",
       "options": [
         {
@@ -2836,7 +2845,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「entweder ... oder」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「entweder ... oder」時，第一反應應該是哪一種語序？",
       "promptDe": "entweder ... oder",
       "options": [
         {
@@ -2868,7 +2877,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「weder ... noch」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「weder ... noch」時，第一反應應該是哪一種語序？",
       "promptDe": "weder ... noch",
       "options": [
         {
@@ -2900,7 +2909,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B1",
-      "promptZh": "高強度分類：看到「zwar ... aber」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「zwar ... aber」時，第一反應應該是哪一種語序？",
       "promptDe": "zwar ... aber",
       "options": [
         {
@@ -2932,7 +2941,7 @@
       "type": "classify_syntax",
       "moduleId": "m1-overview",
       "level": "B2",
-      "promptZh": "高強度分類：看到「einerseits ... andererseits」時，第一反應應該是哪一種語序？",
+      "promptZh": "看到「einerseits ... andererseits」時，第一反應應該是哪一種語序？",
       "promptDe": "einerseits ... andererseits",
       "options": [
         {
@@ -2964,7 +2973,7 @@
       "type": "choose_connector",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich bleibe zu Hause, ___ ich krank bin.",
       "options": [
         {
@@ -2992,7 +3001,7 @@
       "type": "choose_connector",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich bin krank. ___ bleibe ich zu Hause.",
       "options": [
         {
@@ -3020,7 +3029,7 @@
       "type": "choose_connector",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich bleibe zu Hause, ___ ich bin krank.",
       "options": [
         {
@@ -3048,7 +3057,7 @@
       "type": "choose_connector",
       "moduleId": "m2-reason-result",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ ich heute müde bin, lerne ich nur kurz.",
       "options": [
         {
@@ -3076,7 +3085,7 @@
       "type": "choose_connector",
       "moduleId": "m2-reason-result",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Der Satz ist lang. ___ markiere ich zuerst das Verb.",
       "options": [
         {
@@ -3104,7 +3113,7 @@
       "type": "choose_connector",
       "moduleId": "m2-reason-result",
       "level": "B2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Die Daten sind unvollständig. ___ ist das Ergebnis unsicher.",
       "options": [
         {
@@ -3132,7 +3141,7 @@
       "type": "choose_connector",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich bin müde, ___ ich lerne weiter.",
       "options": [
         {
@@ -3160,7 +3169,7 @@
       "type": "choose_connector",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich bin nicht faul, ___ erschöpft.",
       "options": [
         {
@@ -3188,7 +3197,7 @@
       "type": "choose_connector",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ ich müde bin, lerne ich weiter.",
       "options": [
         {
@@ -3216,7 +3225,7 @@
       "type": "choose_connector",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich bin müde. ___ lerne ich weiter.",
       "options": [
         {
@@ -3244,7 +3253,7 @@
       "type": "choose_connector",
       "moduleId": "m3-contrast-concession",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Die Regel ist einfach. ___ machen viele Lernende Fehler.",
       "options": [
         {
@@ -3272,7 +3281,7 @@
       "type": "choose_connector",
       "moduleId": "m3-contrast-concession",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Die Aufgabe ist schwer. ___ versuche ich es.",
       "options": [
         {
@@ -3300,7 +3309,7 @@
       "type": "choose_connector",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ ich klein war, habe ich oft Comics gelesen.",
       "options": [
         {
@@ -3328,7 +3337,7 @@
       "type": "choose_connector",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ ich Zeit habe, lese ich deutsche Texte.",
       "options": [
         {
@@ -3356,7 +3365,7 @@
       "type": "choose_connector",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich lese den Satz, ___ ich antworte.",
       "options": [
         {
@@ -3384,7 +3393,7 @@
       "type": "choose_connector",
       "moduleId": "m4-time",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ ich den Satz gelesen habe, beantworte ich die Frage.",
       "options": [
         {
@@ -3412,7 +3421,7 @@
       "type": "choose_connector",
       "moduleId": "m4-time",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ ich koche, höre ich deutsche Podcasts.",
       "options": [
         {
@@ -3440,7 +3449,7 @@
       "type": "choose_connector",
       "moduleId": "m4-time",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich warte, ___ du fertig bist.",
       "options": [
         {
@@ -3468,7 +3477,7 @@
       "type": "choose_connector",
       "moduleId": "m4-time",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ ich jeden Tag übe, mache ich weniger Fehler.",
       "options": [
         {
@@ -3496,7 +3505,7 @@
       "type": "choose_connector",
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich lerne Deutsch, ___ in Deutschland zu reisen.",
       "options": [
         {
@@ -3524,7 +3533,7 @@
       "type": "choose_connector",
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich erkläre es langsam, ___ du es verstehst.",
       "options": [
         {
@@ -3552,7 +3561,7 @@
       "type": "choose_connector",
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ du Fragen hast, kannst du mir schreiben.",
       "options": [
         {
@@ -3580,7 +3589,7 @@
       "type": "choose_connector",
       "moduleId": "m5-purpose-condition-method",
       "level": "B2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Du kannst den Satz umbauen, ___ die Bedeutung gleich bleibt.",
       "options": [
         {
@@ -3608,7 +3617,7 @@
       "type": "choose_connector",
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich verbessere mein Deutsch, ___ ich jeden Tag schreibe.",
       "options": [
         {
@@ -3636,7 +3645,7 @@
       "type": "choose_connector",
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Er antwortete, ___ lange nachzudenken.",
       "options": [
         {
@@ -3664,7 +3673,7 @@
       "type": "choose_connector",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Er übt ___ Grammatik ___ Aussprache.",
       "options": [
         {
@@ -3692,7 +3701,7 @@
       "type": "choose_connector",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "Ich habe ___ Zeit ___ Energie.",
       "options": [
         {
@@ -3720,7 +3729,7 @@
       "type": "choose_connector",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ du übst, ___ sicherer wirst du.",
       "options": [
         {
@@ -3748,7 +3757,7 @@
       "type": "choose_connector",
       "moduleId": "m6-paired",
       "level": "B2",
-      "promptZh": "高強度選詞：請選出最適合的連接詞或結構。",
+      "promptZh": "請選出最適合的連接詞或結構。",
       "sentenceWithBlank": "___ ist die Regel klar, ___ ist die Anwendung schwierig.",
       "options": [
         {
@@ -3776,7 +3785,7 @@
       "type": "order_words",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "weil",
         "ich",
@@ -3799,7 +3808,7 @@
       "type": "order_words",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Deshalb",
         "lerne",
@@ -3824,7 +3833,7 @@
       "type": "order_words",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "denn",
         "ich",
@@ -3847,7 +3856,7 @@
       "type": "order_words",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Obwohl",
         "es",
@@ -3872,7 +3881,7 @@
       "type": "order_words",
       "moduleId": "m3-contrast-concession",
       "level": "B1",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Jedoch",
         "verstehe",
@@ -3897,7 +3906,7 @@
       "type": "order_words",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Wenn",
         "ich",
@@ -3924,7 +3933,7 @@
       "type": "order_words",
       "moduleId": "m4-time",
       "level": "B1",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Nachdem",
         "ich",
@@ -3951,7 +3960,7 @@
       "type": "order_words",
       "moduleId": "m4-time",
       "level": "B1",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Während",
         "ich",
@@ -3976,22 +3985,22 @@
       "type": "order_words",
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "um",
-        "besser",
-        "Deutsch",
+        "in",
+        "Deutschland",
         "zu",
-        "sprechen"
+        "arbeiten"
       ],
       "answer": [
         "um",
-        "besser",
-        "Deutsch",
+        "in",
+        "Deutschland",
         "zu",
-        "sprechen"
+        "arbeiten"
       ],
-      "answerText": "um besser Deutsch zu sprechen.",
+      "answerText": "um in Deutschland zu arbeiten.",
       "explanationZh": "um ... zu 結構。",
       "id": "lc5-q123"
     },
@@ -3999,7 +4008,7 @@
       "type": "order_words",
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "indem",
         "ich",
@@ -4022,7 +4031,7 @@
       "type": "order_words",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度語序：請把詞塊排成正確句子。",
+      "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Je",
         "mehr",
@@ -4051,7 +4060,7 @@
       "type": "error_correction",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich gehe früh schlafen, weil ich bin müde.",
       "answer": "Ich gehe früh schlafen, weil ich müde bin.",
       "explanationZh": "weil 子句中 bin 放最後。",
@@ -4061,7 +4070,7 @@
       "type": "error_correction",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich bin müde. Deshalb ich gehe früh schlafen.",
       "answer": "Ich bin müde. Deshalb gehe ich früh schlafen.",
       "explanationZh": "deshalb 句首後倒裝。",
@@ -4071,17 +4080,20 @@
       "type": "error_correction",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich bleibe zu Hause, denn ich krank bin.",
       "answer": "Ich bleibe zu Hause, denn ich bin krank.",
       "explanationZh": "denn 後面是主句語序。",
-      "id": "lc5-q128"
+      "id": "lc5-q128",
+      "acceptedAnswers": [
+        "Ich bleibe zu Hause, weil ich krank bin."
+      ]
     },
     {
       "type": "error_correction",
       "moduleId": "m2-reason-result",
       "level": "B1",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Da ich bin krank, bleibe ich zu Hause.",
       "answer": "Da ich krank bin, bleibe ich zu Hause.",
       "explanationZh": "da 子句動詞放最後。",
@@ -4091,7 +4103,7 @@
       "type": "error_correction",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Obwohl ich bin müde, lerne ich weiter.",
       "answer": "Obwohl ich müde bin, lerne ich weiter.",
       "explanationZh": "obwohl 子句動詞放最後。",
@@ -4101,7 +4113,7 @@
       "type": "error_correction",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich bin müde. Trotzdem ich lerne weiter.",
       "answer": "Ich bin müde. Trotzdem lerne ich weiter.",
       "explanationZh": "trotzdem 句首後倒裝。",
@@ -4111,17 +4123,17 @@
       "type": "error_correction",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
-      "wrongSentence": "Das ist nicht falsch, aber ungenau.",
-      "answer": "Das ist nicht falsch, sondern ungenau.",
-      "explanationZh": "不是……而是……用 sondern。",
+      "promptZh": "請找出錯誤並改正。",
+      "wrongSentence": "Sie kommt nicht aus Japan, aber aus Taiwan.",
+      "answer": "Sie kommt nicht aus Japan, sondern aus Taiwan.",
+      "explanationZh": "前面否定、後面更正成另一個答案時用 sondern（不是……而是……）。",
       "id": "lc5-q132"
     },
     {
       "type": "error_correction",
       "moduleId": "m3-contrast-concession",
       "level": "B1",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Jedoch viele Lernende machen Fehler.",
       "answer": "Jedoch machen viele Lernende Fehler.",
       "explanationZh": "jedoch 句首後倒裝。",
@@ -4131,7 +4143,7 @@
       "type": "error_correction",
       "moduleId": "m3-contrast-concession",
       "level": "B1",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Obwohl es regnet, trotzdem gehen wir raus.",
       "answer": "Obwohl es regnet, gehen wir raus.",
       "explanationZh": "obwohl 子句已經占了句首第一位，主句的變位動詞要緊接在逗號後面。trotzdem 可以保留，但不能放在句首，要放在動詞後面：Obwohl es regnet, gehen wir trotzdem raus.",
@@ -4144,7 +4156,7 @@
       "type": "error_correction",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Als ich Zeit habe, lerne ich Deutsch.",
       "answer": "Wenn ich Zeit habe, lerne ich Deutsch.",
       "explanationZh": "現在/未來條件用 wenn。",
@@ -4154,7 +4166,7 @@
       "type": "error_correction",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Wenn ich klein war, wohnte ich in Taichung.",
       "answer": "Als ich klein war, wohnte ich in Taichung.",
       "explanationZh": "過去時期用 als。",
@@ -4164,7 +4176,7 @@
       "type": "error_correction",
       "moduleId": "m4-time",
       "level": "B1",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Nachdem ich habe gegessen, lerne ich Deutsch.",
       "answer": "Nachdem ich gegessen habe, lerne ich Deutsch.",
       "explanationZh": "nachdem 子句助動詞放最後。",
@@ -4174,7 +4186,7 @@
       "type": "error_correction",
       "moduleId": "m4-time",
       "level": "B1",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Während ich koche, ich höre Musik.",
       "answer": "Während ich koche, höre ich Musik.",
       "explanationZh": "子句放句首，主句倒裝。",
@@ -4184,17 +4196,20 @@
       "type": "error_correction",
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich lerne Deutsch, damit in Deutschland zu arbeiten.",
       "answer": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
       "explanationZh": "主詞相同用 um ... zu。",
-      "id": "lc5-q139"
+      "id": "lc5-q139",
+      "acceptedAnswers": [
+        "Ich lerne Deutsch, damit ich in Deutschland arbeiten kann."
+      ]
     },
     {
       "type": "error_correction",
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich spreche langsam, um du mich verstehst.",
       "answer": "Ich spreche langsam, damit du mich verstehst.",
       "explanationZh": "主詞不同，用 damit。",
@@ -4204,7 +4219,7 @@
       "type": "error_correction",
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich verbessere mich, indem ich schreibe jeden Tag.",
       "answer": "Ich verbessere mich, indem ich jeden Tag schreibe.",
       "explanationZh": "indem 子句動詞放最後。",
@@ -4214,7 +4229,7 @@
       "type": "error_correction",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Je mehr ich übe, desto ich werde sicherer.",
       "answer": "Je mehr ich übe, desto sicherer werde ich.",
       "explanationZh": "desto 後比較級先出現。",
@@ -4224,7 +4239,7 @@
       "type": "error_correction",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度改錯：請找出錯誤並改正。",
+      "promptZh": "請找出錯誤並改正。",
       "wrongSentence": "Ich habe nicht weder Zeit noch Geld.",
       "answer": "Ich habe weder Zeit noch Geld.",
       "explanationZh": "weder ... noch 已含否定。",
@@ -4234,7 +4249,7 @@
       "type": "transform_sentence",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度轉換：請用「weil」改寫或合併句子。",
+      "promptZh": "請用「weil」改寫或合併句子。",
       "sourceSentence": "Ich bin krank. Deshalb bleibe ich zu Hause.",
       "targetPattern": "weil",
       "sampleAnswer": "Ich bleibe zu Hause, weil ich krank bin.",
@@ -4245,7 +4260,7 @@
       "type": "transform_sentence",
       "moduleId": "m2-reason-result",
       "level": "A2",
-      "promptZh": "高強度轉換：請用「denn」改寫或合併句子。",
+      "promptZh": "請用「denn」改寫或合併句子。",
       "sourceSentence": "Ich bleibe zu Hause, weil ich krank bin.",
       "targetPattern": "denn",
       "sampleAnswer": "Ich bleibe zu Hause, denn ich bin krank.",
@@ -4256,7 +4271,7 @@
       "type": "transform_sentence",
       "moduleId": "m2-reason-result",
       "level": "B1",
-      "promptZh": "高強度轉換：請用「deshalb」改寫或合併句子。",
+      "promptZh": "請用「deshalb」改寫或合併句子。",
       "sourceSentence": "Ich komme nicht, weil ich keine Zeit habe.",
       "targetPattern": "deshalb",
       "sampleAnswer": "Ich habe keine Zeit. Deshalb komme ich nicht.",
@@ -4267,7 +4282,7 @@
       "type": "transform_sentence",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度轉換：請用「obwohl」改寫或合併句子。",
+      "promptZh": "請用「obwohl」改寫或合併句子。",
       "sourceSentence": "Es regnet. Trotzdem gehen wir spazieren.",
       "targetPattern": "obwohl",
       "sampleAnswer": "Obwohl es regnet, gehen wir spazieren.",
@@ -4278,7 +4293,7 @@
       "type": "transform_sentence",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
-      "promptZh": "高強度轉換：請用「trotzdem」改寫或合併句子。",
+      "promptZh": "請用「trotzdem」改寫或合併句子。",
       "sourceSentence": "Obwohl ich müde bin, lerne ich weiter.",
       "targetPattern": "trotzdem",
       "sampleAnswer": "Ich bin müde. Trotzdem lerne ich weiter.",
@@ -4289,7 +4304,7 @@
       "type": "transform_sentence",
       "moduleId": "m3-contrast-concession",
       "level": "B1",
-      "promptZh": "高強度轉換：請用「nicht ... sondern」改寫或合併句子。",
+      "promptZh": "請用「nicht ... sondern」改寫或合併句子。",
       "sourceSentence": "Das ist nicht falsch. Es ist ungenau.",
       "targetPattern": "nicht ... sondern",
       "sampleAnswer": "Das ist nicht falsch, sondern ungenau.",
@@ -4300,7 +4315,7 @@
       "type": "transform_sentence",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "高強度轉換：請用「als」改寫或合併句子。",
+      "promptZh": "請用「als」改寫或合併句子。",
       "sourceSentence": "Ich war klein. Ich spielte oft draußen.",
       "targetPattern": "als",
       "sampleAnswer": "Als ich klein war, spielte ich oft draußen.",
@@ -4311,7 +4326,7 @@
       "type": "transform_sentence",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "高強度轉換：請用「wenn」改寫或合併句子。",
+      "promptZh": "請用「wenn」改寫或合併句子。",
       "sourceSentence": "Ich habe Zeit. Ich lese deutsche Texte.",
       "targetPattern": "wenn",
       "sampleAnswer": "Wenn ich Zeit habe, lese ich deutsche Texte.",
@@ -4322,7 +4337,7 @@
       "type": "transform_sentence",
       "moduleId": "m4-time",
       "level": "B1",
-      "promptZh": "高強度轉換：請用「nachdem」改寫或合併句子。",
+      "promptZh": "請用「nachdem」改寫或合併句子。",
       "sourceSentence": "Ich lese die Regel. Danach mache ich Übungen.",
       "targetPattern": "nachdem",
       "sampleAnswer": "Nachdem ich die Regel gelesen habe, mache ich Übungen.",
@@ -4333,7 +4348,7 @@
       "type": "transform_sentence",
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
-      "promptZh": "高強度轉換：請用「um ... zu」改寫或合併句子。",
+      "promptZh": "請用「um ... zu」改寫或合併句子。",
       "sourceSentence": "Ich lerne Deutsch. Ich möchte in Deutschland arbeiten.",
       "targetPattern": "um ... zu",
       "sampleAnswer": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
@@ -4344,7 +4359,7 @@
       "type": "transform_sentence",
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
-      "promptZh": "高強度轉換：請用「damit」改寫或合併句子。",
+      "promptZh": "請用「damit」改寫或合併句子。",
       "sourceSentence": "Ich spreche langsam. Du verstehst mich besser.",
       "targetPattern": "damit",
       "sampleAnswer": "Ich spreche langsam, damit du mich besser verstehst.",
@@ -4355,7 +4370,7 @@
       "type": "transform_sentence",
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
-      "promptZh": "高強度轉換：請用「indem」改寫或合併句子。",
+      "promptZh": "請用「indem」改寫或合併句子。",
       "sourceSentence": "Ich schreibe eigene Sätze. So lerne ich die Regel.",
       "targetPattern": "indem",
       "sampleAnswer": "Ich lerne die Regel, indem ich eigene Sätze schreibe.",
@@ -4366,7 +4381,7 @@
       "type": "transform_sentence",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度轉換：請用「sowohl ... als auch」改寫或合併句子。",
+      "promptZh": "請用「sowohl ... als auch」改寫或合併句子。",
       "sourceSentence": "Ich übe Grammatik. Ich übe Aussprache.",
       "targetPattern": "sowohl ... als auch",
       "sampleAnswer": "Ich übe sowohl Grammatik als auch Aussprache.",
@@ -4377,7 +4392,7 @@
       "type": "transform_sentence",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度轉換：請用「nicht nur ... sondern auch」改寫或合併句子。",
+      "promptZh": "請用「nicht nur ... sondern auch」改寫或合併句子。",
       "sourceSentence": "Der Satz ist falsch. Der Satz ist unnatürlich.",
       "targetPattern": "nicht nur ... sondern auch",
       "sampleAnswer": "Der Satz ist nicht nur falsch, sondern auch unnatürlich.",
@@ -4388,7 +4403,7 @@
       "type": "transform_sentence",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度轉換：請用「weder ... noch」改寫或合併句子。",
+      "promptZh": "請用「weder ... noch」改寫或合併句子。",
       "sourceSentence": "Ich habe keine Zeit. Ich habe keine Energie.",
       "targetPattern": "weder ... noch",
       "sampleAnswer": "Ich habe weder Zeit noch Energie.",
@@ -4399,7 +4414,7 @@
       "type": "transform_sentence",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "高強度轉換：請用「je ... desto」改寫或合併句子。",
+      "promptZh": "請用「je ... desto」改寫或合併句子。",
       "sourceSentence": "Ich übe mehr. Ich werde sicherer.",
       "targetPattern": "je ... desto",
       "sampleAnswer": "Je mehr ich übe, desto sicherer werde ich.",
@@ -4410,7 +4425,7 @@
       "type": "cloze",
       "moduleId": "m7-mixed-challenge",
       "level": "A2",
-      "promptZh": "高強度短文填空：請在短文中填入合適的連接詞。",
+      "promptZh": "請在短文中填入合適的連接詞。",
       "textWithBlanks": "Ich bin heute müde, ___ ich schlecht geschlafen habe. ___ lerne ich nur zwanzig Minuten.",
       "blanks": [
         {
@@ -4442,7 +4457,7 @@
       "type": "cloze",
       "moduleId": "m7-mixed-challenge",
       "level": "A2",
-      "promptZh": "高強度短文填空：請在短文中填入合適的連接詞。",
+      "promptZh": "請在短文中填入合適的連接詞。",
       "textWithBlanks": "___ es regnet, gehe ich zur Schule. Es regnet stark. ___ nehme ich einen Regenschirm mit.",
       "blanks": [
         {
@@ -4474,7 +4489,7 @@
       "type": "cloze",
       "moduleId": "m7-mixed-challenge",
       "level": "B1",
-      "promptZh": "高強度短文填空：請在短文中填入合適的連接詞。",
+      "promptZh": "請在短文中填入合適的連接詞。",
       "textWithBlanks": "___ ich die Regel gelesen habe, mache ich die Übung. ___ ich unsicher bin, markiere ich zuerst das Verb.",
       "blanks": [
         {
@@ -4506,7 +4521,7 @@
       "type": "cloze",
       "moduleId": "m7-mixed-challenge",
       "level": "B1",
-      "promptZh": "高強度短文填空：請在短文中填入合適的連接詞。",
+      "promptZh": "請在短文中填入合適的連接詞。",
       "textWithBlanks": "Ich schreibe eigene Sätze, ___ ich die Konnektoren besser behalten kann. Ich verbessere mich, ___ ich jeden Tag übe.",
       "blanks": [
         {
@@ -4538,7 +4553,7 @@
       "type": "cloze",
       "moduleId": "m7-mixed-challenge",
       "level": "B1",
-      "promptZh": "高強度短文填空：請在短文中填入合適的連接詞。",
+      "promptZh": "請在短文中填入合適的連接詞。",
       "textWithBlanks": "Ich habe ___ Zeit ___ Energie. ___ mache ich heute nur eine kurze Wiederholung.",
       "blanks": [
         {
@@ -4580,7 +4595,7 @@
       "type": "cloze",
       "moduleId": "m7-mixed-challenge",
       "level": "B2",
-      "promptZh": "高強度短文填空：請在短文中填入合適的連接詞。",
+      "promptZh": "請在短文中填入合適的連接詞。",
       "textWithBlanks": "___ die Regel einfach aussieht, ist ihre Anwendung schwierig. ___ sollte man nicht nur die Bedeutung, ___ auch die Satzstellung trainieren.",
       "blanks": [
         {

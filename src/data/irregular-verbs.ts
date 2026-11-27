@@ -866,7 +866,7 @@ export const irregularVerbs = [
     level: "B1",
     type: "strong",
     meaningZh: "綁",
-    example: "Sie hat ihre Haare zusammengebunden."
+    example: "Sie hat die Schnur um das Paket gebunden."
   },
   {
     id: "brechen",
@@ -1255,7 +1255,7 @@ export const irregularVerbs = [
     participle: "geschaffen",
     level: "B1",
     type: "strong",
-    meaningZh: "創造",
+    meaningZh: "創造（當「辦到」時是規則變化）",
     example: "Die Firma hat viele Arbeitsplätze geschaffen."
   },
   {
@@ -1268,8 +1268,8 @@ export const irregularVerbs = [
     participle: "geschieden",
     level: "B1",
     type: "strong",
-    meaningZh: "分開；離婚",
-    example: "Die beiden sind seit zwei Jahren geschieden."
+    meaningZh: "離開（職位）；分開",
+    example: "Er ist im Mai aus dem Amt geschieden."
   },
   {
     id: "scheinen",
@@ -1988,7 +1988,7 @@ export const irregularVerbs = [
     level: "C1",
     type: "strong",
     meaningZh: "流淌",
-    example: "Das Blut ist langsam über seine Hand geronnen."
+    example: "Die Tränen sind ihr über das Gesicht geronnen."
   },
   {
     id: "saugen",
@@ -2040,7 +2040,7 @@ export const irregularVerbs = [
     level: "C1",
     type: "strong",
     meaningZh: "狼吞虎嚥；纏繞",
-    example: "Er hat das Essen hastig hinuntergeschlungen."
+    example: "Sie hat sich einen Schal um den Hals geschlungen."
   },
   {
     id: "schwingen",

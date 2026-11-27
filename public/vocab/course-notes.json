@@ -63,7 +63,7 @@
         {
           "id": "personal_notes_0014",
           "word": "haben",
-          "meaning": "有（sie hat／sie haben）",
+          "meaning": "有",
           "exampleDe": "Ich habe heute viel Zeit.",
           "exampleZh": "我今天有很多時間。",
           "pos": "verb",
@@ -84,7 +84,11 @@
               "ihr": "ihr habt",
               "sie/Sie": "sie haben"
             }
-          }
+          },
+          "legacyKeys": [
+            "|haben|有（sie hat／sie haben）"
+          ],
+          "note": "sie hat／sie haben"
         },
         {
           "id": "personal_notes_0015",
@@ -884,7 +888,7 @@
         {
           "id": "personal_notes_0067",
           "word": "wissen",
-          "meaning": "知道（ich weiß / du weißt / er weiß）",
+          "meaning": "知道",
           "exampleDe": "Ich weiß die Antwort nicht.",
           "exampleZh": "我不知道答案。",
           "pos": "verb",
@@ -905,7 +909,11 @@
               "ihr": "ihr wisst",
               "sie/Sie": "sie wissen"
             }
-          }
+          },
+          "legacyKeys": [
+            "|wissen|知道（ich weiß / du weißt / er weiß）"
+          ],
+          "note": "ich weiß／du weißt／er weiß"
         },
         {
           "id": "personal_notes_0068",
@@ -2119,7 +2127,7 @@
           "article": "der",
           "word": "Laden",
           "plural": "die Läden",
-          "meaning": "商店（動詞 laden 才是裝載／充電）",
+          "meaning": "商店",
           "exampleDe": "Der Laden schließt um acht Uhr.",
           "exampleZh": "這間店八點關門。",
           "pos": "noun",
@@ -2127,7 +2135,11 @@
             "type": "noun",
             "article": "der",
             "plural": "die Läden"
-          }
+          },
+          "legacyKeys": [
+            "der|Laden|商店（動詞 laden 才是裝載／充電）"
+          ],
+          "note": "動詞 laden 是「裝載；充電」"
         },
         {
           "id": "personal_notes_0145",
@@ -2236,7 +2248,7 @@
         {
           "id": "personal_notes_0151",
           "word": "gefallen",
-          "translationZh": "使……喜歡（某物 gefällt mir）",
+          "translationZh": "使……喜歡",
           "exampleDe": "Das Konzert hat mir sehr gefallen.",
           "exampleZh": "我很喜歡那場演唱會。",
           "pos": "verb",
@@ -2250,7 +2262,11 @@
             "perfekt_3sg": "hat gefallen",
             "praeteritum_3sg": "gefiel",
             "present": null
-          }
+          },
+          "legacyKeys": [
+            "|gefallen|使……喜歡（某物 gefällt mir）"
+          ],
+          "note": "用法：etwas gefällt mir"
         },
         {
           "id": "personal_notes_0152",
@@ -2443,14 +2459,18 @@
         {
           "id": "personal_notes_0163",
           "word": "circa",
-          "translationZh": "大約（縮寫 ca.）；大約（ca.）",
+          "translationZh": "大約",
           "exampleDe": "Die Reise dauert circa drei Stunden.",
           "exampleZh": "這趟旅程大約三小時。",
           "pos": "adverb",
           "practice": {
             "type": "function-word",
             "subtype": "adverb"
-          }
+          },
+          "legacyKeys": [
+            "|circa|大約（縮寫 ca.）；大約（ca.）"
+          ],
+          "note": "縮寫 ca."
         },
         {
           "id": "personal_notes_0164",
@@ -3298,7 +3318,7 @@
           "article": "die",
           "word": "Wohngemeinschaft",
           "plural": "die Wohngemeinschaften",
-          "translationZh": "合租公寓／共同居住（WG）",
+          "translationZh": "合租公寓；共同居住",
           "exampleDe": "Ich wohne mit drei Studenten in einer Wohngemeinschaft.",
           "exampleZh": "我和三個學生住在合租公寓裡。",
           "pos": "noun",
@@ -3306,7 +3326,11 @@
             "type": "noun",
             "article": "die",
             "plural": "die Wohngemeinschaften"
-          }
+          },
+          "legacyKeys": [
+            "die|Wohngemeinschaft|合租公寓／共同居住（WG）"
+          ],
+          "note": "縮寫 WG"
         },
         {
           "id": "personal_notes_0219",
@@ -3420,7 +3444,7 @@
         {
           "id": "personal_notes_0226",
           "word": "setzen",
-          "translationZh": "使坐下；放置（gesetzt）",
+          "translationZh": "使坐下；放置",
           "exampleDe": "Setz dich bitte auf den Stuhl.",
           "exampleZh": "請坐到椅子上。",
           "pos": "verb",
@@ -3434,7 +3458,11 @@
             "perfekt_3sg": "hat gesetzt",
             "praeteritum_3sg": "setzte",
             "present": null
-          }
+          },
+          "legacyKeys": [
+            "|setzen|使坐下；放置（gesetzt）"
+          ],
+          "note": "過去分詞 gesetzt"
         },
         {
           "id": "personal_notes_0227",
@@ -3871,7 +3899,7 @@
           "id": "personal_notes_0253",
           "article": "der",
           "word": "Aberglaube",
-          "meaning": "迷信（與格形式可見 Aberglauben）",
+          "meaning": "迷信",
           "exampleDe": "Aberglaube spielt in vielen Kulturen eine Rolle.",
           "exampleZh": "迷信在許多文化中都有一定影響。",
           "pos": "noun",
@@ -3879,7 +3907,11 @@
             "type": "noun",
             "article": "der",
             "plural": null
-          }
+          },
+          "legacyKeys": [
+            "der|Aberglaube|迷信（與格形式可見 Aberglauben）"
+          ],
+          "note": "受格、與格是 Aberglauben"
         },
         {
           "id": "personal_notes_0254",
@@ -4181,7 +4213,7 @@
           "id": "personal_notes_0274",
           "article": "der",
           "word": "ÖPNV",
-          "meaning": "地方大眾運輸（öffentlicher Personennahverkehr）",
+          "meaning": "地方大眾運輸",
           "exampleDe": "In der Stadt fahre ich meistens mit dem ÖPNV.",
           "exampleZh": "在市區我大多搭大眾運輸。",
           "pos": "noun",
@@ -4189,7 +4221,11 @@
             "type": "noun",
             "article": "der",
             "plural": null
-          }
+          },
+          "legacyKeys": [
+            "der|ÖPNV|地方大眾運輸（öffentlicher Personennahverkehr）"
+          ],
+          "note": "全寫 öffentlicher Personennahverkehr"
         },
         {
           "id": "personal_notes_0275",
@@ -4254,7 +4290,7 @@
           "article": "der",
           "word": "See",
           "plural": "die Seen",
-          "translationZh": "湖（die See 則為海）",
+          "translationZh": "湖",
           "exampleDe": "Im Sommer schwimmen wir oft im See.",
           "exampleZh": "夏天我們常在湖裡游泳。",
           "pos": "noun",
@@ -4262,7 +4298,11 @@
             "type": "noun",
             "article": "der",
             "plural": "die Seen"
-          }
+          },
+          "legacyKeys": [
+            "der|See|湖（die See 則為海）"
+          ],
+          "note": "die See 是「海」"
         },
         {
           "id": "personal_notes_0280",
@@ -4445,7 +4485,7 @@
           "id": "personal_notes_0292",
           "article": "die",
           "word": "KI",
-          "meaning": "人工智慧（künstliche Intelligenz）",
+          "meaning": "人工智慧",
           "exampleDe": "Die KI kann heute schon Texte übersetzen.",
           "exampleZh": "人工智慧現在已經能翻譯文章。",
           "pos": "noun",
@@ -4453,7 +4493,11 @@
             "type": "noun",
             "article": "die",
             "plural": null
-          }
+          },
+          "legacyKeys": [
+            "die|KI|人工智慧（künstliche Intelligenz）"
+          ],
+          "note": "全寫 künstliche Intelligenz"
         },
         {
           "id": "personal_notes_0293",
@@ -4624,7 +4668,7 @@
           "id": "personal_notes_0304",
           "article": "die",
           "word": "Studierenden",
-          "translationZh": "大學生（性別中性複數）",
+          "translationZh": "大學生（複數）",
           "exampleDe": "Die Studierenden schreiben morgen eine Klausur.",
           "exampleZh": "大學生們明天要考試。",
           "pos": "noun",
@@ -4632,7 +4676,12 @@
             "type": "noun",
             "article": "die",
             "plural": null
-          }
+          },
+          "legacyKeys": [
+            "der|Studierende|大學生（性別中性複數）",
+            "die|Studierenden|大學生（性別中性複數）"
+          ],
+          "note": "性別中立的說法；單數是 der／die Studierende"
         },
         {
           "id": "personal_notes_0305",
@@ -5672,13 +5721,17 @@
         {
           "id": "personal_notes_0370",
           "word": "teuer",
-          "meaning": "昂貴的（比較級 teurer）",
+          "meaning": "昂貴的",
           "exampleDe": "Diese Wohnung ist zu teuer.",
           "exampleZh": "這間公寓太貴了。",
           "pos": "adjective",
           "practice": {
             "type": "adjective"
-          }
+          },
+          "legacyKeys": [
+            "|teuer|昂貴的（比較級 teurer）"
+          ],
+          "note": "比較級 teurer"
         },
         {
           "id": "personal_notes_0371",
@@ -6055,13 +6108,17 @@
         {
           "id": "personal_notes_0395",
           "word": "2. OG",
-          "translationZh": "德式樓層計法的地上第三層（二樓樓層 Obergeschoss，不含 Erdgeschoss）",
+          "translationZh": "三樓（德式算法，地面層不算）",
           "exampleDe": "Unser Büro ist im zweiten Obergeschoss.",
           "exampleZh": "我們的辦公室在德式二樓（地上第三層）。",
           "pos": "phrase",
           "practice": {
             "type": "phrase"
-          }
+          },
+          "legacyKeys": [
+            "|2. OG|德式樓層計法的地上第三層（二樓樓層 Obergeschoss，不含 Erdgeschoss）"
+          ],
+          "note": "OG = Obergeschoss；地面層是 Erdgeschoss"
         },
         {
           "id": "personal_notes_0396",
@@ -6757,7 +6814,7 @@
           "article": "die",
           "word": "Anmeldung",
           "plural": "die Anmeldungen",
-          "translationZh": "報名；註冊（費用應說 Anmeldegebühr）",
+          "translationZh": "報名；註冊",
           "exampleDe": "Die Anmeldung für den Kurs ist bis Freitag möglich.",
           "exampleZh": "課程報名到星期五為止。",
           "pos": "noun",
@@ -6765,7 +6822,11 @@
             "type": "noun",
             "article": "die",
             "plural": "die Anmeldungen"
-          }
+          },
+          "legacyKeys": [
+            "die|Anmeldung|報名；註冊（費用應說 Anmeldegebühr）"
+          ],
+          "note": "報名費是 Anmeldegebühr"
         },
         {
           "id": "personal_notes_0444",
@@ -7295,7 +7356,7 @@
         {
           "id": "personal_notes_0479",
           "word": "hinfallen",
-          "translationZh": "跌倒（通常不加 sich）",
+          "translationZh": "跌倒",
           "exampleDe": "Pass auf, dass du nicht hinfällst!",
           "exampleZh": "小心不要跌倒！",
           "pos": "verb",
@@ -7309,7 +7370,11 @@
             "perfekt_3sg": "ist hingefallen",
             "praeteritum_3sg": "fiel hin",
             "present": null
-          }
+          },
+          "legacyKeys": [
+            "|hinfallen|跌倒（通常不加 sich）"
+          ],
+          "note": "不加 sich"
         },
         {
           "id": "personal_notes_0480",
@@ -8074,14 +8139,18 @@
         {
           "id": "personal_notes_0532",
           "word": "allein",
-          "translationZh": "獨自（也寫 alleine）",
+          "translationZh": "獨自",
           "exampleDe": "Sie wohnt allein.",
           "exampleZh": "她一個人住。",
           "pos": "adverb",
           "practice": {
             "type": "function-word",
             "subtype": "adverb"
-          }
+          },
+          "legacyKeys": [
+            "|allein|獨自（也寫 alleine）"
+          ],
+          "note": "也寫 alleine"
         },
         {
           "id": "personal_notes_0533",
@@ -9632,7 +9701,7 @@
           "id": "personal_notes_0637",
           "article": "das",
           "word": "Bundesamt für Migration und Flüchtlinge",
-          "translationZh": "德國聯邦移民與難民局（BAMF）",
+          "translationZh": "德國聯邦移民與難民局",
           "exampleDe": "Das Bundesamt für Migration und Flüchtlinge ist eine deutsche Behörde.",
           "exampleZh": "德國聯邦移民與難民局是一個德國政府機關。",
           "pos": "noun",
@@ -9640,7 +9709,11 @@
             "type": "noun",
             "article": "das",
             "plural": null
-          }
+          },
+          "legacyKeys": [
+            "das|Bundesamt für Migration und Flüchtlinge|德國聯邦移民與難民局（BAMF）"
+          ],
+          "note": "縮寫 BAMF"
         },
         {
           "id": "personal_notes_0638",
@@ -10164,26 +10237,34 @@
           "article": "das",
           "word": "Konzentrationslager",
           "plural": "die Konzentrationslager",
-          "translationZh": "集中營（KZ）",
+          "translationZh": "集中營",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "das",
             "plural": "die Konzentrationslager"
-          }
+          },
+          "legacyKeys": [
+            "das|Konzentrationslager|集中營（KZ）"
+          ],
+          "note": "縮寫 KZ"
         },
         {
           "id": "personal_notes_0679",
           "article": "das",
           "word": "Kraftfahrzeug",
           "plural": "die Kraftfahrzeuge",
-          "translationZh": "機動車輛（Kfz）",
+          "translationZh": "機動車輛",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "das",
             "plural": "die Kraftfahrzeuge"
-          }
+          },
+          "legacyKeys": [
+            "das|Kraftfahrzeug|機動車輛（Kfz）"
+          ],
+          "note": "縮寫 Kfz"
         },
         {
           "id": "personal_notes_0680",
@@ -15693,13 +15774,17 @@
         {
           "id": "personal_notes_1109",
           "word": "dunkel",
-          "translationZh": "黑暗的（比較級 dunkler）",
+          "translationZh": "黑暗的",
           "exampleDe": "Im Winter wird es früh dunkel.",
           "exampleZh": "冬天很早就天黑。",
           "pos": "adjective",
           "practice": {
             "type": "adjective"
-          }
+          },
+          "legacyKeys": [
+            "|dunkel|黑暗的（比較級 dunkler）"
+          ],
+          "note": "比較級 dunkler"
         },
         {
           "id": "personal_notes_1110",
@@ -16348,13 +16433,18 @@
         {
           "id": "personal_notes_1158",
           "word": "Firenze",
-          "translationZh": "佛羅倫薩（義大利語；德語 Florenz）",
+          "translationZh": "佛羅倫斯",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": null,
             "plural": null
-          }
+          },
+          "legacyKeys": [
+            "|Florenz|佛羅倫薩（義大利語；德語 Florenz）",
+            "|Firenze|佛羅倫薩（義大利語；德語 Florenz）"
+          ],
+          "note": "義大利語的寫法；德語是 Florenz"
         },
         {
           "id": "personal_notes_1159",
@@ -16452,13 +16542,18 @@
         {
           "id": "personal_notes_1165",
           "word": "Franken",
-          "translationZh": "瑞士法郎（貨幣）；弗蘭肯地區（依語境）",
+          "translationZh": "瑞士法郎；弗蘭肯地區",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": null,
             "plural": null
-          }
+          },
+          "legacyKeys": [
+            "der|Franken|瑞士法郎（貨幣）；弗蘭肯地區（依語境）",
+            "|Franken|瑞士法郎（貨幣）；弗蘭肯地區（依語境）"
+          ],
+          "note": "當貨幣時是 der Franken；也是巴伐利亞北部的地區名"
         },
         {
           "id": "personal_notes_1166",
@@ -17486,7 +17581,7 @@
           "id": "personal_notes_1251",
           "word": "Langeweile haben",
           "translationZh": "覺得無聊",
-          "exampleDe": "Mir ist langweilig, weil ich nichts zu tun habe.",
+          "exampleDe": "Ich habe Langeweile, weil ich nichts zu tun habe.",
           "exampleZh": "我因為沒事做而覺得無聊。",
           "pos": "phrase",
           "practice": {
@@ -17757,7 +17852,7 @@
         {
           "id": "personal_notes_1271",
           "word": "mitbringen",
-          "translationZh": "帶來（可分動詞）",
+          "translationZh": "帶來",
           "exampleDe": "Bring bitte etwas zu trinken mit.",
           "exampleZh": "請帶點喝的來。",
           "pos": "verb",
@@ -17771,7 +17866,11 @@
             "perfekt_3sg": "hat mitgebracht",
             "praeteritum_3sg": "brachte mit",
             "present": null
-          }
+          },
+          "legacyKeys": [
+            "|mitbringen|帶來（可分動詞）"
+          ],
+          "note": "可分動詞"
         },
         {
           "id": "personal_notes_1272",
@@ -18199,24 +18298,30 @@
         {
           "id": "personal_notes_1305",
           "word": "per du",
-          "translationZh": "以 du 互稱",
+          "translationZh": "以「你」相稱",
           "exampleDe": "Wir sind mit unserem Chef per du.",
           "exampleZh": "我們和老闆互相以 du 稱呼。",
           "pos": "phrase",
           "practice": {
             "type": "phrase"
-          }
+          },
+          "legacyKeys": [
+            "|per du|以 du 互稱"
+          ]
         },
         {
           "id": "personal_notes_1306",
           "word": "per Sie",
-          "translationZh": "以 Sie 敬稱對方",
+          "translationZh": "以「您」相稱",
           "exampleDe": "Mit fremden Personen bin ich zunächst per Sie.",
           "exampleZh": "我一開始會以 Sie 稱呼陌生人。",
           "pos": "phrase",
           "practice": {
             "type": "phrase"
-          }
+          },
+          "legacyKeys": [
+            "|per Sie|以 Sie 敬稱對方"
+          ]
         },
         {
           "id": "personal_notes_1307",
@@ -19707,7 +19812,7 @@
         {
           "id": "personal_notes_1410",
           "word": "unternehmen",
-          "translationZh": "從事；採取行動（不可分）",
+          "translationZh": "從事；採取行動",
           "exampleDe": "Was wollen wir am Wochenende unternehmen?",
           "exampleZh": "我們週末要做什麼活動？",
           "pos": "verb",
@@ -19721,7 +19826,11 @@
             "perfekt_3sg": "hat unternommen",
             "praeteritum_3sg": "unternahm",
             "present": null
-          }
+          },
+          "legacyKeys": [
+            "|unternehmen|從事；採取行動（不可分）"
+          ],
+          "note": "不可分動詞"
         },
         {
           "id": "personal_notes_1411",
@@ -21048,13 +21157,17 @@
         {
           "id": "personal_notes_1500",
           "word": "zur Zeit ...",
-          "translationZh": "在……的時期（與單寫 zurzeit「目前」區分）",
+          "translationZh": "在……的時期",
           "exampleDe": "Zur Zeit der Römer gab es hier eine Siedlung.",
           "exampleZh": "在羅馬人統治時期，這裡有一個聚落。",
           "pos": "phrase",
           "practice": {
             "type": "phrase"
-          }
+          },
+          "legacyKeys": [
+            "|zur Zeit ...|在……的時期（與單寫 zurzeit「目前」區分）"
+          ],
+          "note": "和連寫的 zurzeit「目前」不同"
         },
         {
           "id": "personal_notes_1501",

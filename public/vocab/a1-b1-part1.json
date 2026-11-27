@@ -977,7 +977,10 @@
     "example": "Wir lieben die Natur.",
     "category": "🌳 自然與天氣",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "die|Natur|大自然"
+    ]
   },
   {
     "article": "die",
@@ -1137,7 +1140,10 @@
     "example": "Ich bin in einem Verein.",
     "category": "⚽ 興趣與休閒",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "der|Verein|協會/俱樂部"
+    ]
   },
   {
     "article": "der",
@@ -1483,11 +1489,14 @@
     "article": "die",
     "word": "Polizei",
     "plural": "(無複數)",
-    "meaning": "警察局",
+    "meaning": "警察",
     "example": "Rufen Sie die Polizei!",
     "category": "🏢 城市與建築",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "die|Polizei|警察局"
+    ]
   },
   {
     "article": "das",
@@ -2267,7 +2276,10 @@
     "example": "Was kommt heute im Programm?",
     "category": "🎵 文化與媒體",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "das|Programm|程式/節目"
+    ]
   },
   {
     "article": "das",
@@ -2327,7 +2339,10 @@
     "example": "Wir überqueren die Grenze.",
     "category": "🌍 國家與旅行",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "die|Grenze|國界"
+    ]
   },
   {
     "article": "die",
@@ -2850,16 +2865,6 @@
     "starred": false
   },
   {
-    "article": "die",
-    "word": "Natur",
-    "plural": "(無複數)",
-    "meaning": "大自然",
-    "example": "Ich verbringe gern Zeit in der Natur.",
-    "category": "♻️ 環境與交通",
-    "errors": 0,
-    "starred": false
-  },
-  {
     "article": "das",
     "word": "Klima",
     "plural": "die Klimata",
@@ -2885,16 +2890,6 @@
     "plural": "die Bildschirme",
     "meaning": "螢幕",
     "example": "Mein Bildschirm ist kaputt.",
-    "category": "💻 媒體與科技",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
-    "word": "Drucker",
-    "plural": "die Drucker",
-    "meaning": "印表機",
-    "example": "Der Drucker hat kein Papier mehr.",
     "category": "💻 媒體與科技",
     "errors": 0,
     "starred": false
@@ -2945,16 +2940,6 @@
     "plural": "die Passwörter",
     "meaning": "密碼",
     "example": "Bitte geben Sie Ihr Passwort ein.",
-    "category": "💻 媒體與科技",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "das",
-    "word": "Internet",
-    "plural": "(無複數)",
-    "meaning": "網路",
-    "example": "Ich suche die Information im Internet.",
     "category": "💻 媒體與科技",
     "errors": 0,
     "starred": false
@@ -3061,16 +3046,6 @@
   },
   {
     "article": "der",
-    "word": "Schlüssel",
-    "plural": "die Schlüssel",
-    "meaning": "鑰匙",
-    "example": "Ich habe meinen Schlüssel vergessen.",
-    "category": "🛋️ 居家與生活",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
     "word": "Abfall",
     "plural": "die Abfälle",
     "meaning": "廢棄物/垃圾",
@@ -3145,16 +3120,6 @@
     "plural": "(無複數)",
     "meaning": "課程/上課",
     "example": "Der Unterricht beginnt um acht Uhr.",
-    "category": "🏫 學習與教育",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
-    "word": "Fehler",
-    "plural": "die Fehler",
-    "meaning": "錯誤",
-    "example": "Ich habe einen großen Fehler gemacht.",
     "category": "🏫 學習與教育",
     "errors": 0,
     "starred": false
@@ -3245,16 +3210,6 @@
     "plural": "die Einladungen",
     "meaning": "邀請",
     "example": "Danke für die tolle Einladung!",
-    "category": "📆 時間與計畫",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "das",
-    "word": "Datum",
-    "plural": "die Daten",
-    "meaning": "日期",
-    "example": "Welches Datum haben wir heute?",
     "category": "📆 時間與計畫",
     "errors": 0,
     "starred": false
@@ -3371,16 +3326,6 @@
   },
   {
     "article": "die",
-    "word": "Grenze",
-    "plural": "die Grenzen",
-    "meaning": "國界",
-    "example": "Wir müssen an der Grenze warten.",
-    "category": "🌍 國家與旅行",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "die",
     "word": "Kultur",
     "plural": "die Kulturen",
     "meaning": "文化",
@@ -3447,7 +3392,10 @@
     "example": "Es gab einen schweren Unfall auf der Autobahn.",
     "category": "🤧 健康與醫療",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "der|Unfall|車禍/意外"
+    ]
   },
   {
     "article": "die",
@@ -3476,66 +3424,6 @@
     "meaning": "血液",
     "example": "Ich kann kein Blut sehen!",
     "category": "🤧 健康與醫療",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
-    "word": "Teller",
-    "plural": "die Teller",
-    "meaning": "盤子",
-    "example": "Stell den Teller auf den Tisch.",
-    "category": "🍽️ 飲食與餐具",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
-    "word": "Topf",
-    "plural": "die Töpfe",
-    "meaning": "鍋子",
-    "example": "Die Suppe kocht im heißen Topf.",
-    "category": "🍽️ 飲食與餐具",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
-    "word": "Löffel",
-    "plural": "die Löffel",
-    "meaning": "湯匙",
-    "example": "Ich esse die Suppe mit einem Löffel.",
-    "category": "🍽️ 飲食與餐具",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "die",
-    "word": "Gabel",
-    "plural": "die Gabeln",
-    "meaning": "叉子",
-    "example": "Wo ist meine Gabel für den Salat?",
-    "category": "🍽️ 飲食與餐具",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "die",
-    "word": "Pfanne",
-    "plural": "die Pfannen",
-    "meaning": "平底鍋",
-    "example": "Er brät das Fleisch in der Pfanne.",
-    "category": "🍽️ 飲食與餐具",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "das",
-    "word": "Messer",
-    "plural": "die Messer",
-    "meaning": "刀子",
-    "example": "Das Messer hier ist nicht scharf.",
-    "category": "🍽️ 飲食與餐具",
     "errors": 0,
     "starred": false
   },
@@ -3597,7 +3485,10 @@
     "example": "Das Konzert findet in der großen Halle statt.",
     "category": "🏢 城市與建築",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "die|Halle|體育館/大廳"
+    ]
   },
   {
     "article": "die",
@@ -3677,7 +3568,10 @@
     "example": "Wir hatten gestern ein langes Gespräch.",
     "category": "📖 語言與文學",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "das|Gespräch|對話"
+    ]
   },
   {
     "article": "der",
@@ -4270,16 +4164,6 @@
     "starred": false
   },
   {
-    "article": "das",
-    "word": "Thema",
-    "plural": "die Themen",
-    "meaning": "主題",
-    "example": "Das Thema ist sehr aktuell.",
-    "category": "💡 抽象概念",
-    "errors": 0,
-    "starred": false
-  },
-  {
     "article": "der",
     "word": "Einfluss",
     "plural": "die Einflüsse",
@@ -4306,16 +4190,6 @@
     "meaning": "安全",
     "example": "Sicherheit geht immer vor.",
     "category": "💡 抽象概念",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "das",
-    "word": "Gespräch",
-    "plural": "die Gespräche",
-    "meaning": "對話",
-    "example": "Wir hatten ein gutes Gespräch.",
-    "category": "📡 通訊與媒體",
     "errors": 0,
     "starred": false
   },
@@ -4370,41 +4244,11 @@
     "starred": false
   },
   {
-    "article": "das",
-    "word": "Paket",
-    "plural": "die Pakete",
-    "meaning": "包裹",
-    "example": "Der Postbote bringt ein Paket.",
-    "category": "📡 通訊與媒體",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
-    "word": "Bildschirm",
-    "plural": "die Bildschirme",
-    "meaning": "螢幕",
-    "example": "Mein Bildschirm ist zu klein.",
-    "category": "📡 通訊與媒體",
-    "errors": 0,
-    "starred": false
-  },
-  {
     "article": "die",
     "word": "Datei",
     "plural": "die Dateien",
     "meaning": "檔案",
     "example": "Ich habe die Datei gelöscht.",
-    "category": "📡 通訊與媒體",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "das",
-    "word": "Programm",
-    "plural": "die Programme",
-    "meaning": "程式/節目",
-    "example": "Das Programm ist sehr nützlich.",
     "category": "📡 通訊與媒體",
     "errors": 0,
     "starred": false
@@ -4445,16 +4289,6 @@
     "plural": "die Streichhölzer",
     "meaning": "火柴",
     "example": "Ich brauche ein Streichholz.",
-    "category": "✂️ 日常雜物",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
-    "word": "Regenschirm",
-    "plural": "die Regenschirme",
-    "meaning": "雨傘",
-    "example": "Vergiss deinen Regenschirm nicht.",
     "category": "✂️ 日常雜物",
     "errors": 0,
     "starred": false
@@ -4530,16 +4364,6 @@
     "starred": false
   },
   {
-    "article": "das",
-    "word": "Benzin",
-    "plural": "(無複數)",
-    "meaning": "汽油",
-    "example": "Wir müssen Benzin tanken.",
-    "category": "🚗 交通擴充",
-    "errors": 0,
-    "starred": false
-  },
-  {
     "article": "die",
     "word": "Tankstelle",
     "plural": "die Tankstellen",
@@ -4570,32 +4394,12 @@
     "starred": false
   },
   {
-    "article": "der",
-    "word": "Unfall",
-    "plural": "die Unfälle",
-    "meaning": "車禍/意外",
-    "example": "Es gab einen schweren Unfall.",
-    "category": "🚗 交通擴充",
-    "errors": 0,
-    "starred": false
-  },
-  {
     "article": "das",
     "word": "Schild",
     "plural": "die Schilder",
     "meaning": "標誌/牌子",
     "example": "Achte auf das Schild.",
     "category": "🚗 交通擴充",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
-    "word": "Verein",
-    "plural": "die Vereine",
-    "meaning": "協會/俱樂部",
-    "example": "Er spielt in einem Verein.",
-    "category": "⚽ 運動擴充",
     "errors": 0,
     "starred": false
   },
@@ -4631,30 +4435,10 @@
   },
   {
     "article": "der",
-    "word": "Zuschauer",
-    "plural": "die Zuschauer",
-    "meaning": "觀眾",
-    "example": "Die Zuschauer jubeln laut.",
-    "category": "⚽ 運動擴充",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "der",
     "word": "Sportplatz",
     "plural": "die Sportplätze",
     "meaning": "運動場",
     "example": "Wir treffen uns am Sportplatz.",
-    "category": "⚽ 運動擴充",
-    "errors": 0,
-    "starred": false
-  },
-  {
-    "article": "die",
-    "word": "Halle",
-    "plural": "die Hallen",
-    "meaning": "體育館/大廳",
-    "example": "Das Spiel findet in der Halle statt.",
     "category": "⚽ 運動擴充",
     "errors": 0,
     "starred": false
