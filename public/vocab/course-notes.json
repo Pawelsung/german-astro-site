@@ -2248,7 +2248,7 @@
         {
           "id": "personal_notes_0151",
           "word": "gefallen",
-          "translationZh": "使……喜歡",
+          "translationZh": "讓（某人）喜歡；合（某人）的意",
           "exampleDe": "Das Konzert hat mir sehr gefallen.",
           "exampleZh": "我很喜歡那場演唱會。",
           "pos": "verb",
@@ -2264,7 +2264,8 @@
             "present": null
           },
           "legacyKeys": [
-            "|gefallen|使……喜歡（某物 gefällt mir）"
+            "|gefallen|使……喜歡（某物 gefällt mir）",
+            "|gefallen|使……喜歡"
           ],
           "note": "用法：etwas gefällt mir"
         },
@@ -3433,13 +3434,16 @@
         {
           "id": "personal_notes_0225",
           "word": "in Florenz",
-          "translationZh": "在佛羅倫薩",
+          "translationZh": "在佛羅倫斯",
           "exampleDe": "In Florenz gibt es viele Kunstwerke.",
           "exampleZh": "佛羅倫斯有許多藝術作品。",
           "pos": "phrase",
           "practice": {
             "type": "phrase"
-          }
+          },
+          "legacyKeys": [
+            "|in Florenz|在佛羅倫薩"
+          ]
         },
         {
           "id": "personal_notes_0226",
@@ -6110,7 +6114,7 @@
           "word": "2. OG",
           "translationZh": "三樓（德式算法，地面層不算）",
           "exampleDe": "Unser Büro ist im zweiten Obergeschoss.",
-          "exampleZh": "我們的辦公室在德式二樓（地上第三層）。",
+          "exampleZh": "我們的辦公室在三樓（德式算法的二樓）。",
           "pos": "phrase",
           "practice": {
             "type": "phrase"
@@ -16433,7 +16437,7 @@
         {
           "id": "personal_notes_1158",
           "word": "Firenze",
-          "translationZh": "佛羅倫斯",
+          "translationZh": "佛羅倫斯（義大利文名稱）",
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -16442,7 +16446,8 @@
           },
           "legacyKeys": [
             "|Florenz|佛羅倫薩（義大利語；德語 Florenz）",
-            "|Firenze|佛羅倫薩（義大利語；德語 Florenz）"
+            "|Firenze|佛羅倫薩（義大利語；德語 Florenz）",
+            "|Firenze|佛羅倫斯"
           ],
           "note": "義大利語的寫法；德語是 Florenz"
         },

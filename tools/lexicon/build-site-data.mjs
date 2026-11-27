@@ -80,6 +80,12 @@ const banks = ['complete', 'hidden-advanced', 'enhanced', 'supplement', 'nouns']
 banks.push(readJson(new URL('schritte-b1-1.json', vocab)));
 if (!underlined) throw new Error('Missing underlined custom list');
 const merged = mergeSchritte(banks, underlined);
+// Proofreading fixes for words whose text comes from the immutable legacy banks.
+// schritte-overrides.json: { id: { field: value } }. mergeSchritte has already put the old wording's key in legacyKeys, so saved progress still matches.
+const overrides = readJson(new URL('schritte-overrides.json', import.meta.url));
+for (const word of merged) Object.assign(word, overrides[word.id]);
+const unknownOverrides = Object.keys(overrides).filter(id => !merged.some(word => word.id === id));
+if (unknownOverrides.length) throw new Error(`schritte-overrides.json: unknown id ${unknownOverrides.join(', ')}`);
 writeFileSync(new URL('schritte-b1-1-merged.json', vocab), JSON.stringify(merged, null, 2) + '\n');
 const manifest = readJson(new URL('index.json', vocab));
 const preset = { id: 'schritte-b1-1', label: 'Schritte B1.1',

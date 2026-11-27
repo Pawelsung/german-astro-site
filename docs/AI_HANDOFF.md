@@ -112,6 +112,15 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-27 登入牆缺口、主字庫同步（Claude Code 實作、german-reviewer 與 ux-reviewer 檢查，未 commit、未部署）
+
+- **重要：`public/vocab/schritte-b1-1-merged.json` 是產出檔**，由 `tools/lexicon/build-site-data.mjs` 從不可改的舊 Schritte 字庫加主字庫的劃線字合併而成，直接改它會在下次重建被蓋掉。Schritte 詞條的校對修正要寫在新的 `tools/lexicon/schritte-overrides.json`（`{ id: { 欄位: 值 } }`），建置時套用；未知的 id 會擲錯。目前有六筆（Ausstrahlung、rechts、links、Auszubildende、Wohngemeinschaft、Höhe），重建結果和已 commit 的檔案逐位元相同。
+- 主字庫同步：`lexicon.graded.json`、`lexicon.draft.json` 套用第 1 課字庫的釋義清理、Langeweile haben 例句、rechts／links 改副詞、27 筆複數補 die，再重建 `site/*.json`（57 筆變動，`index.json` 只改 rechts 的詞性）。另改：Firenze「佛羅倫斯（義大利文名稱）」、in Florenz「在佛羅倫斯」、gefallen「讓（某人）喜歡；合（某人）的意」、2. OG 例句中文，字庫和主字庫兩邊一致；`tools/lexicon/examples/batch-04.json` 的 Firenze 例句中文同步（測試會比對）。
+- 登入牆：`checkAccess` 加 10 秒逾時（用 AbortController，連取得 ID token 都算在內）、401 用新 token 重試一次才算沒受邀；`LangLoopGate` 的登入失敗訊息分成彈窗被擋、視窗被關、連不上網路、登入服務無法使用。
+- 驗證：`npm test` 178 全過、建置 13 頁。`checkAccess` 在瀏覽器用假的 fetch 測過：受邀、沒受邀、403、500、斷線、401 後重試成功、一直 401、伺服器不回應、取 token 卡住，結果都對。「去完成今日複習」連結在未達標時出現並連到 /review。german-reviewer 逐筆比對 57 筆 site 變動和六筆覆寫，無必改；ux-reviewer 看過登入牆未登入畫面和 /review 15 張卡。兩位提出的應改都已套用，套用後沒有再複查。
+- 沒看過畫面：登入牆的「沒受邀」「連不上」兩個狀態要已登入才會出現，仍只驗了邏輯；四句登入失敗訊息沒有實際觸發；/review 淺色下的 die、das 顏色；真機。
+- 還沒做：冠詞色方案二；主字庫 der-see、die-wohngemeinschaft、der-auszubildende 的第二筆釋義重複或帶註記，dunkel 漏「深色的」，gefallen 的現在式變化形是空的；Franken 的地區譯名（弗蘭肯／法蘭肯）待查；總檢視剩下的三項大量重寫與可選項目；commit、部署。
+
 ### 2026-11-27 實作三項設計決策（Claude Code 實作、ux-reviewer 檢查，未 commit、未部署）
 
 - 使用者的決定：複數改灰色空心點；第 1 課作答不算進今日複習；寫作入口先不做（`/writing` 仍沒有入口）。

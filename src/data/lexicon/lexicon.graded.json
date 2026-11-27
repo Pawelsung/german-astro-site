@@ -11,12 +11,12 @@
    "kind": "chunk",
    "plural": "",
    "meanings": [
-    "德式樓層計法的地上第三層（二樓樓層 Obergeschoss，不含 Erdgeschoss）"
+    "三樓（德式算法，地面層不算）"
    ],
    "examples": [
     {
      "de": "Unser Büro ist im zweiten Obergeschoss.",
-     "zh": "我們的辦公室在德式二樓（地上第三層）。"
+     "zh": "我們的辦公室在三樓（德式算法的二樓）。"
     }
    ],
    "sourceLevel": null,
@@ -400,7 +400,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "迷信（與格形式可見 Aberglauben）"
+    "迷信"
    ],
    "examples": [
     {
@@ -3443,7 +3443,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "獨自（也寫 alleine）"
+    "獨自"
    ],
    "examples": [
     {
@@ -6252,7 +6252,7 @@
    "word": "Anreise",
    "pos": "noun",
    "kind": "word",
-   "plural": "Anreisen",
+   "plural": "die Anreisen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -13895,7 +13895,7 @@
    "kind": "word",
    "plural": "die Ausstrahlungen",
    "meanings": [
-    "播出；播放"
+    "播出；（人的）魅力、感染力"
    ],
    "examples": [
     {
@@ -14298,7 +14298,7 @@
    "kind": "word",
    "plural": "die Auszubildenden",
    "meanings": [
-    "學徒；受培訓者（女性：die Auszubildende）",
+    "學徒；受培訓者",
     "男性學徒／受訓者（形容詞名詞化）"
    ],
    "examples": [
@@ -14477,7 +14477,7 @@
    "word": "Autobahnraststätte",
    "pos": "noun",
    "kind": "word",
-   "plural": "Autobahnraststätten",
+   "plural": "die Autobahnraststätten",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -24770,7 +24770,7 @@
    "word": "Brainstorming",
    "pos": "noun",
    "kind": "word",
-   "plural": "Brainstormings",
+   "plural": "die Brainstormings",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -26226,7 +26226,7 @@
    "kind": "term",
    "plural": "",
    "meanings": [
-    "德國聯邦移民與難民局（BAMF）"
+    "德國聯邦移民與難民局"
    ],
    "examples": [
     {
@@ -27464,7 +27464,7 @@
    "word": "Chilenin",
    "pos": "noun",
    "kind": "word",
-   "plural": "Chileninnen",
+   "plural": "die Chileninnen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -33344,7 +33344,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "黑暗的（比較級 dunkler）"
+    "黑暗的"
    ],
    "examples": [
     {
@@ -38764,7 +38764,7 @@
    "word": "Energiemenge",
    "pos": "noun",
    "kind": "word",
-   "plural": "Energiemengen",
+   "plural": "die Energiemengen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -39627,7 +39627,7 @@
    "word": "Entspannungsübung",
    "pos": "noun",
    "kind": "word",
-   "plural": "Entspannungsübungen",
+   "plural": "die Entspannungsübungen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -42856,7 +42856,7 @@
    "word": "Erziehungsdiktatur",
    "pos": "noun",
    "kind": "word",
-   "plural": "Erziehungsdiktaturen",
+   "plural": "die Erziehungsdiktaturen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -47259,12 +47259,12 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "佛羅倫薩（義大利語；德語 Florenz）"
+    "佛羅倫斯（義大利文名稱）"
    ],
    "examples": [
     {
      "de": "Auf unserem Zugticket steht Firenze, der italienische Name für Florenz.",
-     "zh": "我們的火車票上寫著 Firenze，也就是佛羅倫薩的義大利文名稱。"
+     "zh": "我們的火車票上寫著 Firenze，也就是佛羅倫斯的義大利文名稱。"
     }
    ],
    "sourceLevel": null,
@@ -49426,7 +49426,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "瑞士法郎（貨幣）；弗蘭肯地區（依語境）"
+    "瑞士法郎；弗蘭肯地區"
    ],
    "examples": [
     {
@@ -53000,7 +53000,7 @@
    "word": "Gedanke",
    "pos": "noun",
    "kind": "word",
-   "plural": "Gedanken",
+   "plural": "die Gedanken",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -53258,7 +53258,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "使……喜歡（某物 gefällt mir）"
+    "讓（某人）喜歡；合（某人）的意"
    ],
    "examples": [
     {
@@ -53424,7 +53424,7 @@
    "word": "Gegenleistung",
    "pos": "noun",
    "kind": "word",
-   "plural": "Gegenleistungen",
+   "plural": "die Gegenleistungen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -55007,7 +55007,7 @@
    "word": "Genießer",
    "pos": "noun",
    "kind": "word",
-   "plural": "Genießer",
+   "plural": "die Genießer",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -56935,7 +56935,7 @@
    "word": "Gesundheitssprechstunde",
    "pos": "noun",
    "kind": "word",
-   "plural": "Gesundheitssprechstunden",
+   "plural": "die Gesundheitssprechstunden",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -60320,7 +60320,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "有（sie hat／sie haben）"
+    "有"
    ],
    "examples": [
     {
@@ -63798,7 +63798,7 @@
    "word": "Hersteller",
    "pos": "noun",
    "kind": "word",
-   "plural": "Hersteller",
+   "plural": "die Hersteller",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -64509,7 +64509,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "跌倒（通常不加 sich）"
+    "跌倒"
    ],
    "examples": [
     {
@@ -65790,7 +65790,7 @@
    "word": "Holzfäller",
    "pos": "noun",
    "kind": "word",
-   "plural": "Holzfäller",
+   "plural": "die Holzfäller",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -67913,7 +67913,7 @@
    "kind": "phrase",
    "plural": "",
    "meanings": [
-    "在佛羅倫薩"
+    "在佛羅倫斯"
    ],
    "examples": [
     {
@@ -73911,7 +73911,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "人工智慧（künstliche Intelligenz）"
+    "人工智慧"
    ],
    "examples": [
     {
@@ -77587,7 +77587,7 @@
    "kind": "word",
    "plural": "die Konzentrationslager",
    "meanings": [
-    "集中營（KZ）"
+    "集中營"
    ],
    "examples": [
     {
@@ -78154,7 +78154,7 @@
    "kind": "word",
    "plural": "die Kraftfahrzeuge",
    "meanings": [
-    "機動車輛（Kfz）"
+    "機動車輛"
    ],
    "examples": [
     {
@@ -80332,7 +80332,7 @@
    "word": "Kurzmeldung",
    "pos": "noun",
    "kind": "word",
-   "plural": "Kurzmeldungen",
+   "plural": "die Kurzmeldungen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -80630,7 +80630,7 @@
    "kind": "word",
    "plural": "die Läden",
    "meanings": [
-    "商店（動詞 laden 才是裝載／充電）"
+    "商店"
    ],
    "examples": [
     {
@@ -81092,7 +81092,7 @@
    ],
    "examples": [
     {
-     "de": "Mir ist langweilig, weil ich nichts zu tun habe.",
+     "de": "Ich habe Langeweile, weil ich nichts zu tun habe.",
      "zh": "我因為沒事做而覺得無聊。"
     }
    ],
@@ -83755,7 +83755,7 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "左邊的；在左邊"
+    "在左邊；向左"
    ],
    "examples": [
     {
@@ -83765,9 +83765,8 @@
    ],
    "sourceLevel": null,
    "practice": {
-    "type": "adjective",
-    "practicePromptZh": "練習：放在 sein 後面，以及放在名詞前做形容詞字尾變化。",
-    "examplePattern": "Das ist ... / ein ...er ... / eine ...e ..."
+    "type": "function-word",
+    "subtype": "adverb"
    },
    "sources": [
     {
@@ -84537,7 +84536,7 @@
    "word": "Lottoziehung",
    "pos": "noun",
    "kind": "word",
-   "plural": "Lottoziehungen",
+   "plural": "die Lottoziehungen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -89506,7 +89505,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "帶來（可分動詞）"
+    "帶來"
    ],
    "examples": [
     {
@@ -98765,7 +98764,7 @@
    "kind": "term",
    "plural": "",
    "meanings": [
-    "地方大眾運輸（öffentlicher Personennahverkehr）"
+    "地方大眾運輸"
    ],
    "examples": [
     {
@@ -100402,7 +100401,7 @@
    "kind": "phrase",
    "plural": "",
    "meanings": [
-    "以 du 互稱"
+    "以「你」相稱"
    ],
    "examples": [
     {
@@ -100434,7 +100433,7 @@
    "kind": "phrase",
    "plural": "",
    "meanings": [
-    "以 Sie 敬稱對方"
+    "以「您」相稱"
    ],
    "examples": [
     {
@@ -103598,7 +103597,7 @@
    "word": "Produktionsmethode",
    "pos": "noun",
    "kind": "word",
-   "plural": "Produktionsmethoden",
+   "plural": "die Produktionsmethoden",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -105256,7 +105255,7 @@
    "word": "Radiosender",
    "pos": "noun",
    "kind": "word",
-   "plural": "Radiosender",
+   "plural": "die Radiosender",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -106331,11 +106330,11 @@
   {
    "article": "",
    "word": "rechts",
-   "pos": "adjective",
+   "pos": "adverb",
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "右邊的；在右邊"
+    "在右邊；向右"
    ],
    "examples": [
     {
@@ -106345,9 +106344,8 @@
    ],
    "sourceLevel": null,
    "practice": {
-    "type": "adjective",
-    "practicePromptZh": "練習：放在 sein 後面，以及放在名詞前做形容詞字尾變化。",
-    "examplePattern": "Das ist ... / ein ...er ... / eine ...e ..."
+    "type": "function-word",
+    "subtype": "adverb"
    },
    "sources": [
     {
@@ -109486,7 +109484,7 @@
    "word": "Rosenstrauß",
    "pos": "noun",
    "kind": "word",
-   "plural": "Rosensträuße",
+   "plural": "die Rosensträuße",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -116090,7 +116088,7 @@
    "word": "Schweinekotelett",
    "pos": "noun",
    "kind": "word",
-   "plural": "Schweinekoteletts",
+   "plural": "die Schweinekoteletts",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -116681,7 +116679,7 @@
    "kind": "word",
    "plural": "die Seen",
    "meanings": [
-    "湖（die See 則為海）",
+    "湖",
     "湖泊"
    ],
    "examples": [
@@ -118097,7 +118095,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "使坐下；放置（gesetzt）"
+    "使坐下；放置"
    ],
    "examples": [
     {
@@ -123803,7 +123801,7 @@
    "word": "Sonntagsbraten",
    "pos": "noun",
    "kind": "word",
-   "plural": "Sonntagsbraten",
+   "plural": "die Sonntagsbraten",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -128805,7 +128803,7 @@
    "word": "Stimme",
    "pos": "noun",
    "kind": "word",
-   "plural": "Stimmen",
+   "plural": "die Stimmen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -130130,7 +130128,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "大學生（性別中性複數）"
+    "大學生（複數）"
    ],
    "examples": [
     {
@@ -130572,7 +130570,7 @@
    "word": "Suche",
    "pos": "noun",
    "kind": "word",
-   "plural": "Suchen",
+   "plural": "die Suchen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -133599,7 +133597,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "昂貴的（比較級 teurer）"
+    "昂貴的"
    ],
    "examples": [
     {
@@ -133877,7 +133875,7 @@
    "word": "These",
    "pos": "noun",
    "kind": "word",
-   "plural": "Thesen",
+   "plural": "die Thesen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -134085,7 +134083,7 @@
    "word": "Tiefstpreis",
    "pos": "noun",
    "kind": "word",
-   "plural": "Tiefstpreise",
+   "plural": "die Tiefstpreise",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -137947,7 +137945,7 @@
    "word": "Übertreibung",
    "pos": "noun",
    "kind": "word",
-   "plural": "Übertreibungen",
+   "plural": "die Übertreibungen",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -140939,7 +140937,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "從事；採取行動（不可分）"
+    "從事；採取行動"
    ],
    "examples": [
     {
@@ -143192,7 +143190,7 @@
    "word": "Verbotsrepublik",
    "pos": "noun",
    "kind": "word",
-   "plural": "Verbotsrepubliken",
+   "plural": "die Verbotsrepubliken",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -156116,7 +156114,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "知道（ich weiß / du weißt / er weiß）"
+    "知道"
    ],
    "examples": [
     {
@@ -157068,8 +157066,8 @@
    "kind": "word",
    "plural": "die Wohngemeinschaften",
    "meanings": [
-    "合租公寓；WG",
-    "合租公寓／共同居住（WG）"
+    "合租公寓",
+    "合租公寓；共同居住"
    ],
    "examples": [
     {
@@ -159383,7 +159381,7 @@
    "word": "Zeitvorgabe",
    "pos": "noun",
    "kind": "word",
-   "plural": "Zeitvorgaben",
+   "plural": "die Zeitvorgaben",
    "verb": null,
    "noArticle": false,
    "meanings": [

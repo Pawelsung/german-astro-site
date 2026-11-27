@@ -1,0 +1,42 @@
+{
+  "b1_1_l02_supp_006": {
+    "translationZh": "播出；（人的）魅力、感染力",
+    "meaning": "播出；（人的）魅力、感染力"
+  },
+  "b1_1_l03_w034": {
+    "translationZh": "在右邊；向右",
+    "pos": "adverb",
+    "practice": {
+      "type": "function-word",
+      "subtype": "adverb"
+    },
+    "meaning": "在右邊；向右"
+  },
+  "b1_1_l03_w035": {
+    "translationZh": "在左邊；向左",
+    "pos": "adverb",
+    "practice": {
+      "type": "function-word",
+      "subtype": "adverb"
+    },
+    "meaning": "在左邊；向左"
+  },
+  "b1_1_l05_hidden_002": {
+    "translationZh": "學徒；受培訓者",
+    "meaning": "學徒；受培訓者",
+    "note": "女性是 die Auszubildende"
+  },
+  "b1_1_l07_supp_005": {
+    "translationZh": "合租公寓",
+    "meaning": "合租公寓",
+    "note": "縮寫 WG"
+  },
+  "b1_1_l07_hidden_006": {
+    "translationZh": "高度",
+    "exampleDe": "Der Turm hat eine Höhe von 80 Metern.",
+    "exampleZh": "這座塔高 80 公尺。",
+    "meaning": "高度",
+    "example": "Der Turm hat eine Höhe von 80 Metern.",
+    "note": "慣用語 Das ist die Höhe!：太過分了"
+  }
+}
