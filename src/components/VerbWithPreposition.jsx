@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { wordSize } from '../lib/wordSize.mjs';
 import { Star, Search, ChevronDown, ChevronUp, Calendar } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
 import ChoiceCard from './lesson/ChoiceCard.jsx';
@@ -202,7 +203,7 @@ export default function VerbWithPreposition() {
       tag="字卡"
       actions={<button type="button" className="lc-flag" aria-label={starred ? '取消收藏' : '收藏'} aria-pressed={starred} onClick={() => toggleStar(item.id)}><Star size={16} fill={starred ? 'currentColor' : 'none'}/></button>}
       front={<div className="calm-word-block">
-        <p className="calm-word" lang="de">{item.verb}</p>
+        <p className="calm-word" data-size={wordSize(item.verb)} lang="de">{item.verb}</p>
         <p className="lc-sub is-center">{item.verbTrans}</p>
         <SpeakButton label="播放動詞發音" onSpeak={() => speak(item.verb)}/>
       </div>}
@@ -264,7 +265,7 @@ export default function VerbWithPreposition() {
     const isCase = practice === 'case';
     const answer = isCase ? CASE_NAME[item.case] : item.prep;
     // Verbs like sprechen (über/mit) have two right answers; never offer the other one as a distractor.
-    const validPreps = verbData.filter(entry => entry.verb === item.verb).map(entry => entry.prep);
+    const validPreps = verbData.filter(entry => entry.verb === item.verb).flatMap(entry => [entry.prep, ...(entry.alsoPreps || [])]);
     const options = isCase ? ['Akkusativ', 'Dativ'] : [item.prep, ...randomly(ALL_PREPS.filter(prep => !validPreps.includes(prep))).slice(0, 3)];
     return <ChoiceCard
       key={key}

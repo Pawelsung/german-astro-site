@@ -59,7 +59,7 @@ function LessonRow({ lesson, stats, ready }) {
         <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-base font-black ${theme.badge}`}>{lesson.order}</span>
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline gap-2">
-            <span className="truncate text-[15px] font-black text-ink">{heading}</span>
+            <span className="min-w-0 truncate text-[15px] font-black text-ink">{heading}</span>
             {lesson.level && <span className="shrink-0 text-[11px] font-bold text-ink-muted">{lesson.level}</span>}
           </span>
           <span className="mt-1.5 flex items-center gap-2">
@@ -123,7 +123,7 @@ export default function LearningDashboard({ lessons = [] }) {
   const [activity, setActivity] = useState(EMPTY_ACTIVITY);
   const [lastLesson, setLastLesson] = useState(null);
   const [today, setToday] = useState(null);
-  const [hello, setHello] = useState('歡迎回來');
+  const [hello, setHello] = useState('\u00a0');
 
   useEffect(() => {
     const refresh = () => {
@@ -165,13 +165,11 @@ export default function LearningDashboard({ lessons = [] }) {
         <p className="today-sub">{today ? subline : '\u00a0'}</p>
         <div className="today-bar" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={Math.min(done, goal)} aria-label="今日複習進度"><span style={{ transform: `scaleX(${percent / 100})` }} /></div>
         <a href="/review/" className="today-cta">{cta}<ArrowRight size={18} /></a>
-        {ready && (grammarReview > 0 || lastLesson) && (
-          <p className="today-more">
-            {grammarReview > 0
-              ? <a href={reviewAction.href}>文法有 {grammarReview} 題待複習</a>
-              : <a href={lastLesson.href}>繼續上次：{lastLesson.title}</a>}
-          </p>
-        )}
+        {/* Always rendered so the card keeps its height while the saved progress loads. */}
+        <p className="today-more">
+          {ready && grammarReview > 0 && <a href={reviewAction.href}>文法有 {grammarReview} 題待複習</a>}
+          {ready && !grammarReview && lastLesson && <a href={lastLesson.href}>繼續上次：{lastLesson.title}</a>}
+        </p>
       </section>
 
       <LangLoopCard />

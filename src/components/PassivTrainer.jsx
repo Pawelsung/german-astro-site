@@ -11,8 +11,8 @@ import { STAGES, passivExercises } from '../data/lesson8-passiv';
 const ALL_ITEMS = passivExercises;
 const loadProgress = () => readProgressMap(PROGRESS_KEYS.lesson8);
 const FILTERS = [
-  { id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] },
-  { id: 'level', label: '程度', options: [{ id: 'all', label: '全部程度' }, { id: 'A2', label: 'A2' }, { id: 'B1', label: 'B1' }, { id: 'B2', label: 'B2' }] }
+  { id: 'level', label: '程度', options: [{ id: 'all', label: '全部程度' }, { id: 'A2', label: 'A2' }, { id: 'B1', label: 'B1' }, { id: 'B2', label: 'B2' }] },
+  { id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] }
 ];
 
 const Blank = ({ picked, answer }) => (picked ? <span className="lc-filled">{answer}</span> : <span className="lc-blank"/>);
@@ -57,7 +57,7 @@ export default function PassivTrainer() {
       prompt={picked => <Prompt item={item} picked={picked}/>}
       options={item.options}
       answer={answer}
-      wide={item.stage === 'transform'}
+      wide={item.stage === 'transform' || item.stage === 'state'}
       optionLang={item.stage === 'state' ? undefined : 'de'}
       solved={solved}
       translation={item.trans}
@@ -80,7 +80,7 @@ export default function PassivTrainer() {
     {speechMessage && <p role="status" className="speech-toast">{speechMessage}</p>}
     <LessonApp
     lessonKey="l8"
-    title="Passiv"
+    title="Passiv 被動語態"
     blurb="用 werden、worden 和情態動詞掌握被動語態。"
     filters={FILTERS}
     itemsFor={itemsFor}

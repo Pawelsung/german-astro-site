@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { CheckCircle, Star, XCircle } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
 import ChoiceCard from './lesson/ChoiceCard.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
+import UmlautKeys from './lesson/UmlautKeys.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { useStoredProgress } from '../hooks/useStoredProgress';
 import { connectorSpeechText } from '../lib/lessonSpeech.mjs';
@@ -174,6 +175,7 @@ function OrderInput({ question, value, onChange, locked }) {
 }
 
 function BuildInput({ question, value, onChange, locked }) {
+  const textInput = useRef(null);
   if (question.type === 'order_words') return <OrderInput question={question} value={value} onChange={onChange} locked={locked}/>;
   if (question.type === 'pair_connector') {
     const pairs = value || {};
@@ -196,7 +198,7 @@ function BuildInput({ question, value, onChange, locked }) {
       </label>)}
     </div>;
   }
-  return <div className="lf-form"><textarea lang="de" rows={3} autoCapitalize="none" spellCheck={false} disabled={locked} value={value || ''} onChange={event => onChange(event.target.value)} placeholder="輸入你的答案"/></div>;
+  return <div className="lf-form"><textarea ref={textInput} lang="de" rows={3} autoCapitalize="none" spellCheck={false} disabled={locked} value={value || ''} onChange={event => onChange(event.target.value)} placeholder="輸入你的答案"/>{!locked && <UmlautKeys field={() => textInput.current} onChange={onChange}/>}</div>;
 }
 
 function hasDraft(question, draft) {
@@ -232,7 +234,7 @@ function BuildCard({ question, speak, onFinish, onNext, onPrev, isLast }) {
         <p className="lc-sub">{question.promptZh}</p>
         {question.promptDe && <p className="lc-sentence is-center" lang="de">{question.promptDe}</p>}
         {question.sentenceWithBlank && <p className="lc-fact" lang="de">{question.sentenceWithBlank}</p>}
-        {question.wrongSentence && <p className="lc-fact is-bad" lang="de">{question.wrongSentence}</p>}
+        {question.wrongSentence && <p className="lc-fact"><small>待改正</small><span lang="de">{question.wrongSentence}</span></p>}
         {question.sourceSentence && <p className="lc-fact" lang="de">{question.sourceSentence}</p>}
       </div>
     </div>
@@ -256,7 +258,7 @@ function BuildCard({ question, speak, onFinish, onNext, onPrev, isLast }) {
       </div>
     </div>}
     {answered && <div ref={feedbackRef} role="status" className="lc-feedback fx-enter" data-correct={result}>
-      <p className="lc-verdict">{result ? <CheckCircle size={20}/> : <XCircle size={20}/>}{result ? '答對了' : '需要修正'}</p>
+      <p className="lc-verdict">{result ? <CheckCircle size={20}/> : <XCircle size={20}/>}{result ? '答對了' : '正確答案如下'}</p>
       <p className="lc-solved" lang="de">
         {spoken && <SpeakButton small label="再聽一次" onSpeak={() => speak(spoken)}/>}
         <span>{getAnswerText(question)}</span>

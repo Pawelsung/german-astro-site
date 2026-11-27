@@ -145,7 +145,11 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
           <ul>{mistakes.map((item, index) => <li key={`${item.label}-${index}`} lang="de">{item.label}</li>)}</ul>
         </div>}
         <button type="button" className="calm-primary" onClick={() => begin(run.review)}>{run.review ? '繼續複習' : '再來一輪'}</button>
-        <button type="button" className="calm-link" onClick={openConcept}>看 1 分鐘重點</button>
+        {!run.review && reviewCount > 0 && <button type="button" className="calm-secondary" onClick={() => begin(true)}>待複習 {reviewCount} 題</button>}
+        <div className="lf-links">
+          <button type="button" className="calm-link" onClick={openConcept}>看 1 分鐘重點</button>
+          <a className="calm-link" href="/">回首頁</a>
+        </div>
       </section>}
 
       {phase === 'clear' && <section className="lf-start fx-enter">
@@ -161,7 +165,7 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
           {rangeFilters.length > 1 && <p className="picker-status">{filter.label}</p>}
           {filter.options.map(option => {
             const count = itemsFor({ ...selection, [filter.id]: option.id }).length;
-            return <PickerRow key={option.id} title={option.label} detail={`${count} ${unit({ ...selection, [filter.id]: option.id })}`} selected={selection[filter.id] === option.id} disabled={!count && selection[filter.id] !== option.id} onClick={() => chooseFilter(filter.id, option.id)}/>;
+            return <PickerRow key={option.id} title={option.label} detail={count ? `${count} ${unit({ ...selection, [filter.id]: option.id })}` : '這個組合沒有題目'} selected={selection[filter.id] === option.id} disabled={!count && selection[filter.id] !== option.id} onClick={() => chooseFilter(filter.id, option.id)}/>;
           })}
         </React.Fragment>)}
       </div>

@@ -75,7 +75,7 @@ export function saveLesson6Progress(progress: any) {
 
 export function getReviewAction(summary: ReturnType<typeof getLearningSummary>, { skipLesson1 = false } = {}) {
   const lessons = [
-    ...(skipLesson1 ? [] : [[summary.lesson1ErrorCount, '/lesson1-wort/', '單字練習']]),
+    ...(skipLesson1 ? [] : [[summary.lesson1ErrorCount, '/lesson1-wort/', '單字學習']]),
     [summary.lesson2ReviewCount, '/lesson2-VerbWithPreposition/', '動詞與介系詞'],
     [summary.lesson3WrongCount, '/lesson3-irregular-verbs/', '不規則動詞'],
     [summary.lesson4WrongCount, '/lesson4-kasus/', '格位練習'],

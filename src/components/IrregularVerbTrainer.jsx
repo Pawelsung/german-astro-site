@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Star } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { wordSize } from '../lib/wordSize.mjs';
+import { CheckCircle, Star, XCircle } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
 import ChoiceCard from './lesson/ChoiceCard.jsx';
 import FlipCard from './lesson/FlipCard.jsx';
 import VoiceSettings from './lesson/VoiceSettings.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
+import UmlautKeys from './lesson/UmlautKeys.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { useStoredProgress } from '../hooks/useStoredProgress';
 import { needsReview as itemNeedsReview, readProgressMap } from '../lib/progressStorage';
@@ -301,13 +303,21 @@ function TypingCard({ verb, level, speak, actions, onResult, onNext, onPrev, isL
   const [past, setPast] = useState('');
   const [perfect, setPerfect] = useState('');
   const [result, setResult] = useState(null);
+  const [field, setField] = useState('past');
+  const pastInput = useRef(null);
+  const perfectInput = useRef(null);
   useAnswerShortcuts({ answered: result !== null, onNext });
   const feedbackRef = useRevealOnShow(result !== null);
+  const pastRight = normalizeText(past) === normalizeText(verb.praeteritum);
+  const perfectRight = normalizeText(perfect) === normalizeText(verb.perfekt);
+
+  // Only where a keyboard is attached: on phones the on-screen keyboard would cover the verb.
+  useEffect(() => { if (window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) pastInput.current?.focus(); }, []);
 
   function submit(event) {
     event.preventDefault();
     if (result !== null || !past.trim() || !perfect.trim()) return;
-    const correct = normalizeText(past) === normalizeText(verb.praeteritum) && normalizeText(perfect) === normalizeText(verb.perfekt);
+    const correct = pastRight && perfectRight;
     setResult(correct);
     onResult(correct);
   }
@@ -322,8 +332,9 @@ function TypingCard({ verb, level, speak, actions, onResult, onNext, onPrev, isL
       </div>
     </div>
     <div className="lf-form">
-      <label>Präteritum<input lang="de" autoCapitalize="none" autoComplete="off" spellCheck={false} disabled={result !== null} value={past} onChange={event => setPast(event.target.value)} placeholder="請輸入過去式"/></label>
-      <label>Perfekt<input lang="de" autoCapitalize="none" autoComplete="off" spellCheck={false} disabled={result !== null} value={perfect} onChange={event => setPerfect(event.target.value)} placeholder="請輸入完成式"/></label>
+      <label>Präteritum<input ref={pastInput} lang="de" autoCapitalize="none" autoComplete="off" spellCheck={false} disabled={result !== null} aria-invalid={result === false && !pastRight ? true : undefined} value={past} onFocus={() => setField('past')} onChange={event => setPast(event.target.value)} placeholder="請輸入過去式"/>{result === false && !pastRight && <small className="lf-field-error">這一格寫錯了</small>}</label>
+      <label>Perfekt<input ref={perfectInput} lang="de" autoCapitalize="none" autoComplete="off" spellCheck={false} disabled={result !== null} aria-invalid={result === false && !perfectRight ? true : undefined} value={perfect} onFocus={() => setField('perfect')} onChange={event => setPerfect(event.target.value)} placeholder="請輸入完成式"/>{result === false && !perfectRight && <small className="lf-field-error">這一格寫錯了</small>}</label>
+      {result === null && <UmlautKeys field={() => (field === 'past' ? pastInput : perfectInput).current} onChange={field === 'past' ? setPast : setPerfect}/>}
     </div>
     {result === null ? <>
       <button className="calm-primary" disabled={!past.trim() || !perfect.trim()}>檢查答案</button>
@@ -332,10 +343,10 @@ function TypingCard({ verb, level, speak, actions, onResult, onNext, onPrev, isL
         <button type="button" className="calm-link" onClick={onNext}>跳過</button>
       </div>
     </> : <div ref={feedbackRef} role="status" className="lc-feedback fx-enter" data-correct={result}>
-      <p className="lc-verdict">{result ? '答對了' : '正確答案'}</p>
+      <p className="lc-verdict">{result ? <CheckCircle size={20}/> : <XCircle size={20}/>}{result ? '答對了' : '正確答案如下'}</p>
       <p className="lc-solved" lang="de"><span>{verb.infinitive} – {verb.praeteritum} – {verb.perfekt}</span></p>
       <p className="lc-solved" lang="de"><SpeakButton small label="播放例句" onSpeak={() => speak(verb.example)}/><span>{verb.example}</span></p>
-      <button type="button" className="calm-primary" onClick={onNext}>{isLast ? '看結果' : '下一題'}</button>
+      <button type="button" className="calm-primary" onClick={onNext}>{isLast ? '看結果' : '下一題'}<span className="kbd-hint" aria-hidden="true">Enter</span></button>
     </div>}
   </form>;
 }
@@ -399,7 +410,7 @@ export default function IrregularVerbTrainer() {
         actions={flagButtons(verb)}
         front={<div className="calm-word-block">
           <AutoSpeak enabled={autoSpeak} text={verb.infinitive} speak={speak}/>
-          <p className="calm-word" lang="de">{verb.infinitive}</p>
+          <p className="calm-word" data-size={wordSize(verb.infinitive)} lang="de">{verb.infinitive}</p>
           <p className="lc-sub is-center">{verb.meaningZh}</p>
           <AudioPill onClick={() => speak(verb.infinitive)} label="播放動詞發音"/>
         </div>}

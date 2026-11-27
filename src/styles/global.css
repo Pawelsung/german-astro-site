@@ -280,7 +280,7 @@ button:disabled { cursor: default; }
 .vocab-primary:hover { background:color-mix(in srgb, var(--calm-fill) 88%, var(--calm-ink)); }
 .vocab-feedback { max-width:780px; margin:16px auto 0; border-radius:14px; border:1px solid; padding:18px; font-size:14px; line-height:1.7; }.vocab-feedback p { margin-top:6px; }.vocab-feedback small { display:block; margin-top:10px; }
 .vocab-feedback.correct { background:var(--good-soft); border-color:var(--good-line); color:var(--good-ink); }.vocab-feedback.incorrect { background:var(--bad-soft); border-color:var(--bad-line); color:var(--bad-ink); }
-.vocab-spelling { display:grid; gap:10px; max-width:380px; width:100%; }.vocab-spelling label { font-size:12px; color:var(--text-muted); }.vocab-umlauts { display:flex; justify-content:center; gap:10px; }.vocab-umlauts button { border:1px solid var(--border); border-radius:8px; padding:7px 16px; }
+.vocab-spelling { display:grid; gap:10px; max-width:380px; width:100%; }.vocab-spelling label { font-size:12px; color:var(--text-muted); }.umlaut-keys { display:flex; justify-content:center; gap:10px; }.umlaut-keys button { min-width:48px; min-height:44px; border:1px solid var(--border); border-radius:10px; padding:6px 14px; font-size:17px; font-weight:700; background:var(--surface); color:var(--text); }.umlaut-keys button:disabled { color:var(--text-faint); background:var(--surface-muted); border-style:dashed; cursor:not-allowed; }
 .vocab-tools { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:12px; align-items:end; border-top:1px solid var(--border); padding-top:16px; margin-top:16px; }
 .vocab-error,.vocab-message { font-size:13px; padding:12px; border-radius:10px; margin-top:16px; background:var(--surface-muted); }.vocab-error { color:var(--bad-ink); }.vocab-error button { text-decoration:underline; }.vocab-message { display:flex; justify-content:space-between; gap:12px; }.vocab-message button { min-width:24px; }
 .vocab-empty { display:grid; justify-items:center; gap:14px; text-align:center; padding:50px 20px; }.vocab-empty h3 { font-size:20px; font-weight:800; }.vocab-empty p { color:var(--text-muted); font-size:14px; }
@@ -584,6 +584,9 @@ body:has(.calm-page) .theme-switcher { display: none; }
 .calm-article[data-gender="die"] { color: var(--calm-die); }
 .calm-article[data-gender="das"] { color: var(--calm-das); }
 .calm-word { font-size: clamp(38px, 12vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; color: var(--calm-ink); }
+/* Long compounds shrink instead of breaking mid-word on a phone. */
+.calm-word[data-size="long"] { font-size: clamp(28px, 8.4vw, 46px); }
+.calm-word[data-size="xlong"] { font-size: clamp(21px, 6.2vw, 36px); }
 .calm-hint { font-size: 15px; color: var(--calm-muted); }
 .calm-answer { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .calm-meaning { font-size: 22px; font-weight: 700; line-height: 1.4; }
@@ -622,10 +625,10 @@ body:has(.calm-page) .theme-switcher { display: none; }
 .today-card h1 { margin-top: 18px; font-size: clamp(30px, 8vw, 40px); line-height: 1.2; font-weight: 800; }
 .today-sub { margin-top: 6px; color: var(--calm-muted); }
 .today-bar { height: 6px; margin-top: 20px; border-radius: 999px; background: var(--calm-line); overflow: hidden; }
-.today-bar span { display: block; height: 100%; background: var(--calm-ink); transform-origin: left center; transition: transform var(--motion-300) var(--ease-out); }
+.today-bar span { display: block; height: 100%; background: var(--calm-ink); transform-origin: left center; }
 .today-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; margin-top: 20px; border-radius: 18px; font-size: 18px; font-weight: 800; background: var(--calm-cta); color: var(--calm-on-cta); transition: transform var(--motion-100) var(--ease-out); }
 .today-cta:active { transform: scale(0.98); }
-.today-more { margin-top: 12px; text-align: center; font-size: 14px; font-weight: 700; color: var(--calm-muted); }
+.today-more { margin-top: 12px; min-height: 44px; text-align: center; font-size: 14px; font-weight: 700; color: var(--calm-muted); }
 .today-more a { display: inline-flex; align-items: center; min-height: 44px; }
 .dark .calm-main { background: transparent !important; }
 
@@ -650,6 +653,7 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .picker-row span { font-size: 14px; color: var(--calm-muted); }
 .picker-row[aria-pressed="true"] { border-color: var(--calm-accent); background: var(--calm-soft); }
 .picker-row[aria-pressed="true"] span { color: var(--calm-ink); }
+.picker-row:disabled { background: transparent; border-style: dashed; color: var(--calm-muted); cursor: not-allowed; }
 .picker-bar { display: block; height: 4px; border-radius: 999px; background: var(--calm-line); overflow: hidden; }
 .picker-bar b { display: block; height: 100%; background: var(--calm-accent); }
 .picker-status { padding: 4px 4px 8px; font-size: 14px; line-height: 1.5; color: var(--calm-muted); }
@@ -752,7 +756,7 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 
 /* Grammar lessons: start, question and result screens */
 .lf-start { margin: auto 0; display: flex; flex-direction: column; gap: 12px; padding: 24px 0; text-align: center; }
-.lf-start h1 { font-size: 30px; font-weight: 800; line-height: 1.25; }
+.lf-start h1 { font-size: 30px; font-weight: 800; line-height: 1.25; text-wrap: balance; }
 .lf-start > p { color: var(--calm-muted); line-height: 1.6; }
 .lf-start .picker-trigger { margin-top: 12px; }
 .lf-kicker { font-weight: 800; }
@@ -823,10 +827,12 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .lf-card .is-good { color: var(--calm-good); }
 .lf-card ol { display: grid; gap: 4px; padding-left: 18px; list-style: decimal; }
 .picker-done { flex: none; margin-top: 10px; }
-.calm-primary:disabled { background: var(--calm-line); color: var(--calm-muted); cursor: not-allowed; }
+.calm-primary:disabled { background: var(--calm-line); border-color: var(--calm-line); color: var(--calm-muted); cursor: not-allowed; }
 .lf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
 .lf-form { flex: none; display: grid; gap: 10px; }
 .lf-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; color: var(--calm-muted); }
+.lf-form input[aria-invalid="true"]:not([type="checkbox"], [type="range"]) { border-color: var(--calm-bad); background: var(--calm-bad-soft); }
+.lf-field-error { font-size: 13px; font-weight: 700; color: var(--calm-bad); }
 .lf-form label.is-inline { display: flex; align-items: center; gap: 8px; color: var(--calm-ink); }
 .lf-form select, .lf-form input:not([type="checkbox"], [type="range"]), .lf-form textarea { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--calm-line); background: var(--calm-surface); color: var(--calm-ink); font-size: 16px; font-weight: 600; }
 .lf-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; text-align: left; }
@@ -836,7 +842,6 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .lf-forms p, .lf-perfekt { font-size: 18px; font-weight: 800; overflow-wrap: anywhere; }
 .lf-forms button { position: absolute; top: 6px; right: 6px; }
 .lc-center { display: flex; justify-content: center; }
-.lc-fact.is-bad { background: var(--calm-bad-soft); color: var(--calm-bad); }
 .lc-tray { min-height: 64px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; padding: 12px; border-radius: 16px; background: var(--calm-soft); }
 .lc-tokens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .lc-token { min-height: 44px; padding: 8px 12px; border-radius: 12px; font-size: 16px; font-weight: 700; color: var(--calm-ink); background: var(--calm-surface); border: 1px solid var(--calm-line); }

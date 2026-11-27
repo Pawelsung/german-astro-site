@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { wordSize } from '../lib/wordSize.mjs';
 import { ArrowLeft, Settings } from 'lucide-react';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
@@ -74,7 +75,7 @@ function WordCard({ row, detail, revealed, onReveal, speak }) {
       <SpeakButton className="calm-card-sound" onSpeak={() => speak(word)}/>
       <div className="calm-word-block">
         {revealed && article && <span className="calm-article fx-enter" lang="de" data-gender={gender || undefined}>{article}</span>}
-        <h1 className="calm-word" lang="de">{word}</h1>
+        <h1 className="calm-word" data-size={wordSize(word)} lang="de">{word}</h1>
       </div>
       {revealed ? (
         <div className="calm-answer fx-enter">

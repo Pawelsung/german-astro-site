@@ -11,8 +11,8 @@ import { STAGES, tenseExercises } from '../data/lesson9-tenses';
 const ALL_ITEMS = tenseExercises;
 const loadProgress = () => readProgressMap(PROGRESS_KEYS.lesson9);
 const FILTERS = [
-  { id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] },
-  { id: 'level', label: '程度', options: [{ id: 'all', label: '全部程度' }, { id: 'A2', label: 'A2' }, { id: 'B1', label: 'B1' }, { id: 'B2', label: 'B2' }] }
+  { id: 'level', label: '程度', options: [{ id: 'all', label: '全部程度' }, { id: 'A2', label: 'A2' }, { id: 'B1', label: 'B1' }, { id: 'B2', label: 'B2' }] },
+  { id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] }
 ];
 
 const Blank = ({ picked, answer }) => (picked ? <span className="lc-filled">{answer}</span> : <span className="lc-blank"/>);
@@ -77,7 +77,7 @@ export default function TensesTrainer() {
     {speechMessage && <p role="status" className="speech-toast">{speechMessage}</p>}
     <LessonApp
     lessonKey="l9"
-    title="時態"
+    title="時態：過去完成式與未來式"
     blurb="過去完成式、未來式和未來完成式：先分清楚事情發生的先後。"
     filters={FILTERS}
     itemsFor={itemsFor}
