@@ -106,9 +106,10 @@
     "die-sonderkraefte": "特種部隊；（警方的）特勤人員",
     "das-bauarbeitsgeraet": "施工機具",
     "der-see": "湖；湖泊",
-    "die-wohngemeinschaft": "合租公寓；共同居住",
+    "die-wohngemeinschaft": "合租公寓；室友合住",
     "der-auszubildende": "學徒；受培訓者",
-    "dunkel": "暗的；深色的"
+    "dunkel": "暗的；深色的",
+    "die-u-bahn": "地鐵；捷運"
   },
   "example": {
     "ersparen": {
@@ -137,7 +138,7 @@
     },
     "alleinerziehend": {
       "de": "Tja, es ist nicht leicht, alleinerziehende Mutter eines 17-Jährigen zu sein.",
-      "zh": "唉，獨自撫養一個十七歲的孩子，真不是件容易的事。"
+      "zh": "唉，當一個十七歲男孩的單親媽媽，真不容易。"
     },
     "das-alter": {
       "de": "In welchem Alter darf man Auto fahren?",
@@ -220,8 +221,8 @@
       "zh": "我在這裡，好讓他能睡到自然醒，再悠閒地吃早餐。"
     },
     "aussergewoehnlich": {
-      "de": "Das kleine Hotel hat einen außergewöhnlichen Blick auf die Berge.",
-      "zh": "這間小飯店能欣賞到非凡的山景。"
+      "de": "Das kleine Hotel bietet einen außergewöhnlichen Blick auf die Berge.",
+      "zh": "這間小飯店能看到非凡的山景。"
     },
     "die-auswahl": {
       "de": "Mit einem schlechten Abschluss ist die Auswahl halt nicht so groß.",
@@ -277,7 +278,7 @@
     },
     "behaupten": {
       "de": "Sie haben behauptet, den hätte ich gemacht.",
-      "zh": "您之前聲稱那件事是我做的。"
+      "zh": "您之前說那道刮痕是我弄的。"
     },
     "die-behauptung": {
       "de": "Seine Behauptung, der Laden sei geschlossen, hat sich als falsch erwiesen.",
@@ -461,15 +462,15 @@
     },
     "der-euro": {
       "de": "Das kostet fünf Euro.",
-      "zh": "不，不，我覺得那個對我來說太浮誇了。"
+      "zh": "這要五歐元。"
     },
     "extravagant": {
       "de": "Nein, nein, ich glaube, die ist mir zu extravagant.",
-      "zh": "施特隆貝格真的不是個好老闆，無論是專業能力還是待人處事都不行。"
+      "zh": "不、不，我覺得那個對我來說太花俏了。"
     },
     "fachlich": {
       "de": "Stromberg ist wirklich kein guter Chef, weder fachlich noch menschlich.",
-      "zh": "這要五歐元。"
+      "zh": "施特隆貝格真的不是個好老闆，不管是專業能力還是待人處事都不行。"
     },
     "die-fahrkarte": {
       "de": "Bitte die Fahrkarte zeigen.",
@@ -737,7 +738,7 @@
     },
     "hervorragend": {
       "de": "Aber sie sprechen ja trotzdem hervorragend Deutsch.",
-      "zh": "不過，您的德文還是說得非常好。"
+      "zh": "不過他們的德文還是說得非常好。"
     },
     "die-hilfe": {
       "de": "Ich brauche deine Hilfe.",
@@ -765,7 +766,7 @@
     },
     "die-homepage": {
       "de": "Auf der Homepage des Hotels findest du die Preise für die Zimmer.",
-      "zh": "你可以在飯店的網站上找到房價。"
+      "zh": "你可以在飯店官網上找到房價。"
     },
     "die-hose": {
       "de": "Ich suche eine schwarze Hose.",
@@ -797,7 +798,7 @@
     },
     "der-idiot": {
       "de": "So ein Idiot. Wenn die Axt scharf wäre, dann würde er es viel schneller schaffen.",
-      "zh": "真是個笨蛋。如果斧頭夠利，他就能快得多完成了。"
+      "zh": "真是個笨蛋。如果斧頭夠利，他就能做得快多了。"
     },
     "die-information": {
       "de": "Wir brauchen mehr Informationen.",
@@ -1045,7 +1046,7 @@
     },
     "menschlich": {
       "de": "Stromberg ist wirklich kein guter Chef, weder fachlich noch menschlich.",
-      "zh": "施特隆貝格真的不是個好老闆，無論是專業能力還是待人處事都不行。"
+      "zh": "施特隆貝格真的不是個好老闆，不管是專業能力還是待人處事都不行。"
     },
     "die-miete": {
       "de": "Die Miete ist sehr hoch.",
@@ -1193,7 +1194,7 @@
     },
     "der-preisnachlass": {
       "de": "Wegen eines kleinen Kratzers am Tisch bot uns der Verkäufer einen Preisnachlass an.",
-      "zh": "因為桌上有一道小刮痕，店員主動給我們折扣。"
+      "zh": "因為桌子上有一道小刮痕，店員主動給我們折扣。"
     },
     "das-problem": {
       "de": "Kein Problem!",
@@ -1221,7 +1222,7 @@
     },
     "der-quatsch": {
       "de": "Boah, war das ein Quatsch.",
-      "zh": "哇，那真是胡鬧。"
+      "zh": "哇，那真是胡說八道。"
     },
     "die-quittung": {
       "de": "Brauchen Sie eine Quittung für die Firma?",
@@ -1340,8 +1341,8 @@
       "zh": "用肥皂洗手。"
     },
     "der-senior": {
-      "de": "Das Schwimmbad bietet jeden Dienstag einen günstigen Eintritt für Senioren an.",
-      "zh": "這座游泳池每週二提供長者門票優惠。"
+      "de": "Das Schwimmbad bietet jeden Dienstag ermäßigten Eintritt für Senioren an.",
+      "zh": "這座游泳池每週二提供長者優惠票。"
     },
     "das-shampoo": {
       "de": "Das Shampoo riecht gut.",
@@ -1469,7 +1470,7 @@
     },
     "der-supermarkt": {
       "de": "Wir gehen in den Supermarkt.",
-      "zh": "我們走進超市。"
+      "zh": "我們去超市。"
     },
     "das-t-shirt": {
       "de": "Ich trage oft ein T-Shirt.",
@@ -1501,7 +1502,7 @@
     },
     "die-tasche": {
       "de": "Was hast du in der Tasche?",
-      "zh": "你的袋子裡有什麼？"
+      "zh": "你包包裡有什麼？"
     },
     "die-tasse": {
       "de": "Ich trinke eine Tasse Tee.",
@@ -1705,7 +1706,7 @@
     },
     "wertvoll": {
       "de": "Die alte Uhr von meinem Großvater ist für mich besonders wertvoll.",
-      "zh": "祖父留下的那只舊手錶，對我來說格外珍貴。"
+      "zh": "祖父的那支舊手錶，對我來說格外珍貴。"
     },
     "die-wiese": {
       "de": "Die Kinder spielen auf der Wiese.",
