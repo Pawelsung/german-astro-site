@@ -6,15 +6,13 @@
 
 - 網站：德語學習工作台，正式站 https://german-astro-site.web.app/（Firebase Hosting，`firebase.json` 指向 `dist`）
 - 技術：Astro 7 + React 19（練習元件都是 `client:only="react"`；首頁 `LearningDashboard` 是 `client:load`，先 SSR 再於 useEffect 讀 localStorage，避免 hydration 不一致）+ Tailwind 4 + Firebase（選用的雲端同步）
-- 指令：`npm run dev`（本機 4321）、`npm run build`、`npm test`（node test，20 個測試）
-- 頁面：`src/pages/lesson1-wort.astro`～`lesson6-adjective-declension.astro`，共用外框 `src/components/LessonShell.astro`
-- 練習元件：
-  - 第 1 課 `VocabularyTrainer.jsx`（字卡／冠詞／聽寫／詞性／字典）
-  - 第 2 課 `VerbWithPreposition.jsx`（字卡、測驗 `Quiz`、列表）
-  - 第 3 課 `IrregularVerbTrainer.jsx`（字卡、拼寫、助動詞 haben/sein、情態動詞）
-  - 第 4 課 `KasusQuestTrainer.jsx`
-  - 第 5 課 `ConnectorTrainer.jsx`
-  - 第 6 課 `AdjectiveDeclensionTrainer.jsx`
+- 指令：`npm run dev`（本機 4321）、`npm run build`、`npm test`（node test，2026-11-29 時 181 個測試）、`npm run audio`（Google TTS 補音檔，金鑰在主目錄 `.env`）
+- 頁面：`src/pages/lesson1-wort.astro`～`lesson9-tenses.astro`，另有 `review.astro`（今日複習）、`listening.astro`、`writing.astro`；共用外框 `src/components/LessonFrame.astro`
+- 練習元件（第 2–9 課共用 `src/components/lesson/LessonApp.jsx` 的開始、作答、結算畫面和 `ChoiceCard.jsx` 選擇題）：
+  - 第 1 課 `VocabularyTrainer.jsx`（字卡／中→德／填空／冠詞／聽寫／詞性／字典）
+  - 第 2 課 `VerbWithPreposition.jsx`、第 3 課 `IrregularVerbTrainer.jsx`、第 4 課 `KasusQuestTrainer.jsx`、第 5 課 `ConnectorTrainer.jsx`
+  - 第 6 課 `AdjectiveDeclensionTrainer.jsx`、第 7 課 `KonjunktivTrainer.jsx`、第 8 課 `PassivTrainer.jsx`、第 9 課 `TensesTrainer.jsx`
+  - 複習頁 `ReviewApp.jsx`；聽力、寫作 `ListeningApp.jsx`、`WritingApp.jsx`（受邀功能，入口與權限由 `lesson/LangLoopGate.jsx` 處理）
 - 首頁：`src/pages/index.astro` 在建置時計算各課題數，再傳給 `LearningDashboard.jsx`（今日任務、統計、課程卡片）
 - 登入：`UserAccount.jsx`；進度儲存：`src/lib/progressStorage.ts`；每日作答與上次課程：`src/lib/dailyActivity.mjs`
 
@@ -79,7 +77,7 @@
 
 | 匯出 | 用途 |
 | --- | --- |
-| `answerCue(correct)` | 記錄今日作答（`dailyActivity.recordAnswer`），播放 WebAudio 合成音效（答對兩聲上揚、答錯一聲低音），答錯時在手機輕震。**新題型務必呼叫它，首頁的每日目標才會計數** |
+| `answerCue(correct)` | 記錄今日作答（`dailyActivity.recordAnswer`），播放 WebAudio 合成音效（答對兩聲上揚、答錯一聲低音），答錯時在手機輕震。**新題型務必呼叫它**，結算畫面的「今天共作答」和連續天數才會計數（首頁的每日目標是今日複習，只算 /review） |
 | `useRevealOnShow(key)` | 回傳 ref；`key` 變成 truthy 時，若元素不在畫面內就平滑捲動到可見 |
 | `useAnswerShortcuts({ options, answered, onSelect, onNext, enabled })` | 未作答時 `1`–`9` 選答案；作答後 `Enter`／`→` 下一題。焦點在輸入框時不觸發 |
 | `SOUND_STORAGE_KEY` / `isSoundEnabled()` | 音效開關，localStorage key 為 `gw-sound-enabled`（預設開） |
