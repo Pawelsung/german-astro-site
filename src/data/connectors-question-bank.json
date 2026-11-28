@@ -765,7 +765,7 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
       "promptZh": "請選出最適合的連接詞。",
-      "sentenceWithBlank": "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",
+      "sentenceWithBlank": "Ich ziehe nach Berlin, ___ dort zu arbeiten.",
       "options": [
         {
           "id": "damit",
@@ -928,9 +928,9 @@
       "moduleId": "m6-paired",
       "level": "B1",
       "promptZh": "請用「je ... desto」改寫句子。",
-      "sourceSentence": "Ich übe viel. Ich werde sicherer.",
+      "sourceSentence": "Ich trainiere viel. Ich werde stärker.",
       "targetPattern": "je ... desto",
-      "sampleAnswer": "Je mehr ich übe, desto sicherer werde ich.",
+      "sampleAnswer": "Je mehr ich trainiere, desto stärker werde ich.",
       "explanationZh": "越……越……使用 je + 比較級, desto + 比較級。"
     },
     {
@@ -1044,7 +1044,7 @@
       "moduleId": "m7-mixed-challenge",
       "level": "B1",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "Ich lerne Deutsch, ___ ich später in Deutschland reisen möchte. Deutsch ist schwer. ___ lerne ich jeden Tag weiter. ___ ich mehr übe, ___ sicherer werde ich.",
+      "textWithBlanks": "Ich trainiere, ___ ich im Sommer in den Bergen wandern möchte. Das Training ist schwer. ___ mache ich jeden Tag weiter. ___ mehr ich trainiere, ___ fitter werde ich.",
       "blanks": [
         {
           "blankIndex": 1,
@@ -1087,7 +1087,7 @@
           ]
         }
       ],
-      "fullAnswer": "Ich lerne Deutsch, weil ich später in Deutschland reisen möchte. Deutsch ist schwer. Trotzdem lerne ich jeden Tag weiter. Je mehr ich übe, desto sicherer werde ich.",
+      "fullAnswer": "Ich trainiere, weil ich im Sommer in den Bergen wandern möchte. Das Training ist schwer. Trotzdem mache ich jeden Tag weiter. Je mehr ich trainiere, desto fitter werde ich.",
       "explanationZh": "短文整合原因、讓步與成對連接詞。"
     },
     {
@@ -1304,11 +1304,11 @@
       "moduleId": "m3-contrast-concession",
       "level": "A2",
       "promptZh": "請選出最適合的連接詞。",
-      "sentenceWithBlank": "Das ist kein Fehler, ___ eine Variante.",
+      "sentenceWithBlank": "Das ist kein Zucker, ___ Salz.",
       "options": [
         {
-          "id": "aber",
-          "text": "aber"
+          "id": "denn",
+          "text": "denn"
         },
         {
           "id": "sondern",
@@ -1324,7 +1324,7 @@
         }
       ],
       "answer": "sondern",
-      "explanationZh": "前面有否定 kein，後面修正內容，用 sondern：不是錯誤，而是另一種說法。"
+      "explanationZh": "前面有否定 kein，後面更正內容，用 sondern：不是糖，而是鹽。"
     },
     {
       "id": "lc5-q028",
@@ -1332,7 +1332,7 @@
       "moduleId": "m3-contrast-concession",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞。",
-      "sentenceWithBlank": "Die Regel ist bekannt. ___ wird sie oft vergessen.",
+      "sentenceWithBlank": "Die Wohnung ist schön. ___ ist sie für uns zu teuer.",
       "options": [
         {
           "id": "Jedoch",
@@ -1352,7 +1352,7 @@
         }
       ],
       "answer": "Jedoch",
-      "explanationZh": "jedoch 放句首時作連接副詞，後面 wird sie 倒裝。"
+      "explanationZh": "jedoch 放句首時作連接副詞，後面 ist sie 倒裝。"
     },
     {
       "id": "lc5-q029",
@@ -1360,7 +1360,7 @@
       "moduleId": "m4-time",
       "level": "A2",
       "promptZh": "請選出最適合的時間連接詞。",
-      "sentenceWithBlank": "___ ich nach Hause komme, mache ich die Hausaufgaben.",
+      "sentenceWithBlank": "___ ich nach Hause komme, füttere ich die Katze.",
       "options": [
         {
           "id": "Wenn",
@@ -1387,16 +1387,16 @@
       "type": "choose_connector",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "請選出最適合的時間連接詞。",
-      "sentenceWithBlank": "___ ich antworte, lese ich den Satz genau.",
+      "promptZh": "先吃點東西，再吃藥。請選出時間連接詞。",
+      "sentenceWithBlank": "___ ich die Tablette nehme, esse ich etwas.",
       "options": [
         {
           "id": "Bevor",
           "text": "Bevor"
         },
         {
-          "id": "Nachdem",
-          "text": "Nachdem"
+          "id": "Danach",
+          "text": "Danach"
         },
         {
           "id": "Deshalb",
@@ -1408,7 +1408,7 @@
         }
       ],
       "answer": "Bevor",
-      "explanationZh": "先讀句子，再回答；回答之前用 bevor。"
+      "explanationZh": "先吃點東西，再吃藥；吃藥之前用 bevor。"
     },
     {
       "id": "lc5-q031",
@@ -1416,19 +1416,19 @@
       "moduleId": "m4-time",
       "level": "B1",
       "promptZh": "請選出最適合的時間連接詞。",
-      "sentenceWithBlank": "___ ich die Erklärung gelesen habe, verstehe ich den Satz besser.",
+      "sentenceWithBlank": "___ ich den Schlüssel gefunden habe, kann ich die Tür öffnen.",
       "options": [
         {
           "id": "Nachdem",
           "text": "Nachdem"
         },
         {
-          "id": "Bevor",
-          "text": "Bevor"
+          "id": "Danach",
+          "text": "Danach"
         },
         {
-          "id": "Obwohl",
-          "text": "Obwohl"
+          "id": "Deshalb",
+          "text": "Deshalb"
         },
         {
           "id": "Oder",
@@ -1436,7 +1436,7 @@
         }
       ],
       "answer": "Nachdem",
-      "explanationZh": "先讀解釋，之後更理解，用 nachdem。"
+      "explanationZh": "先找到鑰匙，之後才能開門，用 nachdem。"
     },
     {
       "id": "lc5-q032",
@@ -1444,19 +1444,19 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞。",
-      "sentenceWithBlank": "Ich verbessere meinen Satz, ___ ich die Verbposition prüfe.",
+      "sentenceWithBlank": "Ich spare Strom, ___ ich die Heizung nachts ausschalte.",
       "options": [
         {
           "id": "indem",
           "text": "indem"
         },
         {
-          "id": "damit",
-          "text": "damit"
+          "id": "deshalb",
+          "text": "deshalb"
         },
         {
-          "id": "obwohl",
-          "text": "obwohl"
+          "id": "trotzdem",
+          "text": "trotzdem"
         },
         {
           "id": "sondern",
@@ -1464,7 +1464,7 @@
         }
       ],
       "answer": "indem",
-      "explanationZh": "後半句說明方法：藉由檢查動詞位置。"
+      "explanationZh": "後半句說明方法：藉由晚上關掉暖氣來省電。"
     },
     {
       "id": "lc5-q033",
@@ -1472,7 +1472,7 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞。",
-      "sentenceWithBlank": "___ du Zeit hast, können wir zusammen üben.",
+      "sentenceWithBlank": "___ du Zeit hast, können wir zusammen kochen.",
       "options": [
         {
           "id": "Falls",
@@ -1500,7 +1500,7 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請選出最適合的不定詞結構。",
-      "sentenceWithBlank": "Er antwortet, ___ die Frage genau zu lesen.",
+      "sentenceWithBlank": "Er unterschreibt, ___ den Vertrag genau zu lesen.",
       "options": [
         {
           "id": "ohne",
@@ -1520,7 +1520,7 @@
         }
       ],
       "answer": "ohne",
-      "explanationZh": "ohne ... zu 表示「沒有做某事就……」：他沒有仔細讀問題就回答了。主詞相同時用不定詞結構。"
+      "explanationZh": "ohne ... zu 表示「沒有做某事就……」：他沒有仔細讀合約就簽名了。主詞相同時用不定詞結構。"
     },
     {
       "id": "lc5-q035",
@@ -1556,23 +1556,21 @@
       "tokens": [
         "Wenn",
         "ich",
-        "Zeit",
-        "habe",
-        "lerne",
+        "Zeit habe,",
+        "besuche",
         "ich",
-        "Deutsch"
+        "meine Oma"
       ],
       "answer": [
         "Wenn",
         "ich",
-        "Zeit",
-        "habe",
-        "lerne",
+        "Zeit habe,",
+        "besuche",
         "ich",
-        "Deutsch"
+        "meine Oma"
       ],
-      "answerText": "Wenn ich Zeit habe, lerne ich Deutsch.",
-      "explanationZh": "wenn 子句動詞 habe 放最後；子句在前時，主句動詞 lerne 接著出現。"
+      "answerText": "Wenn ich Zeit habe, besuche ich meine Oma.",
+      "explanationZh": "wenn 子句動詞 habe 放最後；子句在前時，主句動詞 besuche 緊接在逗號後。"
     },
     {
       "id": "lc5-q037",
@@ -1582,17 +1580,17 @@
       "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "um",
-        "besser",
+        "fit",
         "zu",
-        "sprechen"
+        "bleiben"
       ],
       "answer": [
         "um",
-        "besser",
+        "fit",
         "zu",
-        "sprechen"
+        "bleiben"
       ],
-      "answerText": "um besser zu sprechen.",
+      "answerText": "um fit zu bleiben.",
       "explanationZh": "um ... zu 後面接動詞原形，zu 放在動詞前。"
     },
     {
@@ -1614,9 +1612,13 @@
       "moduleId": "m3-contrast-concession",
       "level": "B1",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Jedoch sie versteht die Regel nicht.",
-      "answer": "Jedoch versteht sie die Regel nicht.",
-      "explanationZh": "jedoch 放句首佔第一位，變位動詞 versteht 要在第二位。"
+      "wrongSentence": "Jedoch sie findet den Bahnhof nicht.",
+      "answer": "Jedoch findet sie den Bahnhof nicht.",
+      "explanationZh": "jedoch 放句首佔第一位，變位動詞 findet 要在第二位。",
+      "acceptedAnswers": [
+        "Sie findet jedoch den Bahnhof nicht.",
+        "Sie findet den Bahnhof jedoch nicht."
+      ]
     },
     {
       "id": "lc5-q040",
@@ -1624,11 +1626,11 @@
       "moduleId": "m4-time",
       "level": "B1",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Bevor ich antworte, ich lese den Satz.",
-      "answer": "Bevor ich antworte, lese ich den Satz.",
-      "explanationZh": "子句放句首時，後面主句要倒裝：lese ich。",
+      "wrongSentence": "Bevor ich bezahle, ich prüfe die Rechnung.",
+      "answer": "Bevor ich bezahle, prüfe ich die Rechnung.",
+      "explanationZh": "子句放句首時，後面主句要倒裝：prüfe ich。",
       "acceptedAnswers": [
-        "Ich lese den Satz, bevor ich antworte."
+        "Ich prüfe die Rechnung, bevor ich bezahle."
       ]
     },
     {
@@ -1637,11 +1639,11 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Ich lerne Deutsch, damit in Deutschland zu arbeiten.",
-      "answer": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+      "wrongSentence": "Ich suche eine Wohnung, damit in Berlin zu wohnen.",
+      "answer": "Ich suche eine Wohnung, um in Berlin zu wohnen.",
       "explanationZh": "主詞相同時用 um ... zu；damit 後面需要完整子句。",
       "acceptedAnswers": [
-        "Ich lerne Deutsch, damit ich in Deutschland arbeiten kann."
+        "Ich suche eine Wohnung, damit ich in Berlin wohnen kann."
       ]
     },
     {
@@ -1661,9 +1663,9 @@
       "moduleId": "m4-time",
       "level": "B1",
       "promptZh": "請用「nachdem」合併句子。",
-      "sourceSentence": "Ich habe die Regel gelesen. Ich mache die Übung.",
+      "sourceSentence": "Ich habe das Hotel gebucht. Ich kaufe die Fahrkarten.",
       "targetPattern": "nachdem",
-      "sampleAnswer": "Nachdem ich die Regel gelesen habe, mache ich die Übung.",
+      "sampleAnswer": "Nachdem ich das Hotel gebucht habe, kaufe ich die Fahrkarten.",
       "explanationZh": "nachdem 子句表先發生的事，完成式助動詞 habe 放句尾。"
     },
     {
@@ -1672,10 +1674,10 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請用「indem」改寫句子。",
-      "sourceSentence": "Ich markiere das Verb. So finde ich die richtige Satzstellung.",
+      "sourceSentence": "Ich vergleiche die Preise. So finde ich ein günstiges Hotel.",
       "targetPattern": "indem",
-      "sampleAnswer": "Ich finde die richtige Satzstellung, indem ich das Verb markiere.",
-      "explanationZh": "indem 表示方法：透過標記動詞找出語序。"
+      "sampleAnswer": "Ich finde ein günstiges Hotel, indem ich die Preise vergleiche.",
+      "explanationZh": "indem 表示方法：透過比價找到便宜的飯店。"
     },
     {
       "id": "lc5-q045",
@@ -1683,9 +1685,9 @@
       "moduleId": "m6-paired",
       "level": "B1",
       "promptZh": "請用成對連接詞完成句子。",
-      "sourceSentence": "Grammatik / Aussprache",
+      "sourceSentence": "Brot / Käse",
       "targetPattern": "sowohl ... als auch",
-      "sampleAnswer": "Ich übe sowohl Grammatik als auch Aussprache.",
+      "sampleAnswer": "Ich kaufe sowohl Brot als auch Käse.",
       "explanationZh": "sowohl ... als auch 連接兩個同等項目。"
     },
     {
@@ -1694,7 +1696,7 @@
       "moduleId": "m6-paired",
       "level": "B1",
       "promptZh": "請選出最適合的成對連接詞。",
-      "sentenceWithBlank": "___ ist die Regel einfach, ___ gibt es viele Ausnahmen.",
+      "sentenceWithBlank": "___ ist die Wohnung günstig, ___ liegt sie weit vom Bahnhof entfernt.",
       "options": [
         {
           "id": "Einerseits...andererseits",
@@ -1714,7 +1716,7 @@
         }
       ],
       "answer": "Einerseits...andererseits",
-      "explanationZh": "一方面規則簡單，另一方面例外很多：平衡兩個相對的觀點，用 einerseits ... andererseits。"
+      "explanationZh": "一方面房租便宜，另一方面離車站很遠：平衡兩個相對的觀點，用 einerseits ... andererseits。"
     },
     {
       "id": "lc5-q047",
@@ -1722,7 +1724,7 @@
       "moduleId": "m7-mixed-challenge",
       "level": "B2",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "___ ich die Grammatik schon kenne, mache ich Fehler. ___ prüfe ich jeden Satz: zuerst das Verb, ___ die Satzstellung klar wird.",
+      "textWithBlanks": "___ ich den Weg schon kenne, verfahre ich mich manchmal. ___ benutze ich ein Navi, ___ ich mein Ziel sicher erreiche.",
       "blanks": [
         {
           "blankIndex": 1,
@@ -1755,7 +1757,7 @@
           ]
         }
       ],
-      "fullAnswer": "Obwohl ich die Grammatik schon kenne, mache ich Fehler. Deshalb prüfe ich jeden Satz: zuerst das Verb, damit die Satzstellung klar wird.",
+      "fullAnswer": "Obwohl ich den Weg schon kenne, verfahre ich mich manchmal. Deshalb benutze ich ein Navi, damit ich mein Ziel sicher erreiche.",
       "explanationZh": "短文整合讓步、結果與目的。"
     },
     {
@@ -1767,23 +1769,23 @@
       "options": [
         {
           "id": "a",
-          "text": "Obwohl ich müde bin, lerne ich weiter."
+          "text": "Obwohl ich müde bin, arbeite ich weiter."
         },
         {
           "id": "b",
-          "text": "Obwohl ich bin müde, lerne ich weiter."
+          "text": "Obwohl ich bin müde, arbeite ich weiter."
         },
         {
           "id": "c",
-          "text": "Obwohl ich müde bin, ich lerne weiter."
+          "text": "Obwohl ich müde bin, ich arbeite weiter."
         },
         {
           "id": "d",
-          "text": "Obwohl ich müde bin, trotzdem lerne ich weiter."
+          "text": "Obwohl ich müde bin, trotzdem arbeite ich weiter."
         }
       ],
       "answer": "a",
-      "explanationZh": "obwohl 子句動詞 bin 在句尾；子句在前時，主句動詞 lerne 緊接在逗號後。d 錯在 trotzdem 放句首；若要保留應說 …, lerne ich trotzdem weiter。"
+      "explanationZh": "obwohl 子句動詞 bin 在句尾；子句在前時，主句動詞 arbeite 緊接在逗號後。d 錯在 trotzdem 放句首；若要保留應說 …, arbeite ich trotzdem weiter。"
     },
     {
       "type": "classify_syntax",
@@ -1814,7 +1816,7 @@
         }
       ],
       "answer": "coordinating",
-      "explanationZh": "und：不改語序。 例句：Ich lerne Deutsch und ich höre Musik.",
+      "explanationZh": "und：不改語序。 例句：Ich koche und ich höre Musik.",
       "id": "lc5-q049"
     },
     {
@@ -1846,7 +1848,7 @@
         }
       ],
       "answer": "coordinating",
-      "explanationZh": "aber：一般轉折，不改語序。 例句：Ich bin müde, aber ich lerne weiter.",
+      "explanationZh": "aber：一般轉折，不改語序。 例句：Ich bin müde, aber ich koche weiter.",
       "id": "lc5-q050"
     },
     {
@@ -1910,7 +1912,7 @@
         }
       ],
       "answer": "coordinating",
-      "explanationZh": "sondern：前面通常有否定，用來修正。 例句：Das ist nicht falsch, sondern ungenau.",
+      "explanationZh": "sondern：前面通常有否定，用來修正。 例句：Das ist nicht Zucker, sondern Salz.",
       "id": "lc5-q052"
     },
     {
@@ -2070,7 +2072,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "wenn：現在/未來條件或重複事件。 例句：Wenn ich Zeit habe, lerne ich Deutsch.",
+      "explanationZh": "wenn：現在/未來條件或重複事件。 例句：Wenn ich Zeit habe, besuche ich meine Eltern.",
       "id": "lc5-q057"
     },
     {
@@ -2166,7 +2168,7 @@
         }
       ],
       "answer": "infinitive_construction",
-      "explanationZh": "um ... zu：主詞相同時使用。 例句：Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+      "explanationZh": "um ... zu：主詞相同時使用。 例句：Ich spare Geld, um ein Fahrrad zu kaufen.",
       "id": "lc5-q060"
     },
     {
@@ -2198,7 +2200,7 @@
         }
       ],
       "answer": "paired_connector",
-      "explanationZh": "nicht nur ... sondern auch：補充第二個甚至更進一步的資訊。 例句：Er spricht nicht nur Deutsch, sondern auch Englisch.",
+      "explanationZh": "nicht nur ... sondern auch：補充第二個甚至更進一步的資訊。 例句：Er verkauft nicht nur Brot, sondern auch Kuchen.",
       "id": "lc5-q061"
     },
     {
@@ -2230,7 +2232,7 @@
         }
       ],
       "answer": "paired_connector",
-      "explanationZh": "je ... desto：使用比較級。 例句：Je mehr ich übe, desto sicherer werde ich.",
+      "explanationZh": "je ... desto：使用比較級。 例句：Je mehr ich trainiere, desto stärker werde ich.",
       "id": "lc5-q062"
     },
     {
@@ -2294,7 +2296,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "dass：常接在 wissen, sagen, glauben, hoffen 後面。 例句：Ich weiß, dass Deutsch Zeit braucht.",
+      "explanationZh": "dass：常接在 wissen, sagen, glauben, hoffen 後面。 例句：Ich hoffe, dass der Zug pünktlich kommt.",
       "id": "lc5-q064"
     },
     {
@@ -2326,7 +2328,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "da：比 weil 書面或背景原因感更強；子句動詞最後。 例句：Da ich heute müde bin, lerne ich nur kurz.",
+      "explanationZh": "da：比 weil 書面或背景原因感更強；子句動詞最後。 例句：Da ich heute müde bin, bleibe ich nur kurz.",
       "id": "lc5-q065"
     },
     {
@@ -2358,7 +2360,7 @@
         }
       ],
       "answer": "connector_adverb",
-      "explanationZh": "deswegen：連接副詞，句首後倒裝。 例句：Ich habe morgen eine Prüfung. Deswegen wiederhole ich die Regeln.",
+      "explanationZh": "deswegen：連接副詞，句首後倒裝。 例句：Ich fahre morgen ans Meer. Deswegen packe ich meine Tasche.",
       "id": "lc5-q066"
     },
     {
@@ -2390,7 +2392,7 @@
         }
       ],
       "answer": "connector_adverb",
-      "explanationZh": "darum：口語常見，功能接近 deshalb。 例句：Der Satz ist lang. Darum markiere ich zuerst das Verb.",
+      "explanationZh": "darum：口語常見，功能接近 deshalb。 例句：Der Koffer ist schwer. Darum nehme ich ein Taxi.",
       "id": "lc5-q067"
     },
     {
@@ -2422,7 +2424,7 @@
         }
       ],
       "answer": "connector_adverb",
-      "explanationZh": "jedoch：較正式；句首時要倒裝。 例句：Die Regel ist einfach. Jedoch machen viele Lernende denselben Fehler.",
+      "explanationZh": "jedoch：較正式；句首時要倒裝。 例句：Das Hotel ist günstig. Jedoch sind alle Zimmer belegt.",
       "id": "lc5-q068"
     },
     {
@@ -2454,7 +2456,7 @@
         }
       ],
       "answer": "connector_adverb",
-      "explanationZh": "dennoch：功能接近 trotzdem，語氣較書面。 例句：Die Aufgabe ist schwer. Dennoch versuche ich es.",
+      "explanationZh": "dennoch：功能接近 trotzdem，語氣較書面。 例句：Der Schrank ist schwer. Dennoch trage ich ihn allein.",
       "id": "lc5-q069"
     },
     {
@@ -2486,7 +2488,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "bevor：時間子句，動詞最後。 例句：Bevor ich antworte, lese ich den Satz noch einmal.",
+      "explanationZh": "bevor：時間子句，動詞最後。 例句：Bevor ich das Gemüse schneide, wasche ich es.",
       "id": "lc5-q070"
     },
     {
@@ -2518,7 +2520,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "nachdem：常搭配完成式或時間先後。 例句：Nachdem ich die Regel verstanden habe, übe ich Beispiele.",
+      "explanationZh": "nachdem：常搭配完成式或時間先後。 例句：Nachdem ich die Koffer gepackt habe, bestelle ich ein Taxi.",
       "id": "lc5-q071"
     },
     {
@@ -2550,7 +2552,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "während：可表示同時發生，也可表示對比。 例句：Während ich koche, höre ich deutsche Podcasts.",
+      "explanationZh": "während：可表示同時發生，也可表示對比。 例句：Während ich koche, hört mein Mann Musik.",
       "id": "lc5-q072"
     },
     {
@@ -2582,7 +2584,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "seitdem 引導子句時，動詞放最後：Seitdem ich jeden Tag lese, verstehe ich schneller. 它也能當連接副詞（從那時起），這時後面主句倒裝：Seitdem lerne ich jeden Tag.",
+      "explanationZh": "seitdem 引導子句時，動詞放最後：Seitdem ich regelmäßig jogge, schlafe ich besser. 它也能當連接副詞（從那時起），這時後面主句倒裝：Seitdem gehe ich jeden Morgen joggen.",
       "id": "lc5-q073"
     },
     {
@@ -2614,7 +2616,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "bis：指出動作持續到某個時間點。 例句：Ich warte, bis der Kurs beginnt.",
+      "explanationZh": "bis：指出動作持續到某個時間點。 例句：Ich warte, bis der Bus kommt.",
       "id": "lc5-q074"
     },
     {
@@ -2646,7 +2648,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "sobald：時間條件很明確，子句動詞最後。 例句：Sobald ich Zeit habe, wiederhole ich die Karten.",
+      "explanationZh": "sobald：時間條件很明確，子句動詞最後。 例句：Sobald ich zu Hause bin, rufe ich dich an.",
       "id": "lc5-q075"
     },
     {
@@ -2678,7 +2680,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "falls：比 wenn 更像假設或備案。 例句：Falls du unsicher bist, prüfe zuerst die Verbposition.",
+      "explanationZh": "falls：比 wenn 更像假設或備案。 例句：Falls du dich verirrst, ruf mich an.",
       "id": "lc5-q076"
     },
     {
@@ -2710,7 +2712,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "sofern：較正式，表示條件限制。 例句：Du kannst den Satz umbauen, sofern die Bedeutung gleich bleibt.",
+      "explanationZh": "sofern：較正式，表示條件限制。 例句：Sie dürfen die Wohnung renovieren, sofern der Vermieter zustimmt.",
       "id": "lc5-q077"
     },
     {
@@ -2742,7 +2744,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "indem：表示方法或手段。 例句：Ich lerne Konnektoren, indem ich eigene Sätze schreibe.",
+      "explanationZh": "indem：表示方法或手段。 例句：Ich spare Geld, indem ich mein Mittagessen selbst koche.",
       "id": "lc5-q078"
     },
     {
@@ -2806,7 +2808,7 @@
         }
       ],
       "answer": "infinitive_construction",
-      "explanationZh": "anstatt ... zu：主詞相同時用 anstatt ... zu。 例句：Sie schreibt Beispiele, anstatt nur Regeln zu lesen.",
+      "explanationZh": "anstatt ... zu：主詞相同時用 anstatt ... zu。 例句：Sie nimmt die Treppe, anstatt auf den Aufzug zu warten.",
       "id": "lc5-q080"
     },
     {
@@ -2838,7 +2840,7 @@
         }
       ],
       "answer": "paired_connector",
-      "explanationZh": "sowohl ... als auch：並列兩個同等項目。 例句：Er übt sowohl Grammatik als auch Aussprache.",
+      "explanationZh": "sowohl ... als auch：並列兩個同等項目。 例句：Er verkauft sowohl Obst als auch Gemüse.",
       "id": "lc5-q081"
     },
     {
@@ -2870,7 +2872,7 @@
         }
       ],
       "answer": "paired_connector",
-      "explanationZh": "entweder ... oder：二選一。 例句：Entweder übe ich heute Satzbau oder ich wiederhole Vokabeln.",
+      "explanationZh": "entweder ... oder：二選一。 例句：Entweder koche ich heute selbst oder ich bestelle eine Pizza.",
       "id": "lc5-q082"
     },
     {
@@ -2902,7 +2904,7 @@
         }
       ],
       "answer": "paired_connector",
-      "explanationZh": "weder ... noch：否定兩個項目；動詞仍依句子結構變化。 例句：Der Satz ist weder natürlich noch korrekt.",
+      "explanationZh": "weder ... noch：否定兩個項目；動詞仍依句子結構變化。 例句：Das Zimmer ist weder sauber noch ruhig.",
       "id": "lc5-q083"
     },
     {
@@ -2934,7 +2936,7 @@
         }
       ],
       "answer": "paired_connector",
-      "explanationZh": "zwar ... aber：承認前半，重點落在 aber 後面。 例句：Die Regel ist zwar kurz, aber sie ist wichtig.",
+      "explanationZh": "zwar ... aber：承認前半，重點落在 aber 後面。 例句：Die Küche ist zwar klein, aber sie ist praktisch.",
       "id": "lc5-q084"
     },
     {
@@ -2966,7 +2968,7 @@
         }
       ],
       "answer": "paired_connector",
-      "explanationZh": "einerseits ... andererseits：用來平衡兩個觀點。 例句：Einerseits ist Deutsch logisch, andererseits braucht es viel Übung.",
+      "explanationZh": "einerseits ... andererseits：用來平衡兩個觀點。 例句：Einerseits ist die Miete niedrig, andererseits ist der Weg zur Arbeit lang.",
       "id": "lc5-q085"
     },
     {
@@ -3058,7 +3060,7 @@
       "moduleId": "m2-reason-result",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "___ ich heute müde bin, lerne ich nur kurz.",
+      "sentenceWithBlank": "___ ich heute müde bin, fahre ich mit dem Bus.",
       "options": [
         {
           "id": "Da",
@@ -3086,7 +3088,7 @@
       "moduleId": "m2-reason-result",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Der Satz ist lang. ___ markiere ich zuerst das Verb.",
+      "sentenceWithBlank": "Der Koffer ist schwer. ___ nehme ich ein Taxi.",
       "options": [
         {
           "id": "Darum",
@@ -3142,7 +3144,7 @@
       "moduleId": "m3-contrast-concession",
       "level": "A2",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Ich bin müde, ___ ich lerne weiter.",
+      "sentenceWithBlank": "Ich bin müde, ___ ich koche weiter.",
       "options": [
         {
           "id": "aber",
@@ -3198,7 +3200,7 @@
       "moduleId": "m3-contrast-concession",
       "level": "A2",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "___ ich müde bin, lerne ich weiter.",
+      "sentenceWithBlank": "___ ich müde bin, gehe ich einkaufen.",
       "options": [
         {
           "id": "Obwohl",
@@ -3226,7 +3228,7 @@
       "moduleId": "m3-contrast-concession",
       "level": "A2",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Ich bin müde. ___ lerne ich weiter.",
+      "sentenceWithBlank": "Ich bin müde. ___ gehe ich einkaufen.",
       "options": [
         {
           "id": "Obwohl",
@@ -3254,7 +3256,7 @@
       "moduleId": "m3-contrast-concession",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Die Regel ist einfach. ___ machen viele Lernende Fehler.",
+      "sentenceWithBlank": "Das Hotel ist günstig. ___ sind alle Zimmer belegt.",
       "options": [
         {
           "id": "Jedoch",
@@ -3282,7 +3284,7 @@
       "moduleId": "m3-contrast-concession",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Die Aufgabe ist schwer. ___ versuche ich es.",
+      "sentenceWithBlank": "Der Schrank ist schwer. ___ trage ich ihn allein.",
       "options": [
         {
           "id": "Dennoch",
@@ -3338,7 +3340,7 @@
       "moduleId": "m4-time",
       "level": "A2",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "___ ich Zeit habe, lese ich deutsche Texte.",
+      "sentenceWithBlank": "___ ich Zeit habe, besuche ich meine Schwester.",
       "options": [
         {
           "id": "Wenn",
@@ -3365,20 +3367,20 @@
       "type": "choose_connector",
       "moduleId": "m4-time",
       "level": "A2",
-      "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Ich lese den Satz, ___ ich antworte.",
+      "promptZh": "先檢查帳單，再付款。請選出連接詞。",
+      "sentenceWithBlank": "Ich prüfe die Rechnung, ___ ich bezahle.",
       "options": [
         {
           "id": "bevor",
           "text": "bevor"
         },
         {
-          "id": "nachdem",
-          "text": "nachdem"
+          "id": "danach",
+          "text": "danach"
         },
         {
-          "id": "weil",
-          "text": "weil"
+          "id": "denn",
+          "text": "denn"
         },
         {
           "id": "trotzdem",
@@ -3386,7 +3388,7 @@
         }
       ],
       "answer": "bevor",
-      "explanationZh": "回答之前先讀句子。",
+      "explanationZh": "付款之前先檢查帳單，用 bevor。",
       "id": "lc5-q100"
     },
     {
@@ -3394,27 +3396,27 @@
       "moduleId": "m4-time",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "___ ich den Satz gelesen habe, beantworte ich die Frage.",
+      "sentenceWithBlank": "___ ich den Schlüssel gefunden habe, öffne ich die Tür.",
       "options": [
         {
           "id": "Nachdem",
           "text": "Nachdem"
         },
         {
-          "id": "Bevor",
-          "text": "Bevor"
+          "id": "Danach",
+          "text": "Danach"
         },
         {
-          "id": "Während",
-          "text": "Während"
+          "id": "Deshalb",
+          "text": "Deshalb"
         },
         {
-          "id": "Obwohl",
-          "text": "Obwohl"
+          "id": "Trotzdem",
+          "text": "Trotzdem"
         }
       ],
       "answer": "Nachdem",
-      "explanationZh": "先讀完，再回答。",
+      "explanationZh": "先找到鑰匙，再開門。",
       "id": "lc5-q101"
     },
     {
@@ -3422,19 +3424,19 @@
       "moduleId": "m4-time",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "___ ich koche, höre ich deutsche Podcasts.",
+      "sentenceWithBlank": "___ ich koche, deckt mein Mann den Tisch.",
       "options": [
         {
           "id": "Während",
           "text": "Während"
         },
         {
-          "id": "Nachdem",
-          "text": "Nachdem"
+          "id": "Danach",
+          "text": "Danach"
         },
         {
-          "id": "Bevor",
-          "text": "Bevor"
+          "id": "Zuvor",
+          "text": "Zuvor"
         },
         {
           "id": "Deshalb",
@@ -3478,7 +3480,7 @@
       "moduleId": "m4-time",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "___ ich jeden Tag übe, mache ich weniger Fehler.",
+      "sentenceWithBlank": "___ ich regelmäßig jogge, schlafe ich besser.",
       "options": [
         {
           "id": "Seitdem",
@@ -3498,7 +3500,7 @@
         }
       ],
       "answer": "Seitdem",
-      "explanationZh": "自從每天練習以來。",
+      "explanationZh": "自從規律慢跑以來，睡得更好了。",
       "id": "lc5-q104"
     },
     {
@@ -3506,7 +3508,7 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Ich lerne Deutsch, ___ in Deutschland zu reisen.",
+      "sentenceWithBlank": "Ich spare Geld, ___ im Sommer zu verreisen.",
       "options": [
         {
           "id": "um",
@@ -3590,7 +3592,7 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B2",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Du kannst den Satz umbauen, ___ die Bedeutung gleich bleibt.",
+      "sentenceWithBlank": "Sie dürfen die Wohnung renovieren, ___ der Vermieter zustimmt.",
       "options": [
         {
           "id": "sofern",
@@ -3618,19 +3620,19 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Ich verbessere mein Deutsch, ___ ich jeden Tag schreibe.",
+      "sentenceWithBlank": "Ich senke meine Stromkosten, ___ ich die Heizung nachts ausschalte.",
       "options": [
         {
           "id": "indem",
           "text": "indem"
         },
         {
-          "id": "damit",
-          "text": "damit"
+          "id": "deshalb",
+          "text": "deshalb"
         },
         {
-          "id": "obwohl",
-          "text": "obwohl"
+          "id": "trotzdem",
+          "text": "trotzdem"
         },
         {
           "id": "aber",
@@ -3638,7 +3640,7 @@
         }
       ],
       "answer": "indem",
-      "explanationZh": "表示方法：藉由每天寫。",
+      "explanationZh": "表示方法：藉由晚上關掉暖氣來降低電費。",
       "id": "lc5-q109"
     },
     {
@@ -3673,20 +3675,20 @@
       "type": "choose_connector",
       "moduleId": "m6-paired",
       "level": "B1",
-      "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Er übt ___ Grammatik ___ Aussprache.",
+      "promptZh": "他兩樣都買：麵包和起司。請選出符合這個意思的成對連接詞。",
+      "sentenceWithBlank": "Er kauft ___ Brot ___ Käse.",
       "options": [
         {
           "id": "sowohl...als auch",
           "text": "sowohl...als auch"
         },
         {
-          "id": "weder...noch",
-          "text": "weder...noch"
+          "id": "sowohl...noch",
+          "text": "sowohl...noch"
         },
         {
-          "id": "entweder...oder",
-          "text": "entweder...oder"
+          "id": "entweder...als auch",
+          "text": "entweder...als auch"
         },
         {
           "id": "je...desto",
@@ -3694,7 +3696,7 @@
         }
       ],
       "answer": "sowohl...als auch",
-      "explanationZh": "兩者都。",
+      "explanationZh": "sowohl ... als auch 表示兩者都：麵包和起司都買。",
       "id": "lc5-q111"
     },
     {
@@ -3730,7 +3732,7 @@
       "moduleId": "m6-paired",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "___ du übst, ___ sicherer wirst du.",
+      "sentenceWithBlank": "___ länger wir fahren, ___ müder werden wir.",
       "options": [
         {
           "id": "Je...desto",
@@ -3758,23 +3760,23 @@
       "moduleId": "m6-paired",
       "level": "B2",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "___ ist die Regel klar, ___ ist die Anwendung schwierig.",
+      "sentenceWithBlank": "___ ist die Miete niedrig, ___ ist der Weg zur Arbeit lang.",
       "options": [
         {
           "id": "Einerseits...andererseits",
-          "text": "Einerseits...andererseits"
+          "text": "Einerseits ... andererseits"
         },
         {
-          "id": "Nicht nur...sondern auch",
-          "text": "Nicht nur...sondern auch"
+          "id": "Weil...deshalb",
+          "text": "Weil ... deshalb"
         },
         {
-          "id": "Weder...noch",
-          "text": "Weder...noch"
+          "id": "Obwohl...trotzdem",
+          "text": "Obwohl ... trotzdem"
         },
         {
-          "id": "Entweder...oder",
-          "text": "Entweder...oder"
+          "id": "Nicht...oder",
+          "text": "Nicht ... oder"
         }
       ],
       "answer": "Einerseits...andererseits",
@@ -3811,21 +3813,17 @@
       "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Deshalb",
-        "lerne",
+        "rufe",
         "ich",
-        "heute",
-        "nur",
-        "kurz"
+        "den Arzt an"
       ],
       "answer": [
         "Deshalb",
-        "lerne",
+        "rufe",
         "ich",
-        "heute",
-        "nur",
-        "kurz"
+        "den Arzt an"
       ],
-      "answerText": "Deshalb lerne ich heute nur kurz.",
+      "answerText": "Deshalb rufe ich den Arzt an.",
       "explanationZh": "deshalb 句首後倒裝。",
       "id": "lc5-q116"
     },
@@ -3884,21 +3882,17 @@
       "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Jedoch",
-        "verstehe",
+        "finde",
         "ich",
-        "die",
-        "Regel",
-        "nicht"
+        "den Schlüssel nicht"
       ],
       "answer": [
         "Jedoch",
-        "verstehe",
+        "finde",
         "ich",
-        "die",
-        "Regel",
-        "nicht"
+        "den Schlüssel nicht"
       ],
-      "answerText": "Jedoch verstehe ich die Regel nicht.",
+      "answerText": "Jedoch finde ich den Schlüssel nicht.",
       "explanationZh": "jedoch 句首後倒裝。",
       "id": "lc5-q119"
     },
@@ -3910,22 +3904,20 @@
       "tokens": [
         "Wenn",
         "ich",
-        "Zeit",
-        "habe",
-        "lese",
+        "Zeit habe,",
+        "backe",
         "ich",
-        "Deutsch"
+        "einen Kuchen"
       ],
       "answer": [
         "Wenn",
         "ich",
-        "Zeit",
-        "habe",
-        "lese",
+        "Zeit habe,",
+        "backe",
         "ich",
-        "Deutsch"
+        "einen Kuchen"
       ],
-      "answerText": "Wenn ich Zeit habe, lese ich Deutsch.",
+      "answerText": "Wenn ich Zeit habe, backe ich einen Kuchen.",
       "explanationZh": "wenn 子句在前，主句倒裝。",
       "id": "lc5-q120"
     },
@@ -3938,21 +3930,21 @@
         "Nachdem",
         "ich",
         "gegessen",
-        "habe",
-        "lerne",
+        "habe,",
+        "spüle",
         "ich",
-        "Deutsch"
+        "das Geschirr"
       ],
       "answer": [
         "Nachdem",
         "ich",
         "gegessen",
-        "habe",
-        "lerne",
+        "habe,",
+        "spüle",
         "ich",
-        "Deutsch"
+        "das Geschirr"
       ],
-      "answerText": "Nachdem ich gegessen habe, lerne ich Deutsch.",
+      "answerText": "Nachdem ich gegessen habe, spüle ich das Geschirr.",
       "explanationZh": "nachdem 子句中 habe 放最後。",
       "id": "lc5-q121"
     },
@@ -4012,18 +4004,16 @@
       "tokens": [
         "indem",
         "ich",
-        "jeden",
-        "Tag",
-        "übe"
+        "die Preise",
+        "vergleiche"
       ],
       "answer": [
         "indem",
         "ich",
-        "jeden",
-        "Tag",
-        "übe"
+        "die Preise",
+        "vergleiche"
       ],
-      "answerText": "indem ich jeden Tag übe.",
+      "answerText": "indem ich die Preise vergleiche.",
       "explanationZh": "indem 子句動詞放最後。",
       "id": "lc5-q124"
     },
@@ -4034,25 +4024,25 @@
       "promptZh": "請把詞塊排成正確句子。",
       "tokens": [
         "Je",
-        "mehr",
+        "länger",
         "ich",
-        "übe",
+        "warte,",
         "desto",
-        "sicherer",
+        "ungeduldiger",
         "werde",
         "ich"
       ],
       "answer": [
         "Je",
-        "mehr",
+        "länger",
         "ich",
-        "übe",
+        "warte,",
         "desto",
-        "sicherer",
+        "ungeduldiger",
         "werde",
         "ich"
       ],
-      "answerText": "Je mehr ich übe, desto sicherer werde ich.",
+      "answerText": "Je länger ich warte, desto ungeduldiger werde ich.",
       "explanationZh": "je 子句＋desto 主句。",
       "id": "lc5-q125"
     },
@@ -4104,20 +4094,26 @@
       "moduleId": "m3-contrast-concession",
       "level": "A2",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Obwohl ich bin müde, lerne ich weiter.",
-      "answer": "Obwohl ich müde bin, lerne ich weiter.",
+      "wrongSentence": "Obwohl ich bin müde, arbeite ich weiter.",
+      "answer": "Obwohl ich müde bin, arbeite ich weiter.",
       "explanationZh": "obwohl 子句動詞放最後。",
-      "id": "lc5-q130"
+      "id": "lc5-q130",
+      "acceptedAnswers": [
+        "Ich arbeite weiter, obwohl ich müde bin."
+      ]
     },
     {
       "type": "error_correction",
       "moduleId": "m3-contrast-concession",
       "level": "A2",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Ich bin müde. Trotzdem ich lerne weiter.",
-      "answer": "Ich bin müde. Trotzdem lerne ich weiter.",
+      "wrongSentence": "Ich bin müde. Trotzdem ich koche weiter.",
+      "answer": "Ich bin müde. Trotzdem koche ich weiter.",
       "explanationZh": "trotzdem 句首後倒裝。",
-      "id": "lc5-q131"
+      "id": "lc5-q131",
+      "acceptedAnswers": [
+        "Ich bin müde. Ich koche trotzdem weiter."
+      ]
     },
     {
       "type": "error_correction",
@@ -4134,10 +4130,13 @@
       "moduleId": "m3-contrast-concession",
       "level": "B1",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Jedoch viele Lernende machen Fehler.",
-      "answer": "Jedoch machen viele Lernende Fehler.",
+      "wrongSentence": "Jedoch alle Zimmer sind belegt.",
+      "answer": "Jedoch sind alle Zimmer belegt.",
       "explanationZh": "jedoch 句首後倒裝。",
-      "id": "lc5-q133"
+      "id": "lc5-q133",
+      "acceptedAnswers": [
+        "Alle Zimmer sind jedoch belegt."
+      ]
     },
     {
       "type": "error_correction",
@@ -4157,10 +4156,13 @@
       "moduleId": "m4-time",
       "level": "A2",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Als ich Zeit habe, lerne ich Deutsch.",
-      "answer": "Wenn ich Zeit habe, lerne ich Deutsch.",
+      "wrongSentence": "Als ich Zeit habe, besuche ich meine Eltern.",
+      "answer": "Wenn ich Zeit habe, besuche ich meine Eltern.",
       "explanationZh": "現在/未來條件用 wenn。",
-      "id": "lc5-q135"
+      "id": "lc5-q135",
+      "acceptedAnswers": [
+        "Ich besuche meine Eltern, wenn ich Zeit habe."
+      ]
     },
     {
       "type": "error_correction",
@@ -4177,10 +4179,13 @@
       "moduleId": "m4-time",
       "level": "B1",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Nachdem ich habe gegessen, lerne ich Deutsch.",
-      "answer": "Nachdem ich gegessen habe, lerne ich Deutsch.",
+      "wrongSentence": "Nachdem ich habe gegessen, spüle ich das Geschirr.",
+      "answer": "Nachdem ich gegessen habe, spüle ich das Geschirr.",
       "explanationZh": "nachdem 子句助動詞放最後。",
-      "id": "lc5-q137"
+      "id": "lc5-q137",
+      "acceptedAnswers": [
+        "Ich spüle das Geschirr, nachdem ich gegessen habe."
+      ]
     },
     {
       "type": "error_correction",
@@ -4197,12 +4202,12 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Ich lerne Deutsch, damit in Deutschland zu arbeiten.",
-      "answer": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+      "wrongSentence": "Ich spare Geld, damit ein Fahrrad zu kaufen.",
+      "answer": "Ich spare Geld, um ein Fahrrad zu kaufen.",
       "explanationZh": "主詞相同用 um ... zu。",
       "id": "lc5-q139",
       "acceptedAnswers": [
-        "Ich lerne Deutsch, damit ich in Deutschland arbeiten kann."
+        "Ich spare Geld, damit ich ein Fahrrad kaufen kann."
       ]
     },
     {
@@ -4220,18 +4225,21 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Ich verbessere mich, indem ich schreibe jeden Tag.",
-      "answer": "Ich verbessere mich, indem ich jeden Tag schreibe.",
+      "wrongSentence": "Ich spare Geld, indem ich koche jeden Tag.",
+      "answer": "Ich spare Geld, indem ich jeden Tag koche.",
       "explanationZh": "indem 子句動詞放最後。",
-      "id": "lc5-q141"
+      "id": "lc5-q141",
+      "acceptedAnswers": [
+        "Indem ich jeden Tag koche, spare ich Geld."
+      ]
     },
     {
       "type": "error_correction",
       "moduleId": "m6-paired",
       "level": "B1",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Je mehr ich übe, desto ich werde sicherer.",
-      "answer": "Je mehr ich übe, desto sicherer werde ich.",
+      "wrongSentence": "Je länger ich warte, desto ich werde ungeduldiger.",
+      "answer": "Je länger ich warte, desto ungeduldiger werde ich.",
       "explanationZh": "desto 後比較級先出現。",
       "id": "lc5-q142"
     },
@@ -4294,9 +4302,9 @@
       "moduleId": "m3-contrast-concession",
       "level": "A2",
       "promptZh": "請用「trotzdem」改寫或合併句子。",
-      "sourceSentence": "Obwohl ich müde bin, lerne ich weiter.",
+      "sourceSentence": "Obwohl ich müde bin, arbeite ich weiter.",
       "targetPattern": "trotzdem",
-      "sampleAnswer": "Ich bin müde. Trotzdem lerne ich weiter.",
+      "sampleAnswer": "Ich bin müde. Trotzdem arbeite ich weiter.",
       "explanationZh": "obwohl 改 trotzdem。",
       "id": "lc5-q148"
     },
@@ -4305,9 +4313,9 @@
       "moduleId": "m3-contrast-concession",
       "level": "B1",
       "promptZh": "請用「nicht ... sondern」改寫或合併句子。",
-      "sourceSentence": "Das ist nicht falsch. Es ist ungenau.",
+      "sourceSentence": "Das ist nicht Zucker. Es ist Salz.",
       "targetPattern": "nicht ... sondern",
-      "sampleAnswer": "Das ist nicht falsch, sondern ungenau.",
+      "sampleAnswer": "Das ist nicht Zucker, sondern Salz.",
       "explanationZh": "不是 A，而是 B。",
       "id": "lc5-q149"
     },
@@ -4327,9 +4335,9 @@
       "moduleId": "m4-time",
       "level": "A2",
       "promptZh": "請用「wenn」改寫或合併句子。",
-      "sourceSentence": "Ich habe Zeit. Ich lese deutsche Texte.",
+      "sourceSentence": "Ich habe Zeit. Ich besuche meine Schwester.",
       "targetPattern": "wenn",
-      "sampleAnswer": "Wenn ich Zeit habe, lese ich deutsche Texte.",
+      "sampleAnswer": "Wenn ich Zeit habe, besuche ich meine Schwester.",
       "explanationZh": "條件用 wenn。",
       "id": "lc5-q151"
     },
@@ -4338,9 +4346,9 @@
       "moduleId": "m4-time",
       "level": "B1",
       "promptZh": "請用「nachdem」改寫或合併句子。",
-      "sourceSentence": "Ich lese die Regel. Danach mache ich Übungen.",
+      "sourceSentence": "Ich packe die Koffer. Danach bestelle ich ein Taxi.",
       "targetPattern": "nachdem",
-      "sampleAnswer": "Nachdem ich die Regel gelesen habe, mache ich Übungen.",
+      "sampleAnswer": "Nachdem ich die Koffer gepackt habe, bestelle ich ein Taxi.",
       "explanationZh": "danach 改 nachdem。",
       "id": "lc5-q152"
     },
@@ -4349,9 +4357,9 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
       "promptZh": "請用「um ... zu」改寫或合併句子。",
-      "sourceSentence": "Ich lerne Deutsch. Ich möchte in Deutschland arbeiten.",
+      "sourceSentence": "Ich spare Geld. Ich möchte ein Fahrrad kaufen.",
       "targetPattern": "um ... zu",
-      "sampleAnswer": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+      "sampleAnswer": "Ich spare Geld, um ein Fahrrad zu kaufen.",
       "explanationZh": "主詞相同用 um ... zu。",
       "id": "lc5-q153"
     },
@@ -4371,9 +4379,9 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請用「indem」改寫或合併句子。",
-      "sourceSentence": "Ich schreibe eigene Sätze. So lerne ich die Regel.",
+      "sourceSentence": "Ich vergleiche die Preise. So spare ich Geld.",
       "targetPattern": "indem",
-      "sampleAnswer": "Ich lerne die Regel, indem ich eigene Sätze schreibe.",
+      "sampleAnswer": "Ich spare Geld, indem ich die Preise vergleiche.",
       "explanationZh": "indem 表方法。",
       "id": "lc5-q155"
     },
@@ -4382,9 +4390,9 @@
       "moduleId": "m6-paired",
       "level": "B1",
       "promptZh": "請用「sowohl ... als auch」改寫或合併句子。",
-      "sourceSentence": "Ich übe Grammatik. Ich übe Aussprache.",
+      "sourceSentence": "Ich kaufe Brot. Ich kaufe Käse.",
       "targetPattern": "sowohl ... als auch",
-      "sampleAnswer": "Ich übe sowohl Grammatik als auch Aussprache.",
+      "sampleAnswer": "Ich kaufe sowohl Brot als auch Käse.",
       "explanationZh": "兩者都。",
       "id": "lc5-q156"
     },
@@ -4393,9 +4401,9 @@
       "moduleId": "m6-paired",
       "level": "B1",
       "promptZh": "請用「nicht nur ... sondern auch」改寫或合併句子。",
-      "sourceSentence": "Der Satz ist falsch. Der Satz ist unnatürlich.",
+      "sourceSentence": "Das Zimmer ist schmutzig. Das Zimmer ist laut.",
       "targetPattern": "nicht nur ... sondern auch",
-      "sampleAnswer": "Der Satz ist nicht nur falsch, sondern auch unnatürlich.",
+      "sampleAnswer": "Das Zimmer ist nicht nur schmutzig, sondern auch laut.",
       "explanationZh": "不只……而且也……。",
       "id": "lc5-q157"
     },
@@ -4415,9 +4423,9 @@
       "moduleId": "m6-paired",
       "level": "B1",
       "promptZh": "請用「je ... desto」改寫或合併句子。",
-      "sourceSentence": "Ich übe mehr. Ich werde sicherer.",
+      "sourceSentence": "Ich warte länger. Ich werde ungeduldiger.",
       "targetPattern": "je ... desto",
-      "sampleAnswer": "Je mehr ich übe, desto sicherer werde ich.",
+      "sampleAnswer": "Je länger ich warte, desto ungeduldiger werde ich.",
       "explanationZh": "越……越……。",
       "id": "lc5-q159"
     },
@@ -4426,7 +4434,7 @@
       "moduleId": "m7-mixed-challenge",
       "level": "A2",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "Ich bin heute müde, ___ ich schlecht geschlafen habe. ___ lerne ich nur zwanzig Minuten.",
+      "textWithBlanks": "Ich bin heute müde, ___ ich schlecht geschlafen habe. ___ bleibe ich heute zu Hause.",
       "blanks": [
         {
           "blankIndex": 1,
@@ -4449,7 +4457,7 @@
           ]
         }
       ],
-      "fullAnswer": "Ich bin heute müde, weil ich schlecht geschlafen habe. Deshalb lerne ich nur zwanzig Minuten.",
+      "fullAnswer": "Ich bin heute müde, weil ich schlecht geschlafen habe. Deshalb bleibe ich heute zu Hause.",
       "explanationZh": "原因用 weil，結果用 deshalb。",
       "id": "lc5-q160"
     },
@@ -4458,7 +4466,7 @@
       "moduleId": "m7-mixed-challenge",
       "level": "A2",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "___ es regnet, gehe ich zur Schule. Es regnet stark. ___ nehme ich einen Regenschirm mit.",
+      "textWithBlanks": "___ es regnet, gehe ich zum Markt. Es regnet stark. ___ nehme ich einen Regenschirm mit.",
       "blanks": [
         {
           "blankIndex": 1,
@@ -4466,7 +4474,7 @@
           "options": [
             "Obwohl",
             "Trotzdem",
-            "Weil",
+            "Deshalb",
             "Denn"
           ]
         },
@@ -4481,7 +4489,7 @@
           ]
         }
       ],
-      "fullAnswer": "Obwohl es regnet, gehe ich zur Schule. Es regnet stark. Deshalb nehme ich einen Regenschirm mit.",
+      "fullAnswer": "Obwohl es regnet, gehe ich zum Markt. Es regnet stark. Deshalb nehme ich einen Regenschirm mit.",
       "explanationZh": "第一句讓步，第二句結果。",
       "id": "lc5-q161"
     },
@@ -4490,15 +4498,15 @@
       "moduleId": "m7-mixed-challenge",
       "level": "B1",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "___ ich die Regel gelesen habe, mache ich die Übung. ___ ich unsicher bin, markiere ich zuerst das Verb.",
+      "textWithBlanks": "___ ich das Gemüse gewaschen habe, schneide ich es. ___ ich Hunger habe, koche ich eine Suppe.",
       "blanks": [
         {
           "blankIndex": 1,
           "answer": "Nachdem",
           "options": [
             "Nachdem",
-            "Bevor",
-            "Während",
+            "Danach",
+            "Deshalb",
             "Denn"
           ]
         },
@@ -4513,7 +4521,7 @@
           ]
         }
       ],
-      "fullAnswer": "Nachdem ich die Regel gelesen habe, mache ich die Übung. Wenn ich unsicher bin, markiere ich zuerst das Verb.",
+      "fullAnswer": "Nachdem ich das Gemüse gewaschen habe, schneide ich es. Wenn ich Hunger habe, koche ich eine Suppe.",
       "explanationZh": "先後用 nachdem；條件用 wenn。",
       "id": "lc5-q162"
     },
@@ -4522,7 +4530,7 @@
       "moduleId": "m7-mixed-challenge",
       "level": "B1",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "Ich schreibe eigene Sätze, ___ ich die Konnektoren besser behalten kann. Ich verbessere mich, ___ ich jeden Tag übe.",
+      "textWithBlanks": "Ich stelle einen Stuhl ans Bett, ___ meine Mutter sich hinsetzen kann. Ich helfe ihr im Alltag, ___ ich für sie einkaufe.",
       "blanks": [
         {
           "blankIndex": 1,
@@ -4530,7 +4538,7 @@
           "options": [
             "damit",
             "um",
-            "weil",
+            "deshalb",
             "denn"
           ]
         },
@@ -4539,13 +4547,13 @@
           "answer": "indem",
           "options": [
             "indem",
-            "obwohl",
+            "deshalb",
             "trotzdem",
             "sondern"
           ]
         }
       ],
-      "fullAnswer": "Ich schreibe eigene Sätze, damit ich die Konnektoren besser behalten kann. Ich verbessere mich, indem ich jeden Tag übe.",
+      "fullAnswer": "Ich stelle einen Stuhl ans Bett, damit meine Mutter sich hinsetzen kann. Ich helfe ihr im Alltag, indem ich für sie einkaufe.",
       "explanationZh": "目的用 damit；方法用 indem。",
       "id": "lc5-q163"
     },
@@ -4554,7 +4562,7 @@
       "moduleId": "m7-mixed-challenge",
       "level": "B1",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "Ich habe ___ Zeit ___ Energie. ___ mache ich heute nur eine kurze Wiederholung.",
+      "textWithBlanks": "Ich habe ___ Zeit ___ Energie. ___ bestelle ich heute eine Pizza.",
       "blanks": [
         {
           "blankIndex": 1,
@@ -4563,7 +4571,7 @@
             "weder",
             "sowohl",
             "je",
-            "zwar"
+            "entweder"
           ]
         },
         {
@@ -4571,7 +4579,7 @@
           "answer": "noch",
           "options": [
             "noch",
-            "als auch",
+            "sondern",
             "desto",
             "aber"
           ]
@@ -4587,7 +4595,7 @@
           ]
         }
       ],
-      "fullAnswer": "Ich habe weder Zeit noch Energie. Deshalb mache ich heute nur eine kurze Wiederholung.",
+      "fullAnswer": "Ich habe weder Zeit noch Energie. Deshalb bestelle ich heute eine Pizza.",
       "explanationZh": "weder ... noch 否定兩者；結果用 deshalb。",
       "id": "lc5-q164"
     },
@@ -4596,7 +4604,7 @@
       "moduleId": "m7-mixed-challenge",
       "level": "B2",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "___ die Regel einfach aussieht, ist ihre Anwendung schwierig. ___ sollte man nicht nur die Bedeutung, ___ auch die Satzstellung trainieren.",
+      "textWithBlanks": "___ der Schrank einfach aussieht, ist sein Aufbau kompliziert. ___ sollte man nicht nur die Anleitung lesen, ___ auch alle Teile vorher sortieren.",
       "blanks": [
         {
           "blankIndex": 1,
@@ -4614,7 +4622,7 @@
           "options": [
             "Deshalb",
             "Weil",
-            "Trotzdem",
+            "Denn",
             "Als"
           ]
         },
@@ -4629,7 +4637,7 @@
           ]
         }
       ],
-      "fullAnswer": "Obwohl die Regel einfach aussieht, ist ihre Anwendung schwierig. Deshalb sollte man nicht nur die Bedeutung, sondern auch die Satzstellung trainieren.",
+      "fullAnswer": "Obwohl der Schrank einfach aussieht, ist sein Aufbau kompliziert. Deshalb sollte man nicht nur die Anleitung lesen, sondern auch alle Teile vorher sortieren.",
       "explanationZh": "讓步、結果、成對連接詞整合。",
       "id": "lc5-q165"
     },
@@ -4695,23 +4703,23 @@
       "options": [
         {
           "id": "a",
-          "text": "Obwohl ich bin müde, lerne ich weiter."
+          "text": "Obwohl ich bin müde, arbeite ich weiter."
         },
         {
           "id": "b",
-          "text": "Obwohl ich müde bin, ich lerne weiter."
+          "text": "Obwohl ich müde bin, ich arbeite weiter."
         },
         {
           "id": "c",
-          "text": "Obwohl ich müde bin, lerne ich weiter."
+          "text": "Obwohl ich müde bin, arbeite ich weiter."
         },
         {
           "id": "d",
-          "text": "Obwohl ich müde bin, trotzdem lerne ich weiter."
+          "text": "Obwohl ich müde bin, trotzdem arbeite ich weiter."
         }
       ],
       "answer": "c",
-      "explanationZh": "obwohl 子句動詞最後，後面主句動詞緊接在逗號後。d 錯在 trotzdem 占了句首；可以說 …, lerne ich trotzdem weiter。",
+      "explanationZh": "obwohl 子句動詞最後，後面主句動詞緊接在逗號後。d 錯在 trotzdem 占了句首；可以說 …, arbeite ich trotzdem weiter。",
       "id": "lc5-q168"
     },
     {
@@ -4722,19 +4730,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Nachdem ich habe gegessen, lerne ich."
+          "text": "Nachdem ich habe gegessen, spüle ich."
         },
         {
           "id": "b",
-          "text": "Nachdem ich gegessen habe, lerne ich."
+          "text": "Nachdem ich gegessen habe, spüle ich."
         },
         {
           "id": "c",
-          "text": "Nachdem ich gegessen habe, ich lerne."
+          "text": "Nachdem ich gegessen habe, ich spüle."
         },
         {
           "id": "d",
-          "text": "Nachdem habe ich gegessen, lerne ich."
+          "text": "Nachdem habe ich gegessen, spüle ich."
         }
       ],
       "answer": "b",
@@ -4749,19 +4757,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Ich lerne Deutsch, um ich kann reisen."
+          "text": "Ich spare Geld, um ich kann reisen."
         },
         {
           "id": "b",
-          "text": "Ich lerne Deutsch, um reisen zu können."
+          "text": "Ich spare Geld, um reisen zu können."
         },
         {
           "id": "c",
-          "text": "Ich lerne Deutsch, damit reisen zu können."
+          "text": "Ich spare Geld, damit reisen zu können."
         },
         {
           "id": "d",
-          "text": "Ich lerne Deutsch, um ich reise."
+          "text": "Ich spare Geld, um ich reise."
         }
       ],
       "answer": "b",
