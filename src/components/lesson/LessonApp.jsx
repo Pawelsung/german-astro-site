@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronDown, MoreHorizontal } from 'lucide-react';
 import { BottomSheet, PickerRow } from './BottomSheet.jsx';
 import { LessonMenu, openConcept } from './LessonMenu.jsx';
-import { answerCue, playAnswerSound } from '../../lib/answerFeedback';
+import { answerCue, playAnswerSound, useRevealOnShow } from '../../lib/answerFeedback';
 import { getActivity } from '../../lib/dailyActivity.mjs';
 import { readTodayReview } from '../../lib/todayReview';
 import { isReviewRequested, readJSON, writeJSON } from '../../lib/progressStorage';
@@ -23,6 +23,7 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
   const [selection, setSelection] = useState(() => cleanSelection(readJSON(scopeKey, null), filters));
   const [isBack, setIsBack] = useState(false);
   const [phase, setPhase] = useState('start');
+  const resultActionRef = useRevealOnShow(phase === 'result');
   const [run, setRun] = useState(null);
   const [activity, setActivity] = useState(null);
   const [today, setToday] = useState(null);
@@ -144,17 +145,17 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
         {scored.length > 0 && <p className="lf-score"><strong>{correctCount}</strong> / {scored.length}</p>}
         {today && scored.length > 0 && <p className="lf-today">今日複習 <strong>{today.done} / {today.goal}</strong> 個字{today.reached ? '，今天的目標完成了' : ''}</p>}
         {activity && scored.length > 0 && <p className="lf-today-sub">今天共作答 {activity.todayAnswered} 題 · 連續 {activity.streak || 1} 天</p>}
-        {mistakes.length > 0 && <div className="lf-mistakes">
-          <p>這幾題再看一次：</p>
-          <ul>{mistakes.map((item, index) => <li key={`${item.label}-${index}`} lang="de">{item.label}</li>)}</ul>
-        </div>}
-        <button type="button" className="calm-primary" onClick={() => begin(run.review)}>{run.review ? '繼續複習' : '再來一輪'}</button>
+        <button ref={resultActionRef} type="button" className="calm-primary" onClick={() => begin(run.review)}>{run.review ? '繼續複習' : '再來一輪'}</button>
         {!run.review && reviewCount > 0 && <button type="button" className="calm-secondary" onClick={() => begin(true)}>待複習 {reviewCount} 題</button>}
         <div className="lf-links">
           <button type="button" className="calm-link" onClick={openConcept}>看 1 分鐘重點</button>
           {today && !today.reached && <a className="calm-link" href="/review/">去完成今日複習</a>}
           <a className="calm-link" href="/">回首頁</a>
         </div>
+        {mistakes.length > 0 && <div className="lf-mistakes">
+          <p>這幾題再看一次：</p>
+          <ul>{mistakes.map((item, index) => <li key={`${item.label}-${index}`} lang="de">{item.label}</li>)}</ul>
+        </div>}
       </section>}
 
       {phase === 'clear' && <section className="lf-start fx-enter">

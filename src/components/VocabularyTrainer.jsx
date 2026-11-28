@@ -139,6 +139,7 @@ export default function VocabularyTrainer() {
   const request = useRef(0);
   const fileInput = useRef(null);
   const menu = useRef(null);
+  const modeTabs = useRef(null);
   const submitting = useRef(false);
   // Freeze current question after answering so a resolved review item stays visible.
   const [isBack, setIsBack] = useState(false);
@@ -154,6 +155,16 @@ export default function VocabularyTrainer() {
     setFeedback(null); setAnsweredWord(null); setFlipped(false); setAnswer(''); setHint(false); submitting.current = false;
   }
   useEffect(() => { writeJSON(UI_KEY, ui); }, [ui]);
+  useEffect(() => {
+    const tabs = modeTabs.current;
+    const active = tabs?.querySelector('[aria-pressed="true"]');
+    if (!active) return;
+    // Move only the mode strip; restoring a saved mode must not scroll the page.
+    const strip = tabs.getBoundingClientRect();
+    const selected = active.getBoundingClientRect();
+    if (selected.left < strip.left) tabs.scrollLeft += selected.left - strip.left;
+    else if (selected.right > strip.right) tabs.scrollLeft += selected.right - strip.right;
+  }, [ui.mode]);
   useEffect(() => { migrateLessonProgress().catch(e => console.warn('review migration skipped', e)); }, []);
   useEffect(() => {
     if (!message) return undefined;
@@ -336,7 +347,7 @@ export default function VocabularyTrainer() {
     <div className="vocab-workspace">
     <VocabPicker presets={presets} presetId={ui.preset} chapterKey={ui.chapter} chapters={chapters} words={words} loading={loading} error={error} onOpen={refreshLevels} onPickPreset={loadPreset} onPickChapter={key => change({ chapter: key })}/>
     <section className="vocab-study" aria-label="單字練習">
-      <div className="vocab-toolbar"><div role="group" aria-label="練習模式" className="vocab-tabs">{modes.map(([id,label]) => <button key={id} aria-pressed={ui.mode === id} onClick={() => change({ mode:id })}>{label}</button>)}</div><button className={button} aria-label="語音與資料設定" aria-expanded={tools} onClick={() => setTools(v => !v)}><Settings2 size={18}/></button></div>
+      <div className="vocab-toolbar"><div ref={modeTabs} role="group" aria-label="練習模式" className="vocab-tabs">{modes.map(([id,label]) => <button key={id} aria-pressed={ui.mode === id} onClick={() => change({ mode:id })}>{label}</button>)}</div><button className={button} aria-label="語音與資料設定" aria-expanded={tools} onClick={() => setTools(v => !v)}><Settings2 size={18}/></button></div>
       <div className="vocab-filter-row"><div role="group" aria-label="單字篩選" className="vocab-filters">{[['all','全部'],['review','待複習'],['starred','收藏'], ...(words.some(w => w.underlined) ? [['underlined','我劃線的']] : [])].map(([id,label]) => <button key={id} aria-pressed={ui.filter === id} onClick={() => change({filter:id})}>{label}</button>)}</div>{(ui.mode === 'list' || query) && <label className="vocab-search"><Search size={16}/><input aria-label="搜尋單字或中文" placeholder="搜尋單字或中文" value={query} onChange={e => { setQuery(e.target.value); change({}); }}/></label>}</div>
       {tools && <div className="vocab-tools"><label>德語人聲<select className={field} value={voice} onChange={e => { setVoice(e.target.value); saveAudio({selectedURI:e.target.value}); }}><option value="">自然人聲（預設）</option>{voices.map(v => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}</select></label><label>語速<select className={field} value={rate} onChange={e => { setRate(Number(e.target.value)); saveAudio({rate:Number(e.target.value)}); }}>{[0.6,0.8,0.9,1,1.2].map(r => <option key={r} value={r}>{r}×</option>)}</select></label><button className={button} onClick={exportBackup}><Download size={16}/>匯出備份</button><button className={button} onClick={() => fileInput.current?.click()}><Upload size={16}/>匯入 JSON</button><input type="file" accept=".json,application/json" ref={fileInput} hidden onChange={importBackup}/></div>}
       {speechMessage && <p role="status" className="speech-toast">{speechMessage}</p>}
