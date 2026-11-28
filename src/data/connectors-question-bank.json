@@ -2168,7 +2168,7 @@
         }
       ],
       "answer": "infinitive_construction",
-      "explanationZh": "um ... zu：主詞相同時使用。 例句：Ich spare Geld, um ein Fahrrad zu kaufen.",
+      "explanationZh": "um ... zu：主詞相同時使用。 例句：Ich kaufe Gemüse, um eine Suppe zu kochen.",
       "id": "lc5-q060"
     },
     {
@@ -2744,7 +2744,7 @@
         }
       ],
       "answer": "subordinating",
-      "explanationZh": "indem：表示方法或手段。 例句：Ich spare Geld, indem ich mein Mittagessen selbst koche.",
+      "explanationZh": "indem：表示方法或手段。 例句：Ich bereite die Reise vor, indem ich die Fahrkarten online buche.",
       "id": "lc5-q078"
     },
     {
@@ -3508,7 +3508,7 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Ich spare Geld, ___ im Sommer zu verreisen.",
+      "sentenceWithBlank": "Ich nehme den Bus, ___ pünktlich zur Arbeit zu kommen.",
       "options": [
         {
           "id": "um",
@@ -4225,12 +4225,12 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Ich spare Geld, indem ich koche jeden Tag selbst.",
-      "answer": "Ich spare Geld, indem ich jeden Tag selbst koche.",
+      "wrongSentence": "Ich bleibe fit, indem ich gehe jeden Tag spazieren.",
+      "answer": "Ich bleibe fit, indem ich jeden Tag spazieren gehe.",
       "explanationZh": "indem 子句動詞放最後。",
       "id": "lc5-q141",
       "acceptedAnswers": [
-        "Indem ich jeden Tag selbst koche, spare ich Geld."
+        "Indem ich jeden Tag spazieren gehe, bleibe ich fit."
       ]
     },
     {
@@ -4357,9 +4357,9 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "A2",
       "promptZh": "請用「um ... zu」改寫或合併句子。",
-      "sourceSentence": "Ich spare Geld. Ich möchte ein Fahrrad kaufen.",
+      "sourceSentence": "Ich lese die Anzeigen. Ich möchte eine Wohnung finden.",
       "targetPattern": "um ... zu",
-      "sampleAnswer": "Ich spare Geld, um ein Fahrrad zu kaufen.",
+      "sampleAnswer": "Ich lese die Anzeigen, um eine Wohnung zu finden.",
       "explanationZh": "主詞相同用 um ... zu。",
       "id": "lc5-q153"
     },
@@ -4757,19 +4757,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Ich spare Geld, um ich kann reisen."
+          "text": "Ich arbeite zu Hause, um ich kann meine Kinder betreuen."
         },
         {
           "id": "b",
-          "text": "Ich spare Geld, um reisen zu können."
+          "text": "Ich arbeite zu Hause, um meine Kinder betreuen zu können."
         },
         {
           "id": "c",
-          "text": "Ich spare Geld, damit reisen zu können."
+          "text": "Ich arbeite zu Hause, damit meine Kinder betreuen zu können."
         },
         {
           "id": "d",
-          "text": "Ich spare Geld, um ich reise."
+          "text": "Ich arbeite zu Hause, um ich betreue meine Kinder."
         }
       ],
       "answer": "b",
