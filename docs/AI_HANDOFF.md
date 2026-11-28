@@ -110,6 +110,14 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-30 上線（Claude Code，使用者說「直接全部做到好」）
+
+- release-checker 檢查：無阻擋。181 測試、13 頁、音檔 11236 段與文字一一對應；第 1 課舊進度鍵全部對得到新詞條或 `legacyKeys`；`firestore.rules` 沒改，現行規則允許全部 12 份同步文件。
+- `main` 快轉到 `889d98a` 並 push 到 GitHub；`npx -y firebase-tools@15.37.0 deploy --only hosting`（`firebase` 不在 PATH）。只部署 Hosting，Firestore 規則與資料庫沒動。
+- 正式站確認：第 8 課作答前後選項位置相同、新的對錯色生效、第 5 課新句子音檔在 manifest 裡，主控台無錯誤。
+- 沒清：13 個 `codex-*` worktree 的分支都已在 main，移除工作目錄被安全檢查擋下，留給使用者執行。主目錄有不是這次產生的未追蹤資料夾 `docs/hallmark-audit/`、`參考書籍/`，沒動。
+- 還沒做：第 7–9 課題卡收藏鈕；第 1 課評分鈕的紅綠底；Firestore 規則分支；使用者抽查內容。
+
 ### 2026-11-29 第二輪派給 Codex（Claude Code 統籌；Codex 實作與撰寫；ux-reviewer、german-reviewer 檢查；未 push、未部署）
 
 - **開 worktree 要從本分支開出**：用 `git worktree add -b codex/<名稱> <路徑> <本分支的 commit>`，不要在主目錄用 `HEAD`（主目錄的 HEAD 是 main，這次第一次就開錯了）。
