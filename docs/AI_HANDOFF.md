@@ -112,6 +112,17 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-29 派三份任務給 Codex（Claude Code 統籌；Codex 撰寫與實作；german-reviewer 兩位、ux-reviewer 檢查；未 push、未部署）
+
+- **怎麼派**：任務單放 `docs/codex-briefs/`。每份在自己的 worktree（`.claude/worktrees/codex-<名稱>`，分支 `codex/<名稱>`，從本分支開出，`node_modules` 用符號連結）以 `codex exec -c model_reasoning_effort='"medium"' --sandbox workspace-write -C <worktree> -o <結果檔> "<讀任務單照做>"` 在背景跑。Codex 不 commit、不產生音檔（沙盒沒網路）；做完由 Claude Code 在它的分支 commit、併回本分支、補音檔、派代理複查。
+- **主字庫**（`codex/lexicon-zh`）：422 筆例句補中文、22 句截斷的課本片段改寫成自己寫的完整句子、4 筆釋義。全部寫在 `tools/lexicon/corrections.json`（`example`、`meaning`），再跑 `apply-tags.mjs`、`build-site-data.mjs`。german-reviewer 看完全部 424 筆：3 筆中文錯位（der-euro、extravagant、fachlich）和 hervorragend、behaupten 等已修。主字庫第一句例句已全部有中文；非第一句還有約 103 句沒中文（`corrections.example` 會取代整個例句陣列，補這些要另想辦法）。die-staffel 標 C1 可能偏高，待分級角色看。
+- **主字庫重建**：`tools/lexicon/drafts/schritte5-underlined.json` 的 27 筆複數補了 die，現在重跑 `apply-tags.mjs` 會得到和 commit 相同的檔案。之後主字庫的修正一律寫進 `corrections.json` 再重建，不要直接改 `lexicon.graded.json`。
+- **第 5 課**（`codex/lesson5-contexts`）：100 題的句子從「學德文」換成居家、旅行、購物、租屋等情境，考點、id、程度都沒變。german-reviewer 逐題看完，3 條應改、7 條可選，已套用 q100、q047、q149、q052、q032、q109、q111、q141、q160、q162。沒做：「Ich spare Geld」在八題重複出現；q072、q102 的 mein Mann 預設了性別。**`tools/build-lesson5-data.mjs` 已過時，重跑會刪掉三千多行，題庫 JSON 才是唯一來源。**
+- **答題回饋**（`codex/feedback-neutral`）：回饋卡和作答後的選項改成中性底加勾叉圖示，正解 2px 實線、選錯 2px 虛線；`--calm-good/bad`、`--good-ink/bad-ink` 指向 `--good-strong/bad-strong`（淺 #1f7a4d／#b42d45，深 #7fdcab／#fb9db0）。ux-reviewer 發現 Codex 給選項留的 38px 內距讓第 6、8 課長選項在手機斷字，已改回 14px、圖示只在作答後出現、`overflow-wrap: break-word`；第 3 課寫錯的輸入框改成虛線框不塗底。保留沒改：句中填入的正解 `.lc-filled` 仍是綠色淡底、第 1 課「還不熟／記住了」評分鈕仍是紅綠淡底（是按鈕不是回饋，有文字）。
+- **第 2 課**：測驗答錯會把該動詞排進待複習（`lesson2Missed`，和字卡評「hard」同樣的紀錄格式），首頁和開始畫面的待複習數會跟著動。
+- 驗證：`npm test` 181 全過、建置 13 頁；新句子音檔共 95 段。修完 38px 內距後我在 375px 看了第 8 課 6 題沒有斷字；其他修正沒有再請代理複查。
+- 還沒做：Firestore 規則 commit（`claude/german-learning-site-skills-b09c61`）仍等使用者決定；結算畫面錯題多時按鈕被推到下方、第 1 課手機模式鈕兩列、第 7–9 課題卡沒有收藏鈕；作答後未選的選項消失造成的版面跳動；使用者抽查；push、部署。
+
 ### 2026-11-29 整理並封存舊對話（Claude Code，未 push、未部署）
 
 - 合併：把 `claude/graphify-c33646` 的 commit「Keep one list of the lessons that sync progress」cherry-pick 到本分支（`7ba78e3`），解了衝突：同步清單保留後來加的第 8、9 課和每日活動。`UserAccount.jsx` 的 `PROGRESS_DOCS` 現在是 `PROGRESS_KEYS` 的所有鍵加 `'activity'`；新增課程只要在 `PROGRESS_KEYS` 加鍵、在 `LESSON_MERGERS` 加一行，讀取、上傳、下載都會跟著走。`npm test` 180 全過、建置 13 頁；沒有用兩台裝置實測同步。

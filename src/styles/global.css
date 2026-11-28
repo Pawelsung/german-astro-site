@@ -819,12 +819,13 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .lc-sub.is-center { text-align: center; }
 .lc-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .lc-options.is-wide { grid-template-columns: minmax(0, 1fr); }
-.lc-option { position: relative; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 10px 38px; border-radius: 18px; font-size: 17px; font-weight: 700; color: var(--calm-ink); background: var(--calm-surface); border: 1px solid var(--calm-line); overflow-wrap: anywhere; }
+.lc-option { position: relative; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 10px 14px; border-radius: 18px; font-size: 17px; font-weight: 700; color: var(--calm-ink); background: var(--calm-surface); border: 1px solid var(--calm-line); overflow-wrap: break-word; hyphens: manual; }
 .lc-options.is-wide .lc-option { justify-content: flex-start; text-align: left; font-size: 16px; line-height: 1.4; }
 .lc-option:disabled { cursor: default; }
-.lc-option[data-state="right"] { background: var(--calm-surface); border-color: var(--good-strong); border-style: solid; }
-.lc-option[data-state="wrong"] { background: var(--calm-surface); border-color: var(--bad-strong); border-style: dashed; }
-.lc-option .lc-option-mark, .lc-option > .kbd-hint { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+.lc-option[data-state="right"] { background: var(--calm-surface); border: 2px solid var(--good-strong); }
+.lc-option[data-state="wrong"] { background: var(--calm-surface); border: 2px dashed var(--bad-strong); }
+/* The icon sits in the text flow, only once answered: no room is held for it beforehand, so long German options keep their words whole. */
+.lc-option .lc-option-mark { flex: none; }
 .lc-option[data-state="right"] .lc-option-mark { color: var(--good-strong); }
 .lc-option[data-state="wrong"] .lc-option-mark { color: var(--bad-strong); }
 .lc-option:focus-visible { outline: 3px solid var(--calm-accent); outline-offset: 2px; }
@@ -859,7 +860,7 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .lf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
 .lf-form { flex: none; display: grid; gap: 10px; }
 .lf-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; color: var(--calm-muted); }
-.lf-form input[aria-invalid="true"]:not([type="checkbox"], [type="range"]) { border-color: var(--calm-bad); background: var(--calm-bad-soft); }
+.lf-form input[aria-invalid="true"]:not([type="checkbox"], [type="range"]) { border: 2px dashed var(--calm-bad); }
 .lf-field-error { font-size: 13px; font-weight: 700; color: var(--calm-bad); }
 .lf-form label.is-inline { display: flex; align-items: center; gap: 8px; color: var(--calm-ink); }
 .lf-form select, .lf-form input:not([type="checkbox"], [type="range"]), .lf-form textarea { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--calm-line); background: var(--calm-surface); color: var(--calm-ink); font-size: 16px; font-weight: 600; }
