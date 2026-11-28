@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { CheckCircle, XCircle } from 'lucide-react';
 import SpeakButton from './SpeakButton.jsx';
 import { useAnswerShortcuts, useRevealOnShow } from '../../lib/answerFeedback';
@@ -8,10 +8,15 @@ import { shuffle } from '../../lib/lessonRound.mjs';
 export default function ChoiceCard({ tag, level, hint, prompt, options, answer, wide, optionLang = 'de', formatOption = option => option, actions, solved, solvedLang = 'de', translation, explain, extra, wrongTitle, onChoose, onNext, onPrev, onSkip, onSpeak, isLast }) {
   const [order] = useState(() => shuffle(options));
   const [picked, setPicked] = useState(null);
+  // The prompt grows to fill the screen; once answered it keeps that height, so the options stay where they were tapped
+  // and the feedback below is scrolled into view instead of pushing them up.
+  const promptRef = useRef(null);
+  const [promptHeight, setPromptHeight] = useState(0);
   const correct = picked === answer;
 
   function choose(option) {
     if (picked) return;
+    setPromptHeight(promptRef.current?.offsetHeight || 0);
     setPicked(option);
     onChoose(option, option === answer);
   }
@@ -20,7 +25,7 @@ export default function ChoiceCard({ tag, level, hint, prompt, options, answer, 
   const feedbackRef = useRevealOnShow(picked);
 
   return <div className="lc fx-question">
-    <div className="lc-prompt">
+    <div ref={promptRef} className="lc-prompt" style={promptHeight ? { flex: 'none', height: promptHeight } : undefined}>
       <div className="lc-top">
         <p className="lc-tags">{tag && <span>{tag}</span>}{level && <span>{level}</span>}</p>
         {actions && <div className="lc-actions">{actions}</div>}
