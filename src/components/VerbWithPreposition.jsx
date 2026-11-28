@@ -8,7 +8,7 @@ import VoiceSettings from './lesson/VoiceSettings.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { useStoredProgress } from '../hooks/useStoredProgress';
-import { isLesson2Due, loadLesson2Progress } from '../lib/progressStorage';
+import { isLesson2Due, lesson2Missed, loadLesson2Progress } from '../lib/progressStorage';
 import { verbPrepositions as verbData } from '../data/verb-prepositions';
 import { woDaPractice } from '../data/wo-da-practice';
 import { blankPreposition } from '../lib/prepositionBlank.mjs';
@@ -176,7 +176,8 @@ export default function VerbWithPreposition() {
   const toggleStar = id => setUserData(prev => ({ ...prev, starred: prev.starred.includes(id) ? prev.starred.filter(entry => entry !== id) : [...prev.starred, id] }));
   const scoreAnswer = correct => setScore(prev => (correct ? { points: prev.points + 10, streak: prev.streak + 1 } : { ...prev, streak: 0 }));
   const scoreBadge = <span className="lc-score">{score.points} 分 · 連勝 {score.streak}</span>;
-  const addHistory = record => setUserData(prev => ({ ...prev, history: [...prev.history, record] }));
+  // Quiz answers are kept in the history; a miss also sends the verb to review.
+  const addHistory = (record, missedId) => setUserData(prev => ({ ...prev, history: [...prev.history, record], srs: record.correct || missedId === undefined ? prev.srs : lesson2Missed(prev.srs, missedId) }));
 
   function rateCard(id, rating) {
     setUserData(prev => {
@@ -258,7 +259,7 @@ export default function VerbWithPreposition() {
           report(correct, solved);
           scoreAnswer(correct);
           speak(solved);
-          addHistory({ mode: 'woda', score: correct ? 10 : 0, verb: entry.verb, correct, date: new Date().toISOString() });
+          addHistory({ mode: 'woda', score: correct ? 10 : 0, verb: entry.verb, correct, date: new Date().toISOString() }, entry.id);
         }}
       />;
     }
@@ -289,7 +290,7 @@ export default function VerbWithPreposition() {
         report(correct, `${item.verb} ${item.prep} + ${CASE_NAME[item.case]}`);
         scoreAnswer(correct);
         speak(correct ? 'Richtig!' : `Falsch. Die Antwort ist ${answer}`);
-        addHistory({ mode: practice, score: correct ? 10 : 0, verb: item.verb, correct, date: new Date().toISOString() });
+        addHistory({ mode: practice, score: correct ? 10 : 0, verb: item.verb, correct, date: new Date().toISOString() }, item.id);
       }}
     />;
   }

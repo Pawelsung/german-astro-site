@@ -99,6 +99,12 @@ export function isLesson2Due(item: any, now = Date.now()) {
   return typeof item?.nextReview === 'number' && item.nextReview <= now;
 }
 
+// A quiz miss puts the verb straight into lesson 2's review queue (shown as a flashcard),
+// whatever its card was scheduled for. Same record shape as a flashcard rated 'hard'.
+export function lesson2Missed(srs: Record<string, any> = {}, id: string | number, now = Date.now()) {
+  return { ...srs, [id]: { interval: 1, nextReview: now, updatedAt: new Date(now).toISOString() } };
+}
+
 export function getLearningSummary() {
   const lesson1Words = readJSON(PROGRESS_KEYS.lesson1Words, []);
   const lesson2Progress = loadLesson2Progress();

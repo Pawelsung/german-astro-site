@@ -100,3 +100,15 @@ test('old cloud bank ids hydrate into merged Schritte without losing progress or
   mergeVocabularyProgress(merged, saved);
   assert.equal(localStorage.getItem(PROGRESS_KEYS.review), before);
 });
+
+test('a lesson 2 quiz miss makes the verb due for review, a later rating still reschedules it', async () => {
+  const { isLesson2Due, lesson2Missed } = await import('../src/lib/progressStorage.ts');
+  const now = Date.UTC(2026, 10, 29);
+  const scheduled = { warten: { interval: 14, nextReview: now + 14 * 86400000, updatedAt: 'x' } };
+  const after = lesson2Missed(scheduled, 'warten', now);
+  assert.equal(isLesson2Due(after.warten, now), true);
+  assert.equal(after.warten.interval, 1);
+  const fresh = lesson2Missed({}, 7, now);
+  assert.equal(isLesson2Due(fresh[7], now), true);
+  assert.notEqual(after, scheduled);
+});
