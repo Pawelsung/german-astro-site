@@ -36,6 +36,8 @@ export default function ChoiceCard({ tag, level, hint, prompt, options, answer, 
         return <button key={option} type="button" data-answer-option data-state={state} disabled={!!picked} lang={optionLang} onClick={() => choose(option)}
           className={`lc-option${state === 'right' ? ' fx-correct' : state === 'wrong' ? ' fx-wrong' : ''}`}>
           {!picked && index < 9 && <span className="kbd-hint" aria-hidden="true">{index + 1}</span>}
+          {state === 'right' && <CheckCircle size={20} className="lc-option-mark" aria-hidden="true"/>}
+          {state === 'wrong' && <XCircle size={20} className="lc-option-mark" aria-hidden="true"/>}
           <span>{formatOption(option)}</span>
         </button>;
       })}
