@@ -104,12 +104,1708 @@
     "der-kunstwerkladen": "藝術品店",
     "das-bildmodell": "（AI）圖像生成模型",
     "die-sonderkraefte": "特種部隊；（警方的）特勤人員",
-    "das-bauarbeitsgeraet": "施工機具"
+    "das-bauarbeitsgeraet": "施工機具",
+    "der-see": "湖；湖泊",
+    "die-wohngemeinschaft": "合租公寓；共同居住",
+    "der-auszubildende": "學徒；受培訓者",
+    "dunkel": "暗的；深色的"
   },
   "example": {
     "ersparen": {
       "de": "Das Taxi erspart uns den langen Fußweg.",
       "zh": "搭計程車讓我們省去走一大段路。"
+    },
+    "der-abend": {
+      "de": "Am Abend sehe ich fern.",
+      "zh": "晚上我會看電視。"
+    },
+    "der-abfall": {
+      "de": "Bitte trennen Sie den Abfall.",
+      "zh": "請將垃圾分類。"
+    },
+    "abklaeren": {
+      "de": "Vor dem Umzug möchten wir mit dem Vermieter abklären, ob wir die Wände streichen müssen.",
+      "zh": "搬家前，我們想先和房東確認是否需要粉刷牆壁。"
+    },
+    "die-abkuerzung": {
+      "de": "Das ist eine Abkürzung und heißt Bundesamt für Migration und Flüchtlinge.",
+      "zh": "這是一個縮寫，意思是德國聯邦移民及難民局。"
+    },
+    "der-affe": {
+      "de": "Der Affe isst eine Banane.",
+      "zh": "猴子在吃香蕉。"
+    },
+    "alleinerziehend": {
+      "de": "Tja, es ist nicht leicht, alleinerziehende Mutter eines 17-Jährigen zu sein.",
+      "zh": "唉，獨自撫養一個十七歲的孩子，真不是件容易的事。"
+    },
+    "das-alter": {
+      "de": "In welchem Alter darf man Auto fahren?",
+      "zh": "幾歲可以開車？"
+    },
+    "die-ampel": {
+      "de": "Die Ampel ist rot.",
+      "zh": "現在是紅燈。"
+    },
+    "das-angebot": {
+      "de": "Das ist ein gutes Angebot.",
+      "zh": "這個優惠很划算。"
+    },
+    "der-anruf": {
+      "de": "Ich erwarte einen wichtigen Anruf.",
+      "zh": "我在等一通重要的電話。"
+    },
+    "die-antwort": {
+      "de": "Das ist die richtige Antwort.",
+      "zh": "這是正確答案。"
+    },
+    "der-apfel": {
+      "de": "Ein Kilo Äpfel bitte.",
+      "zh": "請給我一公斤蘋果。"
+    },
+    "die-apotheke": {
+      "de": "Wo ist die nächste Apotheke?",
+      "zh": "最近的藥局在哪裡？"
+    },
+    "die-app": {
+      "de": "Diese App ist sehr praktisch.",
+      "zh": "這個應用程式很實用。"
+    },
+    "die-arbeit": {
+      "de": "Ich habe heute viel Arbeit.",
+      "zh": "我今天有很多工作。"
+    },
+    "der-aerger": {
+      "de": "Ich will keinen Ärger machen.",
+      "zh": "我不想惹麻煩。"
+    },
+    "der-arm": {
+      "de": "Mein rechter Arm ist gebrochen.",
+      "zh": "我的右手臂骨折了。"
+    },
+    "der-arzt": {
+      "de": "Ich muss heute zum Arzt.",
+      "zh": "我今天得去看醫生。"
+    },
+    "auf-die-schnelle": {
+      "de": "Kannst du mir sagen, wo ich auf die Schnelle einen interessanten Interviewpartner zum Thema Glück herbekomme?",
+      "zh": "你能告訴我，哪裡可以趕快找到一位適合談幸福這個主題的受訪者嗎？"
+    },
+    "der-auftrag": {
+      "de": "Ein neuer Auftrag.",
+      "zh": "一項新的委託。"
+    },
+    "der-aufzug": {
+      "de": "Der Aufzug ist leider kaputt.",
+      "zh": "電梯很不巧壞了。"
+    },
+    "das-auge": {
+      "de": "Sie hat blaue Augen.",
+      "zh": "她有一雙藍眼睛。"
+    },
+    "die-ausbildung": {
+      "de": "Er macht eine Ausbildung als Koch.",
+      "zh": "他正在接受廚師的職業訓練。"
+    },
+    "das-ausland": {
+      "de": "Sie fährt oft ins Ausland.",
+      "zh": "她經常出國。"
+    },
+    "der-auslaender": {
+      "de": "Er ist Ausländer in Deutschland.",
+      "zh": "他在德國是外國人。"
+    },
+    "ausschlafen": {
+      "de": "Ich bin hier, damit er ausschlafen und gemütlich frühstücken kann.",
+      "zh": "我在這裡，好讓他能睡到自然醒，再悠閒地吃早餐。"
+    },
+    "aussergewoehnlich": {
+      "de": "Das kleine Hotel hat einen außergewöhnlichen Blick auf die Berge.",
+      "zh": "這間小飯店能欣賞到非凡的山景。"
+    },
+    "die-auswahl": {
+      "de": "Mit einem schlechten Abschluss ist die Auswahl halt nicht so groß.",
+      "zh": "畢業成績不好，能選擇的機會就是沒那麼多。"
+    },
+    "der-ausweis": {
+      "de": "Zeigen Sie mir bitte Ihren Ausweis.",
+      "zh": "請讓我看一下您的證件。"
+    },
+    "der-auszubildende": {
+      "de": "Ich habe gesehen, dass der Technomarkt zur Zeit Auszubildende sucht.",
+      "zh": "我看到那家電器賣場目前在徵學徒。"
+    },
+    "das-baby": {
+      "de": "Das Baby schläft jetzt.",
+      "zh": "寶寶現在正在睡覺。"
+    },
+    "der-bahnhof": {
+      "de": "Der Zug fährt am Bahnhof ab.",
+      "zh": "火車從車站出發。"
+    },
+    "der-balkon": {
+      "de": "Wir sitzen auf dem Balkon.",
+      "zh": "我們坐在陽台上。"
+    },
+    "die-banane": {
+      "de": "Die Bananen sind süß.",
+      "zh": "香蕉很甜。"
+    },
+    "die-bank": {
+      "de": "Ich hole Geld bei der Bank.",
+      "zh": "我去銀行領錢。"
+    },
+    "der-baer": {
+      "de": "Der Bär ist ein großes Tier.",
+      "zh": "熊是一種大型動物。"
+    },
+    "die-batterie": {
+      "de": "Die Batterie ist leider leer.",
+      "zh": "電池很不巧沒電了。"
+    },
+    "der-bauer": {
+      "de": "Der Bauer hat viele Tiere.",
+      "zh": "那位農夫養了很多動物。"
+    },
+    "der-baum": {
+      "de": "Der Baum ist sehr alt.",
+      "zh": "這棵樹很老了。"
+    },
+    "die-bedeutung": {
+      "de": "Was ist die Bedeutung von diesem Wort?",
+      "zh": "這個字是什麼意思？"
+    },
+    "behaupten": {
+      "de": "Sie haben behauptet, den hätte ich gemacht.",
+      "zh": "您之前聲稱那件事是我做的。"
+    },
+    "die-behauptung": {
+      "de": "Seine Behauptung, der Laden sei geschlossen, hat sich als falsch erwiesen.",
+      "zh": "他聲稱店家已經關門，結果證明這個說法是錯的。"
+    },
+    "das-bein": {
+      "de": "Meine Beine sind müde.",
+      "zh": "我的腿很痠。"
+    },
+    "das-beispiel": {
+      "de": "Zum Beispiel fahre ich gern Rad.",
+      "zh": "例如，我喜歡騎腳踏車。"
+    },
+    "das-benzin": {
+      "de": "Das Benzin ist wieder teurer geworden.",
+      "zh": "汽油又變貴了。"
+    },
+    "der-beruf": {
+      "de": "Was bist du von Beruf?",
+      "zh": "你從事什麼工作？"
+    },
+    "das-besteck": {
+      "de": "Bringen Sie uns bitte noch ein Besteck.",
+      "zh": "請再幫我們拿一套餐具。"
+    },
+    "der-betrieb": {
+      "de": "Er arbeitet in einem großen Betrieb.",
+      "zh": "他在一家大公司工作。"
+    },
+    "das-bett": {
+      "de": "Ich bin müde und gehe ins Bett.",
+      "zh": "我累了，要去睡覺了。"
+    },
+    "die-bewerbung": {
+      "de": "Ich schreibe eine Bewerbung.",
+      "zh": "我正在寫求職申請。"
+    },
+    "der-bildschirm": {
+      "de": "Mein Bildschirm ist kaputt.",
+      "zh": "我的螢幕壞了。"
+    },
+    "der-bleistift": {
+      "de": "Ich schreibe mit dem Bleistift.",
+      "zh": "我用鉛筆寫字。"
+    },
+    "der-blog": {
+      "de": "John Watson hat einen Blog.",
+      "zh": "約翰・華生有一個部落格。"
+    },
+    "die-blume": {
+      "de": "Diese Blume ist wunderschön.",
+      "zh": "這朵花非常漂亮。"
+    },
+    "die-briefmarke": {
+      "de": "Ich brauche eine Briefmarke für den Brief.",
+      "zh": "我需要一張郵票來寄這封信。"
+    },
+    "die-brille": {
+      "de": "Ich brauche eine neue Brille.",
+      "zh": "我需要一副新眼鏡。"
+    },
+    "die-bruecke": {
+      "de": "Wir gehen über die Brücke.",
+      "zh": "我們走過橋。"
+    },
+    "der-buerger": {
+      "de": "Jeder Bürger hat Rechte.",
+      "zh": "每個公民都有權利。"
+    },
+    "das-buero": {
+      "de": "Ich bin schon im Büro.",
+      "zh": "我已經在辦公室了。"
+    },
+    "der-bus": {
+      "de": "Er fährt mit dem Bus.",
+      "zh": "他搭公車。"
+    },
+    "der-cent": {
+      "de": "Neunzig Cent bitte.",
+      "zh": "一共九十歐分，謝謝。"
+    },
+    "der-chef": {
+      "de": "Der Chef ist heute nicht da.",
+      "zh": "老闆今天不在。"
+    },
+    "der-computer": {
+      "de": "Mein Computer ist kaputt.",
+      "zh": "我的電腦壞了。"
+    },
+    "die-datei": {
+      "de": "Ich habe die Datei gelöscht.",
+      "zh": "我把檔案刪掉了。"
+    },
+    "das-datum": {
+      "de": "Welches Datum haben wir heute?",
+      "zh": "今天是幾月幾日？"
+    },
+    "die-decke": {
+      "de": "Mir ist kalt, gib mir bitte eine Decke.",
+      "zh": "我很冷，請給我一條毯子。"
+    },
+    "die-dehnung": {
+      "de": "Zum Schluss machen wir eine Übung zur Dehnung des Nackens.",
+      "zh": "最後我們做一個伸展頸部的動作。"
+    },
+    "die-diskussion": {
+      "de": "Das war eine interessante Diskussion.",
+      "zh": "那是一場有趣的討論。"
+    },
+    "der-drucker": {
+      "de": "Der Drucker funktioniert nicht.",
+      "zh": "印表機不能用了。"
+    },
+    "dumme-huehner": {
+      "de": "Für Max sind wir ab heute dumme Hühner, die keinen Spaß verstehen.",
+      "zh": "從今天起，在馬克斯眼裡，我們就是一群開不起玩笑的笨女人。"
+    },
+    "die-dusche": {
+      "de": "Ich stehe gerade unter der Dusche.",
+      "zh": "我正在洗澡。"
+    },
+    "die-e-mail": {
+      "de": "Ich schreibe eine E-Mail.",
+      "zh": "我正在寫一封電子郵件。"
+    },
+    "die-ec-karte": {
+      "de": "Ich zahle mit der EC-Karte.",
+      "zh": "我要用金融卡付款。"
+    },
+    "eifersuechtig": {
+      "de": "Ich glaube, sie ist eifersüchtig auf mich.",
+      "zh": "我覺得她在嫉妒我。"
+    },
+    "der-einfluss": {
+      "de": "Das Wetter hat großen Einfluss.",
+      "zh": "天氣的影響很大。"
+    },
+    "einladen": {
+      "de": "Darf ich dich einladen? Wir könnten was trinken gehen.",
+      "zh": "可以讓我請你嗎？我們可以去喝點東西。"
+    },
+    "einmalig": {
+      "de": "Die Reise nach Island war für uns ein einmaliges Erlebnis.",
+      "zh": "對我們來說，這趟冰島之旅是一次獨一無二的體驗。"
+    },
+    "einsam": {
+      "de": "Mein Freund hatte mich verlassen und ich habe mich total einsam gefühlt.",
+      "zh": "男朋友離開了我，我覺得非常孤單。"
+    },
+    "der-eintritt": {
+      "de": "Der Eintritt ist für Kinder heute frei.",
+      "zh": "今天兒童免費入場。"
+    },
+    "die-eintrittskarte": {
+      "de": "Wie viel kostet die Eintrittskarte?",
+      "zh": "門票多少錢？"
+    },
+    "die-energie": {
+      "de": "Wir müssen alle Energie sparen.",
+      "zh": "我們每個人都必須節約能源。"
+    },
+    "entspannt": {
+      "de": "Nicht ganz, aber ich war viel entspannter nach unserem Spaziergang.",
+      "zh": "還不完全是，不過散步之後我放鬆多了。"
+    },
+    "enttaeuscht": {
+      "de": "Ich bin von dem Film ziemlich enttäuscht.",
+      "zh": "我對這部電影相當失望。"
+    },
+    "die-erfahrung": {
+      "de": "Er hat viel Erfahrung im Beruf.",
+      "zh": "他有豐富的工作經驗。"
+    },
+    "der-erfolg": {
+      "de": "Ich wünsche dir viel Erfolg!",
+      "zh": "祝你一切順利！"
+    },
+    "erstaunlich": {
+      "de": "Erstaunlich. Wie bist du auf die Idee mit diesem Service gekommen?",
+      "zh": "真讓人驚訝。你怎麼會想到提供這項服務？"
+    },
+    "der-euro": {
+      "de": "Das kostet fünf Euro.",
+      "zh": "不，不，我覺得那個對我來說太浮誇了。"
+    },
+    "extravagant": {
+      "de": "Nein, nein, ich glaube, die ist mir zu extravagant.",
+      "zh": "施特隆貝格真的不是個好老闆，無論是專業能力還是待人處事都不行。"
+    },
+    "fachlich": {
+      "de": "Stromberg ist wirklich kein guter Chef, weder fachlich noch menschlich.",
+      "zh": "這要五歐元。"
+    },
+    "die-fahrkarte": {
+      "de": "Bitte die Fahrkarte zeigen.",
+      "zh": "請出示車票。"
+    },
+    "die-familie": {
+      "de": "Meine Familie ist sehr groß.",
+      "zh": "我的家庭成員很多。"
+    },
+    "faszinieren": {
+      "de": "Das hat mich so fasziniert.",
+      "zh": "那件事讓我非常著迷。"
+    },
+    "der-fehler": {
+      "de": "Ich habe einen Fehler gemacht.",
+      "zh": "我犯了一個錯。"
+    },
+    "die-feier": {
+      "de": "Die Feier gestern war toll.",
+      "zh": "昨天的聚會很棒。"
+    },
+    "der-feierabend": {
+      "de": "Endlich Feierabend!",
+      "zh": "終於下班了！"
+    },
+    "der-fernseher": {
+      "de": "Der Fernseher ist neu.",
+      "zh": "電視是新的。"
+    },
+    "das-fest": {
+      "de": "Ostern ist ein wichtiges Fest.",
+      "zh": "復活節是一個重要的節日。"
+    },
+    "das-feuerzeug": {
+      "de": "Hast du ein Feuerzeug?",
+      "zh": "你有打火機嗎？"
+    },
+    "der-finger": {
+      "de": "Ich habe mich in den Finger geschnitten.",
+      "zh": "我割傷了手指。"
+    },
+    "die-firma": {
+      "de": "Er arbeitet in einer Firma.",
+      "zh": "他在一家公司工作。"
+    },
+    "das-firmengeheimnis": {
+      "de": "Das ist mein Firmengeheimnis.",
+      "zh": "這是我的商業機密。"
+    },
+    "der-fisch": {
+      "de": "Der Fisch schwimmt im Wasser.",
+      "zh": "魚在水裡游泳。"
+    },
+    "fit-halten": {
+      "de": "Ich möchte mich mit langen Spaziergängen fit halten.",
+      "zh": "我想透過長時間散步來保持健康。"
+    },
+    "die-flasche": {
+      "de": "Eine Flasche Wasser bitte.",
+      "zh": "請給我一瓶水。"
+    },
+    "die-fliege": {
+      "de": "Da ist eine Fliege in der Suppe.",
+      "zh": "湯裡有一隻蒼蠅。"
+    },
+    "der-flug": {
+      "de": "Der Flug nach Berlin dauert eine Stunde.",
+      "zh": "飛往柏林的航程要一小時。"
+    },
+    "der-flughafen": {
+      "de": "Wir fahren zum Flughafen.",
+      "zh": "我們要去機場。"
+    },
+    "das-flugzeug": {
+      "de": "Das Flugzeug startet bald.",
+      "zh": "飛機快要起飛了。"
+    },
+    "der-fluss": {
+      "de": "Wir schwimmen im Fluss.",
+      "zh": "我們在河裡游泳。"
+    },
+    "das-formular": {
+      "de": "Bitte füllen Sie das Formular aus.",
+      "zh": "請填寫這份表格。"
+    },
+    "fortgesetzt": {
+      "de": "Ich hoffe sehr, dass die Serie noch lange fortgesetzt wird.",
+      "zh": "我非常希望這部影集能繼續拍下去。"
+    },
+    "die-frage": {
+      "de": "Ich habe eine Frage.",
+      "zh": "我有一個問題。"
+    },
+    "die-frau": {
+      "de": "Die Frau heißt Maria.",
+      "zh": "那位女士叫瑪麗亞。"
+    },
+    "die-frechheit": {
+      "de": "Das ist ja wohl eine Frechheit.",
+      "zh": "這未免太過分了。"
+    },
+    "die-freizeit": {
+      "de": "Was machst du in der Freizeit?",
+      "zh": "你空閒時會做什麼？"
+    },
+    "die-freude": {
+      "de": "Er weint vor Freude.",
+      "zh": "他高興得哭了。"
+    },
+    "der-friseur": {
+      "de": "Ich muss zum Friseur gehen.",
+      "zh": "我得去剪頭髮。"
+    },
+    "der-fuehrerschein": {
+      "de": "Ich habe letztes Jahr meinen Führerschein gemacht.",
+      "zh": "我去年考到了駕照。"
+    },
+    "der-fuss": {
+      "de": "Mir tun die Füße weh.",
+      "zh": "我的腳很痛。"
+    },
+    "die-garantie": {
+      "de": "Auf den Fernseher gibt es zwei Jahre Garantie.",
+      "zh": "這台電視有兩年保固。"
+    },
+    "der-gast": {
+      "de": "Wir haben heute viele Gäste.",
+      "zh": "我們今天有很多客人。"
+    },
+    "das-gebaeude": {
+      "de": "Das Gebäude vor uns ist sehr hoch.",
+      "zh": "我們前面那棟建築物很高。"
+    },
+    "geeignet": {
+      "de": "Warum sind Sie besonders gut geeignet für die Ausbildungsstelle?",
+      "zh": "為什麼您特別適合這個職業訓練的名額？"
+    },
+    "die-gefahr": {
+      "de": "Das ist eine große Gefahr.",
+      "zh": "這是很大的危險。"
+    },
+    "das-gefuehl": {
+      "de": "Ich habe ein schlechtes Gefühl.",
+      "zh": "我有不好的預感。"
+    },
+    "das-gehalt": {
+      "de": "Das Gehalt in dieser Firma ist sehr gut.",
+      "zh": "這家公司的薪水很好。"
+    },
+    "der-geldautomat": {
+      "de": "Ich hole Geld am Geldautomaten.",
+      "zh": "我在提款機領錢。"
+    },
+    "das-gepaeck": {
+      "de": "Wo kann ich mein Gepäck abgeben?",
+      "zh": "我可以在哪裡託運行李？"
+    },
+    "der-gerichtsprozess": {
+      "de": "Nach einem langen Gerichtsprozess musste die Firma die Reparatur bezahlen.",
+      "zh": "經過漫長的訴訟後，公司必須支付修理費。"
+    },
+    "das-geschaeft": {
+      "de": "Das Geschäft schließt um acht.",
+      "zh": "店家八點打烊。"
+    },
+    "das-geschirr": {
+      "de": "Ich wasche das Geschirr ab.",
+      "zh": "我正在洗碗。"
+    },
+    "die-gesellschaft": {
+      "de": "Wir leben in einer Gesellschaft.",
+      "zh": "我們生活在一個社會之中。"
+    },
+    "das-gesetz": {
+      "de": "Das ist ein neues Gesetz.",
+      "zh": "這是一項新法律。"
+    },
+    "das-gesicht": {
+      "de": "Wasch dir bitte das Gesicht.",
+      "zh": "請洗一下臉。"
+    },
+    "das-gespraech": {
+      "de": "Wir hatten gestern ein langes Gespräch.",
+      "zh": "我們昨天聊了很久。"
+    },
+    "die-gesundheit": {
+      "de": "Gesundheit ist das Wichtigste.",
+      "zh": "健康是最重要的。"
+    },
+    "die-gitarre": {
+      "de": "Sie spielt sehr gut Gitarre.",
+      "zh": "她吉他彈得很好。"
+    },
+    "das-glas": {
+      "de": "Ein Glas Wein bitte.",
+      "zh": "請給我一杯葡萄酒。"
+    },
+    "das-glueck": {
+      "de": "Viel Glück!",
+      "zh": "祝你好運！"
+    },
+    "der-glueckwunsch": {
+      "de": "Herzlichen Glückwunsch zum Geburtstag!",
+      "zh": "生日快樂！"
+    },
+    "die-grammatik": {
+      "de": "Die deutsche Grammatik ist oft schwer.",
+      "zh": "德文文法常常很難。"
+    },
+    "die-grenze": {
+      "de": "Wir überqueren die Grenze.",
+      "zh": "我們越過邊界。"
+    },
+    "die-groesse": {
+      "de": "Haben Sie das in Größe M?",
+      "zh": "這個有中號的嗎？"
+    },
+    "der-grund": {
+      "de": "Was ist der Grund dafür?",
+      "zh": "這是什麼原因？"
+    },
+    "das-haar": {
+      "de": "Sie hat lange Haare.",
+      "zh": "她留著長髮。"
+    },
+    "die-halle": {
+      "de": "Das Konzert findet in der großen Halle statt.",
+      "zh": "音樂會在大廳舉行。"
+    },
+    "der-hals": {
+      "de": "Mein Hals tut weh.",
+      "zh": "我的喉嚨很痛。"
+    },
+    "die-hand": {
+      "de": "Bitte waschen Sie die Hände.",
+      "zh": "請洗手。"
+    },
+    "das-handtuch": {
+      "de": "Ich brauche ein sauberes Handtuch.",
+      "zh": "我需要一條乾淨的毛巾。"
+    },
+    "der-handwerker": {
+      "de": "Der Handwerker repariert die Heizung.",
+      "zh": "師傅正在修暖氣。"
+    },
+    "die-hauptstadt": {
+      "de": "Berlin ist die Hauptstadt.",
+      "zh": "柏林是首都。"
+    },
+    "das-heft": {
+      "de": "Schreiben Sie das in Ihr Heft.",
+      "zh": "請把這個寫在您的筆記本裡。"
+    },
+    "die-heizung": {
+      "de": "Mach bitte die Heizung an, es ist kalt.",
+      "zh": "天氣很冷，請把暖氣打開。"
+    },
+    "das-hemd": {
+      "de": "Das Hemd ist zu groß.",
+      "zh": "這件襯衫太大了。"
+    },
+    "die-herausforderung": {
+      "de": "Ich finde, das ist auch eine ganz spannende Herausforderung.",
+      "zh": "我覺得這也是一項很令人期待的挑戰。"
+    },
+    "hervorragend": {
+      "de": "Aber sie sprechen ja trotzdem hervorragend Deutsch.",
+      "zh": "不過，您的德文還是說得非常好。"
+    },
+    "die-hilfe": {
+      "de": "Ich brauche deine Hilfe.",
+      "zh": "我需要你的幫忙。"
+    },
+    "hintern-heben": {
+      "de": "Boah, soll ich den Hintern also jetzt vom Sofa heben?",
+      "zh": "哇，所以我現在得把屁股從沙發上挪開了嗎？"
+    },
+    "das-hobby": {
+      "de": "Mein Hobby ist Schwimmen.",
+      "zh": "我的興趣是游泳。"
+    },
+    "die-hochzeit": {
+      "de": "Wir sind zu einer Hochzeit eingeladen.",
+      "zh": "我們受邀參加一場婚禮。"
+    },
+    "die-hoffnung": {
+      "de": "Wir dürfen die Hoffnung nicht aufgeben.",
+      "zh": "我們不能放棄希望。"
+    },
+    "das-holz": {
+      "de": "Der Tisch ist aus Holz.",
+      "zh": "這張桌子是木頭做的。"
+    },
+    "die-homepage": {
+      "de": "Auf der Homepage des Hotels findest du die Preise für die Zimmer.",
+      "zh": "你可以在飯店的網站上找到房價。"
+    },
+    "die-hose": {
+      "de": "Ich suche eine schwarze Hose.",
+      "zh": "我在找一件黑色長褲。"
+    },
+    "das-hotel": {
+      "de": "Das Hotel ist ausgebucht.",
+      "zh": "這家飯店已經客滿了。"
+    },
+    "der-hund": {
+      "de": "Wir haben einen Hund.",
+      "zh": "我們養了一隻狗。"
+    },
+    "der-hunger": {
+      "de": "Ich habe großen Hunger.",
+      "zh": "我很餓。"
+    },
+    "der-husten": {
+      "de": "Er hat starken Husten.",
+      "zh": "他咳得很厲害。"
+    },
+    "die-idee": {
+      "de": "Das ist eine gute Idee!",
+      "zh": "這是個好主意！"
+    },
+    "die-identitaet": {
+      "de": "Nach dem Diebstahl meines Passes musste ich meine Identität mit anderen Dokumenten nachweisen.",
+      "zh": "護照遭竊後，我必須用其他文件證明身分。"
+    },
+    "der-idiot": {
+      "de": "So ein Idiot. Wenn die Axt scharf wäre, dann würde er es viel schneller schaffen.",
+      "zh": "真是個笨蛋。如果斧頭夠利，他就能快得多完成了。"
+    },
+    "die-information": {
+      "de": "Wir brauchen mehr Informationen.",
+      "zh": "我們需要更多資訊。"
+    },
+    "der-ingenieur": {
+      "de": "Vielleicht kann ich später mal als Ingenieur in einem spanischsprachigen Land arbeiten.",
+      "zh": "也許以後我可以到一個西班牙語系國家當工程師。"
+    },
+    "die-insel": {
+      "de": "Wir machen Urlaub auf einer Insel.",
+      "zh": "我們在一座島上度假。"
+    },
+    "das-internet": {
+      "de": "Wir haben kein Internet hier.",
+      "zh": "我們這裡沒有網路。"
+    },
+    "die-jacke": {
+      "de": "Deine Jacke ist sehr schön.",
+      "zh": "你的外套很好看。"
+    },
+    "das-jahr": {
+      "de": "Frohes neues Jahr!",
+      "zh": "新年快樂！"
+    },
+    "das-jubilaeum": {
+      "de": "Die Firma feiert ihr Jubiläum.",
+      "zh": "這家公司正在慶祝週年紀念。"
+    },
+    "das-kabel": {
+      "de": "Das Kabel ist zu kurz.",
+      "zh": "電線太短了。"
+    },
+    "der-kalender": {
+      "de": "Ich trage den Termin in den Kalender ein.",
+      "zh": "我把約定的時間記在行事曆上。"
+    },
+    "der-kamm": {
+      "de": "Ich suche meinen Kamm.",
+      "zh": "我在找我的梳子。"
+    },
+    "die-kartoffel": {
+      "de": "Wir kochen heute Kartoffeln.",
+      "zh": "我們今天煮馬鈴薯。"
+    },
+    "die-kasse": {
+      "de": "Bitte zahlen Sie an der Kasse.",
+      "zh": "請到收銀台結帳。"
+    },
+    "der-kassenbon": {
+      "de": "Brauchen Sie den Kassenbon?",
+      "zh": "您需要收據嗎？"
+    },
+    "die-katze": {
+      "de": "Meine Katze schläft gern.",
+      "zh": "我的貓很愛睡覺。"
+    },
+    "keinen-sinn-machen": {
+      "de": "Nö, das macht doch echt keinen Sinn, oder?",
+      "zh": "不，這真的沒道理吧？"
+    },
+    "das-kino": {
+      "de": "Wir gehen heute ins Kino.",
+      "zh": "我們今天要去看電影。"
+    },
+    "der-kiosk": {
+      "de": "Ich kaufe eine Zeitung am Kiosk.",
+      "zh": "我在報攤買一份報紙。"
+    },
+    "die-kirche": {
+      "de": "Die Kirche ist sehr alt.",
+      "zh": "這座教堂很古老。"
+    },
+    "das-kleid": {
+      "de": "Sie trägt ein rotes Kleid.",
+      "zh": "她穿著一件紅色洋裝。"
+    },
+    "das-klima": {
+      "de": "Das Klima ändert sich schnell.",
+      "zh": "氣候正在快速變遷。"
+    },
+    "die-klinge": {
+      "de": "Das Problem ist nur, die Klinge seiner Axt ist nicht scharf.",
+      "zh": "問題是，他的斧頭刀刃不夠鋒利。"
+    },
+    "das-klopapier": {
+      "de": "Wir haben kein Klopapier mehr.",
+      "zh": "我們沒有衛生紙了。"
+    },
+    "der-koffer": {
+      "de": "Mein Koffer ist zu schwer.",
+      "zh": "我的行李箱太重了。"
+    },
+    "der-kollege": {
+      "de": "Mein Kollege ist sehr nett.",
+      "zh": "我的同事人很好。"
+    },
+    "das-konto": {
+      "de": "Ich möchte ein Konto eröffnen.",
+      "zh": "我想開一個帳戶。"
+    },
+    "das-konzert": {
+      "de": "Das Konzert beginnt um acht.",
+      "zh": "音樂會八點開始。"
+    },
+    "der-kopf": {
+      "de": "Mein Kopf tut weh.",
+      "zh": "我頭痛。"
+    },
+    "der-koerper": {
+      "de": "Sport ist gut für den Körper.",
+      "zh": "運動對身體有益。"
+    },
+    "kraeftigen": {
+      "de": "Diese Übung kräftigt die Beinmuskulatur.",
+      "zh": "這個動作能增強腿部肌肉。"
+    },
+    "das-krankenhaus": {
+      "de": "Er liegt im Krankenhaus.",
+      "zh": "他正在住院。"
+    },
+    "die-krankheit": {
+      "de": "Das ist eine schlimme Krankheit.",
+      "zh": "這是一種嚴重的疾病。"
+    },
+    "der-kratzer": {
+      "de": "Das erste Mal ging es um einen langen Kratzer in ihrem Auto.",
+      "zh": "第一次是因為她車上的一道長刮痕。"
+    },
+    "der-kredit": {
+      "de": "Er braucht einen Kredit für das Auto.",
+      "zh": "他需要貸款買車。"
+    },
+    "die-kreditkarte": {
+      "de": "Kann ich mit Kreditkarte zahlen?",
+      "zh": "可以用信用卡付款嗎？"
+    },
+    "die-kueche": {
+      "de": "Wir kochen in der Küche.",
+      "zh": "我們在廚房煮飯。"
+    },
+    "der-kugelschreiber": {
+      "de": "Der Kugelschreiber schreibt nicht mehr.",
+      "zh": "這支原子筆寫不出來了。"
+    },
+    "die-kuh": {
+      "de": "Die Kuh gibt Milch.",
+      "zh": "母牛會產奶。"
+    },
+    "der-kuehlschrank": {
+      "de": "Die Milch ist im Kühlschrank.",
+      "zh": "牛奶在冰箱裡。"
+    },
+    "die-kultur": {
+      "de": "Ich interessiere mich für fremde Kulturen.",
+      "zh": "我對異國文化很感興趣。"
+    },
+    "der-kulturschock": {
+      "de": "Offen gestanden hatte ich erst einmal einen kleinen Kulturschock.",
+      "zh": "老實說，我一開始有點文化衝擊。"
+    },
+    "der-kunde": {
+      "de": "Der Kunde wartet an der Kasse.",
+      "zh": "顧客在收銀台前等候。"
+    },
+    "die-kunst": {
+      "de": "Er interessiert sich für Kunst.",
+      "zh": "他對藝術很感興趣。"
+    },
+    "der-kuenstler": {
+      "de": "Der Künstler malt ein Bild.",
+      "zh": "那位藝術家正在畫一幅畫。"
+    },
+    "die-lampe": {
+      "de": "Mach bitte die Lampe an.",
+      "zh": "請把燈打開。"
+    },
+    "das-land": {
+      "de": "Deutschland ist ein schönes Land.",
+      "zh": "德國是一個美麗的國家。"
+    },
+    "die-leute": {
+      "de": "Die Leute hier sind nett.",
+      "zh": "這裡的人很友善。"
+    },
+    "die-liebe": {
+      "de": "Die Liebe ist das Wichtigste im Leben.",
+      "zh": "愛是人生中最重要的事。"
+    },
+    "das-lied": {
+      "de": "Wir singen ein Lied.",
+      "zh": "我們唱一首歌。"
+    },
+    "locker": {
+      "de": "Setzen Sie sich locker auf einen Stuhl.",
+      "zh": "請放鬆地坐在椅子上。"
+    },
+    "die-loesung": {
+      "de": "Das ist die richtige Lösung.",
+      "zh": "這是正確的解法。"
+    },
+    "die-luft": {
+      "de": "Die Luft hier ist sehr frisch.",
+      "zh": "這裡的空氣很清新。"
+    },
+    "die-lust": {
+      "de": "Ich habe heute gar keine Lust zu arbeiten.",
+      "zh": "我今天完全不想工作。"
+    },
+    "maedchen-fuer-alles": {
+      "de": "Auf Deutsch würde man sagen, Leon ist ein Mädchen für alles.",
+      "zh": "用德文來說，里昂就是個什麼雜事都得做的人。"
+    },
+    "die-mannschaft": {
+      "de": "Unsere Mannschaft hat gewonnen.",
+      "zh": "我們的隊伍贏了。"
+    },
+    "der-markt": {
+      "de": "Ich kaufe Obst auf dem Markt.",
+      "zh": "我在市場買水果。"
+    },
+    "die-maschine": {
+      "de": "Die Maschine läuft sehr laut.",
+      "zh": "這台機器運轉時很吵。"
+    },
+    "die-maus": {
+      "de": "Die Katze fängt die Maus.",
+      "zh": "貓抓住了老鼠。"
+    },
+    "meckern": {
+      "de": "Ach komm! Ich finde es besonders nervig, dass du immer meckern musst.",
+      "zh": "唉，拜託！我覺得你老是抱怨，真的很煩。"
+    },
+    "die-medizin": {
+      "de": "Er studiert Medizin an der Uni.",
+      "zh": "他在大學讀醫學系。"
+    },
+    "das-meer": {
+      "de": "Wir fahren ans Meer.",
+      "zh": "我們要去海邊。"
+    },
+    "die-meinung": {
+      "de": "Das ist meine persönliche Meinung.",
+      "zh": "這是我個人的看法。"
+    },
+    "menschlich": {
+      "de": "Stromberg ist wirklich kein guter Chef, weder fachlich noch menschlich.",
+      "zh": "施特隆貝格真的不是個好老闆，無論是專業能力還是待人處事都不行。"
+    },
+    "die-miete": {
+      "de": "Die Miete ist sehr hoch.",
+      "zh": "房租很高。"
+    },
+    "die-milch": {
+      "de": "Trinkst du gern Milch?",
+      "zh": "你喜歡喝牛奶嗎？"
+    },
+    "die-minute": {
+      "de": "Warte bitte eine Minute.",
+      "zh": "請等一分鐘。"
+    },
+    "der-monat": {
+      "de": "Ein Jahr hat zwölf Monate.",
+      "zh": "一年有十二個月。"
+    },
+    "der-mond": {
+      "de": "Der Mond scheint hell.",
+      "zh": "月亮很明亮。"
+    },
+    "der-motor": {
+      "de": "Der Motor ist kaputt.",
+      "zh": "引擎壞了。"
+    },
+    "der-muelleimer": {
+      "de": "Wirf das in den Mülleimer.",
+      "zh": "把那個丟進垃圾桶。"
+    },
+    "das-museum": {
+      "de": "Das Museum ist sehr groß.",
+      "zh": "這間博物館很大。"
+    },
+    "die-musik": {
+      "de": "Ich höre gern Musik.",
+      "zh": "我喜歡聽音樂。"
+    },
+    "die-mutter": {
+      "de": "Meine Mutter kocht sehr gut.",
+      "zh": "我媽媽很會煮飯。"
+    },
+    "die-nachricht": {
+      "de": "Ich habe deine Nachricht gelesen.",
+      "zh": "我看過你的訊息了。"
+    },
+    "die-nacht": {
+      "de": "Gute Nacht!",
+      "zh": "晚安！"
+    },
+    "der-name": {
+      "de": "Wie ist dein Name?",
+      "zh": "你叫什麼名字？"
+    },
+    "die-nase": {
+      "de": "Meine Nase läuft.",
+      "zh": "我在流鼻水。"
+    },
+    "die-natur": {
+      "de": "Wir lieben die Natur.",
+      "zh": "我們熱愛大自然。"
+    },
+    "null-bock": {
+      "de": "Nach dem langen Arbeitstag habe ich null Bock auf eine Party.",
+      "zh": "工作了一整天後，我完全不想參加派對。"
+    },
+    "das-ohr": {
+      "de": "Mein linkes Ohr tut weh.",
+      "zh": "我的左耳很痛。"
+    },
+    "das-paket": {
+      "de": "Ich hole ein Paket ab.",
+      "zh": "我要領一個包裹。"
+    },
+    "das-papier": {
+      "de": "Hast du ein Stück Papier?",
+      "zh": "你有一張紙嗎？"
+    },
+    "der-park": {
+      "de": "Wir spazieren im Park.",
+      "zh": "我們在公園散步。"
+    },
+    "die-partei": {
+      "de": "Welche Partei wählst du?",
+      "zh": "你要投給哪個政黨？"
+    },
+    "passend": {
+      "de": "Für die Hochzeit suche ich noch passende Schuhe zu meinem Kleid.",
+      "zh": "為了參加婚禮，我還在找能搭配洋裝的鞋子。"
+    },
+    "das-passwort": {
+      "de": "Bitte geben Sie Ihr Passwort ein.",
+      "zh": "請輸入您的密碼。"
+    },
+    "der-patient": {
+      "de": "Der Arzt untersucht den Patienten sofort.",
+      "zh": "醫生立刻替病人檢查。"
+    },
+    "die-pause": {
+      "de": "Wir machen zehn Minuten Pause.",
+      "zh": "我們休息十分鐘。"
+    },
+    "die-personalchefin": {
+      "de": "Ich bin die Personalchefin vom Technomarkt.",
+      "zh": "我是那家電器賣場的人事主管。"
+    },
+    "die-perspektive": {
+      "de": "Seit ich selbst Kinder habe, sehe ich den Alltag meiner Eltern aus einer anderen Perspektive.",
+      "zh": "自從自己有了孩子，我就從不同的角度看待父母的日常生活。"
+    },
+    "die-pfanne": {
+      "de": "Wir braten das Fleisch in der Pfanne.",
+      "zh": "我們用平底鍋煎肉。"
+    },
+    "das-pferd": {
+      "de": "Sie reitet auf dem Pferd.",
+      "zh": "她騎著馬。"
+    },
+    "das-pflaster": {
+      "de": "Hast du ein Pflaster für mich?",
+      "zh": "你有ＯＫ繃可以給我嗎？"
+    },
+    "der-platz": {
+      "de": "Wir treffen uns am Platz.",
+      "zh": "我們在廣場碰面。"
+    },
+    "der-politiker": {
+      "de": "Der Politiker hält eine Rede.",
+      "zh": "那位政治人物正在演講。"
+    },
+    "die-polizei": {
+      "de": "Rufen Sie die Polizei!",
+      "zh": "請報警！"
+    },
+    "der-polizist": {
+      "de": "Der Polizist regelt den Verkehr.",
+      "zh": "警察正在指揮交通。"
+    },
+    "das-praktikum": {
+      "de": "Sie macht ein Praktikum im Krankenhaus.",
+      "zh": "她在醫院實習。"
+    },
+    "die-praxis": {
+      "de": "Die Praxis ist heute geschlossen.",
+      "zh": "診所今天沒有開。"
+    },
+    "der-preisnachlass": {
+      "de": "Wegen eines kleinen Kratzers am Tisch bot uns der Verkäufer einen Preisnachlass an.",
+      "zh": "因為桌上有一道小刮痕，店員主動給我們折扣。"
+    },
+    "das-problem": {
+      "de": "Kein Problem!",
+      "zh": "沒問題！"
+    },
+    "das-produkt": {
+      "de": "Wir haben ein ganz neues Produkt.",
+      "zh": "我們有一款全新的產品。"
+    },
+    "das-programm": {
+      "de": "Was kommt heute im Programm?",
+      "zh": "今天有什麼節目？"
+    },
+    "der-pullover": {
+      "de": "Der Pullover ist warm.",
+      "zh": "這件毛衣很保暖。"
+    },
+    "die-qualitaet": {
+      "de": "Die Qualität von diesem Produkt ist super.",
+      "zh": "這個產品的品質很棒。"
+    },
+    "quasi": {
+      "de": "So haben wir zwei uns quasi ineinander verknallt.",
+      "zh": "我們兩個就這樣算是愛上了彼此。"
+    },
+    "der-quatsch": {
+      "de": "Boah, war das ein Quatsch.",
+      "zh": "哇，那真是胡鬧。"
+    },
+    "die-quittung": {
+      "de": "Brauchen Sie eine Quittung für die Firma?",
+      "zh": "您需要一張收據向公司報帳嗎？"
+    },
+    "der-rabatt": {
+      "de": "Wir bekommen zehn Prozent Rabatt.",
+      "zh": "我們享有九折優惠。"
+    },
+    "der-radiergummi": {
+      "de": "Ich brauche einen Radiergummi.",
+      "zh": "我需要一塊橡皮擦。"
+    },
+    "das-radio": {
+      "de": "Wir hören Musik im Radio.",
+      "zh": "我們用收音機聽音樂。"
+    },
+    "das-rathaus": {
+      "de": "Das Rathaus ist dort drüben.",
+      "zh": "市政廳就在那邊。"
+    },
+    "die-rechnung": {
+      "de": "Die Rechnung bitte!",
+      "zh": "麻煩結帳！"
+    },
+    "das-recht": {
+      "de": "Du hast das Recht zu schweigen.",
+      "zh": "你有權保持緘默。"
+    },
+    "der-rechtsanwalt": {
+      "de": "Bevor ich den Vertrag unterschreibe, möchte ich mit einem Rechtsanwalt sprechen.",
+      "zh": "簽合約前，我想先跟律師談談。"
+    },
+    "die-regel": {
+      "de": "Es gibt leider Ausnahmen für diese Regel.",
+      "zh": "很可惜，這個規則也有例外。"
+    },
+    "der-regenschirm": {
+      "de": "Hast du einen Regenschirm?",
+      "zh": "你有雨傘嗎？"
+    },
+    "der-reifen": {
+      "de": "Mein Fahrrad braucht neue Reifen.",
+      "zh": "我的腳踏車需要換新輪胎。"
+    },
+    "das-rezept": {
+      "de": "Das Rezept für den Kuchen ist einfach.",
+      "zh": "這個蛋糕的食譜很簡單。"
+    },
+    "die-richtung": {
+      "de": "In welche Richtung müssen wir fahren?",
+      "zh": "我們該往哪個方向開？"
+    },
+    "der-rock": {
+      "de": "Der Rock ist sehr kurz.",
+      "zh": "這件裙子很短。"
+    },
+    "der-ruecken": {
+      "de": "Mein Rücken tut weh.",
+      "zh": "我的背很痛。"
+    },
+    "ruecksicht-nehmen": {
+      "de": "Aber es wäre schön, wenn Sie da etwas Rücksicht nehmen könnten.",
+      "zh": "不過，如果您能稍微體諒一下就好了。"
+    },
+    "das-schaf": {
+      "de": "Das Schaf frisst Gras.",
+      "zh": "綿羊在吃草。"
+    },
+    "der-schalter": {
+      "de": "Gehen Sie bitte zu Schalter drei.",
+      "zh": "請到三號櫃檯。"
+    },
+    "die-schere": {
+      "de": "Ich schneide das Papier mit der Schere.",
+      "zh": "我用剪刀剪紙。"
+    },
+    "das-schild": {
+      "de": "Achte auf das Schild.",
+      "zh": "注意那個標示。"
+    },
+    "die-schlechte-sache": {
+      "de": "Ach, weißt du, jede schlechte Sache hat auch was Gutes.",
+      "zh": "唉，你知道嗎，每件壞事也有好的一面。"
+    },
+    "das-schloss": {
+      "de": "Das Schloss ist wunderschön und alt.",
+      "zh": "這座城堡又美又古老。"
+    },
+    "der-schmerz": {
+      "de": "Haben Sie Schmerzen?",
+      "zh": "您有哪裡疼痛嗎？"
+    },
+    "der-schnee": {
+      "de": "Morgen gibt es Schnee.",
+      "zh": "明天會下雪。"
+    },
+    "das-schriftsystem": {
+      "de": "Meine Tochter interessiert sich für das japanische Schriftsystem und übt jeden Abend einige Zeichen.",
+      "zh": "我女兒對日文的書寫系統很感興趣，每晚都會練習幾個字。"
+    },
+    "der-schuh": {
+      "de": "Die Schuhe sind bequem.",
+      "zh": "這雙鞋很舒服。"
+    },
+    "die-schule": {
+      "de": "Die Kinder gehen in die Schule.",
+      "zh": "孩子們去上學。"
+    },
+    "die-sehenswuerdigkeit": {
+      "de": "Das ist eine bekannte Sehenswürdigkeit.",
+      "zh": "這是一個知名景點。"
+    },
+    "die-seife": {
+      "de": "Wasch dir die Hände mit Seife.",
+      "zh": "用肥皂洗手。"
+    },
+    "der-senior": {
+      "de": "Das Schwimmbad bietet jeden Dienstag einen günstigen Eintritt für Senioren an.",
+      "zh": "這座游泳池每週二提供長者門票優惠。"
+    },
+    "das-shampoo": {
+      "de": "Das Shampoo riecht gut.",
+      "zh": "這個洗髮精很好聞。"
+    },
+    "sich-verknallen": {
+      "de": "So haben wir zwei uns quasi ineinander verknallt.",
+      "zh": "我們兩個就這樣算是愛上了彼此。"
+    },
+    "sich-verstaendigen": {
+      "de": "Auf dem Markt konnten wir uns mit der Verkäuferin auf Englisch verständigen.",
+      "zh": "在市場裡，我們能用英語和女店員溝通。"
+    },
+    "die-situation": {
+      "de": "Die Situation ist sehr schwierig.",
+      "zh": "情況很困難。"
+    },
+    "das-sofa": {
+      "de": "Das Sofa ist sehr bequem.",
+      "zh": "這張沙發很舒服。"
+    },
+    "die-softskills": {
+      "de": "Die anderen 50% basieren auf Softskills.",
+      "zh": "另外百分之五十取決於軟實力。"
+    },
+    "der-sommer": {
+      "de": "Im Sommer ist es heiß.",
+      "zh": "夏天很熱。"
+    },
+    "die-sonne": {
+      "de": "Die Sonne scheint heute.",
+      "zh": "今天陽光普照。"
+    },
+    "die-soziale-kompetenz": {
+      "de": "Warum sind diese sozialen Kompetenzen heute eigentlich so wichtig?",
+      "zh": "為什麼這些人際互動能力在今天這麼重要？"
+    },
+    "sozusagen": {
+      "de": "Das bedeutet Viertel drei. 14:15 Uhr sozusagen.",
+      "zh": "那個說法指的是兩點一刻，也就是十四點十五分。"
+    },
+    "das-spiel": {
+      "de": "Das Spiel macht viel Spaß.",
+      "zh": "這個遊戲很好玩。"
+    },
+    "spinnen": {
+      "de": "Was spinnst du? Das ist voll komisch.",
+      "zh": "你在發什麼瘋？這也太奇怪了。"
+    },
+    "der-sport": {
+      "de": "Sport ist wichtig für uns.",
+      "zh": "運動對我們很重要。"
+    },
+    "der-sportplatz": {
+      "de": "Wir treffen uns am Sportplatz.",
+      "zh": "我們在運動場碰面。"
+    },
+    "der-sportschuhladen": {
+      "de": "Leon und ich gehen gerade zu einem Sportschuhladen in der Innenstadt.",
+      "zh": "里昂和我正要去市中心的一家運動鞋店。"
+    },
+    "die-sprache": {
+      "de": "Welche Sprache sprichst du?",
+      "zh": "你說哪種語言？"
+    },
+    "der-staat": {
+      "de": "Der Staat hilft den Bürgern.",
+      "zh": "國家幫助人民。"
+    },
+    "das-stadion": {
+      "de": "Das Stadion ist voll.",
+      "zh": "體育場裡擠滿了人。"
+    },
+    "die-staffel": {
+      "de": "Die letzte Folge der zweiten Staffel war so spannend, dass wir sofort die nächste Staffel sehen wollten.",
+      "zh": "第二季最後一集太精彩了，讓我們立刻就想接著看下一季。"
+    },
+    "der-stau": {
+      "de": "Wir stehen leider im Stau.",
+      "zh": "我們很不巧塞在車陣裡。"
+    },
+    "die-steckdose": {
+      "de": "Wo ist die nächste Steckdose?",
+      "zh": "最近的插座在哪裡？"
+    },
+    "der-stecker": {
+      "de": "Zieh den Stecker aus der Steckdose.",
+      "zh": "把插頭從插座拔下來。"
+    },
+    "der-stern": {
+      "de": "Die Sterne leuchten am Himmel.",
+      "zh": "星星在天空中閃耀。"
+    },
+    "der-stift": {
+      "de": "Hast du einen Stift für mich?",
+      "zh": "你有筆可以借我嗎？"
+    },
+    "der-strand": {
+      "de": "Wir liegen den ganzen Tag am Strand.",
+      "zh": "我們整天躺在沙灘上。"
+    },
+    "die-strasse": {
+      "de": "Die Straße ist sehr lang.",
+      "zh": "這條街很長。"
+    },
+    "das-streichholz": {
+      "de": "Ich brauche ein Streichholz.",
+      "zh": "我需要一根火柴。"
+    },
+    "der-streit": {
+      "de": "Wir hatten gestern einen heftigen Streit.",
+      "zh": "我們昨天大吵了一架。"
+    },
+    "der-strom": {
+      "de": "Der Strom ist ausgefallen.",
+      "zh": "停電了。"
+    },
+    "das-studium": {
+      "de": "Das Studium ist schwer.",
+      "zh": "大學的課業很難。"
+    },
+    "der-stuhl": {
+      "de": "Wir brauchen zwei Stühle.",
+      "zh": "我們需要兩張椅子。"
+    },
+    "der-supermarkt": {
+      "de": "Wir gehen in den Supermarkt.",
+      "zh": "我們走進超市。"
+    },
+    "das-t-shirt": {
+      "de": "Ich trage oft ein T-Shirt.",
+      "zh": "我經常穿Ｔ恤。"
+    },
+    "das-tablet": {
+      "de": "Ich lese auf dem Tablet.",
+      "zh": "我用平板電腦閱讀。"
+    },
+    "die-tablette": {
+      "de": "Nehmen Sie eine Tablette nach dem Essen.",
+      "zh": "飯後服用一顆藥。"
+    },
+    "die-tafel": {
+      "de": "Der Lehrer schreibt an die Tafel.",
+      "zh": "老師在黑板上寫字。"
+    },
+    "der-tag": {
+      "de": "Ich habe heute einen guten Tag.",
+      "zh": "我今天過得不錯。"
+    },
+    "das-tal": {
+      "de": "Das Dorf liegt in einem Tal.",
+      "zh": "這個村莊位於山谷裡。"
+    },
+    "die-tankstelle": {
+      "de": "Wo ist die nächste Tankstelle?",
+      "zh": "最近的加油站在哪裡？"
+    },
+    "die-tasche": {
+      "de": "Was hast du in der Tasche?",
+      "zh": "你的袋子裡有什麼？"
+    },
+    "die-tasse": {
+      "de": "Ich trinke eine Tasse Tee.",
+      "zh": "我喝一杯茶。"
+    },
+    "die-tastatur": {
+      "de": "Die Tastatur von meinem Laptop ist neu.",
+      "zh": "我筆記型電腦的鍵盤是新的。"
+    },
+    "die-teamfaehigkeit": {
+      "de": "Da ist überall die Rede von Teamfähigkeit.",
+      "zh": "到處都在談團隊合作能力。"
+    },
+    "der-teil": {
+      "de": "Das ist der erste Teil.",
+      "zh": "這是第一部分。"
+    },
+    "der-teilnehmer": {
+      "de": "Die Teilnehmer kommen aus aller Welt.",
+      "zh": "參加者來自世界各地。"
+    },
+    "das-telefon": {
+      "de": "Das Telefon klingelt.",
+      "zh": "電話響了。"
+    },
+    "der-teller": {
+      "de": "Der Teller ist leer.",
+      "zh": "盤子是空的。"
+    },
+    "der-test": {
+      "de": "Der Test war heute sehr schwer.",
+      "zh": "今天的考試很難。"
+    },
+    "der-text": {
+      "de": "Lesen Sie den Text.",
+      "zh": "請閱讀這篇文章。"
+    },
+    "das-theater": {
+      "de": "Wir gehen heute ins Theater.",
+      "zh": "我們今天要去劇院。"
+    },
+    "das-ticket": {
+      "de": "Hast du dein Ticket?",
+      "zh": "你有帶票嗎？"
+    },
+    "das-tier": {
+      "de": "Ich liebe Tiere.",
+      "zh": "我喜歡動物。"
+    },
+    "der-tipp": {
+      "de": "Meine Nachbarin hat mir einen guten Tipp für den Garten gegeben.",
+      "zh": "鄰居給了我一個整理花園的好建議。"
+    },
+    "der-tisch": {
+      "de": "Der Tisch steht in der Küche.",
+      "zh": "桌子放在廚房裡。"
+    },
+    "die-toilette": {
+      "de": "Wo ist hier die Toilette?",
+      "zh": "這裡的廁所在哪裡？"
+    },
+    "die-tomate": {
+      "de": "Die Tomate ist rot.",
+      "zh": "番茄是紅色的。"
+    },
+    "der-topf": {
+      "de": "Die Suppe kocht im Topf.",
+      "zh": "湯正在鍋裡煮著。"
+    },
+    "der-tourist": {
+      "de": "Viele Touristen besuchen das Museum.",
+      "zh": "許多觀光客參觀這間博物館。"
+    },
+    "das-training": {
+      "de": "Das Training beginnt um acht.",
+      "zh": "訓練八點開始。"
+    },
+    "der-traum": {
+      "de": "Mein Traum ist es, um die Welt zu reisen.",
+      "zh": "我的夢想是環遊世界。"
+    },
+    "der-traumjob": {
+      "de": "Du kannst nicht erwarten, deinen Traumjob einfach so zu bekommen.",
+      "zh": "你不能指望輕輕鬆鬆就找到夢想中的工作。"
+    },
+    "traurig": {
+      "de": "Mann, ist das eine traurige Geschichte.",
+      "zh": "天啊，這真是個悲傷的故事。"
+    },
+    "der-turm": {
+      "de": "Der Turm ist sehr hoch.",
+      "zh": "這座塔很高。"
+    },
+    "die-tuete": {
+      "de": "Brauchen Sie eine Tüte?",
+      "zh": "您需要袋子嗎？"
+    },
+    "die-u-bahn": {
+      "de": "Ich fahre mit der U-Bahn.",
+      "zh": "我搭捷運。"
+    },
+    "ueberfordern": {
+      "de": "Allein der Straßenverkehr hat mich anfangs total überfordert.",
+      "zh": "光是道路交通，一開始就讓我完全招架不住。"
+    },
+    "der-umschlag": {
+      "de": "Der Umschlag ist weiß.",
+      "zh": "信封是白色的。"
+    },
+    "umstellen": {
+      "de": "Da musste ich meine Gewohnheiten ganz schön umstellen.",
+      "zh": "當時我得好好調整自己的習慣。"
+    },
+    "die-umwelt": {
+      "de": "Wir müssen die Umwelt schützen.",
+      "zh": "我們必須保護環境。"
+    },
+    "umweltfreundlich": {
+      "de": "Und überhaupt ist unsere Holzheizung umweltfreundlich?",
+      "zh": "再說，我們用木材取暖真的環保嗎？"
+    },
+    "der-umweltschutz": {
+      "de": "Umweltschutz ist heute sehr wichtig.",
+      "zh": "環境保護在今天非常重要。"
+    },
+    "ungerecht": {
+      "de": "Er ist total ungerecht zu seinen Mitarbeitern und ändert ständig seine Meinung.",
+      "zh": "他對員工很不公平，而且老是改變主意。"
+    },
+    "die-universitaet": {
+      "de": "Sie studiert Medizin an der Universität.",
+      "zh": "她在大學讀醫學系。"
+    },
+    "die-unterlagen": {
+      "de": "Bitte bringen Sie alle Unterlagen für den Antrag morgen mit.",
+      "zh": "請您明天帶齊申請所需的文件。"
+    },
+    "der-unterschied": {
+      "de": "Es gibt keinen großen Unterschied.",
+      "zh": "沒有很大的差別。"
+    },
+    "die-ursache": {
+      "de": "Nun, Kopfschmerzen können ja sehr verschiedene Ursachen haben.",
+      "zh": "嗯，頭痛可能有各種不同的原因。"
+    },
+    "die-verabredung": {
+      "de": "Ich habe eine Verabredung mit Maria.",
+      "zh": "我和瑪麗亞有約。"
+    },
+    "der-verein": {
+      "de": "Ich bin in einem Verein.",
+      "zh": "我加入了一個社團。"
+    },
+    "der-verkaeufer": {
+      "de": "Der Verkäufer ist sehr freundlich.",
+      "zh": "那位店員很親切。"
+    },
+    "der-verkehr": {
+      "de": "Der Verkehr in der Stadt ist schlimm.",
+      "zh": "市區的交通很糟。"
+    },
+    "verpassen": {
+      "de": "Wir müssen jetzt los, sonst verpassen wir den letzten Bus.",
+      "zh": "我們現在得出發了，不然會錯過末班公車。"
+    },
+    "der-vertrag": {
+      "de": "Bitte unterschreiben Sie den Vertrag.",
+      "zh": "請在合約上簽名。"
+    },
+    "das-visum": {
+      "de": "Brauche ich ein Visum für dieses Land?",
+      "zh": "去這個國家需要簽證嗎？"
+    },
+    "der-vogel": {
+      "de": "Der Vogel singt schön.",
+      "zh": "鳥兒的歌聲很好聽。"
+    },
+    "vorankommen": {
+      "de": "Deshalb kommt er mit seiner Arbeit nur ganz ganz langsam voran.",
+      "zh": "所以他的工作進度非常、非常緩慢。"
+    },
+    "die-wahl": {
+      "de": "Die Wahl findet im Herbst statt.",
+      "zh": "選舉在秋天舉行。"
+    },
+    "wahnsinnig": {
+      "de": "Obwohl sich das nicht besonders interessant anhört, ist die Serie wahnsinnig lustig.",
+      "zh": "雖然聽起來不怎麼有趣，這部影集卻好笑極了。"
+    },
+    "der-wald": {
+      "de": "Wir spazieren gern im Wald.",
+      "zh": "我們喜歡在森林裡散步。"
+    },
+    "die-welt": {
+      "de": "Die Welt ist groß.",
+      "zh": "世界很大。"
+    },
+    "weltoffen": {
+      "de": "Sie sind also ein weltoffener Mensch, interessieren sich für fremde Länder und Kulturen.",
+      "zh": "所以您是一個思想開放的人，對異國與不同文化很感興趣。"
+    },
+    "wertvoll": {
+      "de": "Die alte Uhr von meinem Großvater ist für mich besonders wertvoll.",
+      "zh": "祖父留下的那只舊手錶，對我來說格外珍貴。"
+    },
+    "die-wiese": {
+      "de": "Die Kinder spielen auf der Wiese.",
+      "zh": "孩子們在草地上玩。"
+    },
+    "der-winter": {
+      "de": "Im Winter schneit es oft.",
+      "zh": "冬天經常下雪。"
+    },
+    "die-wirtschaft": {
+      "de": "Die Wirtschaft wächst schnell.",
+      "zh": "經濟快速成長。"
+    },
+    "der-witz": {
+      "de": "Er erzählt immer lustige Witze.",
+      "zh": "他總是說好笑的笑話。"
+    },
+    "das-wochenende": {
+      "de": "Schönes Wochenende!",
+      "zh": "週末愉快！"
+    },
+    "die-wohnsiedlung": {
+      "de": "Wie lange leben Sie denn schon hier in dieser Wohnsiedlung?",
+      "zh": "您在這個住宅區住多久了？"
+    },
+    "die-wolke": {
+      "de": "Es gibt heute viele Wolken.",
+      "zh": "今天雲很多。"
+    },
+    "das-wort": {
+      "de": "Ich lerne jeden Tag Wörter.",
+      "zh": "我每天都學一些單字。"
+    },
+    "das-woerterbuch": {
+      "de": "Ich schlage das Wort im Wörterbuch nach.",
+      "zh": "我用字典查這個字。"
+    },
+    "der-wunsch": {
+      "de": "Ich habe nur einen einzigen Wunsch.",
+      "zh": "我只有一個心願。"
+    },
+    "die-wurst": {
+      "de": "Deutsche essen viel Wurst.",
+      "zh": "德國人常吃香腸。"
+    },
+    "der-zahn": {
+      "de": "Der Zahnarzt kontrolliert die Zähne.",
+      "zh": "牙醫檢查牙齒。"
+    },
+    "die-zahnbuerste": {
+      "de": "Meine Zahnbürste ist blau.",
+      "zh": "我的牙刷是藍色的。"
+    },
+    "die-zahnpasta": {
+      "de": "Die Zahnpasta ist fast leer.",
+      "zh": "牙膏快用完了。"
+    },
+    "zaubern": {
+      "de": "Ich kann doch nicht zaubern.",
+      "zh": "我又不會變魔術，哪有辦法。"
+    },
+    "die-zeit": {
+      "de": "Ich habe heute keine Zeit.",
+      "zh": "我今天沒有時間。"
+    },
+    "zeitgemaess": {
+      "de": "Viele waren der Meinung, dass sie nicht mehr zeitgemäß ist.",
+      "zh": "很多人認為它已經不合時宜了。"
+    },
+    "die-zeitschrift": {
+      "de": "Sie kauft eine Zeitschrift.",
+      "zh": "她買了一本雜誌。"
+    },
+    "das-zelt": {
+      "de": "Wir schlafen im Zelt.",
+      "zh": "我們睡在帳篷裡。"
+    },
+    "das-zentrum": {
+      "de": "Wir wohnen im Zentrum.",
+      "zh": "我們住在市中心。"
+    },
+    "das-zeugnis": {
+      "de": "Sein Zeugnis ist in diesem Jahr sehr gut.",
+      "zh": "他今年的成績單很好。"
+    },
+    "das-ziel": {
+      "de": "Wir haben unser Ziel erreicht.",
+      "zh": "我們達成目標了。"
+    },
+    "die-zinsen": {
+      "de": "Die Zinsen bei der Bank sind niedrig.",
+      "zh": "銀行的利率很低。"
+    },
+    "der-zuschauer": {
+      "de": "Die Zuschauer klatschen laut.",
+      "zh": "觀眾大聲鼓掌。"
+    },
+    "sich-anstrengen": {
+      "de": "Beim Tragen der schweren Kisten musste ich mich sehr anstrengen.",
+      "zh": "搬那些沉重的箱子時，我費了很大的力氣。"
     }
   },
   "pos": {

@@ -226,7 +226,7 @@
    "examples": [
     {
      "de": "Am Abend sehe ich fern.",
-     "zh": ""
+     "zh": "晚上我會看電視。"
     }
    ],
    "sourceLevel": null,
@@ -513,7 +513,7 @@
    "examples": [
     {
      "de": "Bitte trennen Sie den Abfall.",
-     "zh": ""
+     "zh": "請將垃圾分類。"
     }
    ],
    "sourceLevel": null,
@@ -895,12 +895,8 @@
    ],
    "examples": [
     {
-     "de": "Ich glaube, es ist ganz wichtig im Vorfeld genau abzuklären, welche Erwartungen man selbst... hat.",
-     "zh": ""
-    },
-    {
-     "de": "Wir müssen die Details noch abklären.",
-     "zh": "我們還得釐清細節。"
+     "de": "Vor dem Umzug möchten wir mit dem Vermieter abklären, ob wir die Wände streichen müssen.",
+     "zh": "搬家前，我們想先和房東確認是否需要粉刷牆壁。"
     }
    ],
    "sourceLevel": "B1",
@@ -940,7 +936,7 @@
    "examples": [
     {
      "de": "Das ist eine Abkürzung und heißt Bundesamt für Migration und Flüchtlinge.",
-     "zh": ""
+     "zh": "這是一個縮寫，意思是德國聯邦移民及難民局。"
     }
    ],
    "sourceLevel": "B1",
@@ -2650,7 +2646,7 @@
    "examples": [
     {
      "de": "Der Affe isst eine Banane.",
-     "zh": ""
+     "zh": "猴子在吃香蕉。"
     }
    ],
    "sourceLevel": null,
@@ -3481,7 +3477,7 @@
    "examples": [
     {
      "de": "Tja, es ist nicht leicht, alleinerziehende Mutter eines 17-Jährigen zu sein.",
-     "zh": ""
+     "zh": "唉，獨自撫養一個十七歲的孩子，真不是件容易的事。"
     }
    ],
    "sourceLevel": "B1",
@@ -3913,7 +3909,7 @@
    "examples": [
     {
      "de": "In welchem Alter darf man Auto fahren?",
-     "zh": ""
+     "zh": "幾歲可以開車？"
     }
    ],
    "sourceLevel": null,
@@ -4393,7 +4389,7 @@
    "examples": [
     {
      "de": "Die Ampel ist rot.",
-     "zh": ""
+     "zh": "現在是紅燈。"
     }
    ],
    "sourceLevel": null,
@@ -5316,7 +5312,7 @@
    "examples": [
     {
      "de": "Das ist ein gutes Angebot.",
-     "zh": ""
+     "zh": "這個優惠很划算。"
     }
    ],
    "sourceLevel": null,
@@ -6324,7 +6320,7 @@
    "examples": [
     {
      "de": "Ich erwarte einen wichtigen Anruf.",
-     "zh": ""
+     "zh": "我在等一通重要的電話。"
     }
    ],
    "sourceLevel": null,
@@ -7258,7 +7254,7 @@
    "examples": [
     {
      "de": "Das ist die richtige Antwort.",
-     "zh": ""
+     "zh": "這是正確答案。"
     }
    ],
    "sourceLevel": null,
@@ -7691,7 +7687,7 @@
    "examples": [
     {
      "de": "Ein Kilo Äpfel bitte.",
-     "zh": ""
+     "zh": "請給我一公斤蘋果。"
     }
    ],
    "sourceLevel": null,
@@ -7753,7 +7749,7 @@
    "examples": [
     {
      "de": "Wo ist die nächste Apotheke?",
-     "zh": ""
+     "zh": "最近的藥局在哪裡？"
     }
    ],
    "sourceLevel": null,
@@ -7783,7 +7779,7 @@
    "examples": [
     {
      "de": "Diese App ist sehr praktisch.",
-     "zh": ""
+     "zh": "這個應用程式很實用。"
     }
    ],
    "sourceLevel": null,
@@ -7909,7 +7905,7 @@
    "examples": [
     {
      "de": "Ich habe heute viel Arbeit.",
-     "zh": ""
+     "zh": "我今天有很多工作。"
     }
    ],
    "sourceLevel": null,
@@ -8832,7 +8828,7 @@
    "examples": [
     {
      "de": "Ich will keinen Ärger machen.",
-     "zh": ""
+     "zh": "我不想惹麻煩。"
     }
    ],
    "sourceLevel": null,
@@ -8944,7 +8940,7 @@
    "examples": [
     {
      "de": "Mein rechter Arm ist gebrochen.",
-     "zh": ""
+     "zh": "我的右手臂骨折了。"
     }
    ],
    "sourceLevel": null,
@@ -9100,7 +9096,7 @@
    "examples": [
     {
      "de": "Ich muss heute zum Arzt.",
-     "zh": ""
+     "zh": "我今天得去看醫生。"
     }
    ],
    "sourceLevel": null,
@@ -9745,7 +9741,7 @@
    "examples": [
     {
      "de": "Kannst du mir sagen, wo ich auf die Schnelle einen interessanten Interviewpartner zum Thema Glück herbekomme?",
-     "zh": ""
+     "zh": "你能告訴我，哪裡可以趕快找到一位適合談幸福這個主題的受訪者嗎？"
     }
    ],
    "sourceLevel": "B1",
@@ -11215,7 +11211,7 @@
    "examples": [
     {
      "de": "Ein neuer Auftrag.",
-     "zh": ""
+     "zh": "一項新的委託。"
     }
    ],
    "sourceLevel": "B1",
@@ -11391,7 +11387,7 @@
    "examples": [
     {
      "de": "Der Aufzug ist leider kaputt.",
-     "zh": ""
+     "zh": "電梯很不巧壞了。"
     }
    ],
    "sourceLevel": null,
@@ -11421,7 +11417,7 @@
    "examples": [
     {
      "de": "Sie hat blaue Augen.",
-     "zh": ""
+     "zh": "她有一雙藍眼睛。"
     }
    ],
    "sourceLevel": null,
@@ -11755,7 +11751,7 @@
    "examples": [
     {
      "de": "Er macht eine Ausbildung als Koch.",
-     "zh": ""
+     "zh": "他正在接受廚師的職業訓練。"
     }
    ],
    "sourceLevel": null,
@@ -12514,7 +12510,7 @@
    "examples": [
     {
      "de": "Sie fährt oft ins Ausland.",
-     "zh": ""
+     "zh": "她經常出國。"
     }
    ],
    "sourceLevel": null,
@@ -12544,7 +12540,7 @@
    "examples": [
     {
      "de": "Er ist Ausländer in Deutschland.",
-     "zh": ""
+     "zh": "他在德國是外國人。"
     }
    ],
    "sourceLevel": null,
@@ -13098,7 +13094,7 @@
    "examples": [
     {
      "de": "Ich bin hier, damit er ausschlafen und gemütlich frühstücken kann.",
-     "zh": ""
+     "zh": "我在這裡，好讓他能睡到自然醒，再悠閒地吃早餐。"
     }
    ],
    "sourceLevel": "B1",
@@ -13400,8 +13396,8 @@
    ],
    "examples": [
     {
-     "de": "...und können viele aufregende, außergewöhnliche und witzige Fälle lösen.",
-     "zh": ""
+     "de": "Das kleine Hotel hat einen außergewöhnlichen Blick auf die Berge.",
+     "zh": "這間小飯店能欣賞到非凡的山景。"
     }
    ],
    "sourceLevel": "B1",
@@ -14115,7 +14111,7 @@
    "examples": [
     {
      "de": "Mit einem schlechten Abschluss ist die Auswahl halt nicht so groß.",
-     "zh": ""
+     "zh": "畢業成績不好，能選擇的機會就是沒那麼多。"
     }
    ],
    "sourceLevel": "B1",
@@ -14188,7 +14184,7 @@
    "examples": [
     {
      "de": "Zeigen Sie mir bitte Ihren Ausweis.",
-     "zh": ""
+     "zh": "請讓我看一下您的證件。"
     }
    ],
    "sourceLevel": null,
@@ -14298,13 +14294,12 @@
    "kind": "word",
    "plural": "die Auszubildenden",
    "meanings": [
-    "學徒；受培訓者",
-    "男性學徒／受訓者（形容詞名詞化）"
+    "學徒；受培訓者"
    ],
    "examples": [
     {
      "de": "Ich habe gesehen, dass der Technomarkt zur Zeit Auszubildende sucht.",
-     "zh": ""
+     "zh": "我看到那家電器賣場目前在徵學徒。"
     }
    ],
    "sourceLevel": "B1",
@@ -14752,7 +14747,7 @@
    "examples": [
     {
      "de": "Das Baby schläft jetzt.",
-     "zh": ""
+     "zh": "寶寶現在正在睡覺。"
     }
    ],
    "sourceLevel": null,
@@ -15211,7 +15206,7 @@
    "examples": [
     {
      "de": "Der Zug fährt am Bahnhof ab.",
-     "zh": ""
+     "zh": "火車從車站出發。"
     }
    ],
    "sourceLevel": null,
@@ -15371,7 +15366,7 @@
    "examples": [
     {
      "de": "Wir sitzen auf dem Balkon.",
-     "zh": ""
+     "zh": "我們坐在陽台上。"
     }
    ],
    "sourceLevel": null,
@@ -15442,7 +15437,7 @@
    "examples": [
     {
      "de": "Die Bananen sind süß.",
-     "zh": ""
+     "zh": "香蕉很甜。"
     }
    ],
    "sourceLevel": null,
@@ -15504,7 +15499,7 @@
    "examples": [
     {
      "de": "Ich hole Geld bei der Bank.",
-     "zh": ""
+     "zh": "我去銀行領錢。"
     }
    ],
    "sourceLevel": null,
@@ -15534,7 +15529,7 @@
    "examples": [
     {
      "de": "Der Bär ist ein großes Tier.",
-     "zh": ""
+     "zh": "熊是一種大型動物。"
     }
    ],
    "sourceLevel": null,
@@ -15662,7 +15657,7 @@
    "examples": [
     {
      "de": "Die Batterie ist leider leer.",
-     "zh": ""
+     "zh": "電池很不巧沒電了。"
     }
    ],
    "sourceLevel": null,
@@ -15898,7 +15893,7 @@
    "examples": [
     {
      "de": "Der Bauer hat viele Tiere.",
-     "zh": ""
+     "zh": "那位農夫養了很多動物。"
     }
    ],
    "sourceLevel": null,
@@ -16046,7 +16041,7 @@
    "examples": [
     {
      "de": "Der Baum ist sehr alt.",
-     "zh": ""
+     "zh": "這棵樹很老了。"
     }
    ],
    "sourceLevel": null,
@@ -16739,7 +16734,7 @@
    "examples": [
     {
      "de": "Was ist die Bedeutung von diesem Wort?",
-     "zh": ""
+     "zh": "這個字是什麼意思？"
     }
    ],
    "sourceLevel": null,
@@ -18114,11 +18109,7 @@
    "examples": [
     {
      "de": "Sie haben behauptet, den hätte ich gemacht.",
-     "zh": ""
-    },
-    {
-     "de": "Er behauptet, dass er recht hat.",
-     "zh": "他聲稱自己是對的。"
+     "zh": "您之前聲稱那件事是我做的。"
     }
    ],
    "sourceLevel": "B1",
@@ -18157,8 +18148,8 @@
    ],
    "examples": [
     {
-     "de": "Ich stelle Behauptungen auf und ihr müsst entscheiden...",
-     "zh": ""
+     "de": "Seine Behauptung, der Laden sei geschlossen, hat sich als falsch erwiesen.",
+     "zh": "他聲稱店家已經關門，結果證明這個說法是錯的。"
     }
    ],
    "sourceLevel": "B1",
@@ -18629,7 +18620,7 @@
    "examples": [
     {
      "de": "Meine Beine sind müde.",
-     "zh": ""
+     "zh": "我的腿很痠。"
     }
    ],
    "sourceLevel": null,
@@ -18760,7 +18751,7 @@
    "examples": [
     {
      "de": "Zum Beispiel fahre ich gern Rad.",
-     "zh": ""
+     "zh": "例如，我喜歡騎腳踏車。"
     }
    ],
    "sourceLevel": null,
@@ -19582,7 +19573,7 @@
    "examples": [
     {
      "de": "Das Benzin ist wieder teurer geworden.",
-     "zh": ""
+     "zh": "汽油又變貴了。"
     }
    ],
    "sourceLevel": null,
@@ -20085,7 +20076,7 @@
    "examples": [
     {
      "de": "Was bist du von Beruf?",
-     "zh": ""
+     "zh": "你從事什麼工作？"
     }
    ],
    "sourceLevel": null,
@@ -21379,7 +21370,7 @@
    "examples": [
     {
      "de": "Bringen Sie uns bitte noch ein Besteck.",
-     "zh": ""
+     "zh": "請再幫我們拿一套餐具。"
     }
    ],
    "sourceLevel": null,
@@ -22067,7 +22058,7 @@
    "examples": [
     {
      "de": "Er arbeitet in einem großen Betrieb.",
-     "zh": ""
+     "zh": "他在一家大公司工作。"
     }
    ],
    "sourceLevel": null,
@@ -22283,7 +22274,7 @@
    "examples": [
     {
      "de": "Ich bin müde und gehe ins Bett.",
-     "zh": ""
+     "zh": "我累了，要去睡覺了。"
     }
    ],
    "sourceLevel": null,
@@ -22628,7 +22619,7 @@
    "examples": [
     {
      "de": "Ich schreibe eine Bewerbung.",
-     "zh": ""
+     "zh": "我正在寫求職申請。"
     }
    ],
    "sourceLevel": null,
@@ -23402,7 +23393,7 @@
    "examples": [
     {
      "de": "Mein Bildschirm ist kaputt.",
-     "zh": ""
+     "zh": "我的螢幕壞了。"
     }
    ],
    "sourceLevel": null,
@@ -24116,7 +24107,7 @@
    "examples": [
     {
      "de": "Ich schreibe mit dem Bleistift.",
-     "zh": ""
+     "zh": "我用鉛筆寫字。"
     }
    ],
    "sourceLevel": null,
@@ -24274,7 +24265,7 @@
    "examples": [
     {
      "de": "John Watson hat einen Blog.",
-     "zh": ""
+     "zh": "約翰・華生有一個部落格。"
     }
    ],
    "sourceLevel": "B1",
@@ -24386,7 +24377,7 @@
    "examples": [
     {
      "de": "Diese Blume ist wunderschön.",
-     "zh": ""
+     "zh": "這朵花非常漂亮。"
     }
    ],
    "sourceLevel": null,
@@ -25344,7 +25335,7 @@
    "examples": [
     {
      "de": "Ich brauche eine Briefmarke für den Brief.",
-     "zh": ""
+     "zh": "我需要一張郵票來寄這封信。"
     }
    ],
    "sourceLevel": null,
@@ -25438,7 +25429,7 @@
    "examples": [
     {
      "de": "Ich brauche eine neue Brille.",
-     "zh": ""
+     "zh": "我需要一副新眼鏡。"
     }
    ],
    "sourceLevel": null,
@@ -25633,7 +25624,7 @@
    "examples": [
     {
      "de": "Wir gehen über die Brücke.",
-     "zh": ""
+     "zh": "我們走過橋。"
     }
    ],
    "sourceLevel": null,
@@ -26491,7 +26482,7 @@
    "examples": [
     {
      "de": "Jeder Bürger hat Rechte.",
-     "zh": ""
+     "zh": "每個公民都有權利。"
     }
    ],
    "sourceLevel": null,
@@ -26717,7 +26708,7 @@
    "examples": [
     {
      "de": "Ich bin schon im Büro.",
-     "zh": ""
+     "zh": "我已經在辦公室了。"
     }
    ],
    "sourceLevel": null,
@@ -26806,7 +26797,7 @@
    "examples": [
     {
      "de": "Er fährt mit dem Bus.",
-     "zh": ""
+     "zh": "他搭公車。"
     }
    ],
    "sourceLevel": null,
@@ -27096,7 +27087,7 @@
    "examples": [
     {
      "de": "Neunzig Cent bitte.",
-     "zh": ""
+     "zh": "一共九十歐分，謝謝。"
     }
    ],
    "sourceLevel": null,
@@ -27376,7 +27367,7 @@
    "examples": [
     {
      "de": "Der Chef ist heute nicht da.",
-     "zh": ""
+     "zh": "老闆今天不在。"
     }
    ],
    "sourceLevel": null,
@@ -27895,7 +27886,7 @@
    "examples": [
     {
      "de": "Mein Computer ist kaputt.",
-     "zh": ""
+     "zh": "我的電腦壞了。"
     }
    ],
    "sourceLevel": null,
@@ -29271,7 +29262,7 @@
    "examples": [
     {
      "de": "Ich habe die Datei gelöscht.",
-     "zh": ""
+     "zh": "我把檔案刪掉了。"
     }
    ],
    "sourceLevel": null,
@@ -29431,7 +29422,7 @@
    "examples": [
     {
      "de": "Welches Datum haben wir heute?",
-     "zh": ""
+     "zh": "今天是幾月幾日？"
     }
    ],
    "sourceLevel": null,
@@ -29678,7 +29669,7 @@
    "examples": [
     {
      "de": "Mir ist kalt, gib mir bitte eine Decke.",
-     "zh": ""
+     "zh": "我很冷，請給我一條毯子。"
     }
    ],
    "sourceLevel": null,
@@ -29708,7 +29699,7 @@
    "examples": [
     {
      "de": "Zum Schluss machen wir eine Übung zur Dehnung des Nackens.",
-     "zh": ""
+     "zh": "最後我們做一個伸展頸部的動作。"
     }
    ],
    "sourceLevel": "B1",
@@ -31887,7 +31878,7 @@
    "examples": [
     {
      "de": "Das war eine interessante Diskussion.",
-     "zh": ""
+     "zh": "那是一場有趣的討論。"
     }
    ],
    "sourceLevel": null,
@@ -33183,7 +33174,7 @@
    "examples": [
     {
      "de": "Der Drucker funktioniert nicht.",
-     "zh": ""
+     "zh": "印表機不能用了。"
     }
    ],
    "sourceLevel": null,
@@ -33314,7 +33305,7 @@
    "examples": [
     {
      "de": "Für Max sind wir ab heute dumme Hühner, die keinen Spaß verstehen.",
-     "zh": ""
+     "zh": "從今天起，在馬克斯眼裡，我們就是一群開不起玩笑的笨女人。"
     }
    ],
    "sourceLevel": "B1",
@@ -33344,7 +33335,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "黑暗的"
+    "暗的；深色的"
    ],
    "examples": [
     {
@@ -33714,7 +33705,7 @@
    "examples": [
     {
      "de": "Ich stehe gerade unter der Dusche.",
-     "zh": ""
+     "zh": "我正在洗澡。"
     }
    ],
    "sourceLevel": null,
@@ -33819,7 +33810,7 @@
    "examples": [
     {
      "de": "Ich schreibe eine E-Mail.",
-     "zh": ""
+     "zh": "我正在寫一封電子郵件。"
     }
    ],
    "sourceLevel": null,
@@ -33969,7 +33960,7 @@
    "examples": [
     {
      "de": "Ich zahle mit der EC-Karte.",
-     "zh": ""
+     "zh": "我要用金融卡付款。"
     }
    ],
    "sourceLevel": null,
@@ -34494,7 +34485,7 @@
    "examples": [
     {
      "de": "Ich glaube, sie ist eifersüchtig auf mich.",
-     "zh": ""
+     "zh": "我覺得她在嫉妒我。"
     }
    ],
    "sourceLevel": "B1",
@@ -35855,7 +35846,7 @@
    "examples": [
     {
      "de": "Das Wetter hat großen Einfluss.",
-     "zh": ""
+     "zh": "天氣的影響很大。"
     }
    ],
    "sourceLevel": null,
@@ -36521,11 +36512,7 @@
    "examples": [
     {
      "de": "Darf ich dich einladen? Wir könnten was trinken gehen.",
-     "zh": ""
-    },
-    {
-     "de": "Ich möchte meine Freunde einladen.",
-     "zh": "我想邀請我的朋友們。"
+     "zh": "可以讓我請你嗎？我們可以去喝點東西。"
     }
    ],
    "sourceLevel": "B1",
@@ -36711,8 +36698,8 @@
    ],
    "examples": [
     {
-     "de": "...das ist eine einmalige Gelegenheit.",
-     "zh": ""
+     "de": "Die Reise nach Island war für uns ein einmaliges Erlebnis.",
+     "zh": "對我們來說，這趟冰島之旅是一次獨一無二的體驗。"
     }
    ],
    "sourceLevel": "B1",
@@ -36984,7 +36971,7 @@
    "examples": [
     {
      "de": "Mein Freund hatte mich verlassen und ich habe mich total einsam gefühlt.",
-     "zh": ""
+     "zh": "男朋友離開了我，我覺得非常孤單。"
     }
    ],
    "sourceLevel": "B1",
@@ -37507,7 +37494,7 @@
    "examples": [
     {
      "de": "Der Eintritt ist für Kinder heute frei.",
-     "zh": ""
+     "zh": "今天兒童免費入場。"
     }
    ],
    "sourceLevel": null,
@@ -37537,7 +37524,7 @@
    "examples": [
     {
      "de": "Wie viel kostet die Eintrittskarte?",
-     "zh": ""
+     "zh": "門票多少錢？"
     }
    ],
    "sourceLevel": null,
@@ -38740,7 +38727,7 @@
    "examples": [
     {
      "de": "Wir müssen alle Energie sparen.",
-     "zh": ""
+     "zh": "我們每個人都必須節約能源。"
     }
    ],
    "sourceLevel": null,
@@ -39559,11 +39546,7 @@
    "examples": [
     {
      "de": "Nicht ganz, aber ich war viel entspannter nach unserem Spaziergang.",
-     "zh": ""
-    },
-    {
-     "de": "Nach dem Urlaub fühle ich mich entspannt.",
-     "zh": "度假後我感到放鬆。"
+     "zh": "還不完全是，不過散步之後我放鬆多了。"
     }
    ],
    "sourceLevel": "B1",
@@ -39765,7 +39748,7 @@
    "examples": [
     {
      "de": "Ich bin von dem Film ziemlich enttäuscht.",
-     "zh": ""
+     "zh": "我對這部電影相當失望。"
     }
    ],
    "sourceLevel": "B1",
@@ -40388,7 +40371,7 @@
    "examples": [
     {
      "de": "Er hat viel Erfahrung im Beruf.",
-     "zh": ""
+     "zh": "他有豐富的工作經驗。"
     }
    ],
    "sourceLevel": null,
@@ -40551,7 +40534,7 @@
    "examples": [
     {
      "de": "Ich wünsche dir viel Erfolg!",
-     "zh": ""
+     "zh": "祝你一切順利！"
     }
    ],
    "sourceLevel": null,
@@ -42273,7 +42256,7 @@
    "examples": [
     {
      "de": "Erstaunlich. Wie bist du auf die Idee mit diesem Service gekommen?",
-     "zh": ""
+     "zh": "真讓人驚訝。你怎麼會想到提供這項服務？"
     }
    ],
    "sourceLevel": "B1",
@@ -43583,7 +43566,7 @@
    "examples": [
     {
      "de": "Das kostet fünf Euro.",
-     "zh": ""
+     "zh": "不，不，我覺得那個對我來說太浮誇了。"
     }
    ],
    "sourceLevel": null,
@@ -43944,7 +43927,7 @@
    "examples": [
     {
      "de": "Nein, nein, ich glaube, die ist mir zu extravagant.",
-     "zh": ""
+     "zh": "施特隆貝格真的不是個好老闆，無論是專業能力還是待人處事都不行。"
     }
    ],
    "sourceLevel": "B1",
@@ -44235,7 +44218,7 @@
    "examples": [
     {
      "de": "Stromberg ist wirklich kein guter Chef, weder fachlich noch menschlich.",
-     "zh": ""
+     "zh": "這要五歐元。"
     }
    ],
    "sourceLevel": "B1",
@@ -44500,7 +44483,7 @@
    "examples": [
     {
      "de": "Bitte die Fahrkarte zeigen.",
-     "zh": ""
+     "zh": "請出示車票。"
     }
    ],
    "sourceLevel": null,
@@ -45012,7 +44995,7 @@
    "examples": [
     {
      "de": "Meine Familie ist sehr groß.",
-     "zh": ""
+     "zh": "我的家庭成員很多。"
     }
    ],
    "sourceLevel": null,
@@ -45321,7 +45304,7 @@
    "examples": [
     {
      "de": "Das hat mich so fasziniert.",
-     "zh": ""
+     "zh": "那件事讓我非常著迷。"
     }
    ],
    "sourceLevel": "B1",
@@ -45597,7 +45580,7 @@
    "examples": [
     {
      "de": "Ich habe einen Fehler gemacht.",
-     "zh": ""
+     "zh": "我犯了一個錯。"
     }
    ],
    "sourceLevel": null,
@@ -45627,7 +45610,7 @@
    "examples": [
     {
      "de": "Die Feier gestern war toll.",
-     "zh": ""
+     "zh": "昨天的聚會很棒。"
     }
    ],
    "sourceLevel": null,
@@ -45658,7 +45641,7 @@
    "examples": [
     {
      "de": "Endlich Feierabend!",
-     "zh": ""
+     "zh": "終於下班了！"
     }
    ],
    "sourceLevel": null,
@@ -46165,7 +46148,7 @@
    "examples": [
     {
      "de": "Der Fernseher ist neu.",
-     "zh": ""
+     "zh": "電視是新的。"
     }
    ],
    "sourceLevel": null,
@@ -46291,7 +46274,7 @@
    "examples": [
     {
      "de": "Ostern ist ein wichtiges Fest.",
-     "zh": ""
+     "zh": "復活節是一個重要的節日。"
     }
    ],
    "sourceLevel": null,
@@ -46892,7 +46875,7 @@
    "examples": [
     {
      "de": "Hast du ein Feuerzeug?",
-     "zh": ""
+     "zh": "你有打火機嗎？"
     }
    ],
    "sourceLevel": null,
@@ -47234,7 +47217,7 @@
    "examples": [
     {
      "de": "Ich habe mich in den Finger geschnitten.",
-     "zh": ""
+     "zh": "我割傷了手指。"
     }
    ],
    "sourceLevel": null,
@@ -47298,7 +47281,7 @@
    "examples": [
     {
      "de": "Er arbeitet in einer Firma.",
-     "zh": ""
+     "zh": "他在一家公司工作。"
     }
    ],
    "sourceLevel": null,
@@ -47328,7 +47311,7 @@
    "examples": [
     {
      "de": "Das ist mein Firmengeheimnis.",
-     "zh": ""
+     "zh": "這是我的商業機密。"
     }
    ],
    "sourceLevel": "B1",
@@ -47395,7 +47378,7 @@
    "examples": [
     {
      "de": "Der Fisch schwimmt im Wasser.",
-     "zh": ""
+     "zh": "魚在水裡游泳。"
     }
    ],
    "sourceLevel": null,
@@ -47424,8 +47407,8 @@
    ],
    "examples": [
     {
-     "de": "...das hält mein Gehirn fit.",
-     "zh": ""
+     "de": "Ich möchte mich mit langen Spaziergängen fit halten.",
+     "zh": "我想透過長時間散步來保持健康。"
     }
    ],
    "sourceLevel": "B1",
@@ -47604,7 +47587,7 @@
    "examples": [
     {
      "de": "Eine Flasche Wasser bitte.",
-     "zh": ""
+     "zh": "請給我一瓶水。"
     }
    ],
    "sourceLevel": null,
@@ -47817,7 +47800,7 @@
    "examples": [
     {
      "de": "Da ist eine Fliege in der Suppe.",
-     "zh": ""
+     "zh": "湯裡有一隻蒼蠅。"
     }
    ],
    "sourceLevel": null,
@@ -48242,7 +48225,7 @@
    "examples": [
     {
      "de": "Der Flug nach Berlin dauert eine Stunde.",
-     "zh": ""
+     "zh": "飛往柏林的航程要一小時。"
     }
    ],
    "sourceLevel": null,
@@ -48338,7 +48321,7 @@
    "examples": [
     {
      "de": "Wir fahren zum Flughafen.",
-     "zh": ""
+     "zh": "我們要去機場。"
     }
    ],
    "sourceLevel": null,
@@ -48368,7 +48351,7 @@
    "examples": [
     {
      "de": "Das Flugzeug startet bald.",
-     "zh": ""
+     "zh": "飛機快要起飛了。"
     }
    ],
    "sourceLevel": null,
@@ -48430,7 +48413,7 @@
    "examples": [
     {
      "de": "Wir schwimmen im Fluss.",
-     "zh": ""
+     "zh": "我們在河裡游泳。"
     }
    ],
    "sourceLevel": null,
@@ -48852,7 +48835,7 @@
    "examples": [
     {
      "de": "Bitte füllen Sie das Formular aus.",
-     "zh": ""
+     "zh": "請填寫這份表格。"
     }
    ],
    "sourceLevel": null,
@@ -49095,7 +49078,7 @@
    "examples": [
     {
      "de": "Ich hoffe sehr, dass die Serie noch lange fortgesetzt wird.",
-     "zh": ""
+     "zh": "我非常希望這部影集能繼續拍下去。"
     }
    ],
    "sourceLevel": "B1",
@@ -49290,7 +49273,7 @@
    "examples": [
     {
      "de": "Ich habe eine Frage.",
-     "zh": ""
+     "zh": "我有一個問題。"
     }
    ],
    "sourceLevel": null,
@@ -49599,7 +49582,7 @@
    "examples": [
     {
      "de": "Die Frau heißt Maria.",
-     "zh": ""
+     "zh": "那位女士叫瑪麗亞。"
     }
    ],
    "sourceLevel": null,
@@ -49663,7 +49646,7 @@
    "examples": [
     {
      "de": "Das ist ja wohl eine Frechheit.",
-     "zh": ""
+     "zh": "這未免太過分了。"
     }
    ],
    "sourceLevel": "B1",
@@ -49866,7 +49849,7 @@
    "examples": [
     {
      "de": "Was machst du in der Freizeit?",
-     "zh": ""
+     "zh": "你空閒時會做什麼？"
     }
    ],
    "sourceLevel": null,
@@ -50010,7 +49993,7 @@
    "examples": [
     {
      "de": "Er weint vor Freude.",
-     "zh": ""
+     "zh": "他高興得哭了。"
     }
    ],
    "sourceLevel": null,
@@ -50392,7 +50375,7 @@
    "examples": [
     {
      "de": "Ich muss zum Friseur gehen.",
-     "zh": ""
+     "zh": "我得去剪頭髮。"
     }
    ],
    "sourceLevel": null,
@@ -51200,7 +51183,7 @@
    "examples": [
     {
      "de": "Ich habe letztes Jahr meinen Führerschein gemacht.",
-     "zh": ""
+     "zh": "我去年考到了駕照。"
     }
    ],
    "sourceLevel": null,
@@ -51706,7 +51689,7 @@
    "examples": [
     {
      "de": "Mir tun die Füße weh.",
-     "zh": ""
+     "zh": "我的腳很痛。"
     }
    ],
    "sourceLevel": null,
@@ -52070,7 +52053,7 @@
    "examples": [
     {
      "de": "Auf den Fernseher gibt es zwei Jahre Garantie.",
-     "zh": ""
+     "zh": "這台電視有兩年保固。"
     }
    ],
    "sourceLevel": null,
@@ -52260,7 +52243,7 @@
    "examples": [
     {
      "de": "Wir haben heute viele Gäste.",
-     "zh": ""
+     "zh": "我們今天有很多客人。"
     }
    ],
    "sourceLevel": null,
@@ -52559,7 +52542,7 @@
    "examples": [
     {
      "de": "Das Gebäude vor uns ist sehr hoch.",
-     "zh": ""
+     "zh": "我們前面那棟建築物很高。"
     }
    ],
    "sourceLevel": null,
@@ -53168,7 +53151,7 @@
    "examples": [
     {
      "de": "Warum sind Sie besonders gut geeignet für die Ausbildungsstelle?",
-     "zh": ""
+     "zh": "為什麼您特別適合這個職業訓練的名額？"
     }
    ],
    "sourceLevel": "B1",
@@ -53201,7 +53184,7 @@
    "examples": [
     {
      "de": "Das ist eine große Gefahr.",
-     "zh": ""
+     "zh": "這是很大的危險。"
     }
    ],
    "sourceLevel": null,
@@ -53335,7 +53318,7 @@
    "examples": [
     {
      "de": "Ich habe ein schlechtes Gefühl.",
-     "zh": ""
+     "zh": "我有不好的預感。"
     }
    ],
    "sourceLevel": null,
@@ -53713,7 +53696,7 @@
    "examples": [
     {
      "de": "Das Gehalt in dieser Firma ist sehr gut.",
-     "zh": ""
+     "zh": "這家公司的薪水很好。"
     }
    ],
    "sourceLevel": null,
@@ -54170,7 +54153,7 @@
    "examples": [
     {
      "de": "Ich hole Geld am Geldautomaten.",
-     "zh": ""
+     "zh": "我在提款機領錢。"
     }
    ],
    "sourceLevel": null,
@@ -55233,7 +55216,7 @@
    "examples": [
     {
      "de": "Wo kann ich mein Gepäck abgeben?",
-     "zh": ""
+     "zh": "我可以在哪裡託運行李？"
     }
    ],
    "sourceLevel": null,
@@ -55576,8 +55559,8 @@
    ],
    "examples": [
     {
-     "de": "...hatten Sie mit einem Nachbarn in den letzten 5 Jahren drei Gerichtsprozesse.",
-     "zh": ""
+     "de": "Nach einem langen Gerichtsprozess musste die Firma die Reparatur bezahlen.",
+     "zh": "經過漫長的訴訟後，公司必須支付修理費。"
     }
    ],
    "sourceLevel": "B1",
@@ -55742,7 +55725,7 @@
    "examples": [
     {
      "de": "Das Geschäft schließt um acht.",
-     "zh": ""
+     "zh": "店家八點打烊。"
     }
    ],
    "sourceLevel": null,
@@ -56090,7 +56073,7 @@
    "examples": [
     {
      "de": "Ich wasche das Geschirr ab.",
-     "zh": ""
+     "zh": "我正在洗碗。"
     }
    ],
    "sourceLevel": null,
@@ -56379,7 +56362,7 @@
    "examples": [
     {
      "de": "Wir leben in einer Gesellschaft.",
-     "zh": ""
+     "zh": "我們生活在一個社會之中。"
     }
    ],
    "sourceLevel": null,
@@ -56441,7 +56424,7 @@
    "examples": [
     {
      "de": "Das ist ein neues Gesetz.",
-     "zh": ""
+     "zh": "這是一項新法律。"
     }
    ],
    "sourceLevel": null,
@@ -56503,7 +56486,7 @@
    "examples": [
     {
      "de": "Wasch dir bitte das Gesicht.",
-     "zh": ""
+     "zh": "請洗一下臉。"
     }
    ],
    "sourceLevel": null,
@@ -56598,11 +56581,7 @@
    "examples": [
     {
      "de": "Wir hatten gestern ein langes Gespräch.",
-     "zh": ""
-    },
-    {
-     "de": "Wir hatten ein gutes Gespräch.",
-     "zh": ""
+     "zh": "我們昨天聊了很久。"
     }
    ],
    "sourceLevel": null,
@@ -56845,7 +56824,7 @@
    "examples": [
     {
      "de": "Gesundheit ist das Wichtigste.",
-     "zh": ""
+     "zh": "健康是最重要的。"
     }
    ],
    "sourceLevel": null,
@@ -57565,7 +57544,7 @@
    "examples": [
     {
      "de": "Sie spielt sehr gut Gitarre.",
-     "zh": ""
+     "zh": "她吉他彈得很好。"
     }
    ],
    "sourceLevel": null,
@@ -57595,7 +57574,7 @@
    "examples": [
     {
      "de": "Ein Glas Wein bitte.",
-     "zh": ""
+     "zh": "請給我一杯葡萄酒。"
     }
    ],
    "sourceLevel": null,
@@ -57971,7 +57950,7 @@
    "examples": [
     {
      "de": "Viel Glück!",
-     "zh": ""
+     "zh": "祝你好運！"
     }
    ],
    "sourceLevel": null,
@@ -58179,7 +58158,7 @@
    "examples": [
     {
      "de": "Herzlichen Glückwunsch zum Geburtstag!",
-     "zh": ""
+     "zh": "生日快樂！"
     }
    ],
    "sourceLevel": null,
@@ -58641,7 +58620,7 @@
    "examples": [
     {
      "de": "Die deutsche Grammatik ist oft schwer.",
-     "zh": ""
+     "zh": "德文文法常常很難。"
     }
    ],
    "sourceLevel": null,
@@ -58834,11 +58813,7 @@
    "examples": [
     {
      "de": "Wir überqueren die Grenze.",
-     "zh": ""
-    },
-    {
-     "de": "Wir müssen an der Grenze warten.",
-     "zh": ""
+     "zh": "我們越過邊界。"
     }
    ],
    "sourceLevel": null,
@@ -59134,7 +59109,7 @@
    "examples": [
     {
      "de": "Haben Sie das in Größe M?",
-     "zh": ""
+     "zh": "這個有中號的嗎？"
     }
    ],
    "sourceLevel": null,
@@ -59408,7 +59383,7 @@
    "examples": [
     {
      "de": "Was ist der Grund dafür?",
-     "zh": ""
+     "zh": "這是什麼原因？"
     }
    ],
    "sourceLevel": null,
@@ -60295,7 +60270,7 @@
    "examples": [
     {
      "de": "Sie hat lange Haare.",
-     "zh": ""
+     "zh": "她留著長髮。"
     }
    ],
    "sourceLevel": null,
@@ -60658,11 +60633,7 @@
    "examples": [
     {
      "de": "Das Konzert findet in der großen Halle statt.",
-     "zh": ""
-    },
-    {
-     "de": "Das Spiel findet in der Halle statt.",
-     "zh": ""
+     "zh": "音樂會在大廳舉行。"
     }
    ],
    "sourceLevel": null,
@@ -60729,7 +60700,7 @@
    "examples": [
     {
      "de": "Mein Hals tut weh.",
-     "zh": ""
+     "zh": "我的喉嚨很痛。"
     }
    ],
    "sourceLevel": null,
@@ -60934,7 +60905,7 @@
    "examples": [
     {
      "de": "Bitte waschen Sie die Hände.",
-     "zh": ""
+     "zh": "請洗手。"
     }
    ],
    "sourceLevel": null,
@@ -61164,7 +61135,7 @@
    "examples": [
     {
      "de": "Ich brauche ein sauberes Handtuch.",
-     "zh": ""
+     "zh": "我需要一條乾淨的毛巾。"
     }
    ],
    "sourceLevel": null,
@@ -61228,7 +61199,7 @@
    "examples": [
     {
      "de": "Der Handwerker repariert die Heizung.",
-     "zh": ""
+     "zh": "師傅正在修暖氣。"
     }
    ],
    "sourceLevel": null,
@@ -61838,7 +61809,7 @@
    "examples": [
     {
      "de": "Berlin ist die Hauptstadt.",
-     "zh": ""
+     "zh": "柏林是首都。"
     }
    ],
    "sourceLevel": null,
@@ -62464,7 +62435,7 @@
    "examples": [
     {
      "de": "Schreiben Sie das in Ihr Heft.",
-     "zh": ""
+     "zh": "請把這個寫在您的筆記本裡。"
     }
    ],
    "sourceLevel": null,
@@ -62963,7 +62934,7 @@
    "examples": [
     {
      "de": "Mach bitte die Heizung an, es ist kalt.",
-     "zh": ""
+     "zh": "天氣很冷，請把暖氣打開。"
     }
    ],
    "sourceLevel": null,
@@ -63183,7 +63154,7 @@
    "examples": [
     {
      "de": "Das Hemd ist zu groß.",
-     "zh": ""
+     "zh": "這件襯衫太大了。"
     }
    ],
    "sourceLevel": null,
@@ -63285,7 +63256,7 @@
    "examples": [
     {
      "de": "Ich finde, das ist auch eine ganz spannende Herausforderung.",
-     "zh": ""
+     "zh": "我覺得這也是一項很令人期待的挑戰。"
     }
    ],
    "sourceLevel": "B1",
@@ -63908,7 +63879,7 @@
    "examples": [
     {
      "de": "Aber sie sprechen ja trotzdem hervorragend Deutsch.",
-     "zh": ""
+     "zh": "不過，您的德文還是說得非常好。"
     }
    ],
    "sourceLevel": "B1",
@@ -64242,7 +64213,7 @@
    "examples": [
     {
      "de": "Ich brauche deine Hilfe.",
-     "zh": ""
+     "zh": "我需要你的幫忙。"
     }
    ],
    "sourceLevel": null,
@@ -64753,7 +64724,7 @@
    "examples": [
     {
      "de": "Boah, soll ich den Hintern also jetzt vom Sofa heben?",
-     "zh": ""
+     "zh": "哇，所以我現在得把屁股從沙發上挪開了嗎？"
     }
    ],
    "sourceLevel": "B1",
@@ -65070,7 +65041,7 @@
    "examples": [
     {
      "de": "Mein Hobby ist Schwimmen.",
-     "zh": ""
+     "zh": "我的興趣是游泳。"
     }
    ],
    "sourceLevel": null,
@@ -65337,7 +65308,7 @@
    "examples": [
     {
      "de": "Wir sind zu einer Hochzeit eingeladen.",
-     "zh": ""
+     "zh": "我們受邀參加一場婚禮。"
     }
    ],
    "sourceLevel": null,
@@ -65532,7 +65503,7 @@
    "examples": [
     {
      "de": "Wir dürfen die Hoffnung nicht aufgeben.",
-     "zh": ""
+     "zh": "我們不能放棄希望。"
     }
    ],
    "sourceLevel": null,
@@ -65766,7 +65737,7 @@
    "examples": [
     {
      "de": "Der Tisch ist aus Holz.",
-     "zh": ""
+     "zh": "這張桌子是木頭做的。"
     }
    ],
    "sourceLevel": null,
@@ -65827,8 +65798,8 @@
    ],
    "examples": [
     {
-     "de": "...mit großem Interesse habe ich auf ihrer Homepage gelesen.",
-     "zh": ""
+     "de": "Auf der Homepage des Hotels findest du die Preise für die Zimmer.",
+     "zh": "你可以在飯店的網站上找到房價。"
     }
    ],
    "sourceLevel": "B1",
@@ -65974,7 +65945,7 @@
    "examples": [
     {
      "de": "Ich suche eine schwarze Hose.",
-     "zh": ""
+     "zh": "我在找一件黑色長褲。"
     }
    ],
    "sourceLevel": null,
@@ -66004,7 +65975,7 @@
    "examples": [
     {
      "de": "Das Hotel ist ausgebucht.",
-     "zh": ""
+     "zh": "這家飯店已經客滿了。"
     }
    ],
    "sourceLevel": null,
@@ -66217,7 +66188,7 @@
    "examples": [
     {
      "de": "Wir haben einen Hund.",
-     "zh": ""
+     "zh": "我們養了一隻狗。"
     }
    ],
    "sourceLevel": null,
@@ -66289,7 +66260,7 @@
    "examples": [
     {
      "de": "Ich habe großen Hunger.",
-     "zh": ""
+     "zh": "我很餓。"
     }
    ],
    "sourceLevel": null,
@@ -66426,7 +66397,7 @@
    "examples": [
     {
      "de": "Er hat starken Husten.",
-     "zh": ""
+     "zh": "他咳得很厲害。"
     }
    ],
    "sourceLevel": null,
@@ -66541,7 +66512,7 @@
    "examples": [
     {
      "de": "Das ist eine gute Idee!",
-     "zh": ""
+     "zh": "這是個好主意！"
     }
    ],
    "sourceLevel": null,
@@ -66570,8 +66541,8 @@
    ],
    "examples": [
     {
-     "de": "...und bekommt eine ganz andere Perspektive auf das eigene Land und die eigene Identität.",
-     "zh": ""
+     "de": "Nach dem Diebstahl meines Passes musste ich meine Identität mit anderen Dokumenten nachweisen.",
+     "zh": "護照遭竊後，我必須用其他文件證明身分。"
     }
    ],
    "sourceLevel": "B1",
@@ -66606,7 +66577,7 @@
    "examples": [
     {
      "de": "So ein Idiot. Wenn die Axt scharf wäre, dann würde er es viel schneller schaffen.",
-     "zh": ""
+     "zh": "真是個笨蛋。如果斧頭夠利，他就能快得多完成了。"
     }
    ],
    "sourceLevel": "B1",
@@ -68300,7 +68271,7 @@
    "examples": [
     {
      "de": "Wir brauchen mehr Informationen.",
-     "zh": ""
+     "zh": "我們需要更多資訊。"
     }
    ],
    "sourceLevel": null,
@@ -68399,11 +68370,7 @@
    "examples": [
     {
      "de": "Vielleicht kann ich später mal als Ingenieur in einem spanischsprachigen Land arbeiten.",
-     "zh": ""
-    },
-    {
-     "de": "Er arbeitet als Ingenieur.",
-     "zh": ""
+     "zh": "也許以後我可以到一個西班牙語系國家當工程師。"
     }
    ],
    "sourceLevel": "B1",
@@ -68909,7 +68876,7 @@
    "examples": [
     {
      "de": "Wir machen Urlaub auf einer Insel.",
-     "zh": ""
+     "zh": "我們在一座島上度假。"
     }
    ],
    "sourceLevel": null,
@@ -69480,7 +69447,7 @@
    "examples": [
     {
      "de": "Wir haben kein Internet hier.",
-     "zh": ""
+     "zh": "我們這裡沒有網路。"
     }
    ],
    "sourceLevel": null,
@@ -69980,7 +69947,7 @@
    "examples": [
     {
      "de": "Deine Jacke ist sehr schön.",
-     "zh": ""
+     "zh": "你的外套很好看。"
     }
    ],
    "sourceLevel": null,
@@ -70042,7 +70009,7 @@
    "examples": [
     {
      "de": "Frohes neues Jahr!",
-     "zh": ""
+     "zh": "新年快樂！"
     }
    ],
    "sourceLevel": null,
@@ -71184,7 +71151,7 @@
    "examples": [
     {
      "de": "Die Firma feiert ihr Jubiläum.",
-     "zh": ""
+     "zh": "這家公司正在慶祝週年紀念。"
     }
    ],
    "sourceLevel": null,
@@ -71540,7 +71507,7 @@
    "examples": [
     {
      "de": "Das Kabel ist zu kurz.",
-     "zh": ""
+     "zh": "電線太短了。"
     }
    ],
    "sourceLevel": null,
@@ -71913,7 +71880,7 @@
    "examples": [
     {
      "de": "Ich trage den Termin in den Kalender ein.",
-     "zh": ""
+     "zh": "我把約定的時間記在行事曆上。"
     }
    ],
    "sourceLevel": null,
@@ -72139,7 +72106,7 @@
    "examples": [
     {
      "de": "Ich suche meinen Kamm.",
-     "zh": ""
+     "zh": "我在找我的梳子。"
     }
    ],
    "sourceLevel": null,
@@ -72768,7 +72735,7 @@
    "examples": [
     {
      "de": "Wir kochen heute Kartoffeln.",
-     "zh": ""
+     "zh": "我們今天煮馬鈴薯。"
     }
    ],
    "sourceLevel": null,
@@ -72948,7 +72915,7 @@
    "examples": [
     {
      "de": "Bitte zahlen Sie an der Kasse.",
-     "zh": ""
+     "zh": "請到收銀台結帳。"
     }
    ],
    "sourceLevel": null,
@@ -72978,7 +72945,7 @@
    "examples": [
     {
      "de": "Brauchen Sie den Kassenbon?",
-     "zh": ""
+     "zh": "您需要收據嗎？"
     }
    ],
    "sourceLevel": null,
@@ -73108,7 +73075,7 @@
    "examples": [
     {
      "de": "Meine Katze schläft gern.",
-     "zh": ""
+     "zh": "我的貓很愛睡覺。"
     }
    ],
    "sourceLevel": null,
@@ -73500,7 +73467,7 @@
    "examples": [
     {
      "de": "Nö, das macht doch echt keinen Sinn, oder?",
-     "zh": ""
+     "zh": "不，這真的沒道理吧？"
     }
    ],
    "sourceLevel": "B1",
@@ -74384,7 +74351,7 @@
    "examples": [
     {
      "de": "Wir gehen heute ins Kino.",
-     "zh": ""
+     "zh": "我們今天要去看電影。"
     }
    ],
    "sourceLevel": null,
@@ -74446,7 +74413,7 @@
    "examples": [
     {
      "de": "Ich kaufe eine Zeitung am Kiosk.",
-     "zh": ""
+     "zh": "我在報攤買一份報紙。"
     }
    ],
    "sourceLevel": null,
@@ -74476,7 +74443,7 @@
    "examples": [
     {
      "de": "Die Kirche ist sehr alt.",
-     "zh": ""
+     "zh": "這座教堂很古老。"
     }
    ],
    "sourceLevel": null,
@@ -75052,7 +75019,7 @@
    "examples": [
     {
      "de": "Sie trägt ein rotes Kleid.",
-     "zh": ""
+     "zh": "她穿著一件紅色洋裝。"
     }
    ],
    "sourceLevel": null,
@@ -75353,7 +75320,7 @@
    "examples": [
     {
      "de": "Das Klima ändert sich schnell.",
-     "zh": ""
+     "zh": "氣候正在快速變遷。"
     }
    ],
    "sourceLevel": null,
@@ -75460,7 +75427,7 @@
    "examples": [
     {
      "de": "Das Problem ist nur, die Klinge seiner Axt ist nicht scharf.",
-     "zh": ""
+     "zh": "問題是，他的斧頭刀刃不夠鋒利。"
     }
    ],
    "sourceLevel": "B1",
@@ -75604,7 +75571,7 @@
    "examples": [
     {
      "de": "Wir haben kein Klopapier mehr.",
-     "zh": ""
+     "zh": "我們沒有衛生紙了。"
     }
    ],
    "sourceLevel": null,
@@ -76193,7 +76160,7 @@
    "examples": [
     {
      "de": "Mein Koffer ist zu schwer.",
-     "zh": ""
+     "zh": "我的行李箱太重了。"
     }
    ],
    "sourceLevel": null,
@@ -76291,7 +76258,7 @@
    "examples": [
     {
      "de": "Mein Kollege ist sehr nett.",
-     "zh": ""
+     "zh": "我的同事人很好。"
     }
    ],
    "sourceLevel": null,
@@ -77461,7 +77428,7 @@
    "examples": [
     {
      "de": "Ich möchte ein Konto eröffnen.",
-     "zh": ""
+     "zh": "我想開一個帳戶。"
     }
    ],
    "sourceLevel": null,
@@ -77658,7 +77625,7 @@
    "examples": [
     {
      "de": "Das Konzert beginnt um acht.",
-     "zh": ""
+     "zh": "音樂會八點開始。"
     }
    ],
    "sourceLevel": null,
@@ -77720,7 +77687,7 @@
    "examples": [
     {
      "de": "Mein Kopf tut weh.",
-     "zh": ""
+     "zh": "我頭痛。"
     }
    ],
    "sourceLevel": null,
@@ -77851,7 +77818,7 @@
    "examples": [
     {
      "de": "Sport ist gut für den Körper.",
-     "zh": ""
+     "zh": "運動對身體有益。"
     }
    ],
    "sourceLevel": null,
@@ -78225,7 +78192,7 @@
    "examples": [
     {
      "de": "Diese Übung kräftigt die Beinmuskulatur.",
-     "zh": ""
+     "zh": "這個動作能增強腿部肌肉。"
     }
    ],
    "sourceLevel": "B1",
@@ -78392,7 +78359,7 @@
    "examples": [
     {
      "de": "Er liegt im Krankenhaus.",
-     "zh": ""
+     "zh": "他正在住院。"
     }
    ],
    "sourceLevel": null,
@@ -78628,7 +78595,7 @@
    "examples": [
     {
      "de": "Das ist eine schlimme Krankheit.",
-     "zh": ""
+     "zh": "這是一種嚴重的疾病。"
     }
    ],
    "sourceLevel": null,
@@ -78658,7 +78625,7 @@
    "examples": [
     {
      "de": "Das erste Mal ging es um einen langen Kratzer in ihrem Auto.",
-     "zh": ""
+     "zh": "第一次是因為她車上的一道長刮痕。"
     }
    ],
    "sourceLevel": "B1",
@@ -78855,7 +78822,7 @@
    "examples": [
     {
      "de": "Er braucht einen Kredit für das Auto.",
-     "zh": ""
+     "zh": "他需要貸款買車。"
     }
    ],
    "sourceLevel": null,
@@ -78885,7 +78852,7 @@
    "examples": [
     {
      "de": "Kann ich mit Kreditkarte zahlen?",
-     "zh": ""
+     "zh": "可以用信用卡付款嗎？"
     }
    ],
    "sourceLevel": null,
@@ -79331,7 +79298,7 @@
    "examples": [
     {
      "de": "Wir kochen in der Küche.",
-     "zh": ""
+     "zh": "我們在廚房煮飯。"
     }
    ],
    "sourceLevel": null,
@@ -79470,7 +79437,7 @@
    "examples": [
     {
      "de": "Der Kugelschreiber schreibt nicht mehr.",
-     "zh": ""
+     "zh": "這支原子筆寫不出來了。"
     }
    ],
    "sourceLevel": null,
@@ -79500,7 +79467,7 @@
    "examples": [
     {
      "de": "Die Kuh gibt Milch.",
-     "zh": ""
+     "zh": "母牛會產奶。"
     }
    ],
    "sourceLevel": null,
@@ -79562,7 +79529,7 @@
    "examples": [
     {
      "de": "Die Milch ist im Kühlschrank.",
-     "zh": ""
+     "zh": "牛奶在冰箱裡。"
     }
    ],
    "sourceLevel": null,
@@ -79671,7 +79638,7 @@
    "examples": [
     {
      "de": "Ich interessiere mich für fremde Kulturen.",
-     "zh": ""
+     "zh": "我對異國文化很感興趣。"
     }
    ],
    "sourceLevel": null,
@@ -79733,7 +79700,7 @@
    "examples": [
     {
      "de": "Offen gestanden hatte ich erst einmal einen kleinen Kulturschock.",
-     "zh": ""
+     "zh": "老實說，我一開始有點文化衝擊。"
     }
    ],
    "sourceLevel": "B1",
@@ -79768,7 +79735,7 @@
    "examples": [
     {
      "de": "Der Kunde wartet an der Kasse.",
-     "zh": ""
+     "zh": "顧客在收銀台前等候。"
     },
     {
      "de": "Die Kundin bezahlt heute bar.",
@@ -79966,7 +79933,7 @@
    "examples": [
     {
      "de": "Er interessiert sich für Kunst.",
-     "zh": ""
+     "zh": "他對藝術很感興趣。"
     }
    ],
    "sourceLevel": null,
@@ -80033,7 +80000,7 @@
    "examples": [
     {
      "de": "Der Künstler malt ein Bild.",
-     "zh": ""
+     "zh": "那位藝術家正在畫一幅畫。"
     }
    ],
    "sourceLevel": null,
@@ -80770,7 +80737,7 @@
    "examples": [
     {
      "de": "Mach bitte die Lampe an.",
-     "zh": ""
+     "zh": "請把燈打開。"
     }
    ],
    "sourceLevel": null,
@@ -80800,7 +80767,7 @@
    "examples": [
     {
      "de": "Deutschland ist ein schönes Land.",
-     "zh": ""
+     "zh": "德國是一個美麗的國家。"
     }
    ],
    "sourceLevel": null,
@@ -83119,7 +83086,7 @@
    "examples": [
     {
      "de": "Die Leute hier sind nett.",
-     "zh": ""
+     "zh": "這裡的人很友善。"
     }
    ],
    "sourceLevel": null,
@@ -83183,7 +83150,7 @@
    "examples": [
     {
      "de": "Die Liebe ist das Wichtigste im Leben.",
-     "zh": ""
+     "zh": "愛是人生中最重要的事。"
     }
    ],
    "sourceLevel": null,
@@ -83421,7 +83388,7 @@
    "examples": [
     {
      "de": "Wir singen ein Lied.",
-     "zh": ""
+     "zh": "我們唱一首歌。"
     }
    ],
    "sourceLevel": null,
@@ -84034,7 +84001,7 @@
    "examples": [
     {
      "de": "Setzen Sie sich locker auf einen Stuhl.",
-     "zh": ""
+     "zh": "請放鬆地坐在椅子上。"
     }
    ],
    "sourceLevel": "B1",
@@ -84416,7 +84383,7 @@
    "examples": [
     {
      "de": "Das ist die richtige Lösung.",
-     "zh": ""
+     "zh": "這是正確的解法。"
     }
    ],
    "sourceLevel": null,
@@ -84656,7 +84623,7 @@
    "examples": [
     {
      "de": "Die Luft hier ist sehr frisch.",
-     "zh": ""
+     "zh": "這裡的空氣很清新。"
     }
    ],
    "sourceLevel": null,
@@ -84784,7 +84751,7 @@
    "examples": [
     {
      "de": "Ich habe heute gar keine Lust zu arbeiten.",
-     "zh": ""
+     "zh": "我今天完全不想工作。"
     }
    ],
    "sourceLevel": null,
@@ -85111,7 +85078,7 @@
    "examples": [
     {
      "de": "Auf Deutsch würde man sagen, Leon ist ein Mädchen für alles.",
-     "zh": ""
+     "zh": "用德文來說，里昂就是個什麼雜事都得做的人。"
     }
    ],
    "sourceLevel": "B1",
@@ -85924,7 +85891,7 @@
    "examples": [
     {
      "de": "Unsere Mannschaft hat gewonnen.",
-     "zh": ""
+     "zh": "我們的隊伍贏了。"
     }
    ],
    "sourceLevel": null,
@@ -86099,7 +86066,7 @@
    "examples": [
     {
      "de": "Ich kaufe Obst auf dem Markt.",
-     "zh": ""
+     "zh": "我在市場買水果。"
     }
    ],
    "sourceLevel": null,
@@ -86257,7 +86224,7 @@
    "examples": [
     {
      "de": "Die Maschine läuft sehr laut.",
-     "zh": ""
+     "zh": "這台機器運轉時很吵。"
     }
    ],
    "sourceLevel": null,
@@ -86461,7 +86428,7 @@
    "examples": [
     {
      "de": "Die Katze fängt die Maus.",
-     "zh": ""
+     "zh": "貓抓住了老鼠。"
     }
    ],
    "sourceLevel": null,
@@ -86491,7 +86458,7 @@
    "examples": [
     {
      "de": "Ach komm! Ich finde es besonders nervig, dass du immer meckern musst.",
-     "zh": ""
+     "zh": "唉，拜託！我覺得你老是抱怨，真的很煩。"
     }
    ],
    "sourceLevel": "B1",
@@ -86690,7 +86657,7 @@
    "examples": [
     {
      "de": "Er studiert Medizin an der Uni.",
-     "zh": ""
+     "zh": "他在大學讀醫學系。"
     }
    ],
    "sourceLevel": null,
@@ -86720,7 +86687,7 @@
    "examples": [
     {
      "de": "Wir fahren ans Meer.",
-     "zh": ""
+     "zh": "我們要去海邊。"
     }
    ],
    "sourceLevel": null,
@@ -87256,7 +87223,7 @@
    "examples": [
     {
      "de": "Das ist meine persönliche Meinung.",
-     "zh": ""
+     "zh": "這是我個人的看法。"
     }
    ],
    "sourceLevel": null,
@@ -87509,11 +87476,7 @@
    "examples": [
     {
      "de": "Stromberg ist wirklich kein guter Chef, weder fachlich noch menschlich.",
-     "zh": ""
-    },
-    {
-     "de": "Fehler zu machen ist menschlich.",
-     "zh": "犯錯是人之常情。"
+     "zh": "施特隆貝格真的不是個好老闆，無論是專業能力還是待人處事都不行。"
     }
    ],
    "sourceLevel": "B1",
@@ -87998,7 +87961,7 @@
    "examples": [
     {
      "de": "Die Miete ist sehr hoch.",
-     "zh": ""
+     "zh": "房租很高。"
     }
    ],
    "sourceLevel": null,
@@ -88383,7 +88346,7 @@
    "examples": [
     {
      "de": "Trinkst du gern Milch?",
-     "zh": ""
+     "zh": "你喜歡喝牛奶嗎？"
     }
    ],
    "sourceLevel": null,
@@ -88766,7 +88729,7 @@
    "examples": [
     {
      "de": "Warte bitte eine Minute.",
-     "zh": ""
+     "zh": "請等一分鐘。"
     }
    ],
    "sourceLevel": null,
@@ -91624,7 +91587,7 @@
    "examples": [
     {
      "de": "Ein Jahr hat zwölf Monate.",
-     "zh": ""
+     "zh": "一年有十二個月。"
     }
    ],
    "sourceLevel": null,
@@ -91718,7 +91681,7 @@
    "examples": [
     {
      "de": "Der Mond scheint hell.",
-     "zh": ""
+     "zh": "月亮很明亮。"
     }
    ],
    "sourceLevel": null,
@@ -92122,7 +92085,7 @@
    "examples": [
     {
      "de": "Der Motor ist kaputt.",
-     "zh": ""
+     "zh": "引擎壞了。"
     }
    ],
    "sourceLevel": null,
@@ -92457,7 +92420,7 @@
    "examples": [
     {
      "de": "Wirf das in den Mülleimer.",
-     "zh": ""
+     "zh": "把那個丟進垃圾桶。"
     }
    ],
    "sourceLevel": null,
@@ -92717,7 +92680,7 @@
    "examples": [
     {
      "de": "Das Museum ist sehr groß.",
-     "zh": ""
+     "zh": "這間博物館很大。"
     }
    ],
    "sourceLevel": null,
@@ -92779,7 +92742,7 @@
    "examples": [
     {
      "de": "Ich höre gern Musik.",
-     "zh": ""
+     "zh": "我喜歡聽音樂。"
     }
    ],
    "sourceLevel": null,
@@ -93105,7 +93068,7 @@
    "examples": [
     {
      "de": "Meine Mutter kocht sehr gut.",
-     "zh": ""
+     "zh": "我媽媽很會煮飯。"
     }
    ],
    "sourceLevel": null,
@@ -94086,7 +94049,7 @@
    "examples": [
     {
      "de": "Ich habe deine Nachricht gelesen.",
-     "zh": ""
+     "zh": "我看過你的訊息了。"
     }
    ],
    "sourceLevel": null,
@@ -94296,7 +94259,7 @@
    "examples": [
     {
      "de": "Gute Nacht!",
-     "zh": ""
+     "zh": "晚安！"
     }
    ],
    "sourceLevel": null,
@@ -94473,7 +94436,7 @@
    "examples": [
     {
      "de": "Wie ist dein Name?",
-     "zh": ""
+     "zh": "你叫什麼名字？"
     }
    ],
    "sourceLevel": null,
@@ -94535,7 +94498,7 @@
    "examples": [
     {
      "de": "Meine Nase läuft.",
-     "zh": ""
+     "zh": "我在流鼻水。"
     }
    ],
    "sourceLevel": null,
@@ -94737,11 +94700,7 @@
    "examples": [
     {
      "de": "Wir lieben die Natur.",
-     "zh": ""
-    },
-    {
-     "de": "Ich verbringe gern Zeit in der Natur.",
-     "zh": ""
+     "zh": "我們熱愛大自然。"
     }
    ],
    "sourceLevel": null,
@@ -97313,8 +97272,8 @@
    ],
    "examples": [
     {
-     "de": "...mit einem 17-jährigen Sohn, der null Bock auf Lernen hat.",
-     "zh": ""
+     "de": "Nach dem langen Arbeitstag habe ich null Bock auf eine Party.",
+     "zh": "工作了一整天後，我完全不想參加派對。"
     }
    ],
    "sourceLevel": "B1",
@@ -98318,7 +98277,7 @@
    "examples": [
     {
      "de": "Mein linkes Ohr tut weh.",
-     "zh": ""
+     "zh": "我的左耳很痛。"
     }
    ],
    "sourceLevel": null,
@@ -99409,7 +99368,7 @@
    "examples": [
     {
      "de": "Ich hole ein Paket ab.",
-     "zh": ""
+     "zh": "我要領一個包裹。"
     }
    ],
    "sourceLevel": null,
@@ -99537,7 +99496,7 @@
    "examples": [
     {
      "de": "Hast du ein Stück Papier?",
-     "zh": ""
+     "zh": "你有一張紙嗎？"
     }
    ],
    "sourceLevel": null,
@@ -99663,7 +99622,7 @@
    "examples": [
     {
      "de": "Wir spazieren im Park.",
-     "zh": ""
+     "zh": "我們在公園散步。"
     }
    ],
    "sourceLevel": null,
@@ -99762,7 +99721,7 @@
    "examples": [
     {
      "de": "Welche Partei wählst du?",
-     "zh": ""
+     "zh": "你要投給哪個政黨？"
     }
    ],
    "sourceLevel": null,
@@ -100077,8 +100036,8 @@
    ],
    "examples": [
     {
-     "de": "...ich bin mir sicher, dass sie da die passenden Informationen findet.",
-     "zh": ""
+     "de": "Für die Hochzeit suche ich noch passende Schuhe zu meinem Kleid.",
+     "zh": "為了參加婚禮，我還在找能搭配洋裝的鞋子。"
     }
    ],
    "sourceLevel": "B1",
@@ -100151,7 +100110,7 @@
    "examples": [
     {
      "de": "Bitte geben Sie Ihr Passwort ein.",
-     "zh": ""
+     "zh": "請輸入您的密碼。"
     }
    ],
    "sourceLevel": null,
@@ -100181,7 +100140,7 @@
    "examples": [
     {
      "de": "Der Arzt untersucht den Patienten sofort.",
-     "zh": ""
+     "zh": "醫生立刻替病人檢查。"
     }
    ],
    "sourceLevel": null,
@@ -100211,7 +100170,7 @@
    "examples": [
     {
      "de": "Wir machen zehn Minuten Pause.",
-     "zh": ""
+     "zh": "我們休息十分鐘。"
     }
    ],
    "sourceLevel": null,
@@ -100584,7 +100543,7 @@
    "examples": [
     {
      "de": "Ich bin die Personalchefin vom Technomarkt.",
-     "zh": ""
+     "zh": "我是那家電器賣場的人事主管。"
     }
    ],
    "sourceLevel": "B1",
@@ -100682,8 +100641,8 @@
    ],
    "examples": [
     {
-     "de": "...und bekommt eine ganz andere Perspektive auf das eigene Land.",
-     "zh": ""
+     "de": "Seit ich selbst Kinder habe, sehe ich den Alltag meiner Eltern aus einer anderen Perspektive.",
+     "zh": "自從自己有了孩子，我就從不同的角度看待父母的日常生活。"
     }
    ],
    "sourceLevel": "B1",
@@ -100752,7 +100711,7 @@
    "examples": [
     {
      "de": "Wir braten das Fleisch in der Pfanne.",
-     "zh": ""
+     "zh": "我們用平底鍋煎肉。"
     }
    ],
    "sourceLevel": null,
@@ -100814,7 +100773,7 @@
    "examples": [
     {
      "de": "Sie reitet auf dem Pferd.",
-     "zh": ""
+     "zh": "她騎著馬。"
     }
    ],
    "sourceLevel": null,
@@ -100997,7 +100956,7 @@
    "examples": [
     {
      "de": "Hast du ein Pflaster für mich?",
-     "zh": ""
+     "zh": "你有ＯＫ繃可以給我嗎？"
     }
    ],
    "sourceLevel": null,
@@ -101719,7 +101678,7 @@
    "examples": [
     {
      "de": "Wir treffen uns am Platz.",
-     "zh": ""
+     "zh": "我們在廣場碰面。"
     }
    ],
    "sourceLevel": null,
@@ -102042,7 +102001,7 @@
    "examples": [
     {
      "de": "Der Politiker hält eine Rede.",
-     "zh": ""
+     "zh": "那位政治人物正在演講。"
     }
    ],
    "sourceLevel": null,
@@ -102138,7 +102097,7 @@
    "examples": [
     {
      "de": "Rufen Sie die Polizei!",
-     "zh": ""
+     "zh": "請報警！"
     }
    ],
    "sourceLevel": null,
@@ -102168,7 +102127,7 @@
    "examples": [
     {
      "de": "Der Polizist regelt den Verkehr.",
-     "zh": ""
+     "zh": "警察正在指揮交通。"
     }
    ],
    "sourceLevel": null,
@@ -102617,7 +102576,7 @@
    "examples": [
     {
      "de": "Sie macht ein Praktikum im Krankenhaus.",
-     "zh": ""
+     "zh": "她在醫院實習。"
     }
    ],
    "sourceLevel": null,
@@ -102912,7 +102871,7 @@
    "examples": [
     {
      "de": "Die Praxis ist heute geschlossen.",
-     "zh": ""
+     "zh": "診所今天沒有開。"
     }
    ],
    "sourceLevel": null,
@@ -102985,8 +102944,8 @@
    ],
    "examples": [
     {
-     "de": "...selbstverständlich geben wir Ihnen einen Preisnachlass.",
-     "zh": ""
+     "de": "Wegen eines kleinen Kratzers am Tisch bot uns der Verkäufer einen Preisnachlass an.",
+     "zh": "因為桌上有一道小刮痕，店員主動給我們折扣。"
     }
    ],
    "sourceLevel": "B1",
@@ -103479,7 +103438,7 @@
    "examples": [
     {
      "de": "Kein Problem!",
-     "zh": ""
+     "zh": "沒問題！"
     }
    ],
    "sourceLevel": null,
@@ -103541,7 +103500,7 @@
    "examples": [
     {
      "de": "Wir haben ein ganz neues Produkt.",
-     "zh": ""
+     "zh": "我們有一款全新的產品。"
     }
    ],
    "sourceLevel": null,
@@ -103794,11 +103753,7 @@
    "examples": [
     {
      "de": "Was kommt heute im Programm?",
-     "zh": ""
-    },
-    {
-     "de": "Das Programm ist sehr nützlich.",
-     "zh": ""
+     "zh": "今天有什麼節目？"
     }
    ],
    "sourceLevel": null,
@@ -104323,7 +104278,7 @@
    "examples": [
     {
      "de": "Der Pullover ist warm.",
-     "zh": ""
+     "zh": "這件毛衣很保暖。"
     }
    ],
    "sourceLevel": null,
@@ -104685,7 +104640,7 @@
    "examples": [
     {
      "de": "Die Qualität von diesem Produkt ist super.",
-     "zh": ""
+     "zh": "這個產品的品質很棒。"
     }
    ],
    "sourceLevel": null,
@@ -104783,7 +104738,7 @@
    "examples": [
     {
      "de": "So haben wir zwei uns quasi ineinander verknallt.",
-     "zh": ""
+     "zh": "我們兩個就這樣算是愛上了彼此。"
     }
    ],
    "sourceLevel": "B1",
@@ -104818,11 +104773,7 @@
    "examples": [
     {
      "de": "Boah, war das ein Quatsch.",
-     "zh": ""
-    },
-    {
-     "de": "Das ist doch Quatsch!",
-     "zh": "那根本是胡說八道！"
+     "zh": "哇，那真是胡鬧。"
     }
    ],
    "sourceLevel": "B1",
@@ -105007,7 +104958,7 @@
    "examples": [
     {
      "de": "Brauchen Sie eine Quittung für die Firma?",
-     "zh": ""
+     "zh": "您需要一張收據向公司報帳嗎？"
     }
    ],
    "sourceLevel": null,
@@ -105069,7 +105020,7 @@
    "examples": [
     {
      "de": "Wir bekommen zehn Prozent Rabatt.",
-     "zh": ""
+     "zh": "我們享有九折優惠。"
     }
    ],
    "sourceLevel": null,
@@ -105201,7 +105152,7 @@
    "examples": [
     {
      "de": "Ich brauche einen Radiergummi.",
-     "zh": ""
+     "zh": "我需要一塊橡皮擦。"
     }
    ],
    "sourceLevel": null,
@@ -105231,7 +105182,7 @@
    "examples": [
     {
      "de": "Wir hören Musik im Radio.",
-     "zh": ""
+     "zh": "我們用收音機聽音樂。"
     }
    ],
    "sourceLevel": null,
@@ -105638,7 +105589,7 @@
    "examples": [
     {
      "de": "Das Rathaus ist dort drüben.",
-     "zh": ""
+     "zh": "市政廳就在那邊。"
     }
    ],
    "sourceLevel": null,
@@ -106237,7 +106188,7 @@
    "examples": [
     {
      "de": "Die Rechnung bitte!",
-     "zh": ""
+     "zh": "麻煩結帳！"
     }
    ],
    "sourceLevel": null,
@@ -106268,7 +106219,7 @@
    "examples": [
     {
      "de": "Du hast das Recht zu schweigen.",
-     "zh": ""
+     "zh": "你有權保持緘默。"
     }
    ],
    "sourceLevel": null,
@@ -106381,8 +106332,8 @@
    ],
    "examples": [
     {
-     "de": "...haben wir dann Post von seinem Rechtsanwalt bekommen.",
-     "zh": ""
+     "de": "Bevor ich den Vertrag unterschreibe, möchte ich mit einem Rechtsanwalt sprechen.",
+     "zh": "簽合約前，我想先跟律師談談。"
     }
    ],
    "sourceLevel": "B1",
@@ -106765,7 +106716,7 @@
    "examples": [
     {
      "de": "Es gibt leider Ausnahmen für diese Regel.",
-     "zh": ""
+     "zh": "很可惜，這個規則也有例外。"
     }
    ],
    "sourceLevel": null,
@@ -106904,7 +106855,7 @@
    "examples": [
     {
      "de": "Hast du einen Regenschirm?",
-     "zh": ""
+     "zh": "你有雨傘嗎？"
     }
    ],
    "sourceLevel": null,
@@ -107173,7 +107124,7 @@
    "examples": [
     {
      "de": "Mein Fahrrad braucht neue Reifen.",
-     "zh": ""
+     "zh": "我的腳踏車需要換新輪胎。"
     }
    ],
    "sourceLevel": null,
@@ -108682,7 +108633,7 @@
    "examples": [
     {
      "de": "Das Rezept für den Kuchen ist einfach.",
-     "zh": ""
+     "zh": "這個蛋糕的食譜很簡單。"
     }
    ],
    "sourceLevel": null,
@@ -108885,7 +108836,7 @@
    "examples": [
     {
      "de": "In welche Richtung müssen wir fahren?",
-     "zh": ""
+     "zh": "我們該往哪個方向開？"
     }
    ],
    "sourceLevel": null,
@@ -109202,7 +109153,7 @@
    "examples": [
     {
      "de": "Der Rock ist sehr kurz.",
-     "zh": ""
+     "zh": "這件裙子很短。"
     }
    ],
    "sourceLevel": null,
@@ -109684,7 +109635,7 @@
    "examples": [
     {
      "de": "Mein Rücken tut weh.",
-     "zh": ""
+     "zh": "我的背很痛。"
     }
    ],
    "sourceLevel": null,
@@ -109863,7 +109814,7 @@
    "examples": [
     {
      "de": "Aber es wäre schön, wenn Sie da etwas Rücksicht nehmen könnten.",
-     "zh": ""
+     "zh": "不過，如果您能稍微體諒一下就好了。"
     }
    ],
    "sourceLevel": "B1",
@@ -111698,7 +111649,7 @@
    "examples": [
     {
      "de": "Das Schaf frisst Gras.",
-     "zh": ""
+     "zh": "綿羊在吃草。"
     }
    ],
    "sourceLevel": null,
@@ -111906,7 +111857,7 @@
    "examples": [
     {
      "de": "Gehen Sie bitte zu Schalter drei.",
-     "zh": ""
+     "zh": "請到三號櫃檯。"
     }
    ],
    "sourceLevel": null,
@@ -112408,7 +112359,7 @@
    "examples": [
     {
      "de": "Ich schneide das Papier mit der Schere.",
-     "zh": ""
+     "zh": "我用剪刀剪紙。"
     }
    ],
    "sourceLevel": null,
@@ -112882,7 +112833,7 @@
    "examples": [
     {
      "de": "Achte auf das Schild.",
-     "zh": ""
+     "zh": "注意那個標示。"
     }
    ],
    "sourceLevel": null,
@@ -113286,7 +113237,7 @@
    "examples": [
     {
      "de": "Ach, weißt du, jede schlechte Sache hat auch was Gutes.",
-     "zh": ""
+     "zh": "唉，你知道嗎，每件壞事也有好的一面。"
     }
    ],
    "sourceLevel": "B1",
@@ -113427,7 +113378,7 @@
    "examples": [
     {
      "de": "Das Schloss ist wunderschön und alt.",
-     "zh": ""
+     "zh": "這座城堡又美又古老。"
     }
    ],
    "sourceLevel": null,
@@ -113677,7 +113628,7 @@
    "examples": [
     {
      "de": "Haben Sie Schmerzen?",
-     "zh": ""
+     "zh": "您有哪裡疼痛嗎？"
     }
    ],
    "sourceLevel": null,
@@ -113951,7 +113902,7 @@
    "examples": [
     {
      "de": "Morgen gibt es Schnee.",
-     "zh": ""
+     "zh": "明天會下雪。"
     }
    ],
    "sourceLevel": null,
@@ -114884,8 +114835,8 @@
    ],
    "examples": [
     {
-     "de": "Ein neues Schriftsystem, eine völlig andere Aussprache...",
-     "zh": ""
+     "de": "Meine Tochter interessiert sich für das japanische Schriftsystem und übt jeden Abend einige Zeichen.",
+     "zh": "我女兒對日文的書寫系統很感興趣，每晚都會練習幾個字。"
     }
    ],
    "sourceLevel": "B1",
@@ -115088,7 +115039,7 @@
    "examples": [
     {
      "de": "Die Schuhe sind bequem.",
-     "zh": ""
+     "zh": "這雙鞋很舒服。"
     }
    ],
    "sourceLevel": null,
@@ -115248,7 +115199,7 @@
    "examples": [
     {
      "de": "Die Kinder gehen in die Schule.",
-     "zh": ""
+     "zh": "孩子們去上學。"
     }
    ],
    "sourceLevel": null,
@@ -116679,8 +116630,7 @@
    "kind": "word",
    "plural": "die Seen",
    "meanings": [
-    "湖",
-    "湖泊"
+    "湖；湖泊"
    ],
    "examples": [
     {
@@ -116873,7 +116823,7 @@
    "examples": [
     {
      "de": "Das ist eine bekannte Sehenswürdigkeit.",
-     "zh": ""
+     "zh": "這是一個知名景點。"
     }
    ],
    "sourceLevel": null,
@@ -116967,7 +116917,7 @@
    "examples": [
     {
      "de": "Wasch dir die Hände mit Seife.",
-     "zh": ""
+     "zh": "用肥皂洗手。"
     }
    ],
    "sourceLevel": null,
@@ -117837,8 +117787,8 @@
    ],
    "examples": [
     {
-     "de": "Heutzutage wünschen sich immer mehr Senioren...",
-     "zh": ""
+     "de": "Das Schwimmbad bietet jeden Dienstag einen günstigen Eintritt für Senioren an.",
+     "zh": "這座游泳池每週二提供長者門票優惠。"
     }
    ],
    "sourceLevel": "B1",
@@ -118172,7 +118122,7 @@
    "examples": [
     {
      "de": "Das Shampoo riecht gut.",
-     "zh": ""
+     "zh": "這個洗髮精很好聞。"
     }
    ],
    "sourceLevel": null,
@@ -118514,16 +118464,8 @@
    ],
    "examples": [
     {
-     "de": "Ich habe mich beim Sprechen angestrengt.",
-     "zh": "我說話時很努力。"
-    },
-    {
-     "de": "...kommt er mit seiner Arbeit nur ganz ganz langsam voran, obwohl er sich total anstrengt.",
-     "zh": ""
-    },
-    {
-     "de": "Du hast dich wirklich angestrengt.",
-     "zh": "你真的很努力。"
+     "de": "Beim Tragen der schweren Kisten musste ich mich sehr anstrengen.",
+     "zh": "搬那些沉重的箱子時，我費了很大的力氣。"
     }
    ],
    "sourceLevel": "B1",
@@ -121209,7 +121151,7 @@
    "examples": [
     {
      "de": "So haben wir zwei uns quasi ineinander verknallt.",
-     "zh": ""
+     "zh": "我們兩個就這樣算是愛上了彼此。"
     }
    ],
    "sourceLevel": "B1",
@@ -121359,8 +121301,8 @@
    ],
    "examples": [
     {
-     "de": "...da gab es einige deutsche und englische Familien, mit denen ich mich gut verständigen konnte.",
-     "zh": ""
+     "de": "Auf dem Markt konnten wir uns mit der Verkäuferin auf Englisch verständigen.",
+     "zh": "在市場裡，我們能用英語和女店員溝通。"
     }
    ],
    "sourceLevel": "B1",
@@ -122468,7 +122410,7 @@
    "examples": [
     {
      "de": "Die Situation ist sehr schwierig.",
-     "zh": ""
+     "zh": "情況很困難。"
     }
    ],
    "sourceLevel": null,
@@ -122910,7 +122852,7 @@
    "examples": [
     {
      "de": "Das Sofa ist sehr bequem.",
-     "zh": ""
+     "zh": "這張沙發很舒服。"
     }
    ],
    "sourceLevel": null,
@@ -122972,7 +122914,7 @@
    "examples": [
     {
      "de": "Die anderen 50% basieren auf Softskills.",
-     "zh": ""
+     "zh": "另外百分之五十取決於軟實力。"
     }
    ],
    "sourceLevel": "B1",
@@ -123236,7 +123178,7 @@
    "examples": [
     {
      "de": "Im Sommer ist es heiß.",
-     "zh": ""
+     "zh": "夏天很熱。"
     }
    ],
    "sourceLevel": null,
@@ -123515,7 +123457,7 @@
    "examples": [
     {
      "de": "Die Sonne scheint heute.",
-     "zh": ""
+     "zh": "今天陽光普照。"
     }
    ],
    "sourceLevel": null,
@@ -124294,7 +124236,7 @@
    "examples": [
     {
      "de": "Warum sind diese sozialen Kompetenzen heute eigentlich so wichtig?",
-     "zh": ""
+     "zh": "為什麼這些人際互動能力在今天這麼重要？"
     }
    ],
    "sourceLevel": "B1",
@@ -124329,7 +124271,7 @@
    "examples": [
     {
      "de": "Das bedeutet Viertel drei. 14:15 Uhr sozusagen.",
-     "zh": ""
+     "zh": "那個說法指的是兩點一刻，也就是十四點十五分。"
     }
    ],
    "sourceLevel": "B1",
@@ -125471,7 +125413,7 @@
    "examples": [
     {
      "de": "Das Spiel macht viel Spaß.",
-     "zh": ""
+     "zh": "這個遊戲很好玩。"
     }
    ],
    "sourceLevel": null,
@@ -125731,11 +125673,7 @@
    "examples": [
     {
      "de": "Was spinnst du? Das ist voll komisch.",
-     "zh": ""
-    },
-    {
-     "de": "Die Spinne spinnt ein Netz.",
-     "zh": "蜘蛛在結網。"
+     "zh": "你在發什麼瘋？這也太奇怪了。"
     }
    ],
    "sourceLevel": "B1",
@@ -125807,7 +125745,7 @@
    "examples": [
     {
      "de": "Sport ist wichtig für uns.",
-     "zh": ""
+     "zh": "運動對我們很重要。"
     }
    ],
    "sourceLevel": null,
@@ -126025,7 +125963,7 @@
    "examples": [
     {
      "de": "Wir treffen uns am Sportplatz.",
-     "zh": ""
+     "zh": "我們在運動場碰面。"
     }
    ],
    "sourceLevel": null,
@@ -126055,7 +125993,7 @@
    "examples": [
     {
      "de": "Leon und ich gehen gerade zu einem Sportschuhladen in der Innenstadt.",
-     "zh": ""
+     "zh": "里昂和我正要去市中心的一家運動鞋店。"
     }
    ],
    "sourceLevel": "B1",
@@ -126122,7 +126060,7 @@
    "examples": [
     {
      "de": "Welche Sprache sprichst du?",
-     "zh": ""
+     "zh": "你說哪種語言？"
     }
    ],
    "sourceLevel": null,
@@ -126610,7 +126548,7 @@
    "examples": [
     {
      "de": "Der Staat hilft den Bürgern.",
-     "zh": ""
+     "zh": "國家幫助人民。"
     }
    ],
    "sourceLevel": null,
@@ -126777,7 +126715,7 @@
    "examples": [
     {
      "de": "Das Stadion ist voll.",
-     "zh": ""
+     "zh": "體育場裡擠滿了人。"
     }
    ],
    "sourceLevel": null,
@@ -127177,8 +127115,8 @@
    ],
    "examples": [
     {
-     "de": "...aber ich habe alle Staffeln zu Hause.",
-     "zh": ""
+     "de": "Die letzte Folge der zweiten Staffel war so spannend, dass wir sofort die nächste Staffel sehen wollten.",
+     "zh": "第二季最後一集太精彩了，讓我們立刻就想接著看下一季。"
     }
    ],
    "sourceLevel": "B1",
@@ -127810,7 +127748,7 @@
    "examples": [
     {
      "de": "Wir stehen leider im Stau.",
-     "zh": ""
+     "zh": "我們很不巧塞在車陣裡。"
     }
    ],
    "sourceLevel": null,
@@ -127998,7 +127936,7 @@
    "examples": [
     {
      "de": "Wo ist die nächste Steckdose?",
-     "zh": ""
+     "zh": "最近的插座在哪裡？"
     }
    ],
    "sourceLevel": null,
@@ -128066,7 +128004,7 @@
    "examples": [
     {
      "de": "Zieh den Stecker aus der Steckdose.",
-     "zh": ""
+     "zh": "把插頭從插座拔下來。"
     }
    ],
    "sourceLevel": null,
@@ -128522,7 +128460,7 @@
    "examples": [
     {
      "de": "Die Sterne leuchten am Himmel.",
-     "zh": ""
+     "zh": "星星在天空中閃耀。"
     }
    ],
    "sourceLevel": null,
@@ -128715,7 +128653,7 @@
    "examples": [
     {
      "de": "Hast du einen Stift für mich?",
-     "zh": ""
+     "zh": "你有筆可以借我嗎？"
     }
    ],
    "sourceLevel": null,
@@ -129185,7 +129123,7 @@
    "examples": [
     {
      "de": "Wir liegen den ganzen Tag am Strand.",
-     "zh": ""
+     "zh": "我們整天躺在沙灘上。"
     }
    ],
    "sourceLevel": null,
@@ -129215,7 +129153,7 @@
    "examples": [
     {
      "de": "Die Straße ist sehr lang.",
-     "zh": ""
+     "zh": "這條街很長。"
     }
    ],
    "sourceLevel": null,
@@ -129419,7 +129357,7 @@
    "examples": [
     {
      "de": "Ich brauche ein Streichholz.",
-     "zh": ""
+     "zh": "我需要一根火柴。"
     }
    ],
    "sourceLevel": null,
@@ -129518,7 +129456,7 @@
    "examples": [
     {
      "de": "Wir hatten gestern einen heftigen Streit.",
-     "zh": ""
+     "zh": "我們昨天大吵了一架。"
     }
    ],
    "sourceLevel": null,
@@ -129698,7 +129636,7 @@
    "examples": [
     {
      "de": "Der Strom ist ausgefallen.",
-     "zh": ""
+     "zh": "停電了。"
     }
    ],
    "sourceLevel": null,
@@ -130275,7 +130213,7 @@
    "examples": [
     {
      "de": "Das Studium ist schwer.",
-     "zh": ""
+     "zh": "大學的課業很難。"
     }
    ],
    "sourceLevel": null,
@@ -130339,7 +130277,7 @@
    "examples": [
     {
      "de": "Wir brauchen zwei Stühle.",
-     "zh": ""
+     "zh": "我們需要兩張椅子。"
     }
    ],
    "sourceLevel": null,
@@ -130785,7 +130723,7 @@
    "examples": [
     {
      "de": "Wir gehen in den Supermarkt.",
-     "zh": ""
+     "zh": "我們走進超市。"
     }
    ],
    "sourceLevel": null,
@@ -131129,7 +131067,7 @@
    "examples": [
     {
      "de": "Ich trage oft ein T-Shirt.",
-     "zh": ""
+     "zh": "我經常穿Ｔ恤。"
     }
    ],
    "sourceLevel": null,
@@ -131191,7 +131129,7 @@
    "examples": [
     {
      "de": "Ich lese auf dem Tablet.",
-     "zh": ""
+     "zh": "我用平板電腦閱讀。"
     }
    ],
    "sourceLevel": null,
@@ -131221,7 +131159,7 @@
    "examples": [
     {
      "de": "Nehmen Sie eine Tablette nach dem Essen.",
-     "zh": ""
+     "zh": "飯後服用一顆藥。"
     }
    ],
    "sourceLevel": null,
@@ -131283,7 +131221,7 @@
    "examples": [
     {
      "de": "Der Lehrer schreibt an die Tafel.",
-     "zh": ""
+     "zh": "老師在黑板上寫字。"
     }
    ],
    "sourceLevel": null,
@@ -131313,7 +131251,7 @@
    "examples": [
     {
      "de": "Ich habe heute einen guten Tag.",
-     "zh": ""
+     "zh": "我今天過得不錯。"
     }
    ],
    "sourceLevel": null,
@@ -131584,7 +131522,7 @@
    "examples": [
     {
      "de": "Das Dorf liegt in einem Tal.",
-     "zh": ""
+     "zh": "這個村莊位於山谷裡。"
     }
    ],
    "sourceLevel": null,
@@ -131733,7 +131671,7 @@
    "examples": [
     {
      "de": "Wo ist die nächste Tankstelle?",
-     "zh": ""
+     "zh": "最近的加油站在哪裡？"
     }
    ],
    "sourceLevel": null,
@@ -131864,7 +131802,7 @@
    "examples": [
     {
      "de": "Was hast du in der Tasche?",
-     "zh": ""
+     "zh": "你的袋子裡有什麼？"
     }
    ],
    "sourceLevel": null,
@@ -131958,7 +131896,7 @@
    "examples": [
     {
      "de": "Ich trinke eine Tasse Tee.",
-     "zh": ""
+     "zh": "我喝一杯茶。"
     }
    ],
    "sourceLevel": null,
@@ -131988,7 +131926,7 @@
    "examples": [
     {
      "de": "Die Tastatur von meinem Laptop ist neu.",
-     "zh": ""
+     "zh": "我筆記型電腦的鍵盤是新的。"
     }
    ],
    "sourceLevel": null,
@@ -132500,7 +132438,7 @@
    "examples": [
     {
      "de": "Da ist überall die Rede von Teamfähigkeit.",
-     "zh": ""
+     "zh": "到處都在談團隊合作能力。"
     }
    ],
    "sourceLevel": "B1",
@@ -132843,7 +132781,7 @@
    "examples": [
     {
      "de": "Das ist der erste Teil.",
-     "zh": ""
+     "zh": "這是第一部分。"
     }
    ],
    "sourceLevel": null,
@@ -132989,7 +132927,7 @@
    "examples": [
     {
      "de": "Die Teilnehmer kommen aus aller Welt.",
-     "zh": ""
+     "zh": "參加者來自世界各地。"
     }
    ],
    "sourceLevel": null,
@@ -133083,7 +133021,7 @@
    "examples": [
     {
      "de": "Das Telefon klingelt.",
-     "zh": ""
+     "zh": "電話響了。"
     }
    ],
    "sourceLevel": null,
@@ -133256,7 +133194,7 @@
    "examples": [
     {
      "de": "Der Teller ist leer.",
-     "zh": ""
+     "zh": "盤子是空的。"
     }
    ],
    "sourceLevel": null,
@@ -133572,7 +133510,7 @@
    "examples": [
     {
      "de": "Der Test war heute sehr schwer.",
-     "zh": ""
+     "zh": "今天的考試很難。"
     }
    ],
    "sourceLevel": null,
@@ -133646,7 +133584,7 @@
    "examples": [
     {
      "de": "Lesen Sie den Text.",
-     "zh": ""
+     "zh": "請閱讀這篇文章。"
     }
    ],
    "sourceLevel": null,
@@ -133676,7 +133614,7 @@
    "examples": [
     {
      "de": "Wir gehen heute ins Theater.",
-     "zh": ""
+     "zh": "我們今天要去劇院。"
     }
    ],
    "sourceLevel": null,
@@ -133945,7 +133883,7 @@
    "examples": [
     {
      "de": "Hast du dein Ticket?",
-     "zh": ""
+     "zh": "你有帶票嗎？"
     }
    ],
    "sourceLevel": null,
@@ -134121,7 +134059,7 @@
    "examples": [
     {
      "de": "Ich liebe Tiere.",
-     "zh": ""
+     "zh": "我喜歡動物。"
     }
    ],
    "sourceLevel": null,
@@ -134214,8 +134152,8 @@
    ],
    "examples": [
     {
-     "de": "...welche Tipps geben Sie dann jemandem mit auf den Weg?",
-     "zh": ""
+     "de": "Meine Nachbarin hat mir einen guten Tipp für den Garten gegeben.",
+     "zh": "鄰居給了我一個整理花園的好建議。"
     }
    ],
    "sourceLevel": "B1",
@@ -134250,7 +134188,7 @@
    "examples": [
     {
      "de": "Der Tisch steht in der Küche.",
-     "zh": ""
+     "zh": "桌子放在廚房裡。"
     }
    ],
    "sourceLevel": null,
@@ -134428,7 +134366,7 @@
    "examples": [
     {
      "de": "Wo ist hier die Toilette?",
-     "zh": ""
+     "zh": "這裡的廁所在哪裡？"
     }
    ],
    "sourceLevel": null,
@@ -134522,7 +134460,7 @@
    "examples": [
     {
      "de": "Die Tomate ist rot.",
-     "zh": ""
+     "zh": "番茄是紅色的。"
     }
    ],
    "sourceLevel": null,
@@ -134584,7 +134522,7 @@
    "examples": [
     {
      "de": "Die Suppe kocht im Topf.",
-     "zh": ""
+     "zh": "湯正在鍋裡煮著。"
     }
    ],
    "sourceLevel": null,
@@ -134905,7 +134843,7 @@
    "examples": [
     {
      "de": "Viele Touristen besuchen das Museum.",
-     "zh": ""
+     "zh": "許多觀光客參觀這間博物館。"
     }
    ],
    "sourceLevel": null,
@@ -135191,7 +135129,7 @@
    "examples": [
     {
      "de": "Das Training beginnt um acht.",
-     "zh": ""
+     "zh": "訓練八點開始。"
     }
    ],
    "sourceLevel": null,
@@ -135429,7 +135367,7 @@
    "examples": [
     {
      "de": "Mein Traum ist es, um die Welt zu reisen.",
-     "zh": ""
+     "zh": "我的夢想是環遊世界。"
     }
    ],
    "sourceLevel": null,
@@ -135528,7 +135466,7 @@
    "examples": [
     {
      "de": "Du kannst nicht erwarten, deinen Traumjob einfach so zu bekommen.",
-     "zh": ""
+     "zh": "你不能指望輕輕鬆鬆就找到夢想中的工作。"
     }
    ],
    "sourceLevel": "B1",
@@ -135563,7 +135501,7 @@
    "examples": [
     {
      "de": "Mann, ist das eine traurige Geschichte.",
-     "zh": ""
+     "zh": "天啊，這真是個悲傷的故事。"
     }
    ],
    "sourceLevel": "B1",
@@ -136562,7 +136500,7 @@
    "examples": [
     {
      "de": "Der Turm ist sehr hoch.",
-     "zh": ""
+     "zh": "這座塔很高。"
     }
    ],
    "sourceLevel": null,
@@ -136592,7 +136530,7 @@
    "examples": [
     {
      "de": "Brauchen Sie eine Tüte?",
-     "zh": ""
+     "zh": "您需要袋子嗎？"
     }
    ],
    "sourceLevel": null,
@@ -136738,7 +136676,7 @@
    "examples": [
     {
      "de": "Ich fahre mit der U-Bahn.",
-     "zh": ""
+     "zh": "我搭捷運。"
     }
    ],
    "sourceLevel": null,
@@ -136990,7 +136928,7 @@
    "examples": [
     {
      "de": "Allein der Straßenverkehr hat mich anfangs total überfordert.",
-     "zh": ""
+     "zh": "光是道路交通，一開始就讓我完全招架不住。"
     }
    ],
    "sourceLevel": "B1",
@@ -138919,7 +138857,7 @@
    "examples": [
     {
      "de": "Der Umschlag ist weiß.",
-     "zh": ""
+     "zh": "信封是白色的。"
     }
    ],
    "sourceLevel": null,
@@ -139069,7 +139007,7 @@
    "examples": [
     {
      "de": "Da musste ich meine Gewohnheiten ganz schön umstellen.",
-     "zh": ""
+     "zh": "當時我得好好調整自己的習慣。"
     }
    ],
    "sourceLevel": "B1",
@@ -139176,7 +139114,7 @@
    "examples": [
     {
      "de": "Wir müssen die Umwelt schützen.",
-     "zh": ""
+     "zh": "我們必須保護環境。"
     }
    ],
    "sourceLevel": null,
@@ -139206,7 +139144,7 @@
    "examples": [
     {
      "de": "Und überhaupt ist unsere Holzheizung umweltfreundlich?",
-     "zh": ""
+     "zh": "再說，我們用木材取暖真的環保嗎？"
     }
    ],
    "sourceLevel": "B1",
@@ -139239,7 +139177,7 @@
    "examples": [
     {
      "de": "Umweltschutz ist heute sehr wichtig.",
-     "zh": ""
+     "zh": "環境保護在今天非常重要。"
     }
    ],
    "sourceLevel": null,
@@ -139896,7 +139834,7 @@
    "examples": [
     {
      "de": "Er ist total ungerecht zu seinen Mitarbeitern und ändert ständig seine Meinung.",
-     "zh": ""
+     "zh": "他對員工很不公平，而且老是改變主意。"
     }
    ],
    "sourceLevel": "B1",
@@ -140170,7 +140108,7 @@
    "examples": [
     {
      "de": "Sie studiert Medizin an der Universität.",
-     "zh": ""
+     "zh": "她在大學讀醫學系。"
     }
    ],
    "sourceLevel": null,
@@ -140906,8 +140844,8 @@
    ],
    "examples": [
     {
-     "de": "Wie Sie aus meinen Unterlagen ersehen können, habe ich ein Praktikum...",
-     "zh": ""
+     "de": "Bitte bringen Sie alle Unterlagen für den Antrag morgen mit.",
+     "zh": "請您明天帶齊申請所需的文件。"
     }
    ],
    "sourceLevel": "B1",
@@ -141244,7 +141182,7 @@
    "examples": [
     {
      "de": "Es gibt keinen großen Unterschied.",
-     "zh": ""
+     "zh": "沒有很大的差別。"
     }
    ],
    "sourceLevel": null,
@@ -142094,7 +142032,7 @@
    "examples": [
     {
      "de": "Nun, Kopfschmerzen können ja sehr verschiedene Ursachen haben.",
-     "zh": ""
+     "zh": "嗯，頭痛可能有各種不同的原因。"
     }
    ],
    "sourceLevel": "B1",
@@ -142414,7 +142352,7 @@
    "examples": [
     {
      "de": "Ich habe eine Verabredung mit Maria.",
-     "zh": ""
+     "zh": "我和瑪麗亞有約。"
     }
    ],
    "sourceLevel": null,
@@ -143653,11 +143591,7 @@
    "examples": [
     {
      "de": "Ich bin in einem Verein.",
-     "zh": ""
-    },
-    {
-     "de": "Er spielt in einem Verein.",
-     "zh": ""
+     "zh": "我加入了一個社團。"
     }
    ],
    "sourceLevel": null,
@@ -144483,7 +144417,7 @@
    "examples": [
     {
      "de": "Der Verkäufer ist sehr freundlich.",
-     "zh": ""
+     "zh": "那位店員很親切。"
     }
    ],
    "sourceLevel": null,
@@ -144579,7 +144513,7 @@
    "examples": [
     {
      "de": "Der Verkehr in der Stadt ist schlimm.",
-     "zh": ""
+     "zh": "市區的交通很糟。"
     }
    ],
    "sourceLevel": null,
@@ -145713,8 +145647,8 @@
    ],
    "examples": [
     {
-     "de": "...braucht trotzdem keine Angst zu haben, dass er den besten Schlaf verpasst.",
-     "zh": ""
+     "de": "Wir müssen jetzt los, sonst verpassen wir den letzten Bus.",
+     "zh": "我們現在得出發了，不然會錯過末班公車。"
     }
    ],
    "sourceLevel": "B1",
@@ -146957,7 +146891,7 @@
    "examples": [
     {
      "de": "Bitte unterschreiben Sie den Vertrag.",
-     "zh": ""
+     "zh": "請在合約上簽名。"
     }
    ],
    "sourceLevel": null,
@@ -148089,7 +148023,7 @@
    "examples": [
     {
      "de": "Brauche ich ein Visum für dieses Land?",
-     "zh": ""
+     "zh": "去這個國家需要簽證嗎？"
     }
    ],
    "sourceLevel": null,
@@ -148169,7 +148103,7 @@
    "examples": [
     {
      "de": "Der Vogel singt schön.",
-     "zh": ""
+     "zh": "鳥兒的歌聲很好聽。"
     }
    ],
    "sourceLevel": null,
@@ -148906,7 +148840,7 @@
    "examples": [
     {
      "de": "Deshalb kommt er mit seiner Arbeit nur ganz ganz langsam voran.",
-     "zh": ""
+     "zh": "所以他的工作進度非常、非常緩慢。"
     }
    ],
    "sourceLevel": "B1",
@@ -150763,7 +150697,7 @@
    "examples": [
     {
      "de": "Die Wahl findet im Herbst statt.",
-     "zh": ""
+     "zh": "選舉在秋天舉行。"
     }
    ],
    "sourceLevel": null,
@@ -150941,7 +150875,7 @@
    "examples": [
     {
      "de": "Obwohl sich das nicht besonders interessant anhört, ist die Serie wahnsinnig lustig.",
-     "zh": ""
+     "zh": "雖然聽起來不怎麼有趣，這部影集卻好笑極了。"
     }
    ],
    "sourceLevel": "B1",
@@ -151142,7 +151076,7 @@
    "examples": [
     {
      "de": "Wir spazieren gern im Wald.",
-     "zh": ""
+     "zh": "我們喜歡在森林裡散步。"
     }
    ],
    "sourceLevel": null,
@@ -153642,7 +153576,7 @@
    "examples": [
     {
      "de": "Die Welt ist groß.",
-     "zh": ""
+     "zh": "世界很大。"
     }
    ],
    "sourceLevel": null,
@@ -153738,7 +153672,7 @@
    "examples": [
     {
      "de": "Sie sind also ein weltoffener Mensch, interessieren sich für fremde Länder und Kulturen.",
-     "zh": ""
+     "zh": "所以您是一個思想開放的人，對異國與不同文化很感興趣。"
     }
    ],
    "sourceLevel": "B1",
@@ -154458,8 +154392,8 @@
    ],
    "examples": [
     {
-     "de": "...die ersten paar Stunden Schlaf sind die wertvollsten.",
-     "zh": ""
+     "de": "Die alte Uhr von meinem Großvater ist für mich besonders wertvoll.",
+     "zh": "祖父留下的那只舊手錶，對我來說格外珍貴。"
     }
    ],
    "sourceLevel": "B1",
@@ -155465,7 +155399,7 @@
    "examples": [
     {
      "de": "Die Kinder spielen auf der Wiese.",
-     "zh": ""
+     "zh": "孩子們在草地上玩。"
     }
    ],
    "sourceLevel": null,
@@ -155742,7 +155676,7 @@
    "examples": [
     {
      "de": "Im Winter schneit es oft.",
-     "zh": ""
+     "zh": "冬天經常下雪。"
     }
    ],
    "sourceLevel": null,
@@ -156020,7 +155954,7 @@
    "examples": [
     {
      "de": "Die Wirtschaft wächst schnell.",
-     "zh": ""
+     "zh": "經濟快速成長。"
     }
    ],
    "sourceLevel": null,
@@ -156366,7 +156300,7 @@
    "examples": [
     {
      "de": "Er erzählt immer lustige Witze.",
-     "zh": ""
+     "zh": "他總是說好笑的笑話。"
     }
    ],
    "sourceLevel": null,
@@ -156581,7 +156515,7 @@
    "examples": [
     {
      "de": "Schönes Wochenende!",
-     "zh": ""
+     "zh": "週末愉快！"
     }
    ],
    "sourceLevel": null,
@@ -157066,7 +157000,6 @@
    "kind": "word",
    "plural": "die Wohngemeinschaften",
    "meanings": [
-    "合租公寓",
     "合租公寓；共同居住"
    ],
    "examples": [
@@ -157184,7 +157117,7 @@
    "examples": [
     {
      "de": "Wie lange leben Sie denn schon hier in dieser Wohnsiedlung?",
-     "zh": ""
+     "zh": "您在這個住宅區住多久了？"
     }
    ],
    "sourceLevel": "B1",
@@ -157361,7 +157294,7 @@
    "examples": [
     {
      "de": "Es gibt heute viele Wolken.",
-     "zh": ""
+     "zh": "今天雲很多。"
     }
    ],
    "sourceLevel": null,
@@ -157600,7 +157533,7 @@
    "examples": [
     {
      "de": "Ich lerne jeden Tag Wörter.",
-     "zh": ""
+     "zh": "我每天都學一些單字。"
     }
    ],
    "sourceLevel": null,
@@ -157630,7 +157563,7 @@
    "examples": [
     {
      "de": "Ich schlage das Wort im Wörterbuch nach.",
-     "zh": ""
+     "zh": "我用字典查這個字。"
     }
    ],
    "sourceLevel": null,
@@ -158024,7 +157957,7 @@
    "examples": [
     {
      "de": "Ich habe nur einen einzigen Wunsch.",
-     "zh": ""
+     "zh": "我只有一個心願。"
     }
    ],
    "sourceLevel": null,
@@ -158129,7 +158062,7 @@
    "examples": [
     {
      "de": "Deutsche essen viel Wurst.",
-     "zh": ""
+     "zh": "德國人常吃香腸。"
     }
    ],
    "sourceLevel": null,
@@ -158554,7 +158487,7 @@
    "examples": [
     {
      "de": "Der Zahnarzt kontrolliert die Zähne.",
-     "zh": ""
+     "zh": "牙醫檢查牙齒。"
     }
    ],
    "sourceLevel": null,
@@ -158616,7 +158549,7 @@
    "examples": [
     {
      "de": "Meine Zahnbürste ist blau.",
-     "zh": ""
+     "zh": "我的牙刷是藍色的。"
     }
    ],
    "sourceLevel": null,
@@ -158696,7 +158629,7 @@
    "examples": [
     {
      "de": "Die Zahnpasta ist fast leer.",
-     "zh": ""
+     "zh": "牙膏快用完了。"
     }
    ],
    "sourceLevel": null,
@@ -158792,7 +158725,7 @@
    "examples": [
     {
      "de": "Ich kann doch nicht zaubern.",
-     "zh": ""
+     "zh": "我又不會變魔術，哪有辦法。"
     }
    ],
    "sourceLevel": "B1",
@@ -159041,7 +158974,7 @@
    "examples": [
     {
      "de": "Ich habe heute keine Zeit.",
-     "zh": ""
+     "zh": "我今天沒有時間。"
     }
    ],
    "sourceLevel": null,
@@ -159103,7 +159036,7 @@
    "examples": [
     {
      "de": "Viele waren der Meinung, dass sie nicht mehr zeitgemäß ist.",
-     "zh": ""
+     "zh": "很多人認為它已經不合時宜了。"
     }
    ],
    "sourceLevel": "B1",
@@ -159250,7 +159183,7 @@
    "examples": [
     {
      "de": "Sie kauft eine Zeitschrift.",
-     "zh": ""
+     "zh": "她買了一本雜誌。"
     }
    ],
    "sourceLevel": null,
@@ -159419,7 +159352,7 @@
    "examples": [
     {
      "de": "Wir schlafen im Zelt.",
-     "zh": ""
+     "zh": "我們睡在帳篷裡。"
     }
    ],
    "sourceLevel": null,
@@ -159550,7 +159483,7 @@
    "examples": [
     {
      "de": "Wir wohnen im Zentrum.",
-     "zh": ""
+     "zh": "我們住在市中心。"
     }
    ],
    "sourceLevel": null,
@@ -159754,7 +159687,7 @@
    "examples": [
     {
      "de": "Sein Zeugnis ist in diesem Jahr sehr gut.",
-     "zh": ""
+     "zh": "他今年的成績單很好。"
     }
    ],
    "sourceLevel": null,
@@ -159832,7 +159765,7 @@
    "examples": [
     {
      "de": "Wir haben unser Ziel erreicht.",
-     "zh": ""
+     "zh": "我們達成目標了。"
     }
    ],
    "sourceLevel": null,
@@ -160076,7 +160009,7 @@
    "examples": [
     {
      "de": "Die Zinsen bei der Bank sind niedrig.",
-     "zh": ""
+     "zh": "銀行的利率很低。"
     }
    ],
    "sourceLevel": null,
@@ -162463,7 +162396,7 @@
    "examples": [
     {
      "de": "Die Zuschauer klatschen laut.",
-     "zh": ""
+     "zh": "觀眾大聲鼓掌。"
     }
    ],
    "sourceLevel": null,
