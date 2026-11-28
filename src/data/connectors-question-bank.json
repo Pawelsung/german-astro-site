@@ -1444,7 +1444,7 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞。",
-      "sentenceWithBlank": "Ich spare Strom, ___ ich die Heizung nachts ausschalte.",
+      "sentenceWithBlank": "Ich spare Energie, ___ ich die Heizung nachts ausschalte.",
       "options": [
         {
           "id": "indem",
@@ -1464,7 +1464,7 @@
         }
       ],
       "answer": "indem",
-      "explanationZh": "後半句說明方法：藉由晚上關掉暖氣來省電。"
+      "explanationZh": "後半句說明方法：藉由晚上關掉暖氣來節省能源。"
     },
     {
       "id": "lc5-q033",
@@ -1724,7 +1724,7 @@
       "moduleId": "m7-mixed-challenge",
       "level": "B2",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "___ ich den Weg schon kenne, verfahre ich mich manchmal. ___ benutze ich ein Navi, ___ ich mein Ziel sicher erreiche.",
+      "textWithBlanks": "___ ich den Weg schon kenne, verfahre ich mich manchmal. ___ benutze ich ein Navi, ___ wir pünktlich ankommen.",
       "blanks": [
         {
           "blankIndex": 1,
@@ -1757,7 +1757,7 @@
           ]
         }
       ],
-      "fullAnswer": "Obwohl ich den Weg schon kenne, verfahre ich mich manchmal. Deshalb benutze ich ein Navi, damit ich mein Ziel sicher erreiche.",
+      "fullAnswer": "Obwohl ich den Weg schon kenne, verfahre ich mich manchmal. Deshalb benutze ich ein Navi, damit wir pünktlich ankommen.",
       "explanationZh": "短文整合讓步、結果與目的。"
     },
     {
@@ -1912,7 +1912,7 @@
         }
       ],
       "answer": "coordinating",
-      "explanationZh": "sondern：前面通常有否定，用來修正。 例句：Das ist nicht Zucker, sondern Salz.",
+      "explanationZh": "sondern：前面通常有否定，用來修正。 例句：Das Paket ist nicht für mich, sondern für meinen Nachbarn.",
       "id": "lc5-q052"
     },
     {
@@ -3379,8 +3379,8 @@
           "text": "danach"
         },
         {
-          "id": "denn",
-          "text": "denn"
+          "id": "sondern",
+          "text": "sondern"
         },
         {
           "id": "trotzdem",
@@ -3620,7 +3620,7 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請選出最適合的連接詞或結構。",
-      "sentenceWithBlank": "Ich senke meine Stromkosten, ___ ich die Heizung nachts ausschalte.",
+      "sentenceWithBlank": "Ich senke meine Stromkosten, ___ ich nachts alle Lichter ausschalte.",
       "options": [
         {
           "id": "indem",
@@ -3640,7 +3640,7 @@
         }
       ],
       "answer": "indem",
-      "explanationZh": "表示方法：藉由晚上關掉暖氣來降低電費。",
+      "explanationZh": "表示方法：藉由晚上把燈都關掉來降低電費。",
       "id": "lc5-q109"
     },
     {
@@ -3683,12 +3683,12 @@
           "text": "sowohl...als auch"
         },
         {
-          "id": "sowohl...noch",
-          "text": "sowohl...noch"
+          "id": "weder...noch",
+          "text": "weder...noch"
         },
         {
-          "id": "entweder...als auch",
-          "text": "entweder...als auch"
+          "id": "entweder...oder",
+          "text": "entweder...oder"
         },
         {
           "id": "je...desto",
@@ -4225,12 +4225,12 @@
       "moduleId": "m5-purpose-condition-method",
       "level": "B1",
       "promptZh": "請找出錯誤並改正。",
-      "wrongSentence": "Ich spare Geld, indem ich koche jeden Tag.",
-      "answer": "Ich spare Geld, indem ich jeden Tag koche.",
+      "wrongSentence": "Ich spare Geld, indem ich koche jeden Tag selbst.",
+      "answer": "Ich spare Geld, indem ich jeden Tag selbst koche.",
       "explanationZh": "indem 子句動詞放最後。",
       "id": "lc5-q141",
       "acceptedAnswers": [
-        "Indem ich jeden Tag koche, spare ich Geld."
+        "Indem ich jeden Tag selbst koche, spare ich Geld."
       ]
     },
     {
@@ -4313,9 +4313,9 @@
       "moduleId": "m3-contrast-concession",
       "level": "B1",
       "promptZh": "請用「nicht ... sondern」改寫或合併句子。",
-      "sourceSentence": "Das ist nicht Zucker. Es ist Salz.",
+      "sourceSentence": "Das Paket ist nicht für mich. Es ist für meinen Nachbarn.",
       "targetPattern": "nicht ... sondern",
-      "sampleAnswer": "Das ist nicht Zucker, sondern Salz.",
+      "sampleAnswer": "Das Paket ist nicht für mich, sondern für meinen Nachbarn.",
       "explanationZh": "不是 A，而是 B。",
       "id": "lc5-q149"
     },
@@ -4434,7 +4434,7 @@
       "moduleId": "m7-mixed-challenge",
       "level": "A2",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "Ich bin heute müde, ___ ich schlecht geschlafen habe. ___ bleibe ich heute zu Hause.",
+      "textWithBlanks": "Ich bin heute müde, ___ ich schlecht geschlafen habe. ___ bleibe ich zu Hause.",
       "blanks": [
         {
           "blankIndex": 1,
@@ -4457,7 +4457,7 @@
           ]
         }
       ],
-      "fullAnswer": "Ich bin heute müde, weil ich schlecht geschlafen habe. Deshalb bleibe ich heute zu Hause.",
+      "fullAnswer": "Ich bin heute müde, weil ich schlecht geschlafen habe. Deshalb bleibe ich zu Hause.",
       "explanationZh": "原因用 weil，結果用 deshalb。",
       "id": "lc5-q160"
     },
@@ -4498,20 +4498,10 @@
       "moduleId": "m7-mixed-challenge",
       "level": "B1",
       "promptZh": "請在短文中填入合適的連接詞。",
-      "textWithBlanks": "___ ich das Gemüse gewaschen habe, schneide ich es. ___ ich Hunger habe, koche ich eine Suppe.",
+      "textWithBlanks": "___ ich Hunger habe, koche ich eine Suppe. ___ ich das Gemüse gewaschen habe, schneide ich es klein.",
       "blanks": [
         {
           "blankIndex": 1,
-          "answer": "Nachdem",
-          "options": [
-            "Nachdem",
-            "Danach",
-            "Deshalb",
-            "Denn"
-          ]
-        },
-        {
-          "blankIndex": 2,
           "answer": "Wenn",
           "options": [
             "Wenn",
@@ -4519,10 +4509,20 @@
             "Ob",
             "Trotzdem"
           ]
+        },
+        {
+          "blankIndex": 2,
+          "answer": "Nachdem",
+          "options": [
+            "Nachdem",
+            "Danach",
+            "Deshalb",
+            "Denn"
+          ]
         }
       ],
-      "fullAnswer": "Nachdem ich das Gemüse gewaschen habe, schneide ich es. Wenn ich Hunger habe, koche ich eine Suppe.",
-      "explanationZh": "先後用 nachdem；條件用 wenn。",
+      "fullAnswer": "Wenn ich Hunger habe, koche ich eine Suppe. Nachdem ich das Gemüse gewaschen habe, schneide ich es klein.",
+      "explanationZh": "條件用 wenn；先後用 nachdem。",
       "id": "lc5-q162"
     },
     {
