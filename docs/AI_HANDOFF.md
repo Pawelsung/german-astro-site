@@ -112,6 +112,15 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-29 第二輪派給 Codex（Claude Code 統籌；Codex 實作與撰寫；ux-reviewer、german-reviewer 檢查；未 push、未部署）
+
+- **開 worktree 要從本分支開出**：用 `git worktree add -b codex/<名稱> <路徑> <本分支的 commit>`，不要在主目錄用 `HEAD`（主目錄的 HEAD 是 main，這次第一次就開錯了）。
+- **介面**（`codex/ui-polish`，任務單 `docs/codex-briefs/ui-polish.md`）：作答後四個選項都留著（正解、選錯加框和勾叉，其他變淡）；句中填入的正解改成粗體加底線；結算畫面按鈕移到錯題清單上方；第 1 課模式列在手機改成單列可滑動。ux-reviewer 發現作答後選項整組上移 200–300px（`.lc-prompt` 是 `flex: 1`，回饋卡擠進來就縮短），已改成作答時鎖住題目卡高度（`ChoiceCard` 的 `promptHeight`），選項留在原位、回饋卡平滑捲進畫面；在 375px 量過作答前後選項位置相同。
+- **第 5 課**（`codex/lesson5-savings`，任務單 `docs/codex-briefs/lesson5-savings.md`）：重複的「Ich spare Geld」八題留兩題（q139、q155），其餘六題換成煮飯、旅行、通勤、運動、找房子、照顧小孩。german-reviewer 六題都確認，無必改；可選：q153 的 Anzeigen 可改 Wohnungsanzeigen（沒改）。
+- **主字庫 103 句第二句以後的例句沒有中文**：網站只顯示每個詞的第一句例句（`build-site-data.mjs` 取 `examples[0]`），使用者決定這次不補。
+- 驗證：`npm test` 181 全過、建置 13 頁；新句音檔 4 段。
+- 還沒做：第 7–9 課題卡收藏鈕；第 1 課「還不熟／記住了」評分鈕仍是紅綠淡底；`codex/lexicon-zh2` 是開錯沒用到的空分支，可刪；本次和之前的 `codex-*` worktree 都已合併、可清；Firestore 規則等使用者決定；push、部署。
+
 ### 2026-11-29 派三份任務給 Codex（Claude Code 統籌；Codex 撰寫與實作；german-reviewer 兩位、ux-reviewer 檢查；未 push、未部署）
 
 - **怎麼派**：任務單放 `docs/codex-briefs/`。每份在自己的 worktree（`.claude/worktrees/codex-<名稱>`，分支 `codex/<名稱>`，從本分支開出，`node_modules` 用符號連結）以 `codex exec -c model_reasoning_effort='"medium"' --sandbox workspace-write -C <worktree> -o <結果檔> "<讀任務單照做>"` 在背景跑。Codex 不 commit、不產生音檔（沙盒沒網路）；做完由 Claude Code 在它的分支 commit、併回本分支、補音檔、派代理複查。
