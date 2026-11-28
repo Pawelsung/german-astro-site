@@ -112,6 +112,15 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-29 整理並封存舊對話（Claude Code，未 push、未部署）
+
+- 合併：把 `claude/graphify-c33646` 的 commit「Keep one list of the lessons that sync progress」cherry-pick 到本分支（`7ba78e3`），解了衝突：同步清單保留後來加的第 8、9 課和每日活動。`UserAccount.jsx` 的 `PROGRESS_DOCS` 現在是 `PROGRESS_KEYS` 的所有鍵加 `'activity'`；新增課程只要在 `PROGRESS_KEYS` 加鍵、在 `LESSON_MERGERS` 加一行，讀取、上傳、下載都會跟著走。`npm test` 180 全過、建置 13 頁；沒有用兩台裝置實測同步。
+- 保存：Hallmark 檢查報告從已封存對話的工作目錄複製到 `docs/reviews/2026-11-11-hallmark-audit.md`（下方 11-12 那筆紀錄引用的 `.hallmark/audit.md` 就是它）。`.claude/launch.json` 併入兩個連本機 LangLoop 的啟動設定（`astro-dev-local-langloop`、`langloop-dev`）。
+- 已封存 9 個對話（整理記憶並開新對話、任務確認、介面檢查、先開啟、兩個 fork、快速學習進度停滯、Hallmark 詳細檢查整體、Graphify）。封存後它們的工作目錄暫時還在磁碟上，由桌面 app 清理。
+- 沒有保存、會隨工作目錄清掉：播放器預覽暫存檔（`src/pages/zz-player-preview.astro`、`src/components/_preview/`）、`graphify-out/` 知識圖輸出（可重新產生）、`.hallmark/before.*`。
+- **沒有合併、對話也沒封存**：`claude/german-learning-site-skills-b09c61` 的 commit `94e1a1d`「Limit Firestore sync rules to the progress documents the app writes」。它改 `firestore.rules`，屬資料庫變更，等使用者決定。注意它寫於第 8、9 課和 activity 文件加入之前，合併前要確認規則允許這三份文件，否則同步會被擋。
+- 8 個 `codex-*` 工作目錄的分支都已在 main 裡，還沒清。
+
 ### 2026-11-27 登入牆缺口、主字庫同步（Claude Code 實作、german-reviewer 與 ux-reviewer 檢查，未 commit、未部署）
 
 - **重要：`public/vocab/schritte-b1-1-merged.json` 是產出檔**，由 `tools/lexicon/build-site-data.mjs` 從不可改的舊 Schritte 字庫加主字庫的劃線字合併而成，直接改它會在下次重建被蓋掉。Schritte 詞條的校對修正要寫在新的 `tools/lexicon/schritte-overrides.json`（`{ id: { 欄位: 值 } }`），建置時套用；未知的 id 會擲錯。目前有六筆（Ausstrahlung、rechts、links、Auszubildende、Wohngemeinschaft、Höhe），重建結果和已 commit 的檔案逐位元相同。

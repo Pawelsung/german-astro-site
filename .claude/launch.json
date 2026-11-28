@@ -6,6 +6,18 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 4321
+    },
+    {
+      "name": "astro-dev-local-langloop",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["PUBLIC_LANGLOOP_URL=http://localhost:3000", "npm", "run", "dev"],
+      "port": 4321
+    },
+    {
+      "name": "langloop-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/paulsung/Codex/LangLoop", "run", "dev"],
+      "port": 3000
     }
   ]
 }
