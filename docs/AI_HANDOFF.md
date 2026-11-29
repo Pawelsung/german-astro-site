@@ -116,7 +116,8 @@ CSS class（`src/styles/global.css` 檔尾）：
 - 第 1 課「還不熟／記住了」：改成中性底（`--calm-surface`／`--calm-line`）加有色圖示（`XCircle` 用 `--bad-strong`、`CheckCircle` 用 `--good-strong`）。翻牌滑動時的戳章沒改。
 - **Firestore 規則**：併入 `94e1a1d`（只允許同步用的文件、檢查欄位），並把清單補上 `lesson8`、`lesson9`、`activity`（原 commit 寫於這三份加入前，直接部署會擋掉它們的同步）。新增 `tests/firestore-rules-docs.test.mjs`（在 `npm test` 裡），檢查規則的 `progressDocs()` 和 `PROGRESS_KEYS`＋`activity` 一致。新增 devDependencies `firebase-tools`、`@firebase/rules-unit-testing`。
 - 驗證：`npm test` 183 全過、建置 13 頁；`npm run test:rules`（先 `export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"`）10 全過。ux-reviewer 的瀏覽器連不到 localhost，改由 Claude Code 在 375px 親自操作：第 7–9 課星號切換、作答後仍可點且不跳題、44×44、存進 localStorage；「只看收藏」只剩收藏的題、其他組合顯示「這個組合沒有題目」；第 1 課評分鈕淺色、深色都對，鍵盤 2 可用。沒看：真機、第 7–9 課深色下的星號。
-- **規則還沒部署**：要 `npx -y firebase-tools@15.37.0 deploy --only firestore:rules --project german-astro-site`，先問使用者。部署前網站仍用舊的寬鬆規則，功能不受影響。
+- **規則已部署**（使用者同意）：`npx -y firebase-tools@15.37.0 deploy --only firestore:rules --project german-astro-site --non-interactive`，編譯與發布成功。commit `3987efe`（規則）、`2f9ba53`（收藏與評分鈕）在本分支，**還沒併入 main、沒 push、Hosting 沒重新部署**，所以正式站還看不到收藏鈕和新評分鈕。
+- 下一步：登入後在正式站實際同步一次，確認第 8、9 課和每日活動不被規則擋（瀏覽器主控台不應有 permission-denied）；問使用者後把本分支併入 main、push、部署 Hosting；13 個 `codex-*` worktree 由使用者自己刪。
 - 新增進度文件時：在 `PROGRESS_KEYS` 加鍵，也要加進 `firestore.rules` 的 `progressDocs()`，否則測試會失敗。
 
 ### 2026-11-30 上線（Claude Code，使用者說「直接全部做到好」）
