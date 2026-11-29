@@ -110,6 +110,15 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-29 第 7–9 課收藏、第 1 課評分鈕、Firestore 規則（Claude Code 實作、ux-reviewer 檢查；規則未部署）
+
+- 第 7–9 課：題卡加收藏星號（`lc-flag`，同第 6 課），開始畫面多「篩選：只看收藏」，紀錄多「收藏」數。收藏存在各題紀錄的 `starred` 欄位（同第 6 課），儲存格式沒改，雲端合併照舊以每題 `updatedAt` 判斷。
+- 第 1 課「還不熟／記住了」：改成中性底（`--calm-surface`／`--calm-line`）加有色圖示（`XCircle` 用 `--bad-strong`、`CheckCircle` 用 `--good-strong`）。翻牌滑動時的戳章沒改。
+- **Firestore 規則**：併入 `94e1a1d`（只允許同步用的文件、檢查欄位），並把清單補上 `lesson8`、`lesson9`、`activity`（原 commit 寫於這三份加入前，直接部署會擋掉它們的同步）。新增 `tests/firestore-rules-docs.test.mjs`（在 `npm test` 裡），檢查規則的 `progressDocs()` 和 `PROGRESS_KEYS`＋`activity` 一致。新增 devDependencies `firebase-tools`、`@firebase/rules-unit-testing`。
+- 驗證：`npm test` 183 全過、建置 13 頁；`npm run test:rules`（先 `export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"`）10 全過。ux-reviewer 的瀏覽器連不到 localhost，改由 Claude Code 在 375px 親自操作：第 7–9 課星號切換、作答後仍可點且不跳題、44×44、存進 localStorage；「只看收藏」只剩收藏的題、其他組合顯示「這個組合沒有題目」；第 1 課評分鈕淺色、深色都對，鍵盤 2 可用。沒看：真機、第 7–9 課深色下的星號。
+- **規則還沒部署**：要 `npx -y firebase-tools@15.37.0 deploy --only firestore:rules --project german-astro-site`，先問使用者。部署前網站仍用舊的寬鬆規則，功能不受影響。
+- 新增進度文件時：在 `PROGRESS_KEYS` 加鍵，也要加進 `firestore.rules` 的 `progressDocs()`，否則測試會失敗。
+
 ### 2026-11-30 上線（Claude Code，使用者說「直接全部做到好」）
 
 - release-checker 檢查：無阻擋。181 測試、13 頁、音檔 11236 段與文字一一對應；第 1 課舊進度鍵全部對得到新詞條或 `legacyKeys`；`firestore.rules` 沒改，現行規則允許全部 12 份同步文件。

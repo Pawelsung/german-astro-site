@@ -366,8 +366,9 @@ button:disabled { cursor: default; }
 .flip-rate { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .flip-rate button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 14px; border: 2px solid; font-size: 15px; font-weight: 800; transition: transform var(--motion-100) var(--ease-out), background-color var(--motion-150) ease; }
 .flip-rate button:active { transform: scale(0.98); }
-.flip-rate-unknown { border-color: var(--bad-line); background: var(--bad-soft); color: var(--bad-ink); }
-.flip-rate-known { border-color: var(--good-line); background: var(--good-soft); color: var(--good-ink); }
+.flip-rate button { border-color: var(--calm-line); background: var(--calm-surface); color: var(--calm-ink); }
+.flip-rate-unknown svg { color: var(--bad-strong); }
+.flip-rate-known svg { color: var(--good-strong); }
 .dark .flip-face { box-shadow: 0 10px 30px color-mix(in srgb, var(--shadow) 35%, transparent); }
 @media (max-width: 640px) {
   .flip-face { min-height: 260px; padding: 24px 16px; }

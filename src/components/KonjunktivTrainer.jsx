@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
+import { Star } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
 import ChoiceCard from './lesson/ChoiceCard.jsx';
 import { useStoredProgress } from '../hooks/useStoredProgress';
@@ -10,7 +11,10 @@ import { STAGES, konjunktivExercises } from '../data/lesson7-konjunktiv';
 
 const ALL_ITEMS = [...formExercises(), ...konjunktivExercises];
 const loadProgress = () => readProgressMap(PROGRESS_KEYS.lesson7);
-const FILTERS = [{ id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] }];
+const SAVED_FILTER = { id: 'only', label: '篩選', options: [{ id: 'all', label: '全部題目' }, { id: 'saved', label: '只看收藏' }] };
+const FILTERS = [{ id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] },
+  SAVED_FILTER
+];
 
 // The German text read aloud and shown in the feedback once the item is answered.
 function solvedText(item) {
@@ -49,12 +53,18 @@ export default function KonjunktivTrainer() {
     return [
       ['已作答', `${items.filter(item => item?.answered).length} / ${ALL_ITEMS.length}`],
       ['正確率', attempts ? `${Math.round((correct / attempts) * 100)}%` : '—'],
-      ['待複習', items.filter(needsReview).length]
+      ['待複習', items.filter(needsReview).length],
+      ['收藏', items.filter(item => item?.starred).length]
     ];
   }, [progress]);
 
-  const itemsFor = useCallback(({ stage }) => ALL_ITEMS.filter(item => stage === 'all' || item.stage === stage), []);
+  const itemsFor = useCallback(({ stage, only }) => ALL_ITEMS.filter(item => (stage === 'all' || item.stage === stage)
+    && (only !== 'saved' || progress[item.id]?.starred)), [progress]);
   const reviewItems = () => ALL_ITEMS.filter(item => needsReview(progress[item.id]));
+
+  function toggleStar(id) {
+    setProgress(prev => ({ ...prev, [id]: { ...(prev[id] || {}), starred: !prev[id]?.starred, updatedAt: new Date().toISOString() } }));
+  }
 
   function renderQuestion({ key, item, isLast, report, next, prev }) {
     const stage = STAGES.find(entry => entry.id === item.stage);
@@ -64,6 +74,7 @@ export default function KonjunktivTrainer() {
       key={key}
       tag={stage?.label}
       level={item.level}
+      actions={<button type="button" className="lc-flag" aria-label={progress[item.id]?.starred ? '取消收藏' : '收藏'} aria-pressed={!!progress[item.id]?.starred} onClick={() => toggleStar(item.id)}><Star size={16} fill={progress[item.id]?.starred ? 'currentColor' : 'none'}/></button>}
       hint={stage?.hint}
       prompt={picked => <Prompt item={item} picked={picked}/>}
       options={item.options}

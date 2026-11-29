@@ -94,8 +94,8 @@ function FlashCard({ word, flipped, onFlip, onRate, speak, isBack }) {
       </div>
     </div>
     <div className="flip-rate">
-      <button className="flip-rate-unknown" onClick={() => onRate(false)}><span className="kbd-hint" aria-hidden="true">1</span>還不熟</button>
-      <button className="flip-rate-known" onClick={() => onRate(true)}><span className="kbd-hint" aria-hidden="true">2</span>記住了</button>
+      <button className="flip-rate-unknown" onClick={() => onRate(false)}><span className="kbd-hint" aria-hidden="true">1</span><XCircle size={18} aria-hidden="true"/>還不熟</button>
+      <button className="flip-rate-known" onClick={() => onRate(true)}><span className="kbd-hint" aria-hidden="true">2</span><CheckCircle size={18} aria-hidden="true"/>記住了</button>
     </div>
   </div>;
 }

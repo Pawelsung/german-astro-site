@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
+import { Star } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
 import ChoiceCard from './lesson/ChoiceCard.jsx';
 import { useStoredProgress } from '../hooks/useStoredProgress';
@@ -10,9 +11,11 @@ import { STAGES, passivExercises } from '../data/lesson8-passiv';
 
 const ALL_ITEMS = passivExercises;
 const loadProgress = () => readProgressMap(PROGRESS_KEYS.lesson8);
+const SAVED_FILTER = { id: 'only', label: '篩選', options: [{ id: 'all', label: '全部題目' }, { id: 'saved', label: '只看收藏' }] };
 const FILTERS = [
   { id: 'level', label: '程度', options: [{ id: 'all', label: '全部程度' }, { id: 'A2', label: 'A2' }, { id: 'B1', label: 'B1' }, { id: 'B2', label: 'B2' }] },
-  { id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] }
+  { id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] },
+  SAVED_FILTER
 ];
 
 const Blank = ({ picked, answer }) => (picked ? <span className="lc-filled">{answer}</span> : <span className="lc-blank"/>);
@@ -38,12 +41,19 @@ export default function PassivTrainer() {
     return [
       ['已作答', `${items.filter(item => item?.answered).length} / ${ALL_ITEMS.length}`],
       ['正確率', attempts ? `${Math.round((correct / attempts) * 100)}%` : '—'],
-      ['待複習', items.filter(needsReview).length]
+      ['待複習', items.filter(needsReview).length],
+      ['收藏', items.filter(item => item?.starred).length]
     ];
   }, [progress]);
 
-  const itemsFor = useCallback(({ stage, level }) => ALL_ITEMS.filter(item => (stage === 'all' || item.stage === stage) && (!level || level === 'all' || item.level === level)), []);
+  const itemsFor = useCallback(({ stage, level, only }) => ALL_ITEMS.filter(item => (stage === 'all' || item.stage === stage)
+    && (!level || level === 'all' || item.level === level)
+    && (only !== 'saved' || progress[item.id]?.starred)), [progress]);
   const reviewItems = () => ALL_ITEMS.filter(item => needsReview(progress[item.id]));
+
+  function toggleStar(id) {
+    setProgress(prev => ({ ...prev, [id]: { ...(prev[id] || {}), starred: !prev[id]?.starred, updatedAt: new Date().toISOString() } }));
+  }
 
   function renderQuestion({ key, item, isLast, report, next, prev }) {
     const stage = STAGES.find(entry => entry.id === item.stage);
@@ -53,6 +63,7 @@ export default function PassivTrainer() {
       key={key}
       tag={stage?.label}
       level={item.level}
+      actions={<button type="button" className="lc-flag" aria-label={progress[item.id]?.starred ? '取消收藏' : '收藏'} aria-pressed={!!progress[item.id]?.starred} onClick={() => toggleStar(item.id)}><Star size={16} fill={progress[item.id]?.starred ? 'currentColor' : 'none'}/></button>}
       hint={stage?.hint}
       prompt={picked => <Prompt item={item} picked={picked}/>}
       options={item.options}
