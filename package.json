@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-german-rules \"node --test tests/firestore-rules/*.test.mjs\"",
     "audio": "node --experimental-strip-types tools/generate-audio.mjs"
   },
   "dependencies": {
@@ -25,8 +26,10 @@
     "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3"
+    "@types/react-dom": "^19.2.3",
+    "firebase-tools": "^15.36.0"
   },
   "overrides": {
     "@grpc/grpc-js": "^1.14.6"
