@@ -110,6 +110,13 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-30 第 7–9 課收藏與第 1 課評分鈕上線（Claude Code，使用者用選單同意併入、push、部署）
+
+- `main` 快轉到 `b3e3701`（含 `3987efe` 規則、`2f9ba53` 收藏與評分鈕）並 push；`npm test` 183 全過、建置 13 頁；`npx -y firebase-tools@15.37.0 deploy --only hosting --project german-astro-site --non-interactive` 成功。
+- 正式站確認：第 7 課開始畫面有「只看收藏」，題卡右上有收藏星號（實際點開一題看到）；第 8、9 課的程式包含 `lc-flag` 與「只看收藏」；第 1 課程式有 `flip-rate-unknown`，CSS 為 `.flip-rate-unknown svg{color:var(--bad-strong)}`。沒在正式站點收藏、沒看深色與手機。
+- 同步與規則：讀過 `saveRemoteProgress`，各進度文件只寫 `value`＋`updatedAt`（ISO 字串），`progressMeta` 只寫 `updatedAt`＋`schema`，都在規則允許範圍。唯一風險：`activity` 用 `setDoc` 不 merge，如果雲端舊的 `activity` 文件有 `value`、`updatedAt` 以外的欄位，刪掉它們會被規則判為改動而擋下。**還沒實際登入驗證**：要由使用者在正式站登入、做一題，看瀏覽器主控台有沒有 `permission-denied`。
+- 還沒做：上述登入驗證；13 個 `codex-*` worktree 由使用者自己刪；主目錄未追蹤的 `docs/hallmark-audit/`、`參考書籍/` 沒動。
+
 ### 2026-11-29 第 7–9 課收藏、第 1 課評分鈕、Firestore 規則（Claude Code 實作、ux-reviewer 檢查；規則未部署）
 
 - 第 7–9 課：題卡加收藏星號（`lc-flag`，同第 6 課），開始畫面多「篩選：只看收藏」，紀錄多「收藏」數。收藏存在各題紀錄的 `starred` 欄位（同第 6 課），儲存格式沒改，雲端合併照舊以每題 `updatedAt` 判斷。
