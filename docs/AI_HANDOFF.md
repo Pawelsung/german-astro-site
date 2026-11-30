@@ -18,6 +18,7 @@
 
 ## 重要慣例與陷阱
 
+- **部署 Hosting 要在主目錄建置**：Firebase 設定（`PUBLIC_FIREBASE_*`）只在主目錄的 `.env`，worktree 沒有。在 worktree 建置後部署，正式站的登入按鈕會被停用、雲端同步全部失效。
 - 每日活動：本機 `gw-daily-activity-v1` 的 `days`＝本機、`others[deviceId]`＝其他裝置；雲端 `learning/activity.value.devices[deviceId]` 保存各裝置，使用 `gw-device-id-v1` 識別。同裝置同日各欄取 max，顯示跨裝置加總，每台保留最近 60 個日曆日；不可將雲端形狀直接寫進本機 key。
 
 - **顏色一律用色彩變數，深色模式自動切換**（2026-11-11 起，取代舊的 `.dark .bg-*` 覆寫做法）。完整規則見下方「顏色規則」，`tests/design-tokens.test.mjs` 會擋下違規。
@@ -114,8 +115,9 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 - `main` 快轉到 `b3e3701`（含 `3987efe` 規則、`2f9ba53` 收藏與評分鈕）並 push；`npm test` 183 全過、建置 13 頁；`npx -y firebase-tools@15.37.0 deploy --only hosting --project german-astro-site --non-interactive` 成功。
 - 正式站確認：第 7 課開始畫面有「只看收藏」，題卡右上有收藏星號（實際點開一題看到）；第 8、9 課的程式包含 `lc-flag` 與「只看收藏」；第 1 課程式有 `flip-rate-unknown`，CSS 為 `.flip-rate-unknown svg{color:var(--bad-strong)}`。沒在正式站點收藏、沒看深色與手機。
-- 同步與規則：讀過 `saveRemoteProgress`，各進度文件只寫 `value`＋`updatedAt`（ISO 字串），`progressMeta` 只寫 `updatedAt`＋`schema`，都在規則允許範圍。唯一風險：`activity` 用 `setDoc` 不 merge，如果雲端舊的 `activity` 文件有 `value`、`updatedAt` 以外的欄位，刪掉它們會被規則判為改動而擋下。**還沒實際登入驗證**：要由使用者在正式站登入、做一題，看瀏覽器主控台有沒有 `permission-denied`。
-- 還沒做：上述登入驗證；13 個 `codex-*` worktree 由使用者自己刪；主目錄未追蹤的 `docs/hallmark-audit/`、`參考書籍/` 沒動。
+- 同步與規則：讀過 `saveRemoteProgress`，各進度文件只寫 `value`＋`updatedAt`（ISO 字串），`progressMeta` 只寫 `updatedAt`＋`schema`，都在規則允許範圍。`activity` 自從 `44851de` 加入起就整份寫入（只有 `value`、`updatedAt`），沒有舊欄位會被規則擋。**實際登入驗證過**：使用者在內建瀏覽器登入正式站後，自動同步下載、合併並上傳（sessionStorage `gw-sync-state-v1` 的 `remoteAt` 是這次上傳時間，只有 `saveRemoteProgress` 成功才會寫），再按「同步」也正常，主控台沒有 `permission-denied`（只有 Firebase 彈窗的 COOP 警告）。內建瀏覽器不允許程式點開登入彈窗，登入要使用者自己按。
+- **出過事故（已修）**：第一次是在 worktree 裡 `npm run build` 後部署，worktree 沒有 `.env`，`PUBLIC_FIREBASE_*` 是空的，正式站的「登入同步紀錄」按鈕變成停用（約 14:00–14:40）。改在主目錄（有 `.env`）重新建置、部署後恢復。**部署 Hosting 一律在主目錄建置**，或先確認 `dist/_astro/firebase.*.js` 裡有 API key。
+- 還沒做：13 個 `codex-*` worktree 由使用者自己刪；主目錄未追蹤的 `docs/hallmark-audit/`、`參考書籍/` 沒動。
 
 ### 2026-11-29 第 7–9 課收藏、第 1 課評分鈕、Firestore 規則（Claude Code 實作、ux-reviewer 檢查；規則未部署）
 
