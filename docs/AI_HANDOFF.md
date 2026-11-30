@@ -111,12 +111,29 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-30 更正 Schritte 6 抽查紀錄，Virus 改成 das／der 並上線（Claude Code，使用者用選單決定）
+
+- 更正：`637f647` 把抽查記成「全部通過」，這是錯的。抽查頁上實際是通過 20、要改 1（#14 Virus，der 和 das 都要寫）、未標 18。使用者之後在選單逐批確認 #22–#39，全部通過，合計 38 通過、1 要改。`8846e55` 改正了下面 11-30 那筆紀錄、兩個 Schritte 6 待辦和 schritte6-notes。
+- Virus（使用者選「新增另一個冠詞欄位」）：草稿可以加 `altArticle`。主冠詞維持 das，所以 ID `das-virus`、學習進度和音檔都不變。
+  - 工具：check-drafts 只准名詞加 altArticle，而且要是另一個 der/die/das；apply-tags 照抄；build-site-data 把它放在 index 列的第 9 欄（沒有 variants 時，第 8 欄補 0）。`vocabLevels`、`ReviewApp`、`LangLoopWordSheet` 讀 `row[8]`。
+  - 畫面：第 1 課字卡、字典、今日複習卡、LangLoop 查字卡顯示「das／der」，每個冠詞用自己的冠詞色（`grammarColors.mjs` 的 `articlesOf`）。
+  - 作答：冠詞題選 der 或 das 都算對，兩個都標「正解」；中→德打 das Virus 或 der Virus 都算對，打錯時用第一個說得出原因的形式提示；字典搜尋兩種寫法都找得到。發音不變。
+  - commit `e7d4aba`。
+- 驗證：
+  - check-drafts 全過；生成的資料只有 Virus 這一列不同；`npm test` 186 全過；worktree 和主目錄都建置 13 頁。
+  - 本機 375px 深色實際操作：第 1 課字卡、字典、冠詞題（選 der）、中→德（打 der Virus、die Virus）、今日複習卡；複習卡也在淺色下確認了顏色值。
+  - ui-consistency 檢查：校準代理抓到故意放進去的寫死色碼。另一個代理檢查實際改動，找出 4 點（相近錯誤的提示、說明句型、單冠詞的標記、字典搜尋），都已修正，複查沒有剩下差異。
+- 音檔：`npm run audio -- --dry-run` 待產生 0 段、0 字元。
+- 上線：main 快轉到 `e7d4aba` 並 push。在主目錄跑 `npm test`、建置（確認 dist 的 firebase 檔有 API key），再跑 `npx -y firebase-tools@15.37.0 deploy --only hosting --project german-astro-site --non-interactive`，成功。正式站的 index 資料和程式都有 Virus 的 der。沒在正式站點按。
+- 附帶：本機測試時，在內建瀏覽器的 localhost 儲存裡答過 Virus（worktree 沒有 `.env`，不會同步到雲端）。抽查校準用的暫存複本留在系統暫存資料夾（自動刪除被擋下），不在 repo 裡。
+- 還沒做：其他也常有兩個冠詞的名詞（Joghurt、Blog、Kaugummi、Liter、Meter 等）仍只列一個冠詞，要不要補由使用者決定。
+
 ### 2026-11-30 Schritte 6 使用者抽查（Claude Code 整理樣本，使用者抽查；結果已更正）
 
 - 確認：`drafts/schritte6.json` 401 筆（A2 65、B1 322、B2 14），和未校對版 `37a7429` 比對，正好 47 筆／58 欄位不同，和 notes 一致。這批已在 11-20 隨 `d97fa4f`（含音檔）上線；`npm test` 183 全過，`npm run audio -- --dry-run` 待產生 0 段。
 - 抽查：39 筆（校對改過 12、撰寫或校對存疑但維持原樣 9、依程度 × 詞性分層隨機 18，種子 20261130）。草稿沒有分課欄位，所以改用程度、詞性、主題分層。做成私人頁面 https://claude.ai/artifact/WSMLTByqdiZspPMTn3Nv4a，**更正**：`637f647` 原本寫使用者「全部通過」，是錯的（當時選單選了全部通過，之後才貼出頁面上的實際結果）。抽查頁實際標記是通過 20、要改 1、未標 18；要改的是 #14 das Virus（der、das 都要寫），未標的 #22–#39 之後由使用者在選單逐批確認，全部通過，合計 38 通過、1 要改。名單見 `tools/lexicon/drafts/schritte6-notes.md`「使用者抽查」。
 - 發現：notes 寫 Geschirrspüler 釋義依使用者指定為「洗碗機（同 Spülmaschine）」，實際是「洗碗機（另一種常見說法）」，因為 check-drafts 不准釋義含德文（避免測驗洩漏答案），notes 說的檢查器例外也沒有進 commit。抽查頁有標出這筆，notes 已更正。
-- 這筆紀錄當時沒改字庫、沒產生音檔、沒部署。#14 Virus 的修正（新增 `altArticle` 欄位，主冠詞維持 das、ID 維持 `das-virus`）還沒實作。
+- 這筆紀錄當時沒改字庫、沒產生音檔、沒部署。#14 Virus 的修正見上一筆。
 
 ### 2026-11-30 第 7–9 課收藏與第 1 課評分鈕上線（Claude Code，使用者用選單同意併入、push、部署）
 
@@ -929,7 +946,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 ## 下一步（建議順序）
 
 ### 內容擴充（見 `docs/content-expansion-plan.md`）
-- [ ] Schritte 6：401 筆已校對，11-20 連同音檔上線；2026-11-30 使用者抽查 39 筆，38 通過、#14 Virus 要改（der、das 都列，使用者選新增 `altArticle` 欄位），修正待實作與上線。見 `tools/lexicon/drafts/schritte6-notes.md`。
+- [x] Schritte 6：401 筆已校對，11-20 連同音檔上線；2026-11-30 使用者抽查 39 筆，38 通過、#14 Virus 改成 das／der（`altArticle`），同日上線。見 `tools/lexicon/drafts/schritte6-notes.md`。
 - [ ] Schritte B1.1 劃線字：68 筆草稿與排除 A1 後的 275 ID 個人清單已完成；待獨立德文校對、對照紅筆抽查及介面檢查，再核准音檔／部署。見 `tools/lexicon/drafts/schritte5-underlined-notes.md`。
 - [ ] 課本全文第二輪：865 筆草稿已生成並完成工程驗證（2026-11-20，Codex，未部署）；待獨立德文校對、使用者抽查，再核准生成音檔／部署。詳見 `tools/lexicon/drafts/textbook-fulltext-notes.md`。
 - [x] 第 6 課、第 4 課、第 2 課擴充（2026-10-26）
@@ -937,7 +954,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 - [x] 新增 Konjunktiv II 課（2026-10-27，第 7 課）
 - [x] 新增 Passiv 課（2026-11-18，第 8 課 49 題；已校對、介面檢查、產生音檔並部署）
 - [ ] Menschen A2 補缺：247 筆草稿與資料產生已完成（2026-11-20，Codex，未部署）；待獨立德文校對、使用者抽查，再經核准產生音檔／部署。詳見 `tools/lexicon/drafts/menschen-a2-notes.md`。
-- [ ] Schritte international Neu 6（B1.2）補字：同上一項 Schritte 6，已校對、上線；抽查後 #14 Virus 待修正。
+- [x] Schritte international Neu 6（B1.2）補字：同上一項 Schritte 6，已校對、抽查、上線（2026-11-30）。
 - [x] 主字庫缺例句補寫（2026-11-19，441 句已部署）
 - [x] 4 個可疑詞條（Kunstwerkladen、Bildmodell、Sonderkräfte、Bauarbeitsgerät）已處理並補例句（2026-11-19）
 - [x] 9 筆無法辨識的筆記詞條已依前後文推測處理（2026-11-19，見 `tools/lexicon/examples/notes.md`）
