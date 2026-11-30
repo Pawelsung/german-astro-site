@@ -12,14 +12,21 @@ import VocabPicker from './VocabPicker.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import RoundSummary from './RoundSummary.jsx';
 import { LessonMenu } from './lesson/LessonMenu.jsx';
-import { genderKey } from '../lib/grammarColors.mjs';
-import { MISS_REASONS, checkTyped, findClozeTarget, productionAnswer } from '../lib/vocabPractice.mjs';
+import { articlesOf, genderKey } from '../lib/grammarColors.mjs';
+import { MISS_REASONS, checkProduction, checkTyped, findClozeTarget, productionAnswer, productionAnswers } from '../lib/vocabPractice.mjs';
 
 const UI_KEY = 'german-vocabulary-workspace-v1';
 const CACHE_KEY = 'german-vocabulary-library-v1';
 const DEFAULT_PRESET = 'schritte-b1-1';
 const modes = [['learn', '字卡'], ['produce', '中→德'], ['cloze', '填空'], ['article', '冠詞'], ['spell', '聽寫'], ['pos', '詞性'], ['list', '字典']];
 const TYPED_MODES = ['produce', 'cloze'];
+
+// das／der Virus: each article in its own gender colour, the usual one first. The space before the
+// word stays inside the last span, so a one-article noun renders exactly as before.
+function ArticleLabel({ word, className = '' }) {
+  const articles = articlesOf(word);
+  return articles.map((article, i) => <React.Fragment key={article}>{i > 0 && '／'}<span className={`${className}g-${genderKey(article)}`}>{article}{i === articles.length - 1 ? ' ' : ''}</span></React.Fragment>);
+}
 const readWords = () => { try { return normalizeVocabulary(readJSON(PROGRESS_KEYS.lesson1Words, [])); } catch { return []; } };
 const button = 'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-bold transition-colors hover:border-sky-solid hover:bg-sky-soft/60 disabled:opacity-40';
 const field = 'min-h-11 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm';
@@ -79,7 +86,7 @@ function FlashCard({ word, flipped, onFlip, onRate, speak, isBack }) {
       <div className={`flip-inner${flipped ? ' is-flipped' : ''}`}>
         <div className="flip-face flip-front" aria-hidden={flipped} data-gender={genderKey(word.article) || undefined}>
           <span className="vocab-pos">{POS_LABELS[word.pos] || word.pos}</span>
-          <h3 lang="de">{word.article && <span className={`vocab-article g-${genderKey(word.article)}`}>{word.article} </span>}{word.word}</h3>
+          <h3 lang="de">{word.article && <ArticleLabel word={word} className="vocab-article "/>}{word.word}</h3>
           <SpeakButton label="播放單字發音" onSpeak={() => speak(word.word)}/>
           <span className="flip-tip">點一下翻面 · 左右滑動評分</span>
         </div>
@@ -253,11 +260,13 @@ export default function VocabularyTrainer() {
     submitting.current = true;
     const cloze = ui.mode === 'cloze' ? findClozeTarget(current) : null;
     const expected = ui.mode === 'article' ? current.article : ui.mode === 'pos' ? current.pos : ui.mode === 'produce' ? productionAnswer(current) : cloze ? cloze.answer : current.word;
+    // A noun with two articles (das/der Virus) accepts either one.
+    const accepted = ui.mode === 'article' ? articlesOf(current) : ui.mode === 'produce' ? productionAnswers(current) : [expected];
     // Typed modes explain near misses (article, capitals, umlauts); spelling stays exact.
-    const check = TYPED_MODES.includes(ui.mode) ? checkTyped(expected, value, { sentenceStart: !!cloze && !cloze.before.trim() }) : null;
-    const correct = check ? check.correct : String(value).trim().normalize('NFC') === String(expected).trim().normalize('NFC');
+    const check = ui.mode === 'produce' ? checkProduction(current, value) : TYPED_MODES.includes(ui.mode) ? checkTyped(expected, value, { sentenceStart: !!cloze && !cloze.before.trim() }) : null;
+    const correct = check ? check.correct : accepted.some(a => String(value).trim().normalize('NFC') === String(a).trim().normalize('NFC'));
     answerCue(correct, `${current.article ? `${current.article} ` : ''}${current.word}（${current.meaning}）`);
-    setAnsweredWord(current); setFeedback({ correct, expected, given: value, reason: check?.reason, note: check?.note, base: cloze?.base });
+    setAnsweredWord(current); setFeedback({ correct, expected, accepted, given: value, reason: check?.reason, note: check?.note, base: cloze?.base });
     updateWord({ errors: correct ? 0 : (current.errors || 0) + 1, attempts: (current.attempts || 0) + 1, correct: (current.correct || 0) + Number(correct) });
     recordLessonPractice(current, { mode: ui.mode, correct, reason: check?.reason });
     setSession(s => ({ done: s.done + 1, correct: s.correct + Number(correct) }));
@@ -312,7 +321,7 @@ export default function VocabularyTrainer() {
   }, []);
   function optionState(option) {
     if (!feedback) return '';
-    if (option === feedback.expected) return 'is-correct fx-correct';
+    if (feedback.accepted.includes(option)) return 'is-correct fx-correct';
     if (option === feedback.given) return 'is-wrong fx-wrong';
     return '';
   }
@@ -353,17 +362,17 @@ export default function VocabularyTrainer() {
       {speechMessage && <p role="status" className="speech-toast">{speechMessage}</p>}
       {error && <p role="alert" className="vocab-error">{error} <button onClick={() => loadPreset(selectedPreset || presets.find(p => p.id === DEFAULT_PRESET))}>重新載入字庫</button></p>}
       {message && <div className="speech-toast is-dismissible" role="status">{message}<button aria-label="關閉訊息" onClick={() => setMessage('')}>×</button></div>}
-      {loading ? <p role="status" className="vocab-empty">正在載入字庫…</p> : !current ? <div className="vocab-empty"><Check size={28}/><h3>{ui.filter === 'review' ? '這個範圍沒有待複習單字' : '沒有符合條件的單字'}</h3><p>可以切換課次、模式或清除篩選繼續學習。</p><button className={button} onClick={() => { setQuery(''); change({ filter:'all', chapter:'all', mode:'learn' }); }}>查看全部單字</button></div> : ui.mode === 'list' ? <div className="vocab-dictionary">{filtered.map(w => <article key={wordKey(w)}><div><h3 lang="de">{w.article && <span className={`g-${genderKey(w.article)}`}>{w.article} </span>}{w.word}</h3><p>{w.meaning}</p><small>{POS_LABELS[w.pos] || w.pos} · {w.category}</small>{w.example && <p lang="de">{w.example} <SpeakButton small label="播放例句" onSpeak={() => speak(w.example)}/></p>}{w.exampleZh && <p>{w.exampleZh}</p>}{w.note && <small>補充：{w.note}</small>}</div><SpeakButton label={`播放 ${w.word}`} onSpeak={() => speak(w.word)}/></article>)}</div> : <>
+      {loading ? <p role="status" className="vocab-empty">正在載入字庫…</p> : !current ? <div className="vocab-empty"><Check size={28}/><h3>{ui.filter === 'review' ? '這個範圍沒有待複習單字' : '沒有符合條件的單字'}</h3><p>可以切換課次、模式或清除篩選繼續學習。</p><button className={button} onClick={() => { setQuery(''); change({ filter:'all', chapter:'all', mode:'learn' }); }}>查看全部單字</button></div> : ui.mode === 'list' ? <div className="vocab-dictionary">{filtered.map(w => <article key={wordKey(w)}><div><h3 lang="de">{w.article && <ArticleLabel word={w}/>}{w.word}</h3><p>{w.meaning}</p><small>{POS_LABELS[w.pos] || w.pos} · {w.category}</small>{w.example && <p lang="de">{w.example} <SpeakButton small label="播放例句" onSpeak={() => speak(w.example)}/></p>}{w.exampleZh && <p>{w.exampleZh}</p>}{w.note && <small>補充：{w.note}</small>}</div><SpeakButton label={`播放 ${w.word}`} onSpeak={() => speak(w.word)}/></article>)}</div> : <>
         <div className="vocab-card-meta"><span>{chapters.find(c => c.key === ui.chapter)?.label || '全部課次'} · {Math.min(ui.index + 1, Math.max(filtered.length,1))} / {Math.max(filtered.length,answeredWord ? 1 : 0)}</span><button className={button} aria-label={current.starred ? '取消收藏' : '收藏單字'} aria-pressed={!!current.starred} onClick={() => { updateWord({starred:!current.starred}); if(answeredWord) setAnsweredWord(w => ({...w,starred:!w.starred})); }}><Star size={17} fill={current.starred ? 'currentColor' : 'none'}/></button></div>
         {ui.mode === 'learn' ? <FlashCard key={wordKey(current)} word={current} flipped={flipped} onFlip={toggleFlip} onRate={rateCard} speak={speak} isBack={isBack}/> : <div className={`vocab-card fx-question${isBack ? ' is-back' : ''}`} key={`${wordKey(current)}-${ui.mode}`}>
           <span className="vocab-pos">{ui.mode === 'pos' && !feedback ? '判斷詞性' : POS_LABELS[current.pos] || current.pos}</span>
           {ui.mode === 'produce' ? <><h3>{current.meaning}</h3><p className="vocab-task">{current.article ? '用德文寫出來，名詞要連冠詞（例如 der Tisch）' : '用德文寫出這個字'}</p></> : ui.mode === 'cloze' ? (() => { const cloze = findClozeTarget(current); return <><p className="vocab-cloze" lang="de">{cloze.before}<span className={`vocab-blank${feedback ? ' is-filled' : ''}`}>{feedback ? cloze.answer : '\u00a0'.repeat(Math.max(6, cloze.answer.length))}</span>{cloze.after}</p><p className="vocab-task">提示：{current.meaning}{cloze.inflected ? '・要寫成句中的正確形式' : ''}</p>{current.exampleZh && <p className="vocab-task">{current.exampleZh}</p>}</>; })() : ui.mode === 'spell' ? <><h3>{current.meaning}</h3><button className={button} onClick={() => speak(current.word)}><Volume2 size={19}/>播放單字</button></> : <><h3 lang="de">{ui.mode === 'learn' && current.article && <span className="vocab-article">{current.article} </span>}{current.word}</h3><SpeakButton label="播放單字發音" onSpeak={() => speak(current.word)}/>{ui.mode !== 'learn' && <p>{current.meaning}</p>}</>}
-          {ui.mode === 'article' && <div className="vocab-answers">{answerOptions.map((a, i) => <button key={a} data-answer-option data-g={a} className={`g-btn ${optionState(a)}`} disabled={!!feedback} onClick={() => submit(a)}>{!feedback && <span className="kbd-hint" aria-hidden="true">{i + 1}</span>}{feedback && a === feedback.expected && <Check size={18} aria-hidden="true"/>}{feedback && a === feedback.given && a !== feedback.expected && <X size={18} aria-hidden="true"/>}{a}{feedback && a === feedback.expected && <small>正解</small>}{feedback && a === feedback.given && a !== feedback.expected && <small>你選的</small>}</button>)}</div>}
+          {ui.mode === 'article' && <div className="vocab-answers">{answerOptions.map((a, i) => <button key={a} data-answer-option data-g={a} className={`g-btn ${optionState(a)}`} disabled={!!feedback} onClick={() => submit(a)}>{!feedback && <span className="kbd-hint" aria-hidden="true">{i + 1}</span>}{feedback && feedback.accepted.includes(a) && <Check size={18} aria-hidden="true"/>}{feedback && a === feedback.given && !feedback.accepted.includes(a) && <X size={18} aria-hidden="true"/>}{a}{feedback && feedback.accepted.includes(a) && <small>正解</small>}{feedback && a === feedback.given && !feedback.accepted.includes(a) && <small>你選的</small>}</button>)}</div>}
           {ui.mode === 'article' && <p className="gender-legend" aria-hidden="true"><span><i className="g-dot g-der"/>der 陽性</span><span><i className="g-dot g-die"/>die 陰性</span><span><i className="g-dot g-das"/>das 中性</span></p>}
           {ui.mode === 'pos' && <div className="vocab-answers is-pos">{answerOptions.map((p, i) => <button key={p} data-answer-option className={optionState(p)} disabled={!!feedback} onClick={() => submit(p)}>{!feedback && <span className="kbd-hint" aria-hidden="true">{i + 1}</span>}{feedback && p === feedback.expected && <Check size={18} className="vocab-option-mark" aria-hidden="true"/>}{feedback && p === feedback.given && p !== feedback.expected && <X size={18} className="vocab-option-mark" aria-hidden="true"/>}{POS_LABELS[p] || p}</button>)}</div>}
           {(ui.mode === 'spell' || TYPED_MODES.includes(ui.mode)) && <form className="vocab-spelling" onSubmit={e => {e.preventDefault();submit(answer);}}><label htmlFor="vocab-answer">{ui.mode === 'spell' ? '輸入聽到的單字（注意名詞大寫）' : ui.mode === 'cloze' ? '輸入空格中的字' : '輸入德文'}</label><input id="vocab-answer" ref={answerInput} className={field} autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={!!feedback} value={answer} onChange={e => setAnswer(e.target.value)}/><UmlautKeys disabled={!!feedback} field={() => answerInput.current} onChange={setAnswer}/>{TYPED_MODES.includes(ui.mode) && !feedback && (hint ? <p className="vocab-hint" lang="de">開頭：{hintFor(ui.mode === 'cloze' ? findClozeTarget(current).answer : productionAnswer(current))}</p> : <button type="button" className="vocab-hint-button" onClick={() => setHint(true)}>給我一點提示</button>)}<button className={button} disabled={!!feedback || !answer.trim()}>檢查答案</button></form>}
         </div>}
-        {feedback && <div ref={feedbackRef} role="status" className={`vocab-feedback fx-enter ${feedback.correct ? 'correct' : 'incorrect'}`}><strong className="vocab-verdict">{feedback.correct ? <CheckCircle size={20} aria-hidden="true"/> : <XCircle size={20} aria-hidden="true"/>}{feedback.correct ? '答對了！' : `正確答案：${ui.mode === 'pos' ? POS_LABELS[feedback.expected] || feedback.expected : feedback.expected}`}</strong><p>{ui.mode === 'article' ? articleExplanation(current) : ui.mode === 'spell' ? `正確拼寫：${current.word}。留意大小寫與變音字母。` : TYPED_MODES.includes(ui.mode) ? [feedback.correct ? (feedback.note === 'reflexive' ? `完整形式是 ${current.word}，記得連 sich 一起記。` : '') : (MISS_REASONS[feedback.reason] || ''), ui.mode === 'cloze' && feedback.expected !== current.word ? `原形：${current.word}` : ''].filter(Boolean).join(' ') : `${current.word} 是${POS_LABELS[current.pos] || current.pos}。`}</p>{current.example && <p lang="de">{current.example} <SpeakButton small label="播放例句" onSpeak={() => speak(current.example)}/></p>}{current.exampleZh && <p>{current.exampleZh}</p>}{current.note && <p className="vocab-task">補充：{current.note}</p>}<small>{feedback.correct ? '已從待複習清單移除。' : '已加入待複習清單。'}讀完後再繼續下一題。</small></div>}
+        {feedback && <div ref={feedbackRef} role="status" className={`vocab-feedback fx-enter ${feedback.correct ? 'correct' : 'incorrect'}`}><strong className="vocab-verdict">{feedback.correct ? <CheckCircle size={20} aria-hidden="true"/> : <XCircle size={20} aria-hidden="true"/>}{feedback.correct ? '答對了！' : `正確答案：${ui.mode === 'pos' ? POS_LABELS[feedback.expected] || feedback.expected : feedback.accepted.join('／')}`}</strong><p>{ui.mode === 'article' ? articleExplanation(current) : ui.mode === 'spell' ? `正確拼寫：${current.word}。留意大小寫與變音字母。` : TYPED_MODES.includes(ui.mode) ? [feedback.correct ? (feedback.note === 'reflexive' ? `完整形式是 ${current.word}，記得連 sich 一起記。` : '') : (MISS_REASONS[feedback.reason] || ''), ui.mode === 'cloze' && feedback.expected !== current.word ? `原形：${current.word}` : ''].filter(Boolean).join(' ') : `${current.word} 是${POS_LABELS[current.pos] || current.pos}。`}</p>{current.example && <p lang="de">{current.example} <SpeakButton small label="播放例句" onSpeak={() => speak(current.example)}/></p>}{current.exampleZh && <p>{current.exampleZh}</p>}{current.note && <p className="vocab-task">補充：{current.note}</p>}<small>{feedback.correct ? '已從待複習清單移除。' : '已加入待複習清單。'}讀完後再繼續下一題。</small></div>}
         <div className="vocab-navigation"><button className={button} onClick={() => move(-1)}><ArrowLeft size={17}/>{ui.mode === 'learn' ? '上一個' : '上一題'}</button><span>本次作答 {session.done} · 答對 {session.correct}</span><button className={`vocab-primary${feedback ? ' is-ready' : ''}`} onClick={() => move(1)}>{ui.mode === 'learn' ? '下一個' : '下一題'}<ArrowRight size={17}/>{(feedback || ui.mode === 'learn') && <span className="kbd-hint" aria-hidden="true">{feedback ? 'Enter' : '→'}</span>}</button></div>
       </>}
     </section>

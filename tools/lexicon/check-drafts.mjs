@@ -44,7 +44,9 @@ for (const file of files) {
       if (!ARTICLES.has(w.article) && !w.noArticle) bad('名詞缺冠詞（無冠詞的名詞要設 noArticle: true）');
       if (!/^[A-ZÄÖÜ]/.test(nfc(w.word))) bad('名詞未大寫');
       if (ARTICLES.has(w.article) && !('plural' in w)) bad('名詞缺 plural（不可數請填空字串）');
-    } else if (w.article) bad('非名詞不該有冠詞');
+      // A noun that takes two articles (das/der Virus) keeps its usual one in article, so its id never changes.
+      if ('altArticle' in w && (!ARTICLES.has(w.altArticle) || !ARTICLES.has(w.article) || w.altArticle === w.article)) bad(`altArticle ${w.altArticle} 要是另一個 der/die/das`);
+    } else if (w.article || w.altArticle) bad('非名詞不該有冠詞');
     if (w.pos === 'verb') {
       const v = w.verb || {};
       for (const f of ['praesens3', 'praeteritum', 'perfekt']) if (!nfc(v[f])) bad(`動詞缺 ${f}`);

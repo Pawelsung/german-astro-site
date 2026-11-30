@@ -110,4 +110,5 @@ ablehnen、alt、ankreuzen、ansehen、ausgeben、begabt、brauchen、derselbe�
 - 存疑但維持原樣（9）：bürgerschaftlich、Virus、Tonne、Folie、Heimatstadt、sämtlich、weisen、irgendwo、wohltun。
 - 分層隨機（18）：Praline、Rest、Knopf、zuschauen、unpünktlich、übermorgen、Wellness、Gepäckaufbewahrung、Marktforschung、Leserbrief、Wiederaufbau、abbezahlen、sich wohlfühlen、strukturieren、benachbart、tropisch、wogegen、Marillenknödel。
 - 結果（更正）：`637f647` 記成「使用者全部通過」是錯的。抽查頁實際標記是通過 20、要改 1、未標 18。要改的是 #14 das Virus：der、das 都要寫（使用者選新增 `altArticle` 欄位，主冠詞維持 das，ID 維持 `das-virus`）。未標的 #22–#39 之後由使用者在選單逐批確認，全部通過。合計 38 通過、1 要改。
+- #14 Virus 的修正：草稿加 `"altArticle": "der"`，主冠詞仍是 das，所以 ID `das-virus`、學習進度、音檔都不變。check-drafts 只准名詞有 altArticle，而且要是另一個 der/die/das；apply-tags 照抄；build-site-data 把它放在 index 列第 9 欄（沒有 variants 時第 8 欄補 0）。第 1 課字卡、字典、今日複習卡、LangLoop 查字卡顯示「das／der Virus」，各自用冠詞顏色；冠詞題選 der 或 das 都算對，中→德打 das Virus 或 der Virus 都算對；發音仍唸 das Virus。
 - 更正上方「校對結果」：Geschirrspüler 實際釋義是「洗碗機（另一種常見說法）」，不是「洗碗機（同 Spülmaschine）」。check-drafts 不准釋義含三個以上連續拉丁字母，上方說的檢查器例外沒有進 commit。

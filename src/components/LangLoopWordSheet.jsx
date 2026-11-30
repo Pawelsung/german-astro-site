@@ -31,7 +31,7 @@ export default function LangLoopWordSheet({ ref, user, speak }) {
       const details = await loadLevelDetails([row[3]]);
       if (!alive) return;
       const [plural, meaning, example, exampleZh] = details[row[0]] || [];
-      setState({ phase: 'lexicon', id: row[0], article: row[1], lemma: row[2], level: row[3], plural, meaning, example, exampleZh });
+      setState({ phase: 'lexicon', id: row[0], article: row[1], altArticle: row[8], lemma: row[2], level: row[3], plural, meaning, example, exampleZh });
     })().catch(() => { if (alive) setState({ phase: 'unknown' }); });
     return () => { alive = false; };
   }, [target]);
@@ -76,7 +76,7 @@ export default function LangLoopWordSheet({ ref, user, speak }) {
 
       {state.phase === 'lexicon' && <>
         <div className="listen-word-head">
-          <h3 lang="de">{state.article ? `${state.article} ` : ''}{state.lemma}</h3>
+          <h3 lang="de">{state.article ? `${[state.article, state.altArticle].filter(Boolean).join('／')} ` : ''}{state.lemma}</h3>
           <SpeakButton onSpeak={() => speak(`${state.article ? `${state.article} ` : ''}${state.lemma}`)}/>
         </div>
         <p className="calm-hint">{state.level}{state.plural ? ` · 複數 ${state.plural}` : ''}</p>

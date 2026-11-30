@@ -51,9 +51,21 @@ export function findClozeTarget(word) {
   };
 }
 
-// "der Mut" for nouns, the plain headword otherwise.
+// "der Mut" for nouns, the plain headword otherwise. A noun with two articles accepts both (das/der Virus).
+export function productionAnswers(word) {
+  const articles = [word.article, word.altArticle].filter(Boolean);
+  return articles.length ? articles.map((article) => squash(`${article} ${word.word}`)) : [squash(word.word)];
+}
+
 export function productionAnswer(word) {
-  return squash(word.article ? `${word.article} ${word.word}` : word.word);
+  return productionAnswers(word)[0];
+}
+
+// Checks Chinese → German typing against every accepted form. A miss keeps the first form that can say
+// what went wrong ("der virus" → capitals against der Virus), else the usual form's reason.
+export function checkProduction(word, typed) {
+  const checks = productionAnswers(word).map((answer) => checkTyped(answer, typed));
+  return checks.find((check) => check.correct) || checks.find((check) => check.reason !== 'wrong') || checks[0];
 }
 
 // Compares typed German with the expected form and explains near misses.

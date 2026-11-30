@@ -61,7 +61,7 @@ function ChoiceGrid({ value, options, onChange, format = String }) {
 }
 
 function WordCard({ row, detail, revealed, onReveal, speak }) {
-  const [, article, word, level, , pos] = row;
+  const [, article, word, level, , pos, , , altArticle] = row;
   const [plural, meaning, exampleDe, exampleZh, verb] = detail || ['', '', '', '', 0];
   const gender = genderKey(article);
   const say = text => event => { event.stopPropagation(); speak(text); };
@@ -74,7 +74,12 @@ function WordCard({ row, detail, revealed, onReveal, speak }) {
     >
       <SpeakButton className="calm-card-sound" onSpeak={() => speak(word)}/>
       <div className="calm-word-block">
-        {revealed && article && <span className="calm-article fx-enter" lang="de" data-gender={gender || undefined}>{article}</span>}
+        {revealed && article && (altArticle
+          // das／der Virus: each article keeps its own gender colour.
+          ? <span className="calm-article fx-enter" lang="de">
+              <span data-gender={gender || undefined}>{article}</span>／<span data-gender={genderKey(altArticle) || undefined}>{altArticle}</span>
+            </span>
+          : <span className="calm-article fx-enter" lang="de" data-gender={gender || undefined}>{article}</span>)}
         <h1 className="calm-word" data-size={wordSize(word)} lang="de">{word}</h1>
       </div>
       {revealed ? (

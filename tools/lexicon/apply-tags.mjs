@@ -54,7 +54,7 @@ for (const file of readdirSync(new URL('drafts/', DIR)).filter(f => f.endsWith('
     let id = base;
     for (let n = 2; byId.has(id); n++) id = `${base}-${n}`;
     byId.set(id, {
-      id, article: w.article || '', word: w.word, pos: w.pos,
+      id, article: w.article || '', ...(w.altArticle ? { altArticle: w.altArticle } : {}), word: w.word, pos: w.pos,
       kind: w.pos === 'phrase' ? 'phrase' : 'word',
       plural: w.plural || '', verb: w.verb || null, noArticle: !!w.noArticle,
       meanings: [w.meaning], examples: [{ de: w.exampleDe, zh: w.exampleZh }],

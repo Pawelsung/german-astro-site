@@ -6,6 +6,11 @@ export function genderKey(value) {
   return GENDER_KEYS[String(value || '').trim().toLowerCase()] || null;
 }
 
+// Every article a noun takes, the usual one first: das Virus also takes der → ['das', 'der'].
+export function articlesOf(word) {
+  return [word?.article, word?.altArticle].filter(Boolean);
+}
+
 // "der Kaffee" → { article: 'der', rest: 'Kaffee', gender: 'der' }; anything without an article has no gender.
 export function splitArticle(phrase) {
   const [first, ...rest] = String(phrase || '').trim().split(/\s+/);

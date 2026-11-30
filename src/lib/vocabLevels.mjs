@@ -14,10 +14,10 @@ const LEARNED_BOX = 4;
 const practisable = (row, level) => row[6] && row[3] === level;
 
 function toWord(row, detail, category, groupOrder) {
-  const [id, article, word, level, , pos] = row;
+  const [id, article, word, level, , pos, , , altArticle] = row;
   const [plural, meaning, example, exampleZh, verb] = detail;
   const practice = verb ? { practice: { praeteritum_3sg: verb[1], perfekt_3sg: verb[2] } } : {};
-  return { id, article, word, plural, meaning, example, exampleZh, pos, level, category, groupOrder, ...practice };
+  return { id, article, ...(altArticle ? { altArticle } : {}), word, plural, meaning, example, exampleZh, pos, level, category, groupOrder, ...practice };
 }
 
 export function levelWords(rows, details, level) {

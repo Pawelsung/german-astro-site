@@ -52,3 +52,13 @@ test('practice from a bank that words the meaning differently carries over, newe
   assert.equal(word.meaning, '桌子');
   assert.equal(alignSavedWords(saved, resolve).find(w => w.word === 'Tür').id, 'other');
 });
+
+test('Virus keeps its id and offers both articles to lesson 1', () => {
+  const row = rows.find(r => r[0] === 'das-virus');
+  assert.equal(row[1], 'das');
+  assert.equal(row[8], 'der');
+  const virus = levelWords(rows, read('B1'), 'B1').find(w => w.id === 'das-virus');
+  assert.equal(virus.article, 'das');
+  assert.equal(virus.altArticle, 'der');
+  assert.ok(rows.filter(r => r[0] !== 'das-virus').every(r => r.length <= 8), 'only Virus has a second article');
+});

@@ -604,9 +604,9 @@ body:has(.calm-page) .theme-switcher { display: none; }
 .calm-card-sound { position: absolute; top: 8px; right: 8px; }
 .calm-word-block { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .calm-article { font-size: 20px; font-weight: 800; color: var(--calm-muted); }
-.calm-article[data-gender="der"] { color: var(--calm-der); }
-.calm-article[data-gender="die"] { color: var(--calm-die); }
-.calm-article[data-gender="das"] { color: var(--calm-das); }
+.calm-article[data-gender="der"], .calm-article [data-gender="der"] { color: var(--calm-der); }
+.calm-article[data-gender="die"], .calm-article [data-gender="die"] { color: var(--calm-die); }
+.calm-article[data-gender="das"], .calm-article [data-gender="das"] { color: var(--calm-das); }
 .calm-word { font-size: clamp(38px, 12vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; color: var(--calm-ink); }
 /* Long compounds shrink instead of breaking mid-word on a phone. */
 .calm-word[data-size="long"] { font-size: clamp(28px, 8.4vw, 46px); }

@@ -5,7 +5,7 @@ import { dayNumber, emptyRecord, hashText, intervalFor } from './reviewStore.mjs
 const nfc = s => String(s || '').trim().normalize('NFC');
 const lemma = (article, word) => `${nfc(article).toLowerCase()} ${nfc(word)}`.trim();
 
-// index rows: [id, article, word, level, topic, pos, inPool, variants?]
+// index rows: [id, article, word, level, topic, pos, inPool, variants?, altArticle?]
 export function buildResolver(indexRows) {
   const ids = new Map();
   for (const [id, article, word, , , , , variants] of indexRows) {

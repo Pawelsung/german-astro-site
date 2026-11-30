@@ -50,3 +50,10 @@ test('import validates structure and ignores unusable rows', () => {
   assert.throws(() => normalizeVocabulary({unexpected:true}));
   assert.equal(normalizeVocabulary([null,{}, {word:'Apfel',meaning:'蘋果',article:'der'}]).length,1);
 });
+
+test('the dictionary search finds a two-article noun under either article', () => {
+  const words = [{ article: 'das', altArticle: 'der', word: 'Virus', meaning: '病毒', pos: 'noun' }, { article: 'der', word: 'Vers', meaning: '詩句', pos: 'noun' }];
+  assert.deepEqual(filterVocabulary(words, { query: 'der Virus' }).map(w => w.word), ['Virus']);
+  assert.deepEqual(filterVocabulary(words, { query: 'das Virus' }).map(w => w.word), ['Virus']);
+  assert.deepEqual(filterVocabulary(words, { query: 'die Virus' }), []);
+});

@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkTyped, findClozeTarget, productionAnswer } from '../src/lib/vocabPractice.mjs';
-import { normalizeVocabulary } from '../src/lib/vocabulary.mjs';
+import { checkProduction, checkTyped, findClozeTarget, productionAnswer, productionAnswers } from '../src/lib/vocabPractice.mjs';
+import { articleExplanation, normalizeVocabulary } from '../src/lib/vocabulary.mjs';
+import { articlesOf } from '../src/lib/grammarColors.mjs';
 
 const words = normalizeVocabulary(JSON.parse(readFileSync(new URL('../public/vocab/schritte-b1-1-complete.json', import.meta.url))));
 const find = (word) => words.find((w) => w.word === word);
@@ -35,4 +36,22 @@ test('typed answers explain near misses', () => {
   assert.equal(checkTyped('Zumindest', 'zumindest', { sentenceStart: true }).correct, true);
   assert.equal(checkTyped('sich wundern', 'wundern').correct, true);
   assert.equal(checkTyped('mutig', 'müde').reason, 'wrong');
+});
+
+test('a noun with two articles accepts either one, the usual one first', () => {
+  const virus = { article: 'das', altArticle: 'der', word: 'Virus', meaning: '病毒' };
+  assert.deepEqual(articlesOf(virus), ['das', 'der']);
+  assert.deepEqual(articlesOf({ article: 'der', word: 'Mut' }), ['der']);
+  assert.deepEqual(articlesOf({ article: '', word: 'mutig' }), []);
+  assert.equal(productionAnswer(virus), 'das Virus');
+  assert.deepEqual(productionAnswers(virus), ['das Virus', 'der Virus']);
+  assert.deepEqual(checkProduction(virus, 'das Virus'), { correct: true });
+  assert.deepEqual(checkProduction(virus, 'der Virus'), { correct: true });
+  assert.equal(checkProduction(virus, 'die Virus').reason, 'wrong-article');
+  assert.equal(checkProduction(virus, 'Virus').reason, 'missing-article');
+  assert.equal(checkProduction({ article: 'der', word: 'Mut' }, 'das Mut').reason, 'wrong-article');
+  assert.equal(checkProduction(virus, 'der virus').reason, 'capitalization');
+  assert.equal(checkProduction(virus, 'das virus').reason, 'capitalization');
+  assert.equal(checkProduction(virus, 'der Vírus').reason, 'wrong');
+  assert.match(articleExplanation(virus), /das Virus.*der Virus/);
 });

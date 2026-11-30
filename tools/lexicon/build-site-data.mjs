@@ -1,7 +1,8 @@
 // Trim the graded lexicon into small files the browser can load.
 // Usage: node tools/lexicon/build-site-data.mjs
 //
-// index.json   rows: [id, article, word, level, topic, pos, inPool, variants?]
+// index.json   rows: [id, article, word, level, topic, pos, inPool, variants?, altArticle?]
+//              variants is 0 when a row has only an altArticle (das Virus also takes der).
 // <level>.json { id: [plural, meaning, exampleDe, exampleZh, verb] }, verb = [present3, past, perfect] or 0
 // lists.json   word ids replaced by their row number in index.json
 import { mergeSchritte } from './merge-schritte.mjs';
@@ -28,7 +29,8 @@ const rowOf = new Map(entries.map((e, i) => [e.id, i]));
 
 const index = entries.map(e => {
   const row = [e.id, e.article, e.word, e.level, e.topic, e.pos, inPool(e) ? 1 : 0];
-  if (e.variants?.length) row.push(e.variants);
+  if (e.variants?.length || e.altArticle) row.push(e.variants?.length ? e.variants : 0);
+  if (e.altArticle) row.push(e.altArticle);
   return row;
 });
 
@@ -63,7 +65,7 @@ for (const list of customLists) {
     if (!e) throw new Error(`${list.id}: unknown id ${id}`);
     const ex = e.examples[0] || {};
     const forms = verbForms(e);
-    return { id, article: e.article, word: e.word, pos: e.pos, level: e.level, plural: e.plural,
+    return { id, article: e.article, ...(e.altArticle ? { altArticle: e.altArticle } : {}), word: e.word, pos: e.pos, level: e.level, plural: e.plural,
       meaning: e.meanings[0], exampleDe: ex.de || '', exampleZh: ex.zh || '',
       category: g.label, groupOrder,
       ...(forms ? { practice: { praeteritum_3sg: forms[1], perfekt_3sg: forms[2] } } : {}) };
