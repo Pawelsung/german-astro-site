@@ -109,7 +109,8 @@
     "die-wohngemeinschaft": "合租公寓；室友合住",
     "der-auszubildende": "學徒；受培訓者",
     "dunkel": "暗的；深色的",
-    "die-u-bahn": "地鐵；捷運"
+    "die-u-bahn": "地鐵；捷運",
+    "sich-erfuellen": "（願望、夢想）實現；不作反身時：實現（願望）、滿足（要求）"
   },
   "example": {
     "ersparen": {
@@ -1869,7 +1870,11 @@
     "die-psychologische-betreuung",
     "die-gesundheitssprechstunde",
     "die-lottoziehung",
-    "antigruen"
+    "antigruen",
+    "die-verbotsrepublik",
+    "die-erziehungsdiktatur",
+    "die-energiemenge",
+    "die-beinmuskulatur"
   ],
   "resolved": [
     "ein-paar",

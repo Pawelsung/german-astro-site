@@ -116,7 +116,7 @@
    },
    "noArticle": false,
    "meanings": [
-    "減少；拆除"
+    "拆除；減少；消除（壓力）"
    ],
    "examples": [
     {
@@ -6252,7 +6252,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "前往目的地的旅程"
+    "前往目的地的旅程；抵達（入住）"
    ],
    "examples": [
     {
@@ -9907,7 +9907,7 @@
    },
    "noArticle": false,
    "meanings": [
-    "建造；建立"
+    "搭建；組裝；建立（關係、事業）"
    ],
    "examples": [
     {
@@ -18717,7 +18717,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "腿部肌肉"
+    "腿部肌群；腿部肌肉"
    ],
    "examples": [
     {
@@ -18736,7 +18736,7 @@
    ],
    "level": "B1",
    "topic": "health",
-   "push": true,
+   "push": false,
    "flag": ""
   },
   {
@@ -19633,7 +19633,7 @@
     }
    ],
    "level": "B1",
-   "topic": "school",
+   "topic": "general",
    "push": true,
    "flag": ""
   },
@@ -38755,7 +38755,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "所需能量多寡；熱量"
+    "能量多寡；能量的量"
    ],
    "examples": [
     {
@@ -38774,7 +38774,7 @@
    ],
    "level": "B1",
    "topic": "health",
-   "push": true,
+   "push": false,
    "flag": ""
   },
   {
@@ -41140,7 +41140,8 @@
     "praesens3": "erkrankt",
     "praeteritum": "erkrankte",
     "perfekt": "ist erkrankt",
-    "aux": "sein"
+    "aux": "sein",
+    "note": "患某病用 an + 第三格"
    },
    "noArticle": false,
    "meanings": [
@@ -42847,8 +42848,8 @@
    ],
    "examples": [
     {
-     "de": "Kritiker werfen der Regierung eine Erziehungsdiktatur vor.",
-     "zh": "批評者指責政府以教化之名實施專制。"
+     "de": "Manche Kommentatoren warnen vor einer Erziehungsdiktatur, in der der Staat vorschreibt, was man essen soll.",
+     "zh": "有些評論者警告，這會變成由國家規定人民該吃什麼的教化專制。"
     }
    ],
    "sourceLevel": null,
@@ -42862,7 +42863,7 @@
    ],
    "level": "B2",
    "topic": "society",
-   "push": true,
+   "push": false,
    "flag": ""
   },
   {
@@ -55386,7 +55387,8 @@
     "praesens3": "gerät",
     "praeteritum": "geriet",
     "perfekt": "ist geraten",
-    "aux": "sein"
+    "aux": "sein",
+    "note": "常作 in + 第四格；與 raten 的過去分詞同形，勿混淆"
    },
    "noArticle": false,
    "meanings": [
@@ -80308,7 +80310,7 @@
    "examples": [
     {
      "de": "Die Zeitung berichtet in einer Kurzmeldung über den Unfall.",
-     "zh": "報紙用一則短訊報導了這場事故。"
+     "zh": "報紙用一則簡短新聞報導了這起事故。"
     }
    ],
    "sourceLevel": null,
@@ -84111,8 +84113,8 @@
    ],
    "examples": [
     {
-     "de": "Als Gegenleistung bietet die Familie freie Kost und Logis.",
-     "zh": "作為回報，這個家庭提供免費食宿。"
+     "de": "Im Sommer arbeitet er auf einem Bauernhof für Kost und Logis.",
+     "zh": "夏天他在農場工作，換取食宿。"
     }
    ],
    "sourceLevel": null,
@@ -84511,8 +84513,8 @@
    ],
    "examples": [
     {
-     "de": "Wir haben die Lottoziehung im Radio verfolgt.",
-     "zh": "我們透過廣播收聽了樂透開獎。"
+     "de": "Wir haben die Lottoziehung im Fernsehen verfolgt.",
+     "zh": "我們看了電視轉播的樂透開獎。"
     }
    ],
    "sourceLevel": null,
@@ -84525,7 +84527,7 @@
     }
    ],
    "level": "B1",
-   "topic": "media",
+   "topic": "leisure",
    "push": false,
    "flag": ""
   },
@@ -88634,8 +88636,8 @@
    ],
    "examples": [
     {
-     "de": "Mit Mindmapping ordne ich meine Ideen für den Vortrag.",
-     "zh": "我用心智圖法整理演講的構想。"
+     "de": "Beim Mindmapping schreibe ich das Thema in die Mitte und sammle Ideen darum herum.",
+     "zh": "用心智圖法時，我把主題寫在中間，再把想法寫在周圍。"
     }
    ],
    "sourceLevel": null,
@@ -88648,7 +88650,7 @@
     }
    ],
    "level": "B1",
-   "topic": "work",
+   "topic": "school",
    "push": true,
    "flag": ""
   },
@@ -118574,7 +118576,8 @@
     "praesens3": "denkt sich aus",
     "praeteritum": "dachte sich aus",
     "perfekt": "hat sich ausgedacht",
-    "aux": "haben"
+    "aux": "haben",
+    "note": "可分動詞；反身代名詞用第三格"
    },
    "noArticle": false,
    "meanings": [
@@ -118582,8 +118585,8 @@
    ],
    "examples": [
     {
-     "de": "Für den Geburtstag denkt sie sich ein neues Spiel aus.",
-     "zh": "她為生日聚會想出一個新遊戲。"
+     "de": "Für den Geburtstag denke ich mir ein neues Spiel aus.",
+     "zh": "我為生日派對想了一個新遊戲。"
     }
    ],
    "sourceLevel": null,
@@ -119676,7 +119679,7 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "實現"
+    "（願望、夢想）實現；不作反身時：實現（願望）、滿足（要求）"
    ],
    "examples": [
     {
@@ -120692,11 +120695,12 @@
     "praesens3": "spezialisiert sich",
     "praeteritum": "spezialisierte sich",
     "perfekt": "hat sich spezialisiert",
-    "aux": "haben"
+    "aux": "haben",
+    "note": "介系詞用 auf + 第四格"
    },
    "noArticle": false,
    "meanings": [
-    "專精於"
+    "專精於；專門從事"
    ],
    "examples": [
     {
@@ -123747,12 +123751,12 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "星期日享用的烤肉大餐"
+    "週日大餐的爐烤肉（德國傳統週日午餐）"
    ],
    "examples": [
     {
      "de": "Früher kam die ganze Familie zum Sonntagsbraten zusammen.",
-     "zh": "以前全家人會聚在一起享用週日烤肉大餐。"
+     "zh": "以前每到星期天，全家人都會聚在一起吃爐烤肉大餐。"
     }
    ],
    "sourceLevel": null,
@@ -128745,7 +128749,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "聲音；嗓音；選票"
+    "（人的）聲音；嗓音；選票"
    ],
    "examples": [
     {
@@ -140463,7 +140467,7 @@
    "examples": [
     {
      "de": "Vor meinem ersten Arbeitstag war ich ziemlich unsicher.",
-     "zh": "第一天上班前，我相當沒把握。"
+     "zh": "第一天上班前，我心裡相當不安。"
     }
    ],
    "sourceLevel": null,
@@ -143132,12 +143136,12 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "禁令充斥的國家（帶批評意味）"
+    "禁令共和國（批評國家禁令過多的說法）"
    ],
    "examples": [
     {
      "de": "Einige Kritiker sprechen von einer Verbotsrepublik, andere halten die Regeln für notwendig.",
-     "zh": "一些批評者把這個國家稱為禁令充斥的國家，其他人則認為這些規定有必要。"
+     "zh": "有些批評者說這裡成了「禁令共和國」，也有人認為這些規定有必要。"
     }
    ],
    "sourceLevel": null,
@@ -143151,7 +143155,7 @@
    ],
    "level": "B2",
    "topic": "society",
-   "push": true,
+   "push": false,
    "flag": ""
   },
   {

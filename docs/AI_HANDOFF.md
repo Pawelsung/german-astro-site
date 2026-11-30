@@ -111,6 +111,22 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-11-30 Schritte B1.1 劃線字第二輪校對並套用修正（Claude Code 調度與套用；german-reviewer 代理 opus／high 校對；未 commit、未產生音檔、未部署）
+
+- 背景：這 68 筆其實已在 `d97fa4f` 校對過一輪並上線，「下一步」的待辦沒更新。這次是第二輪獨立校對。
+- 校對結果：68 筆逐筆檢查，冠詞、複數、動詞變化沒有錯誤；提出 22 項（錯誤 2、不自然 3、建議 17）。使用者用選單選「全部採用」。細項見 `tools/lexicon/drafts/schritte5-underlined-notes.md`「第二輪獨立校對」。
+- 改動：
+  - `drafts/schritte5-underlined.json`：19 筆詞條（釋義、例句、verb.note、topic）。sich ausdenken 補「反身代名詞用第三格」是唯一的內容錯誤。
+  - `corrections.json`：noPush 加 Verbotsrepublik、Erziehungsdiktatur、Energiemenge、Beinmuskulatur；`sich-erfuellen` 的釋義補上非反身用法。校對原本建議另立 erfüllen 詞條，但 check-drafts 把反身與非反身視為同一原形，使用者決定不新增。
+  - 說明檔的程度統計更正為 A1 1、A2 16、B1 45、B2 6。
+  - `tests/vocab-levels.test.mjs`：分級練習池 B1 1853 → 1851、B2 181 → 179（4 個詞不再推播）。
+- 驗證：check-drafts 9 份全過；apply-tags、build-site-data 成功；主字庫 4,598 筆裡只有預期的 20 筆不同，ID 沒變；個人清單仍是 275。`npm test` 186 項、185 通過，唯一失敗是音檔覆蓋（預期）：`npm run audio -- --dry-run` 待產生 5 段／352 字元，另有 5 段舊音檔會移除。沒跑建置、沒看瀏覽器。
+- 還沒做：
+  - 使用者同意後在主目錄跑 `npm run audio` 補 5 段音檔，再 commit、併入 main、部署。
+  - 使用者對照原書紅筆確認 4 個 OCR 還原：geraten（可能是 raten）、rechten → rechts（最可疑）、spannt → entspannt、Bau（可能是 bauen 的過去式）。
+  - 這次改寫的 5 句德文例句是校對代理寫的，還沒有第二個人看過。
+- 另外：封存了德語網站的 5 個舊對話（使用者同意），對應的 worktree 一併清掉；`german-learning-site-skills-b09c61` 裡沒提交的 AI_HANDOFF.md 改動隨之消失。
+
 ### 2026-11-30 更正 Schritte 6 抽查紀錄，Virus 改成 das／der 並上線（Claude Code，使用者用選單決定）
 
 - 更正：`637f647` 把抽查記成「全部通過」，這是錯的。抽查頁上實際是通過 20、要改 1（#14 Virus，der 和 das 都要寫）、未標 18。使用者之後在選單逐批確認 #22–#39，全部通過，合計 38 通過、1 要改。`8846e55` 改正了下面 11-30 那筆紀錄、兩個 Schritte 6 待辦和 schritte6-notes。
@@ -947,7 +963,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ### 內容擴充（見 `docs/content-expansion-plan.md`）
 - [x] Schritte 6：401 筆已校對，11-20 連同音檔上線；2026-11-30 使用者抽查 39 筆，38 通過、#14 Virus 改成 das／der（`altArticle`），同日上線。見 `tools/lexicon/drafts/schritte6-notes.md`。
-- [ ] Schritte B1.1 劃線字：68 筆草稿與排除 A1 後的 275 ID 個人清單已完成；待獨立德文校對、對照紅筆抽查及介面檢查，再核准音檔／部署。見 `tools/lexicon/drafts/schritte5-underlined-notes.md`。
+- [ ] Schritte B1.1 劃線字：68 筆與 275 ID 個人清單已上線（`d97fa4f` 第一輪校對）；2026-11-30 第二輪校對的修正已套用但未 commit，待補 5 段音檔、commit、部署，以及使用者對照紅筆確認 4 個 OCR 還原。見 `tools/lexicon/drafts/schritte5-underlined-notes.md`。
 - [ ] 課本全文第二輪：865 筆草稿已生成並完成工程驗證（2026-11-20，Codex，未部署）；待獨立德文校對、使用者抽查，再核准生成音檔／部署。詳見 `tools/lexicon/drafts/textbook-fulltext-notes.md`。
 - [x] 第 6 課、第 4 課、第 2 課擴充（2026-10-26）
 - [x] 第 2 課加入 wo(r)-／da(r)- 練習（2026-10-27）

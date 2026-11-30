@@ -3347,7 +3347,7 @@
     "pos": "noun",
     "level": "A2",
     "plural": "die Stimmen",
-    "meaning": "聲音；嗓音；選票",
+    "meaning": "（人的）聲音；嗓音；選票",
     "exampleDe": "Am Telefon klang ihre Stimme sehr ruhig.",
     "exampleZh": "她在電話裡的聲音聽起來很平靜。",
     "category": "Lektion 1｜Glück im Alltag",
@@ -3360,7 +3360,7 @@
     "underlined": true,
     "legacyIds": [],
     "legacyKeys": [
-      "die|Stimme|聲音；嗓音；選票"
+      "die|Stimme|（人的）聲音；嗓音；選票"
     ]
   },
   {
@@ -3371,11 +3371,11 @@
     "level": "B1",
     "plural": "die Lottoziehungen",
     "meaning": "樂透開獎",
-    "exampleDe": "Wir haben die Lottoziehung im Radio verfolgt.",
-    "exampleZh": "我們透過廣播收聽了樂透開獎。",
+    "exampleDe": "Wir haben die Lottoziehung im Fernsehen verfolgt.",
+    "exampleZh": "我們看了電視轉播的樂透開獎。",
     "category": "Lektion 1｜Glück im Alltag",
     "groupOrder": 0,
-    "example": "Wir haben die Lottoziehung im Radio verfolgt.",
+    "example": "Wir haben die Lottoziehung im Fernsehen verfolgt.",
     "lesson": 1,
     "lessonTitle": "Glück im Alltag",
     "errors": 0,
@@ -3545,7 +3545,7 @@
     "plural": "die Kurzmeldungen",
     "meaning": "簡短新聞",
     "exampleDe": "Die Zeitung berichtet in einer Kurzmeldung über den Unfall.",
-    "exampleZh": "報紙用一則短訊報導了這場事故。",
+    "exampleZh": "報紙用一則簡短新聞報導了這起事故。",
     "category": "Lektion 1｜Glück im Alltag",
     "groupOrder": 0,
     "example": "Die Zeitung berichtet in einer Kurzmeldung über den Unfall.",
@@ -3978,11 +3978,11 @@
     "level": "B2",
     "plural": "",
     "meaning": "住宿；住處（多與「膳食」連用）",
-    "exampleDe": "Als Gegenleistung bietet die Familie freie Kost und Logis.",
-    "exampleZh": "作為回報，這個家庭提供免費食宿。",
+    "exampleDe": "Im Sommer arbeitet er auf einem Bauernhof für Kost und Logis.",
+    "exampleZh": "夏天他在農場工作，換取食宿。",
     "category": "Lektion 1｜Glück im Alltag",
     "groupOrder": 0,
-    "example": "Als Gegenleistung bietet die Familie freie Kost und Logis.",
+    "example": "Im Sommer arbeitet er auf einem Bauernhof für Kost und Logis.",
     "lesson": 1,
     "lessonTitle": "Glück im Alltag",
     "errors": 0,
@@ -4069,7 +4069,7 @@
     "pos": "verb",
     "level": "B1",
     "plural": "",
-    "meaning": "專精於",
+    "meaning": "專精於；專門從事",
     "exampleDe": "Die Firma hat sich auf kleine Solaranlagen spezialisiert.",
     "exampleZh": "這家公司專門經營小型太陽能設備。",
     "category": "Lektion 1｜Glück im Alltag",
@@ -4086,7 +4086,7 @@
     "underlined": true,
     "legacyIds": [],
     "legacyKeys": [
-      "|sich spezialisieren|專精於"
+      "|sich spezialisieren|專精於；專門從事"
     ]
   },
   {
@@ -6181,7 +6181,8 @@
       "sich-erfuellen"
     ],
     "legacyKeys": [
-      "|sich erfüllen|實現"
+      "|sich erfüllen|實現",
+      "|sich erfüllen|（願望、夢想）實現；不作反身時：實現（願望）、滿足（要求）"
     ]
   },
   {
@@ -11561,7 +11562,7 @@
     "pos": "verb",
     "level": "B1",
     "plural": "",
-    "meaning": "減少；拆除",
+    "meaning": "拆除；減少；消除（壓力）",
     "exampleDe": "Nach der Messe bauen wir unseren Stand ab.",
     "exampleZh": "展覽結束後，我們拆掉攤位。",
     "category": "Lektion 3｜Gesund bleiben",
@@ -11578,7 +11579,7 @@
     "underlined": true,
     "legacyIds": [],
     "legacyKeys": [
-      "|abbauen|減少；拆除"
+      "|abbauen|拆除；減少；消除（壓力）"
     ]
   },
   {
@@ -11715,7 +11716,7 @@
     "pos": "noun",
     "level": "B1",
     "plural": "",
-    "meaning": "腿部肌肉",
+    "meaning": "腿部肌群；腿部肌肉",
     "exampleDe": "Regelmäßiges Radfahren stärkt die Beinmuskulatur.",
     "exampleZh": "規律騎腳踏車可以強化腿部肌肉。",
     "category": "Lektion 3｜Gesund bleiben",
@@ -11728,7 +11729,7 @@
     "underlined": true,
     "legacyIds": [],
     "legacyKeys": [
-      "die|Beinmuskulatur|腿部肌肉"
+      "die|Beinmuskulatur|腿部肌群；腿部肌肉"
     ]
   },
   {
@@ -12141,7 +12142,7 @@
     "pos": "noun",
     "level": "B1",
     "plural": "die Energiemengen",
-    "meaning": "所需能量多寡；熱量",
+    "meaning": "能量多寡；能量的量",
     "exampleDe": "Die benötigte Energiemenge hängt davon ab, wie schwer man körperlich arbeitet.",
     "exampleZh": "所需的能量多寡，取決於體力工作有多繁重。",
     "category": "Lektion 3｜Gesund bleiben",
@@ -12154,7 +12155,7 @@
     "underlined": true,
     "legacyIds": [],
     "legacyKeys": [
-      "die|Energiemenge|所需能量多寡；熱量"
+      "die|Energiemenge|能量多寡；能量的量"
     ]
   },
   {
@@ -12686,9 +12687,9 @@
     "pos": "noun",
     "level": "B2",
     "plural": "die Verbotsrepubliken",
-    "meaning": "禁令充斥的國家（帶批評意味）",
+    "meaning": "禁令共和國（批評國家禁令過多的說法）",
     "exampleDe": "Einige Kritiker sprechen von einer Verbotsrepublik, andere halten die Regeln für notwendig.",
-    "exampleZh": "一些批評者把這個國家稱為禁令充斥的國家，其他人則認為這些規定有必要。",
+    "exampleZh": "有些批評者說這裡成了「禁令共和國」，也有人認為這些規定有必要。",
     "category": "Lektion 3｜Gesund bleiben",
     "groupOrder": 2,
     "example": "Einige Kritiker sprechen von einer Verbotsrepublik, andere halten die Regeln für notwendig.",
@@ -12699,7 +12700,7 @@
     "underlined": true,
     "legacyIds": [],
     "legacyKeys": [
-      "die|Verbotsrepublik|禁令充斥的國家（帶批評意味）"
+      "die|Verbotsrepublik|禁令共和國（批評國家禁令過多的說法）"
     ]
   },
   {
@@ -12710,11 +12711,11 @@
     "level": "B2",
     "plural": "die Erziehungsdiktaturen",
     "meaning": "以教化之名干涉生活的專制體制（貶義）",
-    "exampleDe": "Kritiker werfen der Regierung eine Erziehungsdiktatur vor.",
-    "exampleZh": "批評者指責政府以教化之名實施專制。",
+    "exampleDe": "Manche Kommentatoren warnen vor einer Erziehungsdiktatur, in der der Staat vorschreibt, was man essen soll.",
+    "exampleZh": "有些評論者警告，這會變成由國家規定人民該吃什麼的教化專制。",
     "category": "Lektion 3｜Gesund bleiben",
     "groupOrder": 2,
-    "example": "Kritiker werfen der Regierung eine Erziehungsdiktatur vor.",
+    "example": "Manche Kommentatoren warnen vor einer Erziehungsdiktatur, in der der Staat vorschreibt, was man essen soll.",
     "lesson": 3,
     "lessonTitle": "Gesund bleiben",
     "errors": 0,
@@ -15575,15 +15576,15 @@
     "level": "B1",
     "plural": "",
     "meaning": "想出；構思",
-    "exampleDe": "Für den Geburtstag denkt sie sich ein neues Spiel aus.",
-    "exampleZh": "她為生日聚會想出一個新遊戲。",
+    "exampleDe": "Für den Geburtstag denke ich mir ein neues Spiel aus.",
+    "exampleZh": "我為生日派對想了一個新遊戲。",
     "category": "Lektion 4｜Sprachen",
     "groupOrder": 3,
     "practice": {
       "praeteritum_3sg": "dachte sich aus",
       "perfekt_3sg": "hat sich ausgedacht"
     },
-    "example": "Für den Geburtstag denkt sie sich ein neues Spiel aus.",
+    "example": "Für den Geburtstag denke ich mir ein neues Spiel aus.",
     "lesson": 4,
     "lessonTitle": "Sprachen",
     "errors": 0,
@@ -16060,7 +16061,7 @@
     "plural": "",
     "meaning": "不確定的；缺乏安全感的",
     "exampleDe": "Vor meinem ersten Arbeitstag war ich ziemlich unsicher.",
-    "exampleZh": "第一天上班前，我相當沒把握。",
+    "exampleZh": "第一天上班前，我心裡相當不安。",
     "category": "Lektion 4｜Sprachen",
     "groupOrder": 3,
     "example": "Vor meinem ersten Arbeitstag war ich ziemlich unsicher.",
@@ -16269,9 +16270,9 @@
     "pos": "noun",
     "level": "B1",
     "plural": "die Sonntagsbraten",
-    "meaning": "星期日享用的烤肉大餐",
+    "meaning": "週日大餐的爐烤肉（德國傳統週日午餐）",
     "exampleDe": "Früher kam die ganze Familie zum Sonntagsbraten zusammen.",
-    "exampleZh": "以前全家人會聚在一起享用週日烤肉大餐。",
+    "exampleZh": "以前每到星期天，全家人都會聚在一起吃爐烤肉大餐。",
     "category": "Lektion 4｜Sprachen",
     "groupOrder": 3,
     "example": "Früher kam die ganze Familie zum Sonntagsbraten zusammen.",
@@ -16282,7 +16283,7 @@
     "underlined": true,
     "legacyIds": [],
     "legacyKeys": [
-      "der|Sonntagsbraten|星期日享用的烤肉大餐"
+      "der|Sonntagsbraten|週日大餐的爐烤肉（德國傳統週日午餐）"
     ]
   },
   {
@@ -16315,7 +16316,7 @@
     "pos": "verb",
     "level": "A2",
     "plural": "",
-    "meaning": "建造；建立",
+    "meaning": "搭建；組裝；建立（關係、事業）",
     "exampleDe": "Nach dem Umzug möchte ich mir einen neuen Freundeskreis aufbauen.",
     "exampleZh": "搬家後，我想建立新的朋友圈。",
     "category": "Lektion 4｜Sprachen",
@@ -16332,7 +16333,7 @@
     "underlined": true,
     "legacyIds": [],
     "legacyKeys": [
-      "|aufbauen|建造；建立"
+      "|aufbauen|搭建；組裝；建立（關係、事業）"
     ]
   },
   {
@@ -19658,7 +19659,7 @@
     "pos": "noun",
     "level": "A2",
     "plural": "die Anreisen",
-    "meaning": "前往目的地的旅程",
+    "meaning": "前往目的地的旅程；抵達（入住）",
     "exampleDe": "Unsere Anreise mit dem Zug verlief ohne Probleme.",
     "exampleZh": "我們搭火車過去，一路都很順利。",
     "category": "Lektion 5｜Eine Arbeit finden",
@@ -19671,7 +19672,7 @@
     "underlined": true,
     "legacyIds": [],
     "legacyKeys": [
-      "die|Anreise|前往目的地的旅程"
+      "die|Anreise|前往目的地的旅程；抵達（入住）"
     ]
   },
   {
@@ -20058,11 +20059,11 @@
     "level": "B1",
     "plural": "",
     "meaning": "心智圖法",
-    "exampleDe": "Mit Mindmapping ordne ich meine Ideen für den Vortrag.",
-    "exampleZh": "我用心智圖法整理演講的構想。",
+    "exampleDe": "Beim Mindmapping schreibe ich das Thema in die Mitte und sammle Ideen darum herum.",
+    "exampleZh": "用心智圖法時，我把主題寫在中間，再把想法寫在周圍。",
     "category": "Lektion 5｜Eine Arbeit finden",
     "groupOrder": 4,
-    "example": "Mit Mindmapping ordne ich meine Ideen für den Vortrag.",
+    "example": "Beim Mindmapping schreibe ich das Thema in die Mitte und sammle Ideen darum herum.",
     "lesson": 5,
     "lessonTitle": "Eine Arbeit finden",
     "errors": 0,

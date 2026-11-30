@@ -4,7 +4,7 @@
     "pos": "noun",
     "level": "A2",
     "topic": "people",
-    "meaning": "聲音；嗓音；選票",
+    "meaning": "（人的）聲音；嗓音；選票",
     "exampleDe": "Am Telefon klang ihre Stimme sehr ruhig.",
     "exampleZh": "她在電話裡的聲音聽起來很平靜。",
     "article": "die",
@@ -16,8 +16,8 @@
     "level": "B2",
     "topic": "home",
     "meaning": "住宿；住處（多與「膳食」連用）",
-    "exampleDe": "Als Gegenleistung bietet die Familie freie Kost und Logis.",
-    "exampleZh": "作為回報，這個家庭提供免費食宿。",
+    "exampleDe": "Im Sommer arbeitet er auf einem Bauernhof für Kost und Logis.",
+    "exampleZh": "夏天他在農場工作，換取食宿。",
     "article": "das",
     "plural": ""
   },
@@ -80,10 +80,10 @@
     "word": "Lottoziehung",
     "pos": "noun",
     "level": "B1",
-    "topic": "media",
+    "topic": "leisure",
     "meaning": "樂透開獎",
-    "exampleDe": "Wir haben die Lottoziehung im Radio verfolgt.",
-    "exampleZh": "我們透過廣播收聽了樂透開獎。",
+    "exampleDe": "Wir haben die Lottoziehung im Fernsehen verfolgt.",
+    "exampleZh": "我們看了電視轉播的樂透開獎。",
     "article": "die",
     "plural": "die Lottoziehungen"
   },
@@ -94,7 +94,7 @@
     "topic": "media",
     "meaning": "簡短新聞",
     "exampleDe": "Die Zeitung berichtet in einer Kurzmeldung über den Unfall.",
-    "exampleZh": "報紙用一則短訊報導了這場事故。",
+    "exampleZh": "報紙用一則簡短新聞報導了這起事故。",
     "article": "die",
     "plural": "die Kurzmeldungen"
   },
@@ -191,7 +191,7 @@
     "pos": "noun",
     "level": "B1",
     "topic": "health",
-    "meaning": "腿部肌肉",
+    "meaning": "腿部肌群；腿部肌肉",
     "exampleDe": "Regelmäßiges Radfahren stärkt die Beinmuskulatur.",
     "exampleZh": "規律騎腳踏車可以強化腿部肌肉。",
     "article": "die",
@@ -235,7 +235,7 @@
     "pos": "noun",
     "level": "B1",
     "topic": "health",
-    "meaning": "所需能量多寡；熱量",
+    "meaning": "能量多寡；能量的量",
     "exampleDe": "Die benötigte Energiemenge hängt davon ab, wie schwer man körperlich arbeitet.",
     "exampleZh": "所需的能量多寡，取決於體力工作有多繁重。",
     "article": "die",
@@ -290,9 +290,9 @@
     "pos": "noun",
     "level": "B1",
     "topic": "food",
-    "meaning": "星期日享用的烤肉大餐",
+    "meaning": "週日大餐的爐烤肉（德國傳統週日午餐）",
     "exampleDe": "Früher kam die ganze Familie zum Sonntagsbraten zusammen.",
-    "exampleZh": "以前全家人會聚在一起享用週日烤肉大餐。",
+    "exampleZh": "以前每到星期天，全家人都會聚在一起吃爐烤肉大餐。",
     "article": "der",
     "plural": "die Sonntagsbraten"
   },
@@ -301,7 +301,7 @@
     "pos": "noun",
     "level": "A2",
     "topic": "travel",
-    "meaning": "前往目的地的旅程",
+    "meaning": "前往目的地的旅程；抵達（入住）",
     "exampleDe": "Unsere Anreise mit dem Zug verlief ohne Probleme.",
     "exampleZh": "我們搭火車過去，一路都很順利。",
     "article": "die",
@@ -322,10 +322,10 @@
     "word": "Mindmapping",
     "pos": "noun",
     "level": "B1",
-    "topic": "work",
+    "topic": "school",
     "meaning": "心智圖法",
-    "exampleDe": "Mit Mindmapping ordne ich meine Ideen für den Vortrag.",
-    "exampleZh": "我用心智圖法整理演講的構想。",
+    "exampleDe": "Beim Mindmapping schreibe ich das Thema in die Mitte und sammle Ideen darum herum.",
+    "exampleZh": "用心智圖法時，我把主題寫在中間，再把想法寫在周圍。",
     "article": "das",
     "plural": ""
   },
@@ -396,14 +396,15 @@
     "pos": "verb",
     "level": "B1",
     "topic": "work",
-    "meaning": "專精於",
+    "meaning": "專精於；專門從事",
     "exampleDe": "Die Firma hat sich auf kleine Solaranlagen spezialisiert.",
     "exampleZh": "這家公司專門經營小型太陽能設備。",
     "verb": {
       "praesens3": "spezialisiert sich",
       "praeteritum": "spezialisierte sich",
       "perfekt": "hat sich spezialisiert",
-      "aux": "haben"
+      "aux": "haben",
+      "note": "介系詞用 auf + 第四格"
     },
     "separable": false,
     "reflexive": true
@@ -420,7 +421,8 @@
       "praesens3": "erkrankt",
       "praeteritum": "erkrankte",
       "perfekt": "ist erkrankt",
-      "aux": "sein"
+      "aux": "sein",
+      "note": "患某病用 an + 第三格"
     },
     "separable": false,
     "reflexive": false
@@ -430,7 +432,7 @@
     "pos": "verb",
     "level": "B1",
     "topic": "general",
-    "meaning": "減少；拆除",
+    "meaning": "拆除；減少；消除（壓力）",
     "exampleDe": "Nach der Messe bauen wir unseren Stand ab.",
     "exampleZh": "展覽結束後，我們拆掉攤位。",
     "verb": {
@@ -533,13 +535,14 @@
     "level": "B1",
     "topic": "general",
     "meaning": "想出；構思",
-    "exampleDe": "Für den Geburtstag denkt sie sich ein neues Spiel aus.",
-    "exampleZh": "她為生日聚會想出一個新遊戲。",
+    "exampleDe": "Für den Geburtstag denke ich mir ein neues Spiel aus.",
+    "exampleZh": "我為生日派對想了一個新遊戲。",
     "verb": {
       "praesens3": "denkt sich aus",
       "praeteritum": "dachte sich aus",
       "perfekt": "hat sich ausgedacht",
-      "aux": "haben"
+      "aux": "haben",
+      "note": "可分動詞；反身代名詞用第三格"
     },
     "separable": true,
     "reflexive": true
@@ -548,7 +551,7 @@
     "word": "beobachten",
     "pos": "verb",
     "level": "B1",
-    "topic": "school",
+    "topic": "general",
     "meaning": "觀察",
     "exampleDe": "Vom Fenster aus beobachten wir die Vögel im Garten.",
     "exampleZh": "我們從窗邊觀察花園裡的鳥。",
@@ -566,7 +569,7 @@
     "pos": "verb",
     "level": "A2",
     "topic": "general",
-    "meaning": "建造；建立",
+    "meaning": "搭建；組裝；建立（關係、事業）",
     "exampleDe": "Nach dem Umzug möchte ich mir einen neuen Freundeskreis aufbauen.",
     "exampleZh": "搬家後，我想建立新的朋友圈。",
     "verb": {
@@ -645,7 +648,7 @@
     "topic": "feel",
     "meaning": "不確定的；缺乏安全感的",
     "exampleDe": "Vor meinem ersten Arbeitstag war ich ziemlich unsicher.",
-    "exampleZh": "第一天上班前，我相當沒把握。"
+    "exampleZh": "第一天上班前，我心裡相當不安。"
   },
   {
     "word": "einig",
@@ -767,7 +770,8 @@
       "praesens3": "gerät",
       "praeteritum": "geriet",
       "perfekt": "ist geraten",
-      "aux": "sein"
+      "aux": "sein",
+      "note": "常作 in + 第四格；與 raten 的過去分詞同形，勿混淆"
     },
     "separable": false,
     "reflexive": false
@@ -808,9 +812,9 @@
     "pos": "noun",
     "level": "B2",
     "topic": "society",
-    "meaning": "禁令充斥的國家（帶批評意味）",
+    "meaning": "禁令共和國（批評國家禁令過多的說法）",
     "exampleDe": "Einige Kritiker sprechen von einer Verbotsrepublik, andere halten die Regeln für notwendig.",
-    "exampleZh": "一些批評者把這個國家稱為禁令充斥的國家，其他人則認為這些規定有必要。",
+    "exampleZh": "有些批評者說這裡成了「禁令共和國」，也有人認為這些規定有必要。",
     "article": "die",
     "plural": "die Verbotsrepubliken"
   },
@@ -820,8 +824,8 @@
     "level": "B2",
     "topic": "society",
     "meaning": "以教化之名干涉生活的專制體制（貶義）",
-    "exampleDe": "Kritiker werfen der Regierung eine Erziehungsdiktatur vor.",
-    "exampleZh": "批評者指責政府以教化之名實施專制。",
+    "exampleDe": "Manche Kommentatoren warnen vor einer Erziehungsdiktatur, in der der Staat vorschreibt, was man essen soll.",
+    "exampleZh": "有些評論者警告，這會變成由國家規定人民該吃什麼的教化專制。",
     "article": "die",
     "plural": "die Erziehungsdiktaturen"
   }

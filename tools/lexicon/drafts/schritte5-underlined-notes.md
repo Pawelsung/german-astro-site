@@ -2,7 +2,7 @@
 
 ## 結果
 
-- 新增 `schritte5-underlined.json` **68 筆**：A1 1、A2 16、B1 48、B2 3。釋義與德中例句皆自行撰寫。
+- 新增 `schritte5-underlined.json` **68 筆**：A1 1、A2 16、B1 45、B2 6（校對後 Logis、Kräftigung 等升為 B2）。釋義與德中例句皆自行撰寫。
 - missing 來源還原後補 52 個新詞；known 來源也有子字串誤判，另補 16 個真正缺少的詞（例如 Stimme、reichen、Logis、geraten、Gedanke）。「known」並不代表精確原形已存在。
 - 主字庫 4,530 → **4,598**；原有 4,530 筆整筆資料與 ID 均保留；ids.lock 只新增 68 個 ID。沒有修改 Schritte 6 草稿。
 - 個人清單 `schritte-b1-1-underlined` 共 **383 個不重複 ID**，每個詞只放在來源第一次出現的課。
@@ -62,3 +62,22 @@
 - 依主字庫 level 移除 108 個 A1 ID：L1 33、L2 13、L3 27、L4 22、L5 12、L6 1。
 - 清單由 383 減至 275 IDs：L1 53、L2 36、L3 86、L4 58、L5 40、L6 2；無空分組，A2 以上全部保留。未修改 schritte5-underlined.json，也未刪除主字庫詞條或既有進度 ID。
 - 更新 public manifest 的 count／description、各課數量測試，新增總數 275 與清單無 A1 斷言；生成 lists／site／public 字庫。測試 157/158 通過，唯一缺音檔失敗為預期；build 成功。
+
+## 第二輪獨立校對（2026-11-30，german-reviewer 代理校對，Claude Code 套用，使用者用選單核准）
+
+- 68 筆逐筆檢查，冠詞、複數、動詞變化沒有找到錯誤。提出 22 項（錯誤 2、不自然 3、建議 17），使用者選「全部採用」。
+- 草稿改動：
+  - sich ausdenken：例句改成第一人稱（denke ich mir … aus），verb.note 補「反身代名詞用第三格」。
+  - 釋義：Energiemenge、Sonntagsbraten、Verbotsrepublik、Beinmuskulatur、aufbauen、abbauen、Anreise、Stimme、sich spezialisieren。
+  - 德文例句換新（要補音檔）：sich ausdenken、Erziehungsdiktatur、Logis、Mindmapping、Lottoziehung。
+  - 只改中文翻譯：Sonntagsbraten、Verbotsrepublik、Kurzmeldung、unsicher。
+  - verb.note 補介系詞搭配：sich spezialisieren、erkranken、geraten。
+  - topic：Mindmapping → school、Lottoziehung → leisure、beobachten → general。
+- corrections.json：noPush 加 die-verbotsrepublik、die-erziehungsdiktatur、die-energiemenge、die-beinmuskulatur（Beinmuskulatur 維持 B1）。
+- erfüllen：校對建議另立非反身詞條，但 check-drafts 把反身與非反身視為同一原形，不准重複。使用者決定不新增，改在 corrections.json 把既有 sich-erfuellen 的釋義補上非反身用法；ID、進度、音檔不變。
+- 要對照原書紅筆確認（沒改）：
+  - geraten：如果劃線處是「hat … geraten」，原形應是 raten（建議），主字庫沒有 raten。
+  - rechten → rechts：很可能是「右派的」或「適當的」，對應到 rechts（在右邊）最可疑。
+  - spannt → entspannt：也可能是 gespannt 或 angespannt。
+  - Bau：原文若是小寫 bauten，是 bauen 的過去式。
+- 校對沒把握、沒改：These、erzielen、Holzfäller、Genießer 的 B1／B2 邊界；是否另收 die Mindmap。
