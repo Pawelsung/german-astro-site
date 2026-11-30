@@ -111,12 +111,12 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
-### 2026-11-30 Schritte 6 使用者抽查通過（Claude Code 整理樣本，使用者抽查）
+### 2026-11-30 Schritte 6 使用者抽查（Claude Code 整理樣本，使用者抽查；結果已更正）
 
 - 確認：`drafts/schritte6.json` 401 筆（A2 65、B1 322、B2 14），和未校對版 `37a7429` 比對，正好 47 筆／58 欄位不同，和 notes 一致。這批已在 11-20 隨 `d97fa4f`（含音檔）上線；`npm test` 183 全過，`npm run audio -- --dry-run` 待產生 0 段。
-- 抽查：39 筆（校對改過 12、撰寫或校對存疑但維持原樣 9、依程度 × 詞性分層隨機 18，種子 20261130）。草稿沒有分課欄位，所以改用程度、詞性、主題分層。做成私人頁面 https://claude.ai/artifact/WSMLTByqdiZspPMTn3Nv4a，使用者在選單選「全部通過」。名單見 `tools/lexicon/drafts/schritte6-notes.md`「使用者抽查」。
+- 抽查：39 筆（校對改過 12、撰寫或校對存疑但維持原樣 9、依程度 × 詞性分層隨機 18，種子 20261130）。草稿沒有分課欄位，所以改用程度、詞性、主題分層。做成私人頁面 https://claude.ai/artifact/WSMLTByqdiZspPMTn3Nv4a，**更正**：`637f647` 原本寫使用者「全部通過」，是錯的（當時選單選了全部通過，之後才貼出頁面上的實際結果）。抽查頁實際標記是通過 20、要改 1、未標 18；要改的是 #14 das Virus（der、das 都要寫），未標的 #22–#39 之後由使用者在選單逐批確認，全部通過，合計 38 通過、1 要改。名單見 `tools/lexicon/drafts/schritte6-notes.md`「使用者抽查」。
 - 發現：notes 寫 Geschirrspüler 釋義依使用者指定為「洗碗機（同 Spülmaschine）」，實際是「洗碗機（另一種常見說法）」，因為 check-drafts 不准釋義含德文（避免測驗洩漏答案），notes 說的檢查器例外也沒有進 commit。抽查頁有標出這筆，notes 已更正。
-- 沒改字庫、沒產生音檔、沒部署（正式站已是這版）。
+- 這筆紀錄當時沒改字庫、沒產生音檔、沒部署。#14 Virus 的修正（新增 `altArticle` 欄位，主冠詞維持 das、ID 維持 `das-virus`）還沒實作。
 
 ### 2026-11-30 第 7–9 課收藏與第 1 課評分鈕上線（Claude Code，使用者用選單同意併入、push、部署）
 
@@ -929,7 +929,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 ## 下一步（建議順序）
 
 ### 內容擴充（見 `docs/content-expansion-plan.md`）
-- [x] Schritte 6：401 筆已校對，11-20 連同音檔上線；2026-11-30 使用者抽查 39 筆全部通過。見 `tools/lexicon/drafts/schritte6-notes.md`。
+- [ ] Schritte 6：401 筆已校對，11-20 連同音檔上線；2026-11-30 使用者抽查 39 筆，38 通過、#14 Virus 要改（der、das 都列，使用者選新增 `altArticle` 欄位），修正待實作與上線。見 `tools/lexicon/drafts/schritte6-notes.md`。
 - [ ] Schritte B1.1 劃線字：68 筆草稿與排除 A1 後的 275 ID 個人清單已完成；待獨立德文校對、對照紅筆抽查及介面檢查，再核准音檔／部署。見 `tools/lexicon/drafts/schritte5-underlined-notes.md`。
 - [ ] 課本全文第二輪：865 筆草稿已生成並完成工程驗證（2026-11-20，Codex，未部署）；待獨立德文校對、使用者抽查，再核准生成音檔／部署。詳見 `tools/lexicon/drafts/textbook-fulltext-notes.md`。
 - [x] 第 6 課、第 4 課、第 2 課擴充（2026-10-26）
@@ -937,7 +937,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 - [x] 新增 Konjunktiv II 課（2026-10-27，第 7 課）
 - [x] 新增 Passiv 課（2026-11-18，第 8 課 49 題；已校對、介面檢查、產生音檔並部署）
 - [ ] Menschen A2 補缺：247 筆草稿與資料產生已完成（2026-11-20，Codex，未部署）；待獨立德文校對、使用者抽查，再經核准產生音檔／部署。詳見 `tools/lexicon/drafts/menschen-a2-notes.md`。
-- [x] Schritte international Neu 6（B1.2）補字：同上一項 Schritte 6，已校對、上線、抽查通過（2026-11-30）。
+- [ ] Schritte international Neu 6（B1.2）補字：同上一項 Schritte 6，已校對、上線；抽查後 #14 Virus 待修正。
 - [x] 主字庫缺例句補寫（2026-11-19，441 句已部署）
 - [x] 4 個可疑詞條（Kunstwerkladen、Bildmodell、Sonderkräfte、Bauarbeitsgerät）已處理並補例句（2026-11-19）
 - [x] 9 筆無法辨識的筆記詞條已依前後文推測處理（2026-11-19，見 `tools/lexicon/examples/notes.md`）

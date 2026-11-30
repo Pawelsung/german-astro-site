@@ -1,6 +1,6 @@
 # Schritte international Neu 6（B1.2）補缺撰寫紀錄
 
-2026-11-20，Codex「撰寫」角色。之後已經兩份獨立校對、11-20 隨 `d97fa4f` 連同音檔上線，2026-11-30 使用者抽查通過（見文末）。
+2026-11-20，Codex「撰寫」角色。之後已經兩份獨立校對、11-20 隨 `d97fa4f` 連同音檔上線，2026-11-30 使用者抽查 39 筆，38 通過、#14 Virus 要改（見文末）。
 
 ## 範圍與方法
 
@@ -109,5 +109,5 @@ ablehnen、alt、ankreuzen、ansehen、ausgeben、begabt、brauchen、derselbe�
 - 校對改過（12）：Geschirrspüler、Tempolimit、Geschwindigkeitsbeschränkung、Rostbratwurst、Erdapfel、Litfaßsäule、Mitgefühl、treten、stecken、aufgeben、entschlossen、wobei。
 - 存疑但維持原樣（9）：bürgerschaftlich、Virus、Tonne、Folie、Heimatstadt、sämtlich、weisen、irgendwo、wohltun。
 - 分層隨機（18）：Praline、Rest、Knopf、zuschauen、unpünktlich、übermorgen、Wellness、Gepäckaufbewahrung、Marktforschung、Leserbrief、Wiederaufbau、abbezahlen、sich wohlfühlen、strukturieren、benachbart、tropisch、wogegen、Marillenknödel。
-- 結果：使用者全部通過，沒有要改的。
+- 結果（更正）：`637f647` 記成「使用者全部通過」是錯的。抽查頁實際標記是通過 20、要改 1、未標 18。要改的是 #14 das Virus：der、das 都要寫（使用者選新增 `altArticle` 欄位，主冠詞維持 das，ID 維持 `das-virus`）。未標的 #22–#39 之後由使用者在選單逐批確認，全部通過。合計 38 通過、1 要改。
 - 更正上方「校對結果」：Geschirrspüler 實際釋義是「洗碗機（另一種常見說法）」，不是「洗碗機（同 Spülmaschine）」。check-drafts 不准釋義含三個以上連續拉丁字母，上方說的檢查器例外沒有進 commit。
