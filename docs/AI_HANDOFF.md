@@ -117,7 +117,9 @@ CSS class（`src/styles/global.css` 檔尾）：
 - 正式站確認：第 7 課開始畫面有「只看收藏」，題卡右上有收藏星號（實際點開一題看到）；第 8、9 課的程式包含 `lc-flag` 與「只看收藏」；第 1 課程式有 `flip-rate-unknown`，CSS 為 `.flip-rate-unknown svg{color:var(--bad-strong)}`。沒在正式站點收藏、沒看深色與手機。
 - 同步與規則：讀過 `saveRemoteProgress`，各進度文件只寫 `value`＋`updatedAt`（ISO 字串），`progressMeta` 只寫 `updatedAt`＋`schema`，都在規則允許範圍。`activity` 自從 `44851de` 加入起就整份寫入（只有 `value`、`updatedAt`），沒有舊欄位會被規則擋。**實際登入驗證過**：使用者在內建瀏覽器登入正式站後，自動同步下載、合併並上傳（sessionStorage `gw-sync-state-v1` 的 `remoteAt` 是這次上傳時間，只有 `saveRemoteProgress` 成功才會寫），再按「同步」也正常，主控台沒有 `permission-denied`（只有 Firebase 彈窗的 COOP 警告）。內建瀏覽器不允許程式點開登入彈窗，登入要使用者自己按。
 - **出過事故（已修）**：第一次是在 worktree 裡 `npm run build` 後部署，worktree 沒有 `.env`，`PUBLIC_FIREBASE_*` 是空的，正式站的「登入同步紀錄」按鈕變成停用（約 14:00–14:40）。改在主目錄（有 `.env`）重新建置、部署後恢復。**部署 Hosting 一律在主目錄建置**，或先確認 `dist/_astro/firebase.*.js` 裡有 API key。
-- 還沒做：13 個 `codex-*` worktree 由使用者自己刪；主目錄未追蹤的 `docs/hallmark-audit/`、`參考書籍/` 沒動。
+- 補看（正式站、375px、不按收藏不作答）：第 8、9 課題卡右上星號 44×44、無橫向捲動，第 9 課淺色、深色都對，第 8 課看了深色；第 1 課「還不熟／記住了」淺色、深色都是中性底配紅、綠圖示，167×50。
+- 清理（使用者用選單同意）：13 個 `codex-*` worktree 都已併入 main，其中 5 個只有指向本 worktree `node_modules` 的符號連結；先刪連結再 `git worktree remove`，全部移除。`codex/*` 分支保留沒刪。
+- 還沒做：主目錄未追蹤的 `docs/hallmark-audit/`、`參考書籍/` 沒動。
 
 ### 2026-11-29 第 7–9 課收藏、第 1 課評分鈕、Firestore 規則（Claude Code 實作、ux-reviewer 檢查；規則未部署）
 
