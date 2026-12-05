@@ -534,9 +534,9 @@
     "pos": "verb",
     "level": "B1",
     "topic": "general",
-    "meaning": "想出；構思",
+    "meaning": "想出；構思；編（藉口、故事）",
     "exampleDe": "Für den Geburtstag denke ich mir ein neues Spiel aus.",
-    "exampleZh": "我為生日派對想了一個新遊戲。",
+    "exampleZh": "我要為生日想一個新遊戲。",
     "verb": {
       "praesens3": "denkt sich aus",
       "praeteritum": "dachte sich aus",
@@ -825,7 +825,7 @@
     "topic": "society",
     "meaning": "以教化之名干涉生活的專制體制（貶義）",
     "exampleDe": "Manche Kommentatoren warnen vor einer Erziehungsdiktatur, in der der Staat vorschreibt, was man essen soll.",
-    "exampleZh": "有些評論者警告，這會變成由國家規定人民該吃什麼的教化專制。",
+    "exampleZh": "有些評論家警告，要提防國家規定人民該吃什麼的教化專制。",
     "article": "die",
     "plural": "die Erziehungsdiktaturen"
   }

@@ -81,3 +81,10 @@
   - spannt → entspannt：也可能是 gespannt 或 angespannt。
   - Bau：原文若是小寫 bauten，是 bauen 的過去式。
 - 校對沒把握、沒改：These、erzielen、Holzfäller、Genießer 的 B1／B2 邊界；是否另收 die Mindmap。
+
+## 5 句新例句的複核（2026-12-05，另一位 german-reviewer 代理）
+
+- 上一輪換的 5 句德文例句由校對者自己寫，這次由另一位校對複核：Logis、Lottoziehung 通過；5 句德文文法都正確。
+- 採用（只改中文）：sich ausdenken 的翻譯原本寫「想了」，和德文現在式不符，改成「我要為生日想一個新遊戲。」，釋義補「編（藉口、故事）」；Erziehungsdiktatur 的翻譯改成「有些評論家警告，要提防國家規定人民該吃什麼的教化專制。」
+- 沒採用：校對建議把 sich ausdenken、Mindmapping 的德文換成新句子（原句「略不自然」，屬建議等級）。換了又會有沒人看過的德文，所以維持原句。
+- 沒把握：Logis 的語音是否念成 [loˈʒiː]，音檔產生後要聽一次。
