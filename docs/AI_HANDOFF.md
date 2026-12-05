@@ -163,6 +163,15 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-12-05 收尾對帳：劃線字修正上線、加部署前檢查與 CI、清工作目錄（Claude Code；german-reviewer 代理 opus／high 複核例句；使用者用選單同意補音檔、上線、清理）
+
+- 例句複核：另一位校對看了上一輪新寫的 5 句，德文都正確。只改兩句中文翻譯和 sich ausdenken 的釋義（`61cf5c3`）；校對建議換的兩句德文沒換，理由見 `tools/lexicon/drafts/schritte5-underlined-notes.md`。
+- 上線：main 快轉到本分支，在主目錄補 5 段音檔（`9c95a0a`），`npm test` 186 全過，建置 13 頁，`npm run check:deploy` 通過，部署 Hosting 並 push。正式站的字庫檔已有新例句與新翻譯，firebase 檔含 API key。沒在正式站點按，Logis 的音檔沒聽過。
+- 新增：`tools/check-deploy.mjs`（`npm run check:deploy`，擋下沒有 Firebase 設定的建置）；`.github/workflows/test.yml`（push 時跑 `npm test`，repo 是公開的，不計費）；`.gitignore` 加 `參考書籍/`。
+- 文件：「下一步」依檢視結果重寫並移到概覽下面；11-19 以前的進度紀錄搬到 `docs/handoff-archive/`。
+- 清理：移除 5 個 worktree（interface-check、task-suggestions-agent-menu、xian-kai-qi、hallmark-detailed-check、learning-progress-plateau；後兩個的未追蹤檔 `.hallmark/`、預覽試作頁一併刪除，使用者同意），刪掉 24 個已併入 main 的本地分支。剩 `german-learning-site-skills-b09c61`、`graphify-c33646` 兩個 worktree 沒動。
+- 還沒做：見「下一步」，從「同步安全」開始。
+
 ### 2026-12-05 專案全面檢視（Claude Code 調度與彙整；release-checker、ux-reviewer、product-planner、general-purpose 四個代理 opus／high；只檢視，沒改程式）
 
 - 報告：`docs/reviews/2026-12-05-project-review.md`。標 ✔ 的項目彙整時再確認過，其餘是代理的回報。
@@ -172,7 +181,7 @@ CSS class（`src/styles/global.css` 檔尾）：
   - 那筆寫封存對話時 worktree「一併清掉」，實際上 9 個 worktree 都還在。
   - 「下一步」裡課本全文 865 筆、Menschen A2 247 筆、第 1 課教材合併都已校對並上線，只差使用者抽查。
 - 驗證：這次沒有改程式；`npm test` 186 項、185 通過（缺 5 段音檔）；`npm run build` 成功 13 頁。
-- 還沒做：報告裡的所有修正都等使用者決定；「下一步」還沒重寫；報告和這筆紀錄未 commit。
+- 後續：同一天已做完收尾對帳，見上一筆。
 
 ### 2026-11-30 Schritte B1.1 劃線字第二輪校對並套用修正（Claude Code 調度與套用；german-reviewer 代理 opus／high 校對；未 commit、未產生音檔、未部署）
 
