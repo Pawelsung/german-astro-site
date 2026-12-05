@@ -13,6 +13,7 @@
 - 同一份檔案同一時間只由一個工具修改。需要同時工作時，各自用自己的分支或 worktree。
 - 一個主題一個 commit。只有使用者要求時才 commit。
 - `git push`、`firebase deploy`、資料庫變更，都要先問過使用者。
+- 部署 Hosting 一律在主目錄（有 `.env`）建置，部署前跑 `npm run check:deploy`，它會擋下沒有 Firebase 設定的建置。
 - `git stash` 是所有 worktree 共用的，不要用沒有標記的 `git stash` 或 `git stash pop`。
 - 收工前在 `docs/AI_HANDOFF.md` 的「進度紀錄」最上方加一筆：做了什麼、驗證了什麼、還沒做什麼。下一個工具只能靠這份文件接手。
 - 程式慣例（顏色規則、`answerFeedback.js`、`fx-*` 動畫）寫在 `docs/AI_HANDOFF.md`，請照做。改顏色前一定先讀「顏色規則」：只用色彩變數，不用 Tailwind 編號色、不寫色碼、不寫 `.dark` 覆寫，`npm test` 會檢查。
@@ -46,7 +47,7 @@
 | 路徑 | 內容 |
 | --- | --- |
 | `tools/lexicon/build-lexicon.mjs` | 合併 `public/vocab` 的各字庫，輸出主字庫草稿 |
-| `src/data/lexicon/` | 主字庫草稿和清單（網站還沒有使用） |
+| `src/data/lexicon/` | 主字庫和清單；`site/` 是給瀏覽器用的精簡版，今日複習和第 1 課的分級字庫都在用 |
 | `tools/lexicon/RUBRIC.md` | 分級規則 |
 | `tools/lexicon/batches/`、`tags/` | 分級的輸入與輸出，一批 250 個詞條 |
 | `tools/lexicon/check-tags.mjs` | 檢查分級結果，改完一定要跑 |

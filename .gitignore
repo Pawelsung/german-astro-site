@@ -21,6 +21,9 @@ pnpm-debug.log*
 # imported source vocab files converted into public/vocab
 A1-B1 part1.json
 
+# third-party textbooks kept beside the repo for reference; never commit them
+參考書籍/
+
 # macOS-specific files
 .DS_Store
 
