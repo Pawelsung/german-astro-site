@@ -89,3 +89,52 @@ test('underlined Schritte list is unique, substantive and available in lesson 1'
   const siteList = read('site/lists.json').find(l => l.id === name);
   assert.deepEqual(siteList.groups.map(g => g.rows.map(row => index[row][0])), list.groups.map(g => g.ids));
 });
+
+const siteDetails = () => Object.assign({}, ...['A1', 'A2', 'B1', 'B2', 'C1'].map(level => read(`site/${level}.json`)));
+
+test('every verb has its present, past and perfect forms, written without a pronoun', () => {
+  const details = siteDetails();
+  const verbs = entries.filter(e => e.pos === 'verb');
+  for (const e of verbs) {
+    const forms = details[e.id][4];
+    assert.ok(Array.isArray(forms) && forms.every(f => f.trim()), `${e.id}: ${JSON.stringify(forms)}`);
+    assert.doesNotMatch(forms[0], /^(?:er\/sie\/es|er|sie|es|man)\s/, e.id);
+  }
+  // Irregular and separable verbs that had no forms before corrections.json filled them in.
+  const expected = {
+    einladen: ['lädt ein', 'lud ein', 'hat eingeladen'],
+    ausschlafen: ['schläft aus', 'schlief aus', 'hat ausgeschlafen'],
+    spinnen: ['spinnt', 'spann', 'hat gesponnen'],
+    vorankommen: ['kommt voran', 'kam voran', 'ist vorangekommen'],
+    'sich-verknallen': ['verknallt sich', 'verknallte sich', 'hat sich verknallt'],
+    // Bank present tables wrote these with a pronoun ("es erfüllt sich") or not at all.
+    'sich-erfuellen': ['erfüllt sich', 'erfüllte sich', 'hat sich erfüllt'],
+    abfahren: ['fährt ab', 'fuhr ab', 'ist abgefahren']
+  };
+  for (const [id, forms] of Object.entries(expected)) assert.deepEqual(details[id][4], forms, id);
+  // The Schritte bank in lesson 1 gets the same past and perfect forms, and the second article.
+  const bank = JSON.parse(readFileSync(new URL('../public/vocab/schritte-b1-1-merged.json', import.meta.url), 'utf8'));
+  const einladen = bank.find(w => w.word === 'einladen');
+  assert.deepEqual([einladen.practice.praeteritum_3sg, einladen.practice.perfekt_3sg], ['lud ein', 'hat eingeladen']);
+  assert.equal(bank.find(w => w.word === 'Auszubildende').altArticle, 'die');
+});
+
+test('a meaning never spells out the German word it translates', () => {
+  for (const e of entries) {
+    for (const run of (e.meanings[0] || '').match(/[A-Za-zÄÖÜäöüß]{3,}/g) || []) {
+      assert.ok(!e.word.toLowerCase().includes(run.toLowerCase()), `${e.id}: ${e.meanings[0]}`);
+    }
+  }
+});
+
+test('a list holds each word once, and the bank manifest counts what lesson 1 loads', () => {
+  for (const list of read('lists.graded.json')) {
+    const listed = list.groups.flatMap(g => g.ids);
+    assert.equal(new Set(listed).size, listed.length, list.id);
+  }
+  const manifest = JSON.parse(readFileSync(new URL('../public/vocab/index.json', import.meta.url), 'utf8'));
+  for (const preset of manifest) {
+    const bank = JSON.parse(readFileSync(new URL(`../public${preset.path}`, import.meta.url), 'utf8'));
+    assert.equal(normalizeVocabulary(bank).length, preset.count, preset.id);
+  }
+});

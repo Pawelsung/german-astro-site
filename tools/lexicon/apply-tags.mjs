@@ -102,6 +102,42 @@ for (const [from, to] of Object.entries(fix.merge)) {
   redirects.set(from, to);
 }
 
+// Second articles and verb forms for existing words. Like example supplements they never resolve
+// grading flags, so they do not mark the entry as touched. The main article and the id never change.
+// altArticle: { id: "die" }   adjectival nouns (der/die Angehörige) and nouns with two standard genders
+// verb:       { id: { praesens3?, praeteritum?, perfekt?, aux? } }   fills or overrides forms; missing
+//             fields come from the entry's own verb or practice data, so a partial object is enough.
+const ARTICLES = ['der', 'die', 'das'];
+const PRONOUN = /^(?:er\/sie\/es|er|sie|es|man)\s+/;
+const AUX = ['haben', 'sein', 'haben/sein'];
+const known = (key, id) => {
+  const e = byId.get(id);
+  if (!e) throw new Error(`corrections.json ${key} 找不到 ${id}`);
+  return e;
+};
+for (const [id, alt] of Object.entries(fix.altArticle || {})) {
+  const e = known('altArticle', id);
+  if (e.pos !== 'noun' || !ARTICLES.includes(e.article) || !ARTICLES.includes(alt) || alt === e.article) {
+    throw new Error(`corrections.json altArticle ${id}: ${e.article} → ${alt} 要是名詞的另一個 der/die/das`);
+  }
+  e.altArticle = alt;
+}
+const practiceForms = p => ({
+  praesens3: String(p?.present?.['er/sie/es'] || '').replace(PRONOUN, ''),
+  praeteritum: p?.praeteritum_3sg || '', perfekt: p?.perfekt_3sg || '', aux: p?.auxiliary || ''
+});
+for (const [id, forms] of Object.entries(fix.verb || {})) {
+  const e = known('verb', id);
+  if (e.pos !== 'verb') throw new Error(`corrections.json verb ${id} 不是動詞`);
+  const verb = { ...(e.verb || practiceForms(e.practice)), ...forms };
+  for (const field of ['praesens3', 'praeteritum', 'perfekt']) {
+    if (!String(verb[field] || '').trim()) throw new Error(`corrections.json verb ${id} 缺 ${field}`);
+  }
+  if (PRONOUN.test(verb.praesens3)) throw new Error(`corrections.json verb ${id} 的 praesens3 不要帶代名詞`);
+  if (!AUX.includes(verb.aux)) throw new Error(`corrections.json verb ${id} aux ${verb.aux}`);
+  e.verb = verb;
+}
+
 // Example supplements never resolve grading flags.
 const EXAMPLES = new URL('examples/', DIR);
 let supplemented = 0;
@@ -139,10 +175,12 @@ writeFileSync(new URL('lexicon.graded.json', DATA), JSON.stringify({ meta: { cou
 
 // Personal curated lists share the same redirect and site-data pipeline as bank lists.
 const customLists = readJson(new URL('custom-lists.json', DIR));
-const lists = [...readJson(new URL('lists.json', DATA)), ...customLists].map(list => ({
-  ...list,
-  groups: list.groups.map(g => ({ ...g, ids: [...new Set(g.ids.map(id => redirects.get(id) || id))] }))
-}));
+// Redirects can fold two bank words into one id; a list keeps each id once, where it first appears.
+const lists = [...readJson(new URL('lists.json', DATA)), ...customLists].map(list => {
+  const seen = new Set();
+  const keep = id => !seen.has(id) && seen.add(id);
+  return { ...list, groups: list.groups.map(g => ({ ...g, ids: g.ids.map(id => redirects.get(id) || id).filter(keep) })) };
+});
 // Canonical textbook list follows the merged lesson-1 bank. Keep historical list ids
 // as compatibility views; the personal list still supplies annotation lesson assignments.
 const textbookGroups = new Map();

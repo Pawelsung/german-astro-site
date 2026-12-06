@@ -60,5 +60,30 @@ test('Virus keeps its id and offers both articles to lesson 1', () => {
   const virus = levelWords(rows, read('B1'), 'B1').find(w => w.id === 'das-virus');
   assert.equal(virus.article, 'das');
   assert.equal(virus.altArticle, 'der');
-  assert.ok(rows.filter(r => r[0] !== 'das-virus').every(r => r.length <= 8), 'only Virus has a second article');
+});
+
+// Adjectival nouns (der/die Angehörige) and nouns Duden gives two standard genders get a second
+// article from corrections.json; the usual article and therefore the id stay the same.
+const SECOND_ARTICLES = {
+  'das-virus': 'der',
+  'der-angehoerige': 'die', 'der-angestellte': 'die', 'der-auszubildende': 'die', 'der-bekannte': 'die',
+  'der-deutsche': 'die', 'der-erwachsene': 'die', 'der-hotelangestellte': 'die', 'der-verdaechtige': 'die',
+  'der-verwandte': 'die', 'der-vorgesetzte': 'die',
+  'der-blog': 'das', 'der-joghurt': 'das', 'der-kaugummi': 'das', 'der-liter': 'das',
+  'das-bonbon': 'der', 'die-cola': 'das', 'das-event': 'der', 'der-laptop': 'das', 'das-sandwich': 'der', 'die-paprika': 'der'
+};
+
+test('only the listed nouns take a second article, and lesson 1 accepts both', () => {
+  const withSecond = Object.fromEntries(rows.filter(r => r.length > 8).map(r => [r[0], r[8]]));
+  assert.deepEqual(withSecond, SECOND_ARTICLES);
+  for (const [id, alt] of Object.entries(SECOND_ARTICLES)) {
+    const row = rows.find(r => r[0] === id);
+    assert.equal(row[5], 'noun', id);
+    assert.equal(row[1], id.split('-')[0], `${id} keeps its usual article`);
+    assert.notEqual(row[1], alt, id);
+    const word = levelWords(rows, read(row[3]), row[3]).find(w => w.id === id);
+    if (row[6]) assert.deepEqual([word.article, word.altArticle], [row[1], alt], id);
+  }
+  // Beamte has its own feminine (die Beamtin), so it stays der only.
+  assert.equal(rows.find(r => r[0] === 'der-beamte').length, 7);
 });

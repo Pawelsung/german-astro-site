@@ -62,6 +62,8 @@ export function filterVocabulary(words, { chapter = 'all', filter = 'all', mode 
   return words.filter(w => (chapter === 'all' || String(w.lesson || w.category) === chapter) && (filter !== 'review' || w.errors > 0) && (filter !== 'starred' || w.starred) && (filter !== 'underlined' || w.underlined === true) && (mode !== 'article' || ['der','die','das'].includes(w.article)) && (mode !== 'cloze' || findClozeTarget(w)) && (!q || `${w.article} ${w.word} ${w.altArticle ? `${w.altArticle} ${w.word} ` : ''}${w.meaning}`.toLocaleLowerCase('de').includes(q)));
 }
 export function articleExplanation(word) {
+  // Nominalized adjectives and participles (der/die Angestellte) follow the person, not a free choice.
+  if (word.article === 'der' && word.altArticle === 'die') return `指男性用 der，指女性用 die：${word.article} ${word.word}、${word.altArticle} ${word.word}。這類字是形容詞或分詞變成的名詞。`;
   if (word.altArticle) return `${word.article} 和 ${word.altArticle} 都對。把「${word.article} ${word.word}」和「${word.altArticle} ${word.word}」都當作一個單位記憶，不能只由中文意思推算性別。`;
   if (word.article === 'die' && /(ung|heit|keit|schaft|tion|tät)$/.test(word.word)) return '這類字尾通常是陰性名詞，使用 die。請連同例句一起記憶。';
   if (word.article === 'das' && /(chen|lein)$/.test(word.word)) return '這個指小詞字尾使用中性冠詞 das。';

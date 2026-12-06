@@ -465,7 +465,13 @@
    "level": "A1",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "fährt ab",
+    "praeteritum": "fuhr ab",
+    "perfekt": "ist abgefahren",
+    "aux": "sein"
+   }
   },
   {
    "article": "die",
@@ -847,7 +853,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "holt ab",
+    "praeteritum": "holte ab",
+    "perfekt": "hat abgeholt",
+    "aux": "haben"
+   }
   },
   {
    "article": "das",
@@ -922,7 +934,13 @@
    "level": "B2",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "klärt ab",
+    "praeteritum": "klärte ab",
+    "perfekt": "hat abgeklärt",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -997,7 +1015,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lehnt ab",
+    "praeteritum": "lehnte ab",
+    "perfekt": "hat abgelehnt",
+    "aux": "haben"
+   }
   },
   {
    "id": "abmachen",
@@ -1974,7 +1998,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "stellt ab",
+    "praeteritum": "stellte ab",
+    "perfekt": "hat abgestellt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -2014,7 +2044,13 @@
    "level": "B1",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "stimmt ab",
+    "praeteritum": "stimmte ab",
+    "perfekt": "hat abgestimmt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-abstimmung",
@@ -2734,7 +2770,13 @@
    "level": "B2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "ahnt",
+    "praeteritum": "ahnte",
+    "perfekt": "hat geahnt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -4703,7 +4745,13 @@
    "level": "B1",
    "topic": "nature",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "baut an",
+    "praeteritum": "baute an",
+    "perfekt": "hat angebaut",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -4743,7 +4791,13 @@
    "level": "A2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bietet an",
+    "praeteritum": "bot an",
+    "perfekt": "hat angeboten",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -4913,7 +4967,13 @@
    "level": "B1",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "erkennt an",
+    "praeteritum": "erkannte an",
+    "perfekt": "hat anerkannt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-anfahrt",
@@ -5019,7 +5079,13 @@
    "level": "A1",
    "topic": "time",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "fängt an",
+    "praeteritum": "fing an",
+    "perfekt": "hat angefangen",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-anfaenger",
@@ -5371,7 +5437,8 @@
    "level": "B1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "die"
   },
   {
    "article": "",
@@ -5435,7 +5502,8 @@
    "level": "B1",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "die"
   },
   {
    "article": "die",
@@ -5722,7 +5790,13 @@
    "level": "A1",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "kommt an",
+    "praeteritum": "kam an",
+    "perfekt": "ist angekommen",
+    "aux": "sein"
+   }
   },
   {
    "id": "ankreuzen",
@@ -6060,7 +6134,13 @@
    "level": "A1",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "macht an",
+    "praeteritum": "machte an",
+    "perfekt": "hat angemacht",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -6376,7 +6456,13 @@
    "level": "A1",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "ruft an",
+    "praeteritum": "rief an",
+    "perfekt": "hat angerufen",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-ansage",
@@ -6448,7 +6534,13 @@
    "level": "A2",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schaltet an",
+    "praeteritum": "schaltete an",
+    "perfekt": "hat angeschaltet",
+    "aux": "haben"
+   }
   },
   {
    "id": "anschauen",
@@ -6942,7 +7034,13 @@
    "level": "B1",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "steckt an",
+    "praeteritum": "steckte an",
+    "perfekt": "hat angesteckt",
+    "aux": "haben"
+   }
   },
   {
    "id": "ansteckend",
@@ -7607,7 +7705,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "zieht an",
+    "praeteritum": "zog an",
+    "perfekt": "hat angezogen",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -10101,7 +10205,13 @@
    "level": "A2",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "isst auf",
+    "praeteritum": "aß auf",
+    "perfekt": "hat aufgegessen",
+    "aux": "haben"
+   }
   },
   {
    "id": "auffallen",
@@ -10549,7 +10659,13 @@
    "level": "A1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "hört auf",
+    "praeteritum": "hörte auf",
+    "perfekt": "hat aufgehört",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -10589,7 +10705,13 @@
    "level": "A2",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lädt auf",
+    "praeteritum": "lud auf",
+    "perfekt": "hat aufgeladen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -10629,7 +10751,13 @@
    "level": "A1",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "macht auf",
+    "praeteritum": "machte auf",
+    "perfekt": "hat aufgemacht",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -10745,7 +10873,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "nimmt auf",
+    "praeteritum": "nahm auf",
+    "perfekt": "hat aufgenommen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -10833,7 +10967,13 @@
    "level": "A1",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "räumt auf",
+    "praeteritum": "räumte auf",
+    "perfekt": "hat aufgeräumt",
+    "aux": "haben"
+   }
   },
   {
    "id": "aufregen",
@@ -11159,7 +11299,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "steht auf",
+    "praeteritum": "stand auf",
+    "perfekt": "ist aufgestanden",
+    "aux": "sein"
+   }
   },
   {
    "id": "aufstellen",
@@ -11341,7 +11487,13 @@
    "level": "A2",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wächst auf",
+    "praeteritum": "wuchs auf",
+    "perfekt": "ist aufgewachsen",
+    "aux": "sein"
+   }
   },
   {
    "id": "aufwendig",
@@ -11697,7 +11849,13 @@
    "level": "B2",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "beutet aus",
+    "praeteritum": "beutete aus",
+    "perfekt": "hat ausgebeutet",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -11737,7 +11895,13 @@
    "level": "B1",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bildet aus",
+    "praeteritum": "bildete aus",
+    "perfekt": "hat ausgebildet",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -12057,7 +12221,13 @@
    "level": "A2",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "fällt aus",
+    "praeteritum": "fiel aus",
+    "perfekt": "ist ausgefallen",
+    "aux": "sein"
+   }
   },
   {
    "article": "der",
@@ -12692,7 +12862,13 @@
    "level": "A2",
    "topic": "school",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "leiht aus",
+    "praeteritum": "lieh aus",
+    "perfekt": "hat ausgeliehen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -12732,7 +12908,13 @@
    "level": "A1",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "macht aus",
+    "praeteritum": "machte aus",
+    "perfekt": "hat ausgemacht",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-ausnahme",
@@ -13080,7 +13262,13 @@
    "level": "A2",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schaltet aus",
+    "praeteritum": "schaltete aus",
+    "perfekt": "hat ausgeschaltet",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -13115,7 +13303,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schläft aus",
+    "praeteritum": "schlief aus",
+    "perfekt": "hat ausgeschlafen",
+    "aux": "haben"
+   }
   },
   {
    "id": "ausschliessen",
@@ -13272,7 +13466,13 @@
    "level": "A1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "sieht aus",
+    "praeteritum": "sah aus",
+    "perfekt": "hat ausgesehen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -13738,7 +13938,13 @@
    "level": "A1",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "steigt aus",
+    "praeteritum": "stieg aus",
+    "perfekt": "ist ausgestiegen",
+    "aux": "sein"
+   }
   },
   {
    "id": "ausstellen",
@@ -13882,7 +14088,13 @@
    "level": "B2",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "stößt aus",
+    "praeteritum": "stieß aus",
+    "perfekt": "hat ausgestoßen",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -14065,7 +14277,13 @@
    "level": "A2",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "trinkt aus",
+    "praeteritum": "trank aus",
+    "perfekt": "hat ausgetrunken",
+    "aux": "haben"
+   }
   },
   {
    "id": "ausverkauft",
@@ -14298,7 +14516,7 @@
    ],
    "examples": [
     {
-     "de": "Ich habe gesehen, dass der Technomarkt zur Zeit Auszubildende sucht.",
+     "de": "Ich habe gesehen, dass der Technomarkt zurzeit Auszubildende sucht.",
      "zh": "我看到那家電器賣場目前在徵學徒。"
     }
    ],
@@ -14325,7 +14543,8 @@
    "level": "B1",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "die"
   },
   {
    "id": "authentisch",
@@ -14835,7 +15054,13 @@
    "level": "A2",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "backt",
+    "praeteritum": "backte",
+    "perfekt": "hat gebacken",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-baecker",
@@ -16488,7 +16713,13 @@
    "level": "B2",
    "topic": "nature",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bebt",
+    "praeteritum": "bebte",
+    "perfekt": "hat gebebt",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -16646,7 +16877,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bedeckt",
+    "praeteritum": "bedeckte",
+    "perfekt": "hat bedeckt",
+    "aux": "haben"
+   }
   },
   {
    "id": "bedenken",
@@ -17741,7 +17978,13 @@
    "level": "A1",
    "topic": "time",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "beginnt",
+    "praeteritum": "begann",
+    "perfekt": "hat begonnen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -18135,7 +18378,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "behauptet",
+    "praeteritum": "behauptete",
+    "perfekt": "hat behauptet",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -18462,7 +18711,13 @@
    "level": "B1",
    "topic": "school",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bringt bei",
+    "praeteritum": "brachte bei",
+    "perfekt": "hat beigebracht",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -18897,7 +19152,8 @@
    "level": "B1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "die"
   },
   {
    "id": "bekleben",
@@ -19011,7 +19267,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "belastet",
+    "praeteritum": "belastete",
+    "perfekt": "hat belastet",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -19086,7 +19348,13 @@
    "level": "C1",
    "topic": "society",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "belebt",
+    "praeteritum": "belebte",
+    "perfekt": "hat belebt",
+    "aux": "haben"
+   }
   },
   {
    "id": "belebt",
@@ -19410,7 +19678,13 @@
    "level": "B2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "beneidet",
+    "praeteritum": "beneidete",
+    "perfekt": "hat beneidet",
+    "aux": "haben"
+   }
   },
   {
    "id": "benoetigen",
@@ -21532,7 +21806,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bestimmt",
+    "praeteritum": "bestimmte",
+    "perfekt": "hat bestimmt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -21720,7 +22000,13 @@
    "level": "B1",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "betet",
+    "praeteritum": "betete",
+    "perfekt": "hat gebetet",
+    "aux": "haben"
+   }
   },
   {
    "id": "betonen",
@@ -21939,7 +22225,13 @@
    "level": "B2",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "betreibt",
+    "praeteritum": "betrieb",
+    "perfekt": "hat betrieben",
+    "aux": "haben"
+   }
   },
   {
    "id": "betreuen",
@@ -24093,7 +24385,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bleibt",
+    "praeteritum": "blieb",
+    "perfekt": "ist geblieben",
+    "aux": "sein"
+   }
   },
   {
    "article": "der",
@@ -24291,7 +24589,8 @@
    "level": "B1",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "das"
   },
   {
    "id": "bloss",
@@ -24363,7 +24662,13 @@
    "level": "B1",
    "topic": "nature",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "blüht",
+    "praeteritum": "blühte",
+    "perfekt": "hat geblüht",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -24721,7 +25026,8 @@
    "level": "A2",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "der"
   },
   {
    "id": "die-botschaft",
@@ -25188,7 +25494,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "brennt",
+    "praeteritum": "brannte",
+    "perfekt": "hat gebrannt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-brezel",
@@ -25899,7 +26211,13 @@
    "level": "A2",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bucht",
+    "praeteritum": "buchte",
+    "perfekt": "hat gebucht",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-buchhaltung",
@@ -26208,7 +26526,13 @@
    "level": "B1",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bummelt",
+    "praeteritum": "bummelte",
+    "perfekt": "ist gebummelt",
+    "aux": "sein"
+   }
   },
   {
    "article": "das",
@@ -27840,7 +28164,8 @@
    "level": "A1",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "das"
   },
   {
    "id": "der-comic",
@@ -29510,7 +29835,13 @@
    "level": "A2",
    "topic": "time",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "dauert",
+    "praeteritum": "dauerte",
+    "perfekt": "hat gedauert",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -30677,7 +31008,7 @@
    "kind": "word",
    "plural": "die Deutschen",
    "meanings": [
-    "德國男性（定冠詞）"
+    "德國人"
    ],
    "examples": [
     {
@@ -30720,7 +31051,8 @@
    "variants": [
     "die Deutsche",
     "die Deutschen"
-   ]
+   ],
+   "altArticle": "die"
   },
   {
    "id": "die-deutschkenntnisse",
@@ -32691,7 +33023,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "dreht",
+    "praeteritum": "drehte",
+    "perfekt": "hat gedreht",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -34983,7 +35321,13 @@
    "level": "C1",
    "topic": "society",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "äschert ein",
+    "praeteritum": "äscherte ein",
+    "perfekt": "hat eingeäschert",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -35331,7 +35675,13 @@
    "level": "A2",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "checkt ein",
+    "praeteritum": "checkte ein",
+    "perfekt": "hat eingecheckt",
+    "aux": "haben"
+   }
   },
   {
    "id": "eindeutig",
@@ -36335,7 +36685,13 @@
    "level": "A1",
    "topic": "shop",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "kauft ein",
+    "praeteritum": "kaufte ein",
+    "perfekt": "hat eingekauft",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-einkaufsbummel",
@@ -36538,7 +36894,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lädt ein",
+    "praeteritum": "lud ein",
+    "perfekt": "hat eingeladen",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -36653,7 +37015,13 @@
    "level": "B2",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "macht ein",
+    "praeteritum": "machte ein",
+    "perfekt": "hat eingemacht",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -37062,7 +37430,13 @@
    "level": "A2",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schaltet ein",
+    "praeteritum": "schaltete ein",
+    "perfekt": "hat eingeschaltet",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -37102,7 +37476,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schläft ein",
+    "praeteritum": "schlief ein",
+    "perfekt": "ist eingeschlafen",
+    "aux": "sein"
+   }
   },
   {
    "id": "einschlagen",
@@ -39061,7 +39441,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "entdeckt",
+    "praeteritum": "entdeckte",
+    "perfekt": "hat entdeckt",
+    "aux": "haben"
+   }
   },
   {
    "id": "entfernt",
@@ -39202,7 +39588,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "entkommt",
+    "praeteritum": "entkam",
+    "perfekt": "ist entkommen",
+    "aux": "sein"
+   }
   },
   {
    "id": "entlang",
@@ -39274,7 +39666,13 @@
    "level": "B2",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "entlässt",
+    "praeteritum": "entließ",
+    "perfekt": "hat entlassen",
+    "aux": "haben"
+   }
   },
   {
    "id": "entnehmen",
@@ -39352,7 +39750,13 @@
    "level": "C1",
    "topic": "society",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "entschädigt",
+    "praeteritum": "entschädigte",
+    "perfekt": "hat entschädigt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -39392,7 +39796,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "entscheidet",
+    "praeteritum": "entschied",
+    "perfekt": "hat entschieden",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -39734,7 +40144,13 @@
    "level": "B1",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "enttäuscht",
+    "praeteritum": "enttäuschte",
+    "perfekt": "hat enttäuscht",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -40020,7 +40436,13 @@
    "level": "B2",
    "topic": "health",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "entzündet",
+    "praeteritum": "entzündete",
+    "perfekt": "hat entzündet",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -40357,7 +40779,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "erfährt",
+    "praeteritum": "erfuhr",
+    "perfekt": "hat erfahren",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -41058,7 +41486,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "erkennt",
+    "praeteritum": "erkannte",
+    "perfekt": "hat erkannt",
+    "aux": "haben"
+   }
   },
   {
    "id": "erklaeren",
@@ -41679,7 +42113,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "erneuert",
+    "praeteritum": "erneuerte",
+    "perfekt": "hat erneuert",
+    "aux": "haben"
+   }
   },
   {
    "id": "ernst",
@@ -42111,7 +42551,13 @@
    "level": "B2",
    "topic": "shop",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "erspart",
+    "praeteritum": "ersparte",
+    "perfekt": "hat erspart",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -42485,7 +42931,13 @@
    "level": "B2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "erträgt",
+    "praeteritum": "ertrug",
+    "perfekt": "hat ertragen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -42551,7 +43003,8 @@
    "level": "B1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "die"
   },
   {
    "id": "erwaehnen",
@@ -43647,7 +44100,8 @@
    "level": "B1",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "der"
   },
   {
    "id": "eventuell",
@@ -45326,7 +45780,13 @@
    "level": "B2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "fasziniert",
+    "praeteritum": "faszinierte",
+    "perfekt": "hat fasziniert",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -45567,7 +46027,13 @@
    "level": "A2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "fehlt",
+    "praeteritum": "fehlte",
+    "perfekt": "hat gefehlt",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -45707,7 +46173,13 @@
    "level": "A1",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "feiert",
+    "praeteritum": "feierte",
+    "perfekt": "hat gefeiert",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -46103,7 +46575,13 @@
    "level": "A1",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "sieht fern",
+    "praeteritum": "sah fern",
+    "perfekt": "hat ferngesehen",
+    "aux": "haben"
+   }
   },
   {
    "id": "das-fernsehen",
@@ -47894,7 +48372,13 @@
    "level": "B1",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "flieht",
+    "praeteritum": "floh",
+    "perfekt": "ist geflohen",
+    "aux": "sein"
+   }
   },
   {
    "id": "das-fliessband",
@@ -48114,7 +48598,13 @@
    "level": "B2",
    "topic": "society",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "flüchtet",
+    "praeteritum": "flüchtete",
+    "perfekt": "ist geflüchtet",
+    "aux": "sein"
+   }
   },
   {
    "id": "der-fluechtling",
@@ -48714,7 +49204,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "fordert",
+    "praeteritum": "forderte",
+    "perfekt": "hat gefordert",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -48754,7 +49250,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "fördert",
+    "praeteritum": "förderte",
+    "perfekt": "hat gefördert",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -49065,7 +49567,13 @@
    "level": "B1",
    "topic": "daily",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "geht fort",
+    "praeteritum": "ging fort",
+    "perfekt": "ist fortgegangen",
+    "aux": "sein"
+   }
   },
   {
    "article": "",
@@ -49740,7 +50248,13 @@
    "level": "A2",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "hat frei",
+    "praeteritum": "hatte frei",
+    "perfekt": "hat freigehabt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-freiheit",
@@ -51044,7 +51558,13 @@
    "level": "A1",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "frühstückt",
+    "praeteritum": "frühstückte",
+    "perfekt": "hat gefrühstückt",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-fruehstuecksraum",
@@ -53273,7 +53793,13 @@
    "level": "A2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "gefällt",
+    "praeteritum": "gefiel",
+    "perfekt": "hat gefallen",
+    "aux": "haben"
+   }
   },
   {
    "id": "das-gefaengnis",
@@ -53937,7 +54463,13 @@
    "level": "A2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "gehört",
+    "praeteritum": "gehörte",
+    "perfekt": "hat gehört",
+    "aux": "haben"
+   }
   },
   {
    "id": "geistig",
@@ -54983,7 +55515,13 @@
    "level": "B1",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "genießt",
+    "praeteritum": "genoss",
+    "perfekt": "hat genossen",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-geniesser",
@@ -58510,7 +59048,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "gräbt",
+    "praeteritum": "grub",
+    "perfekt": "hat gegraben",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -58933,7 +59477,13 @@
    "level": "A2",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "grillt",
+    "praeteritum": "grillte",
+    "perfekt": "hat gegrillt",
+    "aux": "haben"
+   }
   },
   {
    "article": "das",
@@ -61334,7 +61884,13 @@
    "level": "A2",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "hängt",
+    "praeteritum": "hing（不及物）／hängte（及物）",
+    "perfekt": "hat gehangen（掛著）／hat gehängt（掛上）",
+    "aux": "haben"
+   }
   },
   {
    "id": "hart",
@@ -62691,7 +63247,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "geht heim",
+    "praeteritum": "ging heim",
+    "perfekt": "ist heimgegangen",
+    "aux": "sein"
+   }
   },
   {
    "id": "heimlich",
@@ -63324,7 +63886,13 @@
    "level": "B2",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "gibt heraus",
+    "praeteritum": "gab heraus",
+    "perfekt": "hat herausgegeben",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-herbst",
@@ -63867,7 +64435,13 @@
    "level": "A2",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lädt herunter",
+    "praeteritum": "lud herunter",
+    "perfekt": "hat heruntergeladen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -64513,7 +65087,13 @@
    "level": "A2",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "fällt hin",
+    "praeteritum": "fiel hin",
+    "perfekt": "ist hingefallen",
+    "aux": "sein"
+   }
   },
   {
    "article": "der",
@@ -65231,7 +65811,13 @@
    "level": "A2",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lädt hoch",
+    "praeteritum": "lud hoch",
+    "perfekt": "hat hochgeladen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -66005,7 +66591,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "飯店員工（男）"
+    "飯店員工"
    ],
    "examples": [
     {
@@ -66025,7 +66611,8 @@
    "level": "A2",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "die"
   },
   {
    "id": "huebsch",
@@ -67485,7 +68072,13 @@
    "level": "B1",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "impft",
+    "praeteritum": "impfte",
+    "perfekt": "hat geimpft",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -69572,12 +70165,12 @@
    "kind": "word",
    "plural": "die iPads",
    "meanings": [
-    "iPad 平板電腦"
+    "蘋果公司的平板電腦"
    ],
    "examples": [
     {
      "de": "Auf meinem iPad lese ich die Zeitung.",
-     "zh": "我用 iPad 看報紙。"
+     "zh": "我用平板看報紙。"
     }
    ],
    "sourceLevel": null,
@@ -71075,7 +71668,8 @@
    "level": "A1",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "das"
   },
   {
    "id": "der-journalist",
@@ -73215,7 +73809,8 @@
    "level": "A2",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "das"
   },
   {
    "id": "kaum",
@@ -73723,7 +74318,13 @@
    "level": "A1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lernt kennen",
+    "praeteritum": "lernte kennen",
+    "perfekt": "hat kennengelernt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-kenntnis",
@@ -75527,7 +76128,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "klingt",
+    "praeteritum": "klang",
+    "perfekt": "hat geklungen",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-klinik",
@@ -78215,7 +78822,13 @@
    "level": "B2",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "kräftigt",
+    "praeteritum": "kräftigte",
+    "perfekt": "hat gekräftigt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-kraeftigung",
@@ -80590,7 +81203,13 @@
    "level": "B1",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lädt",
+    "praeteritum": "lud",
+    "perfekt": "hat geladen",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -81208,7 +81827,8 @@
    "level": "A1",
    "topic": "media",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "das"
   },
   {
    "id": "der-laerm",
@@ -81361,7 +81981,13 @@
    "level": "A1",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "läuft",
+    "praeteritum": "lief",
+    "perfekt": "ist gelaufen",
+    "aux": "sein"
+   }
   },
   {
    "article": "die",
@@ -82120,7 +82746,13 @@
    "level": "A1",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "legt",
+    "praeteritum": "legte",
+    "perfekt": "hat gelegt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-lehre",
@@ -82192,7 +82824,13 @@
    "level": "B1",
    "topic": "school",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lehrt",
+    "praeteritum": "lehrte",
+    "perfekt": "hat gelehrt",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -82383,7 +83021,13 @@
    "level": "B1",
    "topic": "shop",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "leiht",
+    "praeteritum": "lieh",
+    "perfekt": "hat geliehen",
+    "aux": "haben"
+   }
   },
   {
    "id": "leise",
@@ -83822,7 +84466,8 @@
    "level": "A1",
    "topic": "shop",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "das"
   },
   {
    "id": "die-literatur",
@@ -85528,7 +86173,13 @@
    "level": "A2",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "malt",
+    "praeteritum": "malte",
+    "perfekt": "hat gemalt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-mama",
@@ -86481,7 +87132,13 @@
    "level": "B2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "meckert",
+    "praeteritum": "meckerte",
+    "perfekt": "hat gemeckert",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-mediathek",
@@ -89501,7 +90158,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bringt mit",
+    "praeteritum": "brachte mit",
+    "perfekt": "hat mitgebracht",
+    "aux": "haben"
+   }
   },
   {
    "id": "miteinander",
@@ -89573,7 +90236,13 @@
    "level": "A2",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "isst mit",
+    "praeteritum": "aß mit",
+    "perfekt": "hat mitgegessen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -89613,7 +90282,13 @@
    "level": "B1",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "feiert mit",
+    "praeteritum": "feierte mit",
+    "perfekt": "hat mitgefeiert",
+    "aux": "haben"
+   }
   },
   {
    "id": "mitgeben",
@@ -90005,7 +90680,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "nimmt mit",
+    "praeteritum": "nahm mit",
+    "perfekt": "hat mitgenommen",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-mitschueler",
@@ -90759,7 +91440,13 @@
    "level": "B2",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "mobbt",
+    "praeteritum": "mobbte",
+    "perfekt": "hat gemobbt",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -95335,7 +96022,13 @@
    "level": "A2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "nennt",
+    "praeteritum": "nannte",
+    "perfekt": "hat genannt",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -95409,7 +96102,13 @@
    "level": "B1",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "nervt",
+    "praeteritum": "nervte",
+    "perfekt": "hat genervt",
+    "aux": "haben"
+   }
   },
   {
    "id": "nervoes",
@@ -98136,7 +98835,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "öffnet",
+    "praeteritum": "öffnete",
+    "perfekt": "hat geöffnet",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-oeffnungszeit",
@@ -99546,7 +100251,8 @@
    "level": "A1",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "der"
   },
   {
    "id": "das-paerchen",
@@ -99993,7 +100699,13 @@
    "level": "A2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "passt",
+    "praeteritum": "passte",
+    "perfekt": "hat gepasst",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -100098,7 +100810,13 @@
    "level": "A2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "passiert",
+    "praeteritum": "passierte",
+    "perfekt": "ist passiert",
+    "aux": "sein"
+   }
   },
   {
    "article": "das",
@@ -101552,7 +102270,13 @@
    "level": "B1",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "planscht",
+    "praeteritum": "planschte",
+    "perfekt": "hat geplanscht",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -107075,7 +107799,13 @@
    "level": "A1",
    "topic": "nature",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "regnet",
+    "praeteritum": "regnete",
+    "perfekt": "hat geregnet",
+    "aux": "haben"
+   }
   },
   {
    "id": "reichen",
@@ -107529,7 +108259,13 @@
    "level": "A1",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "reist",
+    "praeteritum": "reiste",
+    "perfekt": "ist gereist",
+    "aux": "sein"
+   }
   },
   {
    "id": "der-reisepass",
@@ -107698,7 +108434,13 @@
    "level": "A2",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "reitet",
+    "praeteritum": "ritt",
+    "perfekt": "ist geritten（不強調移動時也可 hat）",
+    "aux": "sein"
+   }
   },
   {
    "id": "die-reklamation",
@@ -108894,7 +109636,13 @@
    "level": "A2",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "riecht",
+    "praeteritum": "roch",
+    "perfekt": "hat gerochen",
+    "aux": "haben"
+   }
   },
   {
    "id": "riesig",
@@ -110199,7 +110947,13 @@
    "level": "B1",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "rührt",
+    "praeteritum": "rührte",
+    "perfekt": "hat gerührt",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -111168,7 +111922,8 @@
    "level": "A1",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "der"
   },
   {
    "article": "der",
@@ -112315,7 +113070,13 @@
    "level": "A2",
    "topic": "shop",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schenkt",
+    "praeteritum": "schenkte",
+    "perfekt": "hat geschenkt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-scherbe",
@@ -113301,7 +114062,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schließt",
+    "praeteritum": "schloss",
+    "perfekt": "hat geschlossen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -113616,7 +114383,13 @@
    "level": "A1",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schmeckt",
+    "praeteritum": "schmeckte",
+    "perfekt": "hat geschmeckt",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -114061,7 +114834,13 @@
    "level": "A1",
    "topic": "nature",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schneit",
+    "praeteritum": "schneite",
+    "perfekt": "hat geschneit",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -114668,7 +115447,13 @@
    "level": "B1",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schreit",
+    "praeteritum": "schrie",
+    "perfekt": "hat geschrien",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-schreiner",
@@ -116527,7 +117312,13 @@
    "level": "A2",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "schwitzt",
+    "praeteritum": "schwitzte",
+    "perfekt": "hat geschwitzt",
+    "aux": "haben"
+   }
   },
   {
    "id": "sechs",
@@ -118078,7 +118869,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "setzt",
+    "praeteritum": "setzte",
+    "perfekt": "hat gesetzt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -118261,7 +119058,13 @@
    "flag": "",
    "variants": [
     "abwechseln"
-   ]
+   ],
+   "verb": {
+    "praesens3": "wechselt sich ab",
+    "praeteritum": "wechselte sich ab",
+    "perfekt": "hat sich abgewechselt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -118414,7 +119217,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "hört sich an",
+    "praeteritum": "hörte sich an",
+    "perfekt": "hat sich angehört",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-anmelden",
@@ -118563,7 +119372,13 @@
    "level": "B1",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "ärgert sich",
+    "praeteritum": "ärgerte sich",
+    "perfekt": "hat sich geärgert",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-ausdenken",
@@ -118732,7 +119547,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "kennt sich aus",
+    "praeteritum": "kannte sich aus",
+    "perfekt": "hat sich ausgekannt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -118772,7 +119593,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "ruht sich aus",
+    "praeteritum": "ruhte sich aus",
+    "perfekt": "hat sich ausgeruht",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -119023,7 +119850,13 @@
    "level": "B2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "beklagt sich",
+    "praeteritum": "beklagte sich",
+    "perfekt": "hat sich beklagt",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-bemuehen",
@@ -119376,7 +120209,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "dreht sich",
+    "praeteritum": "drehte sich",
+    "perfekt": "hat sich gedreht",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -119590,7 +120429,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "entscheidet sich",
+    "praeteritum": "entschied sich",
+    "perfekt": "hat sich entschieden",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -119630,7 +120475,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "entschuldigt sich",
+    "praeteritum": "entschuldigte sich",
+    "perfekt": "hat sich entschuldigt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -119670,7 +120521,13 @@
    "level": "A2",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "entspannt sich",
+    "praeteritum": "entspannte sich",
+    "perfekt": "hat sich entspannt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -119941,7 +120798,13 @@
    "level": "A2",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "erkältet sich",
+    "praeteritum": "erkältete sich",
+    "perfekt": "hat sich erkältet",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-ernaehren",
@@ -120019,7 +120882,13 @@
    "level": "A2",
    "topic": "shop",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "kauft sich etwas",
+    "praeteritum": "kaufte sich etwas",
+    "perfekt": "hat sich etwas gekauft",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -120107,7 +120976,13 @@
    "level": "A2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "freut sich",
+    "praeteritum": "freute sich",
+    "perfekt": "hat sich gefreut",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -120147,7 +121022,13 @@
    "level": "A2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "freut sich",
+    "praeteritum": "freute sich",
+    "perfekt": "hat sich gefreut",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -120294,7 +121175,13 @@
    "level": "A2",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "interessiert sich",
+    "praeteritum": "interessierte sich",
+    "perfekt": "hat sich interessiert",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-konzentrieren",
@@ -120372,7 +121259,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "kümmert sich",
+    "praeteritum": "kümmerte sich",
+    "perfekt": "hat sich gekümmert",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-langweilen",
@@ -120563,7 +121456,13 @@
    "level": "B2",
    "topic": "school",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "reimt sich",
+    "praeteritum": "reimte sich",
+    "perfekt": "hat sich gereimt",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-schaemen",
@@ -120641,7 +121540,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "setzt sich",
+    "praeteritum": "setzte sich",
+    "perfekt": "hat sich gesetzt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -120760,7 +121665,13 @@
    "level": "B1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "streitet sich",
+    "praeteritum": "stritt sich",
+    "perfekt": "hat sich gestritten",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -120801,7 +121712,13 @@
    "level": "B1",
    "topic": "health",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lässt sich testen",
+    "praeteritum": "ließ sich testen",
+    "perfekt": "hat sich testen lassen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -120841,7 +121758,13 @@
    "level": "A1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "trifft sich",
+    "praeteritum": "traf sich",
+    "perfekt": "hat sich getroffen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -120941,7 +121864,13 @@
    "level": "B1",
    "topic": "feel",
    "push": false,
-   "flag": "為 sich fühlen 之組合"
+   "flag": "為 sich fühlen 之組合",
+   "verb": {
+    "praesens3": "fühlt sich unsicher",
+    "praeteritum": "fühlte sich unsicher",
+    "perfekt": "hat sich unsicher gefühlt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -120981,7 +121910,13 @@
    "level": "B1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "unterhält sich",
+    "praeteritum": "unterhielt sich",
+    "perfekt": "hat sich unterhalten",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -121021,7 +121956,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verabredet sich",
+    "praeteritum": "verabredete sich",
+    "perfekt": "hat sich verabredet",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -121176,7 +122117,13 @@
    "level": "B2",
    "topic": "feel",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verknallt sich",
+    "praeteritum": "verknallte sich",
+    "perfekt": "hat sich verknallt",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-verlaufen",
@@ -121292,7 +122239,13 @@
    "level": "A2",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verspätet sich",
+    "praeteritum": "verspätete sich",
+    "perfekt": "hat sich verspätet",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -121327,7 +122280,13 @@
    "level": "B2",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verständigt sich",
+    "praeteritum": "verständigte sich",
+    "perfekt": "hat sich verständigt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -121367,7 +122326,13 @@
    "level": "A2",
    "topic": "school",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bereitet sich vor",
+    "praeteritum": "bereitete sich vor",
+    "perfekt": "hat sich vorbereitet",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-vornehmen",
@@ -121445,7 +122410,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wehrt sich",
+    "praeteritum": "wehrte sich",
+    "perfekt": "hat sich gewehrt",
+    "aux": "haben"
+   }
   },
   {
    "id": "sich-weigern",
@@ -122470,7 +123441,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "sitzt",
+    "praeteritum": "saß",
+    "perfekt": "hat gesessen",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-sitzung",
@@ -123910,7 +124887,13 @@
    "level": "B1",
    "topic": "general",
    "push": false,
-   "flag": "應併入 sorgen für"
+   "flag": "應併入 sorgen für",
+   "verb": {
+    "praesens3": "sorgt",
+    "praeteritum": "sorgte",
+    "perfekt": "hat gesorgt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -125703,7 +126686,13 @@
    "level": "B1",
    "topic": "feel",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "spinnt",
+    "praeteritum": "spann",
+    "perfekt": "hat gesponnen",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -127737,7 +128726,13 @@
    "level": "A2",
    "topic": "time",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "findet statt",
+    "praeteritum": "fand statt",
+    "perfekt": "hat stattgefunden",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -128311,7 +129306,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "stellt",
+    "praeteritum": "stellte",
+    "perfekt": "hat gestellt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-stellenanzeige",
@@ -128415,7 +129416,13 @@
    "level": "A2",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "stirbt",
+    "praeteritum": "starb",
+    "perfekt": "ist gestorben",
+    "aux": "sein"
+   }
   },
   {
    "article": "die",
@@ -129516,7 +130523,13 @@
    "level": "B1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "streitet",
+    "praeteritum": "stritt",
+    "perfekt": "hat gestritten",
+    "aux": "haben"
+   }
   },
   {
    "id": "streng",
@@ -132231,7 +133244,13 @@
    "level": "A2",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "taucht",
+    "praeteritum": "tauchte",
+    "perfekt": "ist getaucht（也常用 hat getaucht）",
+    "aux": "sein"
+   }
   },
   {
    "id": "tauschen",
@@ -135008,7 +136027,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "trägt",
+    "praeteritum": "trug",
+    "perfekt": "hat getragen",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-trainer",
@@ -135323,7 +136348,13 @@
    "level": "B2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "traut",
+    "praeteritum": "traute",
+    "perfekt": "hat getraut",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -136349,7 +137380,13 @@
    "level": "A1",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "tut",
+    "praeteritum": "tat",
+    "perfekt": "hat getan",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-tunnel",
@@ -136880,7 +137917,13 @@
    "level": "B1",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "überarbeitet",
+    "praeteritum": "überarbeitete",
+    "perfekt": "hat überarbeitet",
+    "aux": "haben"
+   }
   },
   {
    "id": "ueberfliegen",
@@ -136953,7 +137996,13 @@
    "level": "B1",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "überfordert",
+    "praeteritum": "überforderte",
+    "perfekt": "hat überfordert",
+    "aux": "haben"
+   }
   },
   {
    "id": "ueberfuellt",
@@ -137261,7 +138310,13 @@
    "level": "A2",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "übernachtet",
+    "praeteritum": "übernachtete",
+    "perfekt": "hat übernachtet",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -137847,7 +138902,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "überspringt",
+    "praeteritum": "übersprang",
+    "perfekt": "hat übersprungen",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-ueberstunde",
@@ -138015,7 +139076,13 @@
    "level": "B2",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "überwindet",
+    "praeteritum": "überwand",
+    "perfekt": "hat überwunden",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -138997,7 +140064,13 @@
    "level": "A2",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "steigt um",
+    "praeteritum": "stieg um",
+    "perfekt": "ist umgestiegen",
+    "aux": "sein"
+   }
   },
   {
    "article": "",
@@ -139032,7 +140105,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "stellt um",
+    "praeteritum": "stellte um",
+    "perfekt": "hat umgestellt",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -140910,7 +141989,13 @@
    "level": "B2",
    "topic": "general",
    "push": false,
-   "flag": "應與 das-unternehmen 區分；動詞較少用"
+   "flag": "應與 das-unternehmen 區分；動詞較少用",
+   "verb": {
+    "praesens3": "unternimmt",
+    "praeteritum": "unternahm",
+    "perfekt": "hat unternommen",
+    "aux": "haben"
+   }
   },
   {
    "article": "das",
@@ -142485,7 +143570,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verändert",
+    "praeteritum": "veränderte",
+    "perfekt": "hat verändert",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-veraenderung",
@@ -142557,7 +143648,13 @@
    "level": "B1",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "veranstaltet",
+    "praeteritum": "veranstaltete",
+    "perfekt": "hat veranstaltet",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -142951,7 +144048,13 @@
    "level": "B1",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verbietet",
+    "praeteritum": "verbot",
+    "perfekt": "hat verboten",
+    "aux": "haben"
+   }
   },
   {
    "id": "verbinden",
@@ -143060,7 +144163,13 @@
    "level": "C1",
    "topic": "nature",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verblüht",
+    "praeteritum": "verblühte",
+    "perfekt": "ist verblüht",
+    "aux": "sein"
+   }
   },
   {
    "id": "das-verbot",
@@ -143394,7 +144503,13 @@
    "level": "B1",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verbrennt",
+    "praeteritum": "verbrannte",
+    "perfekt": "hat verbrannt（燒掉某物）／ist verbrannt（被燒毀）",
+    "aux": "haben/sein"
+   }
   },
   {
    "article": "die",
@@ -143468,7 +144583,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verbringt",
+    "praeteritum": "verbrachte",
+    "perfekt": "hat verbracht",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-verdaechtige",
@@ -143480,7 +144601,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "嫌疑人（男性）"
+    "嫌疑人"
    ],
    "examples": [
     {
@@ -143500,7 +144621,8 @@
    "level": "B1",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "die"
   },
   {
    "article": "",
@@ -143782,7 +144904,13 @@
    "level": "B2",
    "topic": "nature",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verfault",
+    "praeteritum": "verfaulte",
+    "perfekt": "ist verfault",
+    "aux": "sein"
+   }
   },
   {
    "id": "verfuegbar",
@@ -144338,7 +145466,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verhindert",
+    "praeteritum": "verhinderte",
+    "perfekt": "hat verhindert",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-verkauf",
@@ -144683,7 +145817,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verlängert",
+    "praeteritum": "verlängerte",
+    "perfekt": "hat verlängert",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -145292,7 +146432,13 @@
    "level": "B1",
    "topic": "feel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "vermisst",
+    "praeteritum": "vermisste",
+    "perfekt": "hat vermisst",
+    "aux": "haben"
+   }
   },
   {
    "id": "vermitteln",
@@ -145673,7 +146819,13 @@
    "level": "B1",
    "topic": "travel",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verpasst",
+    "praeteritum": "verpasste",
+    "perfekt": "hat verpasst",
+    "aux": "haben"
+   }
   },
   {
    "id": "verreisen",
@@ -146039,7 +147191,13 @@
    "level": "B2",
    "topic": "home",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verschimmelt",
+    "praeteritum": "verschimmelte",
+    "perfekt": "ist verschimmelt",
+    "aux": "sein"
+   }
   },
   {
    "id": "verschlafen",
@@ -146148,7 +147306,13 @@
    "level": "B1",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verschluckt",
+    "praeteritum": "verschluckte",
+    "perfekt": "hat verschluckt",
+    "aux": "haben"
+   }
   },
   {
    "id": "verschmutzen",
@@ -146712,7 +147876,13 @@
    "level": "A1",
    "topic": "school",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "versteht",
+    "praeteritum": "verstand",
+    "perfekt": "hat verstanden",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -146752,7 +147922,13 @@
    "level": "B2",
    "topic": "home",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verstopft",
+    "praeteritum": "verstopfte",
+    "perfekt": "hat verstopft",
+    "aux": "haben"
+   }
   },
   {
    "id": "der-versuch",
@@ -147089,7 +148265,8 @@
    "level": "B1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "die"
   },
   {
    "article": "",
@@ -147344,7 +148521,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verzögert",
+    "praeteritum": "verzögerte",
+    "perfekt": "hat verzögert",
+    "aux": "haben"
+   }
   },
   {
    "id": "verzweifelt",
@@ -148866,7 +150049,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "kommt voran",
+    "praeteritum": "kam voran",
+    "perfekt": "ist vorangekommen",
+    "aux": "sein"
+   }
   },
   {
    "article": "",
@@ -148906,7 +150095,13 @@
    "level": "B2",
    "topic": "work",
    "push": false,
-   "flag": "釋義「預先做」可能是 vorarbeiten 的另一義，常指預先趕工"
+   "flag": "釋義「預先做」可能是 vorarbeiten 的另一義，常指預先趕工",
+   "verb": {
+    "praesens3": "arbeitet vor",
+    "praeteritum": "arbeitete vor",
+    "perfekt": "hat vorgearbeitet",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -149051,7 +150246,13 @@
    "level": "A2",
    "topic": "school",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bereitet vor",
+    "praeteritum": "bereitete vor",
+    "perfekt": "hat vorbereitet",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -149317,7 +150518,8 @@
    "level": "B1",
    "topic": "work",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "altArticle": "die"
   },
   {
    "id": "vorgestern",
@@ -149723,7 +150925,13 @@
    "level": "A2",
    "topic": "school",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "liest vor",
+    "praeteritum": "las vor",
+    "perfekt": "hat vorgelesen",
+    "aux": "haben"
+   }
   },
   {
    "article": "der",
@@ -150615,7 +151823,13 @@
    "level": "B2",
    "topic": "general",
    "push": false,
-   "flag": "少用，wach sein/bewachen 較常見"
+   "flag": "少用，wach sein/bewachen 較常見",
+   "verb": {
+    "praesens3": "wacht",
+    "praeteritum": "wachte",
+    "perfekt": "hat gewacht",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -150655,7 +151869,13 @@
    "level": "B1",
    "topic": "nature",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wächst",
+    "praeteritum": "wuchs",
+    "perfekt": "ist gewachsen",
+    "aux": "sein"
+   }
   },
   {
    "id": "der-wagen",
@@ -150767,7 +151987,13 @@
    "level": "B1",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wählt",
+    "praeteritum": "wählte",
+    "perfekt": "hat gewählt",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -151233,7 +152459,13 @@
    "level": "A2",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wandert",
+    "praeteritum": "wanderte",
+    "perfekt": "ist gewandert",
+    "aux": "sein"
+   }
   },
   {
    "article": "",
@@ -151917,7 +153149,13 @@
    "level": "A1",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wäscht",
+    "praeteritum": "wusch",
+    "perfekt": "hat gewaschen",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-waschmaschine",
@@ -152692,7 +153930,13 @@
    "level": "A2",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wirft weg",
+    "praeteritum": "warf weg",
+    "perfekt": "hat weggeworfen",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -152766,7 +154010,13 @@
    "level": "A2",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "tut weh",
+    "praeteritum": "tat weh",
+    "perfekt": "hat wehgetan",
+    "aux": "haben"
+   }
   },
   {
    "article": "das",
@@ -154256,7 +155506,13 @@
    "level": "A2",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wirft",
+    "praeteritum": "warf",
+    "perfekt": "hat geworfen",
+    "aux": "haben"
+   }
   },
   {
    "id": "das-werk",
@@ -155120,7 +156376,13 @@
    "level": "A2",
    "topic": "school",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wiederholt",
+    "praeteritum": "wiederholte",
+    "perfekt": "hat wiederholt",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -155270,7 +156532,13 @@
    "level": "A2",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "sieht wieder",
+    "praeteritum": "sah wieder",
+    "perfekt": "hat wiedergesehen",
+    "aux": "haben"
+   }
   },
   {
    "article": "das",
@@ -158164,7 +159432,13 @@
    "level": "B2",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "würzt",
+    "praeteritum": "würzte",
+    "perfekt": "hat gewürzt",
+    "aux": "haben"
+   }
   },
   {
    "id": "die-wueste",
@@ -158236,7 +159510,13 @@
    "level": "C1",
    "topic": "feel",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "wütet",
+    "praeteritum": "wütete",
+    "perfekt": "hat gewütet",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -158372,7 +159652,13 @@
    "level": "A1",
    "topic": "shop",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "zahlt",
+    "praeteritum": "zahlte",
+    "perfekt": "hat gezahlt",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -158412,7 +159698,13 @@
    "level": "A2",
    "topic": "time",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "zählt",
+    "praeteritum": "zählte",
+    "perfekt": "hat gezählt",
+    "aux": "haben"
+   }
   },
   {
    "id": "zahlreich",
@@ -158751,7 +160043,13 @@
    "level": "B1",
    "topic": "leisure",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "zaubert",
+    "praeteritum": "zauberte",
+    "perfekt": "hat gezaubert",
+    "aux": "haben"
+   }
   },
   {
    "id": "zehn",
@@ -160536,7 +161834,13 @@
    "level": "B1",
    "topic": "food",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "bereitet zu",
+    "praeteritum": "bereitete zu",
+    "perfekt": "hat zubereitet",
+    "aux": "haben"
+   }
   },
   {
    "article": "die",
@@ -161200,7 +162504,13 @@
    "level": "B2",
    "topic": "society",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lässt zu",
+    "praeteritum": "ließ zu",
+    "perfekt": "hat zugelassen",
+    "aux": "haben"
+   }
   },
   {
    "id": "zuletzt",
@@ -161400,7 +162710,13 @@
    "level": "A2",
    "topic": "daily",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "macht zu",
+    "praeteritum": "machte zu",
+    "perfekt": "hat zugemacht",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -161534,7 +162850,13 @@
    "level": "B1",
    "topic": "health",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "nimmt zu",
+    "praeteritum": "nahm zu",
+    "perfekt": "hat zugenommen",
+    "aux": "haben"
+   }
   },
   {
    "id": "zunehmend",
@@ -162241,7 +163563,13 @@
    "level": "B1",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "lebt zusammen",
+    "praeteritum": "lebte zusammen",
+    "perfekt": "hat zusammengelebt",
+    "aux": "haben"
+   }
   },
   {
    "id": "zusammenstellen",
@@ -163193,7 +164521,13 @@
    "level": "B2",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "zwingt",
+    "praeteritum": "zwang",
+    "perfekt": "hat gezwungen",
+    "aux": "haben"
+   }
   },
   {
    "id": "zwischen",

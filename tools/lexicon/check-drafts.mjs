@@ -51,6 +51,8 @@ for (const file of files) {
       const v = w.verb || {};
       for (const f of ['praesens3', 'praeteritum', 'perfekt']) if (!nfc(v[f])) bad(`動詞缺 ${f}`);
       if (!['haben', 'sein', 'haben/sein'].includes(v.aux)) bad(`動詞 aux ${v.aux}`);
+      // The site shows the bare form (fährt ab), the way every other verb is written.
+      if (/^(?:er\/sie\/es|er|sie|es|man)\s/.test(nfc(v.praesens3))) bad(`praesens3 不要帶代名詞：${v.praesens3}`);
     }
     if (existing.has(lemma(w))) bad('主字庫已有');
     if (seen.get(lemma(w)).length > 1) bad(`草稿重複：${seen.get(lemma(w)).join('、')}`);

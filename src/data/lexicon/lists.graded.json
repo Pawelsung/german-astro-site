@@ -184,7 +184,6 @@
      "der-magen",
      "meinen",
      "ueberreden",
-     "das-mittel",
      "der-faktor",
      "die-grundlage",
      "ausreichend",
@@ -676,7 +675,6 @@
      "der-magen",
      "meinen",
      "ueberreden",
-     "das-mittel",
      "der-faktor",
      "die-grundlage",
      "ausreichend",
@@ -2120,7 +2118,6 @@
      "die-brille",
      "die-bundeswehr",
      "die-chinesin",
-     "der-deutsche",
      "die-diebin",
      "die-direktorin",
      "die-donau",
@@ -2189,7 +2186,6 @@
      "die-klimaanlage",
      "die-kohlenhydrate",
      "die-kohlensaeure",
-     "der-konditor",
      "die-kraft",
      "die-kreditkarte",
      "die-kreuzung",
@@ -2443,7 +2439,6 @@
      "kein-wunder",
      "keine-zeit-verlieren",
      "keinen-plan-haben",
-     "kein",
      "keiner-weiss-es",
      "kennenlernen",
      "die-kinetische-skulptur",
@@ -2535,7 +2530,6 @@
      "schnell",
      "schottland",
      "schreien",
-     "der-schueler",
      "schwach",
      "schwaebisch",
      "schwitzen",
@@ -2543,7 +2537,6 @@
      "selbst",
      "seltsam",
      "setzen-sie-sich",
-     "sich-abwechseln",
      "sich-anhoeren",
      "sich-anstrengen",
      "sich-auskennen-mit",
@@ -2591,7 +2584,6 @@
      "steil",
      "stilles-wasser",
      "stolz-auf",
-     "die-studierenden",
      "stuttgart",
      "suchen",
      "suedlich-von",
@@ -2701,7 +2693,6 @@
      "zulassen",
      "zum-glueck",
      "zur-arbeit-gehen",
-     "zurzeit",
      "zwei-bis-dreimal-pro-woche",
      "zweimal-am-tag",
      "zweitens",
@@ -3567,7 +3558,6 @@
     "label": "Lektion 3｜Gesund bleiben",
     "ids": [
      "der-magen",
-     "das-mittel",
      "der-faktor",
      "die-grundlage",
      "das-fett",
@@ -4110,7 +4100,6 @@
      "der-umweltschutz",
      "die-umwelt",
      "die-energie",
-     "die-natur",
      "das-klima",
      "das-benzin"
     ]
@@ -4311,14 +4300,12 @@
    {
     "label": "📡 通訊與媒體",
     "ids": [
-     "das-gespraech",
      "der-anruf",
      "das-telefon",
      "die-information",
      "der-bericht",
      "der-umschlag",
-     "die-datei",
-     "das-programm"
+     "die-datei"
     ]
    },
    {
@@ -4343,19 +4330,16 @@
      "die-tankstelle",
      "der-fuehrerschein",
      "der-stau",
-     "der-unfall",
      "das-schild"
     ]
    },
    {
     "label": "⚽ 運動擴充",
     "ids": [
-     "der-verein",
      "die-mannschaft",
      "das-training",
      "das-stadion",
-     "der-sportplatz",
-     "die-halle"
+     "der-sportplatz"
     ]
    }
   ]

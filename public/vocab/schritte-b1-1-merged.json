@@ -2890,7 +2890,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "施魔法/變戲法",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "zauberte",
+      "perfekt_3sg": "hat gezaubert"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -2962,7 +2964,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "使著迷",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "faszinierte",
+      "perfekt_3sg": "hat fasziniert"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -2998,7 +3002,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "使不堪負荷",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "überforderte",
+      "perfekt_3sg": "hat überfordert"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -3106,7 +3112,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "改變/調整(習慣)",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "stellte um",
+      "perfekt_3sg": "hat umgestellt"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -3142,7 +3150,9 @@
       "type": "verb",
       "pattern": "v. refl.",
       "usageNoteZh": "溝通/理解",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "verständigte sich",
+      "perfekt_3sg": "hat sich verständigt"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -3178,7 +3188,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "釐清/弄清楚",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "klärte ab",
+      "perfekt_3sg": "hat abgeklärt"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -3282,7 +3294,9 @@
       "type": "verb",
       "pattern": "v. refl.",
       "usageNoteZh": "墜入愛河(口語)",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "verknallte sich",
+      "perfekt_3sg": "hat sich verknallt"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -6935,7 +6949,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "抱怨/發牢騷",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "meckerte",
+      "perfekt_3sg": "hat gemeckert"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -7113,7 +7129,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "胡鬧/瘋了",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "spann",
+      "perfekt_3sg": "hat gesponnen"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -7274,7 +7292,8 @@
     "legacyIds": [],
     "legacyKeys": [
       "der|Blog|部落格"
-    ]
+    ],
+    "altArticle": "das"
   },
   {
     "id": "b1_1_l02_hidden_012",
@@ -11052,7 +11071,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "加強/使強壯",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "kräftigte",
+      "perfekt_3sg": "hat gekräftigt"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -11124,7 +11145,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "有進展",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "kam voran",
+      "perfekt_3sg": "ist vorangekommen"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -11374,7 +11397,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "錯過",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "verpasste",
+      "perfekt_3sg": "hat verpasst"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -15202,7 +15227,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "邀請",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "lud ein",
+      "perfekt_3sg": "hat eingeladen"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -19031,7 +19058,7 @@
     "word": "Auszubildende",
     "plural": "die Auszubildenden",
     "translationZh": "學徒；受培訓者",
-    "exampleDe": "Ich habe gesehen, dass der Technomarkt zur Zeit Auszubildende sucht.",
+    "exampleDe": "Ich habe gesehen, dass der Technomarkt zurzeit Auszubildende sucht.",
     "exampleZh": "",
     "lessonTag": "Lektion 5｜Ausbildung und Beruf｜隱藏版進階詞",
     "pos": "noun",
@@ -19052,7 +19079,7 @@
     "source": "Schritte International Neu 5 B1.1 Hidden Advanced Vocabulary 100 Selection",
     "groupOrder": 4,
     "meaning": "學徒；受培訓者",
-    "example": "Ich habe gesehen, dass der Technomarkt zur Zeit Auszubildende sucht.",
+    "example": "Ich habe gesehen, dass der Technomarkt zurzeit Auszubildende sucht.",
     "errors": 0,
     "starred": false,
     "underlined": false,
@@ -19060,7 +19087,8 @@
     "legacyKeys": [
       "der|Auszubildende|學徒；受培訓者（女性：die Auszubildende）"
     ],
-    "note": "女性是 die Auszubildende"
+    "note": "女性是 die Auszubildende",
+    "altArticle": "die"
   },
   {
     "id": "b1_1_l05_hidden_003",
@@ -20291,7 +20319,8 @@
     "legacyIds": [],
     "legacyKeys": [
       "das|Sandwich|三明治"
-    ]
+    ],
+    "altArticle": "der"
   },
   {
     "id": "b1_1_l06_w005",
@@ -22080,7 +22109,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "睡個夠",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "schlief aus",
+      "perfekt_3sg": "hat ausgeschlafen"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",
@@ -24223,7 +24254,9 @@
       "type": "verb",
       "pattern": "v.",
       "usageNoteZh": "聲稱/主張",
-      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。",
+      "praeteritum_3sg": "behauptete",
+      "perfekt_3sg": "hat behauptet"
     },
     "level": "B1/B2",
     "sourceType": "hidden-advanced-vocabulary",

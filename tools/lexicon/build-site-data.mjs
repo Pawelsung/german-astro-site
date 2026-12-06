@@ -16,12 +16,17 @@ const readJson = url => JSON.parse(readFileSync(url, 'utf8'));
 // Words that may be picked for daily review or notifications.
 export const inPool = e => e.push && e.kind !== 'term' && e.kind !== 'chunk';
 
+// present3 is the bare third person singular ("fährt ab", "erfüllt sich"). Bank present tables
+// write it with a pronoun ("er fährt ab", "es erfüllt sich"), so the pronoun is dropped.
+const PRONOUN = /^(?:er\/sie\/es|er|sie|es|man)\s+/;
+const bare = s => String(s || '').trim().replace(PRONOUN, '');
+
 function verbForms(e) {
   if (e.pos !== 'verb') return 0;
-  if (e.verb) return [e.verb.praesens3 || '', e.verb.praeteritum || '', e.verb.perfekt || ''];
+  if (e.verb) return [bare(e.verb.praesens3), e.verb.praeteritum || '', e.verb.perfekt || ''];
   const p = e.practice;
   if (!p?.perfekt_3sg && !p?.praeteritum_3sg) return 0;
-  return [p.present?.['er/sie/es'] || '', p.praeteritum_3sg || '', p.perfekt_3sg || ''];
+  return [bare(p.present?.['er/sie/es']), p.praeteritum_3sg || '', p.perfekt_3sg || ''];
 }
 
 const { entries } = readJson(new URL('lexicon.graded.json', DATA));
@@ -88,6 +93,23 @@ const overrides = readJson(new URL('schritte-overrides.json', import.meta.url));
 for (const word of merged) Object.assign(word, overrides[word.id]);
 const unknownOverrides = Object.keys(overrides).filter(id => !merged.some(word => word.id === id));
 if (unknownOverrides.length) throw new Error(`schritte-overrides.json: unknown id ${unknownOverrides.join(', ')}`);
+// The bank keeps its legacy prose, but a second article or verb forms the lexicon has and the bank lacks
+// are copied in, so lesson 1 grades the word the same way in every bank. Neither field is part of wordKey.
+const bySource = new Map(entries.flatMap(e => e.sources.filter(s => s.id).map(s => [s.id, e])));
+let filled = 0;
+for (const word of merged) {
+  const e = [word.id, ...word.legacyIds].map(id => byId.get(id) || bySource.get(id))
+    .find(e => e && e.word === word.word && e.article === word.article);
+  if (!e) continue;
+  let changed = false;
+  if (e.altArticle && !word.altArticle) { word.altArticle = e.altArticle; changed = true; }
+  const forms = verbForms(e);
+  if (forms && forms[1] && forms[2] && word.practice && !word.practice.praeteritum_3sg && !word.practice.perfekt_3sg) {
+    word.practice = { ...word.practice, praeteritum_3sg: forms[1], perfekt_3sg: forms[2] };
+    changed = true;
+  }
+  if (changed) filled++;
+}
 writeFileSync(new URL('schritte-b1-1-merged.json', vocab), JSON.stringify(merged, null, 2) + '\n');
 const manifest = readJson(new URL('index.json', vocab));
 const preset = { id: 'schritte-b1-1', label: 'Schritte B1.1',
@@ -95,4 +117,4 @@ const preset = { id: 'schritte-b1-1', label: 'Schritte B1.1',
   path: '/vocab/schritte-b1-1-merged.json', count: merged.length };
 writeFileSync(new URL('index.json', vocab), JSON.stringify([preset,
   ...['course-notes', 'a1-b1-part1'].map(id => manifest.find(p => p.id === id))], null, 2) + '\n');
-console.log(`merged Schritte: ${merged.length}, underlined: ${merged.filter(w => w.underlined).length}`);
+console.log(`merged Schritte: ${merged.length}, underlined: ${merged.filter(w => w.underlined).length}, filled from lexicon: ${filled}`);

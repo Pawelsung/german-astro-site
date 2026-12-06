@@ -110,7 +110,11 @@
     "der-auszubildende": "學徒；受培訓者",
     "dunkel": "暗的；深色的",
     "die-u-bahn": "地鐵；捷運",
-    "sich-erfuellen": "（願望、夢想）實現；不作反身時：實現（願望）、滿足（要求）"
+    "sich-erfuellen": "（願望、夢想）實現；不作反身時：實現（願望）、滿足（要求）",
+    "der-deutsche": "德國人",
+    "der-hotelangestellte": "飯店員工",
+    "der-verdaechtige": "嫌疑人",
+    "das-ipad": "蘋果公司的平板電腦"
   },
   "example": {
     "ersparen": {
@@ -234,7 +238,7 @@
       "zh": "請讓我看一下您的證件。"
     },
     "der-auszubildende": {
-      "de": "Ich habe gesehen, dass der Technomarkt zur Zeit Auszubildende sucht.",
+      "de": "Ich habe gesehen, dass der Technomarkt zurzeit Auszubildende sucht.",
       "zh": "我看到那家電器賣場目前在徵學徒。"
     },
     "das-baby": {
@@ -1910,5 +1914,733 @@
   ],
   "preserveFlags": [
     "der-brokkoli-auflauf"
-  ]
+  ],
+  "altArticle": {
+    "der-angehoerige": "die",
+    "der-angestellte": "die",
+    "der-auszubildende": "die",
+    "der-bekannte": "die",
+    "der-deutsche": "die",
+    "der-erwachsene": "die",
+    "der-hotelangestellte": "die",
+    "der-verdaechtige": "die",
+    "der-verwandte": "die",
+    "der-vorgesetzte": "die",
+    "der-joghurt": "das",
+    "der-blog": "das",
+    "der-kaugummi": "das",
+    "der-liter": "das",
+    "das-bonbon": "der",
+    "die-cola": "das",
+    "das-event": "der",
+    "der-laptop": "das",
+    "das-sandwich": "der",
+    "die-paprika": "der"
+  },
+  "verb": {
+    "abklaeren": {
+      "praesens3": "klärt ab",
+      "praeteritum": "klärte ab",
+      "perfekt": "hat abgeklärt",
+      "aux": "haben"
+    },
+    "ausschlafen": {
+      "praesens3": "schläft aus",
+      "praeteritum": "schlief aus",
+      "perfekt": "hat ausgeschlafen",
+      "aux": "haben"
+    },
+    "behaupten": {
+      "praesens3": "behauptet",
+      "praeteritum": "behauptete",
+      "perfekt": "hat behauptet",
+      "aux": "haben"
+    },
+    "einladen": {
+      "praesens3": "lädt ein",
+      "praeteritum": "lud ein",
+      "perfekt": "hat eingeladen",
+      "aux": "haben"
+    },
+    "faszinieren": {
+      "praesens3": "fasziniert",
+      "praeteritum": "faszinierte",
+      "perfekt": "hat fasziniert",
+      "aux": "haben"
+    },
+    "kraeftigen": {
+      "praesens3": "kräftigt",
+      "praeteritum": "kräftigte",
+      "perfekt": "hat gekräftigt",
+      "aux": "haben"
+    },
+    "meckern": {
+      "praesens3": "meckert",
+      "praeteritum": "meckerte",
+      "perfekt": "hat gemeckert",
+      "aux": "haben"
+    },
+    "sich-verknallen": {
+      "praesens3": "verknallt sich",
+      "praeteritum": "verknallte sich",
+      "perfekt": "hat sich verknallt",
+      "aux": "haben"
+    },
+    "sich-verstaendigen": {
+      "praesens3": "verständigt sich",
+      "praeteritum": "verständigte sich",
+      "perfekt": "hat sich verständigt",
+      "aux": "haben"
+    },
+    "spinnen": {
+      "praesens3": "spinnt",
+      "praeteritum": "spann",
+      "perfekt": "hat gesponnen",
+      "aux": "haben"
+    },
+    "ueberfordern": {
+      "praesens3": "überfordert",
+      "praeteritum": "überforderte",
+      "perfekt": "hat überfordert",
+      "aux": "haben"
+    },
+    "umstellen": {
+      "praesens3": "stellt um",
+      "praeteritum": "stellte um",
+      "perfekt": "hat umgestellt",
+      "aux": "haben"
+    },
+    "verpassen": {
+      "praesens3": "verpasst",
+      "praeteritum": "verpasste",
+      "perfekt": "hat verpasst",
+      "aux": "haben"
+    },
+    "vorankommen": {
+      "praesens3": "kommt voran",
+      "praeteritum": "kam voran",
+      "perfekt": "ist vorangekommen",
+      "aux": "sein"
+    },
+    "zaubern": {
+      "praesens3": "zaubert",
+      "praeteritum": "zauberte",
+      "perfekt": "hat gezaubert",
+      "aux": "haben"
+    },
+    "abfahren": {
+      "praesens3": "fährt ab"
+    },
+    "abholen": {
+      "praesens3": "holt ab"
+    },
+    "ablehnen": {
+      "praesens3": "lehnt ab"
+    },
+    "abstellen": {
+      "praesens3": "stellt ab"
+    },
+    "abstimmen": {
+      "praesens3": "stimmt ab"
+    },
+    "ahnen": {
+      "praesens3": "ahnt"
+    },
+    "anbauen": {
+      "praesens3": "baut an"
+    },
+    "anbieten": {
+      "praesens3": "bietet an"
+    },
+    "anerkennen": {
+      "praesens3": "erkennt an"
+    },
+    "anfangen": {
+      "praesens3": "fängt an"
+    },
+    "ankommen": {
+      "praesens3": "kommt an"
+    },
+    "anmachen": {
+      "praesens3": "macht an"
+    },
+    "anrufen": {
+      "praesens3": "ruft an"
+    },
+    "anschalten": {
+      "praesens3": "schaltet an"
+    },
+    "anstecken": {
+      "praesens3": "steckt an"
+    },
+    "anziehen": {
+      "praesens3": "zieht an"
+    },
+    "aufessen": {
+      "praesens3": "isst auf"
+    },
+    "aufhoeren": {
+      "praesens3": "hört auf"
+    },
+    "aufladen": {
+      "praesens3": "lädt auf"
+    },
+    "aufmachen": {
+      "praesens3": "macht auf"
+    },
+    "aufnehmen": {
+      "praesens3": "nimmt auf"
+    },
+    "aufraeumen": {
+      "praesens3": "räumt auf"
+    },
+    "aufstehen": {
+      "praesens3": "steht auf"
+    },
+    "aufwachsen": {
+      "praesens3": "wächst auf"
+    },
+    "ausbeuten": {
+      "praesens3": "beutet aus"
+    },
+    "ausbilden": {
+      "praesens3": "bildet aus"
+    },
+    "ausfallen": {
+      "praesens3": "fällt aus"
+    },
+    "ausleihen": {
+      "praesens3": "leiht aus"
+    },
+    "ausmachen": {
+      "praesens3": "macht aus"
+    },
+    "ausschalten": {
+      "praesens3": "schaltet aus"
+    },
+    "aussehen": {
+      "praesens3": "sieht aus"
+    },
+    "aussteigen": {
+      "praesens3": "steigt aus"
+    },
+    "ausstossen": {
+      "praesens3": "stößt aus"
+    },
+    "austrinken": {
+      "praesens3": "trinkt aus"
+    },
+    "backen": {
+      "praesens3": "backt"
+    },
+    "beben": {
+      "praesens3": "bebt"
+    },
+    "bedecken": {
+      "praesens3": "bedeckt"
+    },
+    "beginnen": {
+      "praesens3": "beginnt"
+    },
+    "beibringen": {
+      "praesens3": "bringt bei"
+    },
+    "belasten": {
+      "praesens3": "belastet"
+    },
+    "beleben": {
+      "praesens3": "belebt"
+    },
+    "beneiden": {
+      "praesens3": "beneidet"
+    },
+    "bestimmen": {
+      "praesens3": "bestimmt"
+    },
+    "beten": {
+      "praesens3": "betet"
+    },
+    "betreiben": {
+      "praesens3": "betreibt"
+    },
+    "bleiben": {
+      "praesens3": "bleibt"
+    },
+    "bluehen": {
+      "praesens3": "blüht"
+    },
+    "brennen": {
+      "praesens3": "brennt"
+    },
+    "buchen": {
+      "praesens3": "bucht"
+    },
+    "bummeln": {
+      "praesens3": "bummelt"
+    },
+    "dauern": {
+      "praesens3": "dauert"
+    },
+    "drehen": {
+      "praesens3": "dreht"
+    },
+    "einaeschern": {
+      "praesens3": "äschert ein"
+    },
+    "einchecken": {
+      "praesens3": "checkt ein"
+    },
+    "einkaufen": {
+      "praesens3": "kauft ein"
+    },
+    "einmachen": {
+      "praesens3": "macht ein"
+    },
+    "einschalten": {
+      "praesens3": "schaltet ein"
+    },
+    "einschlafen": {
+      "praesens3": "schläft ein"
+    },
+    "entdecken": {
+      "praesens3": "entdeckt"
+    },
+    "entkommen": {
+      "praesens3": "entkommt"
+    },
+    "entlassen": {
+      "praesens3": "entlässt"
+    },
+    "entschaedigen": {
+      "praesens3": "entschädigt"
+    },
+    "entscheiden": {
+      "praesens3": "entscheidet"
+    },
+    "enttaeuschen": {
+      "praesens3": "enttäuscht"
+    },
+    "entzuenden": {
+      "praesens3": "entzündet"
+    },
+    "erfahren": {
+      "praesens3": "erfährt"
+    },
+    "erkennen": {
+      "praesens3": "erkennt"
+    },
+    "erneuern": {
+      "praesens3": "erneuert"
+    },
+    "ersparen": {
+      "praesens3": "erspart"
+    },
+    "ertragen": {
+      "praesens3": "erträgt"
+    },
+    "fehlen": {
+      "praesens3": "fehlt"
+    },
+    "feiern": {
+      "praesens3": "feiert"
+    },
+    "fernsehen": {
+      "praesens3": "sieht fern"
+    },
+    "fliehen": {
+      "praesens3": "flieht"
+    },
+    "fluechten": {
+      "praesens3": "flüchtet"
+    },
+    "foerdern": {
+      "praesens3": "fördert"
+    },
+    "fordern": {
+      "praesens3": "fordert"
+    },
+    "fortgehen": {
+      "praesens3": "geht fort"
+    },
+    "freihaben": {
+      "praesens3": "hat frei"
+    },
+    "fruehstuecken": {
+      "praesens3": "frühstückt"
+    },
+    "gefallen": {
+      "praesens3": "gefällt"
+    },
+    "gehoeren": {
+      "praesens3": "gehört"
+    },
+    "geniessen": {
+      "praesens3": "genießt"
+    },
+    "graben": {
+      "praesens3": "gräbt"
+    },
+    "grillen": {
+      "praesens3": "grillt"
+    },
+    "haengen": {
+      "praesens3": "hängt"
+    },
+    "heimgehen": {
+      "praesens3": "geht heim"
+    },
+    "herausgeben": {
+      "praesens3": "gibt heraus"
+    },
+    "herunterladen": {
+      "praesens3": "lädt herunter"
+    },
+    "hinfallen": {
+      "praesens3": "fällt hin"
+    },
+    "hochladen": {
+      "praesens3": "lädt hoch"
+    },
+    "impfen": {
+      "praesens3": "impft"
+    },
+    "kennenlernen": {
+      "praesens3": "lernt kennen"
+    },
+    "klingen": {
+      "praesens3": "klingt"
+    },
+    "laden": {
+      "praesens3": "lädt"
+    },
+    "laufen": {
+      "praesens3": "läuft"
+    },
+    "legen": {
+      "praesens3": "legt"
+    },
+    "lehren": {
+      "praesens3": "lehrt"
+    },
+    "leihen": {
+      "praesens3": "leiht"
+    },
+    "malen": {
+      "praesens3": "malt"
+    },
+    "mitbringen": {
+      "praesens3": "bringt mit"
+    },
+    "mitessen": {
+      "praesens3": "isst mit"
+    },
+    "mitfeiern": {
+      "praesens3": "feiert mit"
+    },
+    "mitnehmen": {
+      "praesens3": "nimmt mit"
+    },
+    "mobben": {
+      "praesens3": "mobbt"
+    },
+    "nennen": {
+      "praesens3": "nennt"
+    },
+    "nerven": {
+      "praesens3": "nervt"
+    },
+    "oeffnen": {
+      "praesens3": "öffnet"
+    },
+    "passen": {
+      "praesens3": "passt"
+    },
+    "passieren": {
+      "praesens3": "passiert"
+    },
+    "planschen": {
+      "praesens3": "planscht"
+    },
+    "regnen": {
+      "praesens3": "regnet"
+    },
+    "reisen": {
+      "praesens3": "reist"
+    },
+    "reiten": {
+      "praesens3": "reitet"
+    },
+    "riechen": {
+      "praesens3": "riecht"
+    },
+    "ruehren": {
+      "praesens3": "rührt"
+    },
+    "schenken": {
+      "praesens3": "schenkt"
+    },
+    "schliessen": {
+      "praesens3": "schließt"
+    },
+    "schmecken": {
+      "praesens3": "schmeckt"
+    },
+    "schneien": {
+      "praesens3": "schneit"
+    },
+    "schreien": {
+      "praesens3": "schreit"
+    },
+    "schwitzen": {
+      "praesens3": "schwitzt"
+    },
+    "setzen": {
+      "praesens3": "setzt"
+    },
+    "sich-abwechseln": {
+      "praesens3": "wechselt sich ab"
+    },
+    "sich-aergern-ueber": {
+      "praesens3": "ärgert sich"
+    },
+    "sich-anhoeren": {
+      "praesens3": "hört sich an"
+    },
+    "sich-auskennen-mit": {
+      "praesens3": "kennt sich aus"
+    },
+    "sich-ausruhen": {
+      "praesens3": "ruht sich aus"
+    },
+    "sich-beklagen": {
+      "praesens3": "beklagt sich"
+    },
+    "sich-drehen-um": {
+      "praesens3": "dreht sich"
+    },
+    "sich-entscheiden-fuer-gegen": {
+      "praesens3": "entscheidet sich"
+    },
+    "sich-entschuldigen": {
+      "praesens3": "entschuldigt sich"
+    },
+    "sich-entspannen": {
+      "praesens3": "entspannt sich"
+    },
+    "sich-erkaelten": {
+      "praesens3": "erkältet sich"
+    },
+    "sich-etwas-kaufen": {
+      "praesens3": "kauft sich etwas",
+      "praeteritum": "kaufte sich etwas"
+    },
+    "sich-freuen-auf": {
+      "praesens3": "freut sich"
+    },
+    "sich-freuen-ueber": {
+      "praesens3": "freut sich"
+    },
+    "sich-interessieren-fuer": {
+      "praesens3": "interessiert sich"
+    },
+    "sich-kuemmern-um": {
+      "praesens3": "kümmert sich"
+    },
+    "sich-reimen": {
+      "praesens3": "reimt sich"
+    },
+    "sich-setzen": {
+      "praesens3": "setzt sich"
+    },
+    "sich-streiten": {
+      "praesens3": "streitet sich"
+    },
+    "sich-testen-lassen": {
+      "praesens3": "lässt sich testen"
+    },
+    "sich-treffen": {
+      "praesens3": "trifft sich"
+    },
+    "sich-unsicher-fuehlen": {
+      "praesens3": "fühlt sich unsicher"
+    },
+    "sich-unterhalten": {
+      "praesens3": "unterhält sich"
+    },
+    "sich-verabreden": {
+      "praesens3": "verabredet sich"
+    },
+    "sich-verspaeten": {
+      "praesens3": "verspätet sich"
+    },
+    "sich-vorbereiten-auf": {
+      "praesens3": "bereitet sich vor"
+    },
+    "sich-wehren": {
+      "praesens3": "wehrt sich"
+    },
+    "sitzen": {
+      "praesens3": "sitzt"
+    },
+    "sorgen": {
+      "praesens3": "sorgt"
+    },
+    "stattfinden": {
+      "praesens3": "findet statt"
+    },
+    "stellen": {
+      "praesens3": "stellt"
+    },
+    "sterben": {
+      "praesens3": "stirbt"
+    },
+    "streiten": {
+      "praesens3": "streitet"
+    },
+    "tauchen": {
+      "praesens3": "taucht"
+    },
+    "tragen": {
+      "praesens3": "trägt"
+    },
+    "trauen": {
+      "praesens3": "traut"
+    },
+    "tun": {
+      "praesens3": "tut"
+    },
+    "ueberarbeiten": {
+      "praesens3": "überarbeitet"
+    },
+    "uebernachten": {
+      "praesens3": "übernachtet"
+    },
+    "ueberspringen": {
+      "praesens3": "überspringt"
+    },
+    "ueberwinden": {
+      "praesens3": "überwindet"
+    },
+    "umsteigen": {
+      "praesens3": "steigt um"
+    },
+    "unternehmen": {
+      "praesens3": "unternimmt"
+    },
+    "veraendern": {
+      "praesens3": "verändert"
+    },
+    "veranstalten": {
+      "praesens3": "veranstaltet"
+    },
+    "verbieten": {
+      "praesens3": "verbietet"
+    },
+    "verbluehen": {
+      "praesens3": "verblüht"
+    },
+    "verbrennen": {
+      "praesens3": "verbrennt",
+      "aux": "haben/sein"
+    },
+    "verbringen": {
+      "praesens3": "verbringt"
+    },
+    "verfaulen": {
+      "praesens3": "verfault"
+    },
+    "verhindern": {
+      "praesens3": "verhindert"
+    },
+    "verlaengern": {
+      "praesens3": "verlängert"
+    },
+    "vermissen": {
+      "praesens3": "vermisst"
+    },
+    "verschimmeln": {
+      "praesens3": "verschimmelt"
+    },
+    "verschlucken": {
+      "praesens3": "verschluckt"
+    },
+    "verstehen": {
+      "praesens3": "versteht"
+    },
+    "verstopfen": {
+      "praesens3": "verstopft"
+    },
+    "verzoegern": {
+      "praesens3": "verzögert"
+    },
+    "vorarbeiten": {
+      "praesens3": "arbeitet vor"
+    },
+    "vorbereiten": {
+      "praesens3": "bereitet vor"
+    },
+    "vorlesen": {
+      "praesens3": "liest vor"
+    },
+    "wachen": {
+      "praesens3": "wacht"
+    },
+    "wachsen": {
+      "praesens3": "wächst"
+    },
+    "waehlen": {
+      "praesens3": "wählt"
+    },
+    "wandern": {
+      "praesens3": "wandert"
+    },
+    "waschen": {
+      "praesens3": "wäscht"
+    },
+    "wegwerfen": {
+      "praesens3": "wirft weg"
+    },
+    "wehtun": {
+      "praesens3": "tut weh"
+    },
+    "werfen": {
+      "praesens3": "wirft"
+    },
+    "wiederholen": {
+      "praesens3": "wiederholt"
+    },
+    "wiedersehen": {
+      "praesens3": "sieht wieder"
+    },
+    "wuerzen": {
+      "praesens3": "würzt"
+    },
+    "wueten": {
+      "praesens3": "wütet"
+    },
+    "zaehlen": {
+      "praesens3": "zählt"
+    },
+    "zahlen": {
+      "praesens3": "zahlt"
+    },
+    "zubereiten": {
+      "praesens3": "bereitet zu"
+    },
+    "zulassen": {
+      "praesens3": "lässt zu"
+    },
+    "zumachen": {
+      "praesens3": "macht zu"
+    },
+    "zunehmen": {
+      "praesens3": "nimmt zu"
+    },
+    "zusammenleben": {
+      "praesens3": "lebt zusammen"
+    },
+    "zwingen": {
+      "praesens3": "zwingt"
+    }
+  }
 }
