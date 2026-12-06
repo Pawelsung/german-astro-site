@@ -1,5 +1,7 @@
 import { ACTIVITY_KEY, readActivity, getDeviceId, activityToCloud, activityToLocal, mergeActivityValues } from './dailyActivity.mjs';
 import { REVIEW_KEY, decodeReview, encodeReview, mergeReview } from './reviewStore.mjs';
+import { stampMs, syncNow, trustedStamp } from './syncTime.mjs';
+import { ARCHIVE_KEY, encodeLesson1, localRecords, mergeLesson1 } from './lesson1Sync.mjs';
 
 export const PROGRESS_KEYS = {
   lesson1Words: 'deutschLernkartenDB_vPro',
@@ -126,9 +128,9 @@ export function getLearningSummary() {
   const lesson5Bookmarks = Array.isArray(lesson5Progress?.bookmarks) ? lesson5Progress.bookmarks : [];
 
   const lesson1WordCount = Array.isArray(lesson1Words) ? lesson1Words.length : 0;
-  const lesson1ErrorCount = Array.isArray(lesson1Words)
-    ? lesson1Words.filter((word: any) => (word?.errors || 0) > 0).length
-    : 0;
+  // Before lesson 1 has loaded a bank on this device, its synced progress waits in the archive.
+  const lesson1Progress = lesson1WordCount ? lesson1Words : [...localRecords({ archive: readJSON(ARCHIVE_KEY, {}) }).values()];
+  const lesson1ErrorCount = lesson1Progress.filter((word: any) => (word?.errors || 0) > 0).length;
   const lesson3WrongCount = lesson3Items.filter(
     needsReview
   ).length;
@@ -150,9 +152,7 @@ export function getLearningSummary() {
   const lesson8WrongCount = lesson8Items.filter(needsReview).length;
   const lesson9AnsweredCount = lesson9Items.filter((item: any) => item?.answered).length;
   const lesson9WrongCount = lesson9Items.filter(needsReview).length;
-  const lesson1PracticedCount = Array.isArray(lesson1Words)
-    ? lesson1Words.filter((word: any) => (word?.attempts || 0) > 0 || (word?.seen || 0) > 0).length
-    : 0;
+  const lesson1PracticedCount = lesson1Progress.filter((word: any) => (word?.attempts || 0) > 0 || (word?.seen || 0) > 0).length;
   const lesson3PracticedCount = lesson3Items.filter(
     (item: any) => (item?.seenCount || 0) + (item?.correctCount || 0) + (item?.wrongCount || 0) > 0
   ).length;
@@ -162,7 +162,7 @@ export function getLearningSummary() {
     lesson1WordCount,
     lesson1ErrorCount,
     lesson1PracticedCount,
-    lesson1StarredCount: Array.isArray(lesson1Words) ? lesson1Words.filter((word: any) => word?.starred).length : 0,
+    lesson1StarredCount: lesson1Progress.filter((word: any) => word?.starred).length,
     lesson2StarredCount: lesson2Progress.starred.length,
     lesson2ReviewCount: Object.values(lesson2Progress.srs || {}).filter((item) => isLesson2Due(item)).length,
     lesson2PracticedCount: Object.keys(lesson2Progress.srs || {}).length,
@@ -204,78 +204,91 @@ export function getLearningSummary() {
 }
 
 function mergeUnique(a: any[] = [], b: any[] = []) {
-  return [...new Set([...a, ...b])];
+  return [...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])])];
 }
 
-function mergeObjects(local: any = {}, remote: any = {}) {
-  const result = { ...remote, ...local };
-  for (const key of Object.keys(remote || {})) {
-    const a = local?.[key];
-    const b = remote[key];
-    const at = a?.updatedAt || a?.lastAnsweredAt || a?.answeredAt || '';
-    const bt = b?.updatedAt || b?.lastAnsweredAt || b?.answeredAt || '';
-    if (bt > at) result[key] = b;
+// Lists of marks (lesson 2 stars, lesson 5 bookmarks) carry no time per item, so a plain union
+// brings back whatever another device removed. `base` is the list as it stood after this
+// device's last sync: an item missing on one side but present in base was removed there.
+// Without a base (first sync on this device) nothing can be told apart, so the union stays.
+export function mergeMarks(local: any, remote: any, base: any[] | null = null) {
+  // A side with no list says nothing about removals.
+  if (!Array.isArray(remote)) return Array.isArray(local) ? local : [];
+  if (!Array.isArray(local)) return remote;
+  const a = local;
+  const b = remote;
+  if (!Array.isArray(base)) return mergeUnique(a, b);
+  const inA = new Set(a);
+  const inB = new Set(b);
+  const before = new Set(base);
+  return mergeUnique(a, b).filter((item) => (inA.has(item) && inB.has(item)) || !before.has(item));
+}
+
+const stampOf = (item: any) => item?.updatedAt || item?.lastAnsweredAt || item?.answeredAt || '';
+
+// Neither side knows when it changed: keep the larger counts and any flag that is on.
+function combineUnstamped(a: any, b: any) {
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) || Array.isArray(b)) return a ?? b;
+  const result = { ...b, ...a };
+  for (const field of Object.keys(b)) {
+    if (typeof a[field] === 'number' && typeof b[field] === 'number') result[field] = Math.max(a[field], b[field]);
+    else if (typeof a[field] === 'boolean' && typeof b[field] === 'boolean') result[field] = a[field] || b[field];
   }
   return result;
 }
 
-function getWordKey(word: any) {
-  return String(word?.id || `${word?.article || ''}:${word?.word || ''}:${word?.meaning || ''}`);
+export function mergeObjects(local: any = {}, remote: any = {}, now = syncNow()) {
+  const result = { ...(remote || {}), ...(local || {}) };
+  for (const key of Object.keys(remote || {})) {
+    const a = local?.[key];
+    const b = remote[key];
+    if (a === undefined) continue;
+    const as = stampOf(a);
+    const bs = stampOf(b);
+    if (!as && !bs) { result[key] = combineUnstamped(a, b); continue; }
+    // A stamp from a clock far ahead loses to any believable one (see syncTime.mjs).
+    const at = trustedStamp(as, now);
+    const bt = trustedStamp(bs, now);
+    if (at !== bt ? bt > at : stampMs(bs) > stampMs(as)) result[key] = b;
+  }
+  return result;
 }
 
-function mergeLesson1Words(localWords: any[] = [], remoteWords: any[] = []) {
-  if (!Array.isArray(localWords) || localWords.length === 0) return remoteWords || [];
-  if (!Array.isArray(remoteWords) || remoteWords.length === 0) return localWords;
+type MergeContext = { marks?: Record<string, any[] | null>; now?: number };
 
-  const merged = new Map<string, any>();
-
-  remoteWords.forEach((word) => {
-    merged.set(getWordKey(word), word);
-  });
-
-  localWords.forEach((word) => {
-    const key = getWordKey(word);
-    const remoteWord = merged.get(key);
-    if (!remoteWord) {
-      merged.set(key, word);
-      return;
-    }
-
-    merged.set(key, {
-      ...remoteWord,
-      ...word,
-      ...((word.updatedAt || remoteWord.updatedAt)
-        ? ((word.updatedAt || '') >= (remoteWord.updatedAt || '') ? word : remoteWord)
-        : { errors: Math.max(remoteWord.errors || 0, word.errors || 0), starred: Boolean(remoteWord.starred || word.starred) })
-    });
-  });
-
-  return [...merged.values()];
-}
-
-function mergeLesson2(local: any = defaultLesson2Progress, remote: any = defaultLesson2Progress) {
+function mergeLesson2(local: any = defaultLesson2Progress, remote: any = defaultLesson2Progress, context: MergeContext = {}) {
   return {
-    starred: mergeUnique(local.starred, remote.starred),
-    srs: mergeObjects(local.srs, remote.srs),
+    starred: mergeMarks(local?.starred, remote?.starred, context.marks?.lesson2 ?? null),
+    srs: mergeObjects(local?.srs, remote?.srs, context.now),
     // Merging runs on every upload, so the same record arriving twice must count once.
-    history: [...new Map([...(remote.history || []), ...(local.history || [])].map((record) => [JSON.stringify(record), record])).values()].slice(-250)
+    history: [...new Map([...(remote?.history || []), ...(local?.history || [])].map((record) => [JSON.stringify(record), record])).values()].slice(-250)
   };
 }
 
-function mergeLesson5(local: any = {}, remote: any = {}) {
-  const answers = mergeObjects(local?.answers, remote?.answers);
+function mergeLesson5(local: any = {}, remote: any = {}, context: MergeContext = {}) {
+  const answers = mergeObjects(local?.answers, remote?.answers, context.now);
   return {
     answers,
-    mistakes: Object.entries(answers).filter(([, value]: any) => !value.correct).map(([key]) => key),
-    bookmarks: mergeUnique(local?.bookmarks, remote?.bookmarks)
+    mistakes: Object.entries(answers).filter(([, value]: any) => !value?.correct).map(([key]) => key),
+    bookmarks: mergeMarks(local?.bookmarks, remote?.bookmarks, context.marks?.lesson5 ?? null)
   };
 }
+
+const mergeMap = (local: any, remote: any, context: MergeContext = {}) => mergeObjects(local, remote, context.now);
 
 // The one list of lessons that sync. Reading, uploading and downloading all walk it,
 // so a new lesson needs a key in PROGRESS_KEYS and a line here, nothing more.
-const LESSON_MERGERS: Record<string, (local: any, remote: any) => any> = {
-  lesson2: mergeLesson2, lesson3: mergeObjects, lesson4: mergeObjects, lesson5: mergeLesson5, lesson6: mergeObjects, lesson7: mergeObjects, lesson8: mergeObjects, lesson9: mergeObjects
+const LESSON_MERGERS: Record<string, (local: any, remote: any, context?: MergeContext) => any> = {
+  lesson2: mergeLesson2, lesson3: mergeMap, lesson4: mergeMap, lesson5: mergeLesson5, lesson6: mergeMap, lesson7: mergeMap, lesson8: mergeMap, lesson9: mergeMap
 };
+
+// The mark lists that need a remembered base for mergeMarks, read from synced values.
+export function marksOf(progress: any = {}) {
+  return {
+    lesson2: Array.isArray(progress?.lesson2?.starred) ? progress.lesson2.starred : [],
+    lesson5: Array.isArray(progress?.lesson5?.bookmarks) ? progress.lesson5.bookmarks : []
+  };
+}
 export const MERGED_LESSON_KEYS = Object.keys(LESSON_MERGERS);
 
 function storageKey(key: string) {
@@ -291,10 +304,23 @@ function mapLessons(fn: (key: string) => any) {
 }
 
 // An upload replaces the cloud copy, so it must first take in what other devices put there.
-export function mergeLessonValue(key: string, local: any, remote: any) {
+export function mergeLessonValue(key: string, local: any, remote: any, context: MergeContext = {}) {
   if (remote === undefined || remote === null) return local ?? null;
   if (local === undefined || local === null) return remote;
-  return LESSON_MERGERS[key](local, remote);
+  return LESSON_MERGERS[key](local, remote, context);
+}
+
+// Lesson 1 keeps its words locally in two places: the current bank and the archive of other banks.
+export function readLesson1Local() {
+  return { words: readJSON(PROGRESS_KEYS.lesson1Words, []), archive: readJSON(ARCHIVE_KEY, {}) };
+}
+
+// Merges the cloud copy of lesson 1 into this device; returns the value to upload.
+export function mergeLesson1Remote(remote: any, now = syncNow()) {
+  const result = mergeLesson1({ ...readLesson1Local(), remote, now });
+  if (result.words) writeJSON(PROGRESS_KEYS.lesson1Words, result.words);
+  if (result.archive) writeJSON(ARCHIVE_KEY, result.archive);
+  return { value: result.value, changed: Boolean(result.words) };
 }
 
 // Activity has a distinct local shape; never put its key in PROGRESS_KEYS.
@@ -321,7 +347,8 @@ export function mergeRemoteActivity(remote: any) {
 
 export function collectLocalProgress() {
   return {
-    lesson1Words: readJSON(PROGRESS_KEYS.lesson1Words, []),
+    // The cloud keeps a compact record per practised word (see lesson1Sync.mjs).
+    lesson1Words: encodeLesson1(localRecords(readLesson1Local())),
     lesson1Stats: readJSON(PROGRESS_KEYS.lesson1Stats, null),
     ...mapLessons(readLesson),
     activity: localActivity(),
@@ -330,20 +357,20 @@ export function collectLocalProgress() {
   };
 }
 
-export function mergeRemoteProgress(remoteProgress: any = {}) {
+export function mergeRemoteProgress(remoteProgress: any = {}, context: MergeContext = {}) {
   const local: Record<string, any> = collectLocalProgress();
+  const now = context.now ?? syncNow();
   const merged: Record<string, any> = {
     activity: mergeRemoteActivity(remoteProgress.activity),
-    lesson1Words: mergeLesson1Words(local.lesson1Words, remoteProgress.lesson1Words),
+    lesson1Words: mergeLesson1Remote(remoteProgress.lesson1Words, now).value,
     lesson1Stats: local.lesson1Stats || remoteProgress.lesson1Stats || null,
-    ...mapLessons((key) => LESSON_MERGERS[key](local[key], remoteProgress[key])),
+    ...mapLessons((key) => mergeLessonValue(key, local[key], remoteProgress[key], { ...context, now })),
     review: local.review || remoteProgress.review
       ? encodeReview(mergeReview(decodeReview(local.review), decodeReview(remoteProgress.review)))
       : null,
     updatedAt: new Date().toISOString()
   };
 
-  writeJSON(PROGRESS_KEYS.lesson1Words, merged.lesson1Words);
   if (merged.lesson1Stats) writeJSON(PROGRESS_KEYS.lesson1Stats, merged.lesson1Stats);
   MERGED_LESSON_KEYS.forEach((key) => writeJSON(storageKey(key), merged[key]));
   if (merged.review) writeJSON(PROGRESS_KEYS.review, merged.review);

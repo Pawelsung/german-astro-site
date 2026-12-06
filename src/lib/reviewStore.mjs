@@ -4,6 +4,8 @@
 // Stored as strings rather than Firestore maps: 3012 words × 8 fields × 2 automatic
 // indexes would exceed Firestore's 40,000 index entries per document.
 
+import { trustedStamp } from './syncTime.mjs';
+
 export const REVIEW_KEY = 'gw-review-v1';
 export const DEFAULT_DAILY_GOAL = 15;
 export const INTERVALS = [0, 1, 3, 7, 16, 35];
@@ -88,11 +90,16 @@ export function decodeReview(stored) {
   return review;
 }
 
+// A stamp from a clock far ahead (see syncTime.mjs) loses to any believable one.
+function newer(a, b) {
+  const at = trustedStamp(a.t || 0);
+  const bt = trustedStamp(b.t || 0);
+  if (at !== bt) return at > bt ? a : b;
+  return a.t !== b.t ? (a.t > b.t ? a : b) : null;
+}
+
 function mergeRecord(a, b) {
-  let winner;
-  if (a.t !== b.t) winner = a.t > b.t ? a : b;
-  else if (a.b !== b.b) winner = a.b < b.b ? a : b;
-  else winner = a.d <= b.d ? a : b;
+  const winner = newer(a, b) || (a.b !== b.b ? (a.b < b.b ? a : b) : (a.d <= b.d ? a : b));
   const merged = { ...winner };
   for (const f of COUNTERS) merged[f] = Math.max(a[f] || 0, b[f] || 0);
   // aw is a current state rather than a count, so the newer record decides it.
@@ -101,7 +108,8 @@ function mergeRecord(a, b) {
 }
 
 function mergeStar(a, b) {
-  if (a.t !== b.t) return a.t > b.t ? a : b;
+  const winner = newer(a, b);
+  if (winner) return winner;
   return a.on ? a : b;
 }
 

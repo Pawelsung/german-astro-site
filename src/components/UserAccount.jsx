@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
@@ -9,8 +10,9 @@ import {
 } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { getFirebaseServices, hasFirebaseConfig } from '../lib/firebase';
-import { collectLocalProgress, mergeRemoteActivity, mergeLessonValue, mergeRemoteProgress, MERGED_LESSON_KEYS, PROGRESS_KEYS, readJSON, writeJSON } from '../lib/progressStorage';
-import { changedKeys, hashProgress, mergeReviewValues, readSyncState, shouldDownload, stableStringify, writeSyncState } from '../lib/cloudSync.mjs';
+import { collectLocalProgress, marksOf, mergeLesson1Remote, mergeRemoteActivity, mergeLessonValue, mergeRemoteProgress, MERGED_LESSON_KEYS, PROGRESS_KEYS, readJSON, writeJSON } from '../lib/progressStorage';
+import { changedKeys, hashProgress, mergeReviewValues, newerFormat, readMarks, readOwner, readSyncState, SCHEMA, setFlushPending, shouldDownload, stableStringify, tooLarge, unknownSchema, withTimeout, writeMarks, writeOwner, writeSyncState } from '../lib/cloudSync.mjs';
+import { CLOCK_SKEW_MS, serverTimeFrom, setClockOffset, syncNow } from '../lib/syncTime.mjs';
 
 import { ACTIVITY_KEY } from '../lib/dailyActivity.mjs';
 
@@ -20,6 +22,10 @@ const PROGRESS_DOCS = [...Object.keys(PROGRESS_KEYS), 'activity'];
 const REVIEW_SYNC_DELAY = 5000;
 const LESSON_SYNC_DELAY = 700;
 const PULL_GAP = 30000;
+// The same sync problem comes back on every answer while offline; show it once in a while.
+const NOTICE_REPEAT_MS = 10 * 60 * 1000;
+const FORMAT_NOTICE = '網站已經更新，請重新整理頁面再同步。這台裝置上的紀錄都還在。';
+const TOO_LARGE_NOTICE = '有一課的紀錄太大，沒辦法同步到雲端，紀錄仍在這台裝置。請到第 1 課匯出備份。';
 
 function mergeUnique(a = [], b = []) {
   return [...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])])];
@@ -38,6 +44,8 @@ function mergeRemoteValue(key, legacyValue, splitValue) {
   }
 
   if (key === 'lesson1Words') {
+    // The compact format (and anything newer) is an object; the format check looks at it next.
+    if (splitValue && typeof splitValue === 'object' && !Array.isArray(splitValue)) return splitValue;
     return Array.isArray(splitValue) && splitValue.length > 0 ? splitValue : legacyValue;
   }
 
@@ -83,10 +91,37 @@ function getSyncErrorMessage(error) {
     'unauthenticated': '登入已過期，紀錄仍在這台裝置。請重新登入後再按同步。',
     'resource-exhausted': '今天的雲端同步量已滿，紀錄仍在這台裝置，明天會自動再同步。',
     'unavailable': '暫時連不上雲端，紀錄仍在這台裝置，稍後會自動再同步。',
-    'not-found': '雲端還沒準備好，紀錄仍在這台裝置，請稍後再按同步。'
+    'not-found': '雲端還沒準備好，紀錄仍在這台裝置，請稍後再按同步。',
+    'invalid-argument': TOO_LARGE_NOTICE
   };
 
   return messages[code] || '同步沒有完成，紀錄仍在這台裝置，請稍後再按同步。';
+}
+
+function describeOffset(ms) {
+  const minutes = Math.round(Math.abs(ms) / 60000);
+  return minutes >= 120 ? `${Math.round(minutes / 60)} 小時` : `${minutes} 分鐘`;
+}
+
+// Merges trust each device's clock (see syncTime.mjs). Once per page, compare it with the
+// time on this site's server, read from a response header; nothing is downloaded.
+let clockCheck = null;
+function checkClock() {
+  if (!clockCheck) {
+    clockCheck = (async () => {
+      try {
+        const sent = Date.now();
+        const response = await withTimeout(fetch('/vocab/index.json', { method: 'HEAD', cache: 'no-store' }), 5000);
+        const server = serverTimeFrom(response.headers);
+        if (server === null) throw new Error('no Date header');
+        return setClockOffset(server - (sent + Date.now()) / 2);
+      } catch {
+        clockCheck = null; // try again on the next sync
+        return 0;
+      }
+    })();
+  }
+  return clockCheck;
 }
 
 async function loadRemoteProgress(db, uid) {
@@ -108,15 +143,19 @@ async function loadRemoteProgress(db, uid) {
   return remote;
 }
 
-async function readRemoteStamp(db, uid) {
+async function readRemoteMeta(db, uid) {
   const snap = await getDoc(doc(db, 'users', uid, 'learning', 'progressMeta'));
-  return snap.exists() ? snap.data()?.updatedAt || '' : '';
+  const data = snap.exists() ? snap.data() : {};
+  return { updatedAt: data?.updatedAt || '', schema: data?.schema || '' };
 }
 
+// Returns the keys left out because they are too large for one Firestore document.
 async function saveRemoteProgress(db, uid, progress, keys) {
-  if (!keys.length) return;
-  await Promise.all(
-    keys.map((key) =>
+  const skipped = keys.filter((key) => tooLarge(progress[key]));
+  const sending = keys.filter((key) => !skipped.includes(key));
+  if (!sending.length) return skipped;
+  await withTimeout(Promise.all(
+    sending.map((key) =>
       setDoc(
         doc(db, 'users', uid, 'learning', key),
         {
@@ -126,16 +165,33 @@ async function saveRemoteProgress(db, uid, progress, keys) {
         { merge: key !== 'activity' }
       )
     )
-  );
+  ));
 
-  await setDoc(
+  await withTimeout(setDoc(
     doc(db, 'users', uid, 'learning', 'progressMeta'),
     {
       updatedAt: progress.updatedAt,
-      schema: 'split-progress-v1'
+      schema: SCHEMA
     },
     { merge: true }
-  );
+  ));
+  return skipped;
+}
+
+// The marks base is what the cloud now holds; a lesson left out of the upload keeps its old base.
+function syncedMarks(uid, progress, skipped) {
+  const marks = marksOf(progress);
+  const before = readMarks(uid);
+  if (skipped.includes('lesson2')) marks.lesson2 = before.lesson2;
+  if (skipped.includes('lesson5')) marks.lesson5 = before.lesson5;
+  return marks;
+}
+
+// Keys left out stay unhashed, so the next sync tries them again.
+function syncedHashes(progress, skipped) {
+  const hashes = hashProgress(progress, PROGRESS_DOCS);
+  skipped.forEach((key) => { delete hashes[key]; });
+  return hashes;
 }
 
 export default function UserAccount({ compact = false }) {
@@ -144,10 +200,24 @@ export default function UserAccount({ compact = false }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showEmailForm, setShowEmailForm] = useState(false);
-  // Problems the person must see even on a phone, where the header status is hidden.
+  // Problems the person must see. Shown over the page, because lesson pages keep this component hidden.
   const [notice, setNotice] = useState('');
-  const notify = (message) => { setStatus(message); setNotice(message); };
+  // This device's progress was synced with another account; nothing syncs until the person decides.
+  const [conflict, setConflict] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const lastNoticeRef = useRef({ message: '', at: 0 });
+  const notify = useCallback((message) => {
+    setStatus(message);
+    setNotice(message);
+    lastNoticeRef.current = { message, at: Date.now() };
+  }, []);
+  const notifyOnce = useCallback((message) => {
+    const last = lastNoticeRef.current;
+    if (last.message === message && Date.now() - last.at < NOTICE_REPEAT_MS) setStatus(message);
+    else notify(message);
+  }, [notify]);
 
+  useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
     if (!notice) return undefined;
     const timer = setTimeout(() => setNotice(''), 7000);
@@ -158,85 +228,163 @@ export default function UserAccount({ compact = false }) {
   const syncTimerRef = useRef(null);
   const pullingRef = useRef(false);
   const lastPullRef = useRef(0);
+  const syncQueueRef = useRef(Promise.resolve());
+  // 'conflict' (another account's progress) or 'format' (cloud written by a newer site): no syncing.
+  const blockedRef = useRef('');
+  const clockWarnedRef = useRef(false);
 
-  const syncLocalProgress = useCallback(async (nextStatus = '已同步') => {
+  const blockForFormat = useCallback(() => {
+    blockedRef.current = 'format';
+    notify(FORMAT_NOTICE);
+  }, [notify]);
+
+  const prepare = useCallback(async () => {
+    const offset = await checkClock();
+    if (Math.abs(offset) > CLOCK_SKEW_MS && !clockWarnedRef.current) {
+      clockWarnedRef.current = true;
+      notify(`這台裝置的時間和網路時間差了約 ${describeOffset(offset)}。請先校正系統時間，不然這台和其他裝置的練習紀錄可能互相蓋掉。`);
+    }
+  }, [notify]);
+
+  const runSync = useCallback(async (nextStatus) => {
     const services = getFirebaseServices();
     const currentUser = userRef.current;
-    if (!services || !currentUser) return;
+    if (!services || !currentUser || blockedRef.current) return false;
+    const { uid } = currentUser;
 
     try {
+      await prepare();
       const progress = collectLocalProgress();
-      const state = readSyncState(currentUser.uid);
+      const state = readSyncState(uid);
       let keys = changedKeys(progress, PROGRESS_DOCS, state.hashes);
       // Activity could not be read with a device id; never overwrite the cloud copy with nothing.
       if (progress.activity === null) keys = keys.filter((key) => key !== 'activity');
-      const toMerge = keys.filter((key) => key === 'activity' || key === 'review' || MERGED_LESSON_KEYS.includes(key));
+      // An upload replaces the cloud copy, so every key first takes in what other devices put there.
+      const toMerge = keys.filter((key) => key === 'activity' || key === 'review' || key === 'lesson1Words' || MERGED_LESSON_KEYS.includes(key));
       if (toMerge.length) {
-        const snaps = await Promise.all(toMerge.map((key) => getDoc(doc(services.db, 'users', currentUser.uid, 'learning', key))));
+        const snaps = await withTimeout(Promise.all(toMerge.map((key) => getDoc(doc(services.db, 'users', uid, 'learning', key)))));
+        if (userRef.current?.uid !== uid) return false;
+        const remotes = snaps.map((snap) => (snap.exists() ? snap.data()?.value : null));
+        if (toMerge.some((key, index) => newerFormat(key, remotes[index]))) {
+          blockForFormat();
+          return false;
+        }
+        const context = { marks: readMarks(uid), now: syncNow() };
         // Read local again after the wait, in case another answer was saved meanwhile.
         syncingRef.current = true;
-        let changed = false;
-        toMerge.forEach((key, index) => {
-          const remote = snaps[index].exists() ? snaps[index].data()?.value : null;
-          if (key === 'activity') {
-            progress.activity = mergeRemoteActivity(remote);
-            // If the cloud already contains the result, no activity write is needed.
-            if (stableStringify(progress.activity) === stableStringify(remote)) keys = keys.filter(key => key !== 'activity');
-            return;
-          }
-          const current = readJSON(PROGRESS_KEYS[key], null);
-          progress[key] = key === 'review' ? mergeReviewValues(current, remote) : mergeLessonValue(key, current, remote);
-          if (stableStringify(progress[key]) !== stableStringify(current)) {
-            writeJSON(PROGRESS_KEYS[key], progress[key]);
-            changed = true;
-          }
-        });
-        if (changed) window.dispatchEvent(new CustomEvent('learning-progress-updated'));
-        syncingRef.current = false;
+        try {
+          let changed = false;
+          toMerge.forEach((key, index) => {
+            const remote = remotes[index];
+            if (key === 'activity') {
+              progress.activity = mergeRemoteActivity(remote);
+              // If the cloud already contains the result, no activity write is needed.
+              if (stableStringify(progress.activity) === stableStringify(remote)) keys = keys.filter(key => key !== 'activity');
+              return;
+            }
+            if (key === 'lesson1Words') {
+              const result = mergeLesson1Remote(remote, context.now);
+              progress.lesson1Words = result.value;
+              changed = changed || result.changed;
+              return;
+            }
+            const current = readJSON(PROGRESS_KEYS[key], null);
+            progress[key] = key === 'review' ? mergeReviewValues(current, remote) : mergeLessonValue(key, current, remote, context);
+            if (stableStringify(progress[key]) !== stableStringify(current)) {
+              writeJSON(PROGRESS_KEYS[key], progress[key]);
+              changed = true;
+            }
+          });
+          if (changed) window.dispatchEvent(new CustomEvent('learning-progress-updated'));
+        } finally {
+          syncingRef.current = false;
+        }
       }
-      await saveRemoteProgress(services.db, currentUser.uid, progress, keys);
-      writeSyncState(currentUser.uid, { ...state, remoteAt: keys.length ? progress.updatedAt : state.remoteAt, hashes: hashProgress(progress, PROGRESS_DOCS) });
-      setStatus(nextStatus);
+      const skipped = await saveRemoteProgress(services.db, uid, progress, keys);
+      writeSyncState(uid, { ...state, remoteAt: keys.length > skipped.length ? progress.updatedAt : state.remoteAt, hashes: syncedHashes(progress, skipped) });
+      writeMarks(uid, syncedMarks(uid, progress, skipped));
+      writeOwner(uid);
+      if (skipped.length) notifyOnce(TOO_LARGE_NOTICE);
+      else setStatus(nextStatus);
+      return true;
     } catch (error) {
       console.error(error);
-      setStatus(getSyncErrorMessage(error));
+      notifyOnce(getSyncErrorMessage(error));
+      return false;
     }
-  }, []);
+  }, [blockForFormat, notifyOnce, prepare]);
+
+  // One sync at a time: a timer, the sync button and signing out may all ask at once.
+  const syncLocalProgress = useCallback((nextStatus = '已同步') => {
+    const next = syncQueueRef.current.catch(() => false).then(() => runSync(nextStatus));
+    syncQueueRef.current = next;
+    return next;
+  }, [runSync]);
 
   // Downloads only when some device has uploaded since this tab last looked.
   const pullRemote = useCallback(async () => {
     const services = getFirebaseServices();
     const currentUser = userRef.current;
-    if (!services || !currentUser || pullingRef.current) return;
+    if (!services || !currentUser || pullingRef.current || blockedRef.current) return;
     pullingRef.current = true;
     lastPullRef.current = Date.now();
     const { uid } = currentUser;
 
     try {
-      const remoteAt = await readRemoteStamp(services.db, uid);
-      if (!shouldDownload(readSyncState(uid), remoteAt)) {
+      await prepare();
+      const meta = await withTimeout(readRemoteMeta(services.db, uid));
+      if (unknownSchema(meta.schema)) {
+        blockForFormat();
+        return;
+      }
+      if (!shouldDownload(readSyncState(uid), meta.updatedAt)) {
         await syncLocalProgress('已同步');
         return;
       }
 
-      syncingRef.current = true;
       setStatus('同步中…');
-      const remoteProgress = await loadRemoteProgress(services.db, uid);
+      const remoteProgress = await withTimeout(loadRemoteProgress(services.db, uid));
       if (userRef.current?.uid !== uid) return;
-      const merged = mergeRemoteProgress(remoteProgress);
+      if (PROGRESS_DOCS.some((key) => newerFormat(key, remoteProgress[key]))) {
+        blockForFormat();
+        return;
+      }
+      let merged;
+      syncingRef.current = true;
+      try {
+        merged = mergeRemoteProgress(remoteProgress, { marks: readMarks(uid), now: syncNow() });
+        window.dispatchEvent(new CustomEvent('learning-progress-updated'));
+      } finally {
+        syncingRef.current = false;
+      }
       const keys = changedKeys(merged, PROGRESS_DOCS, hashProgress(remoteProgress, PROGRESS_DOCS));
-      await saveRemoteProgress(services.db, uid, merged, keys);
-      writeSyncState(uid, { downloadedAt: Date.now(), remoteAt: keys.length ? merged.updatedAt : remoteAt, hashes: hashProgress(merged, PROGRESS_DOCS) });
-      window.dispatchEvent(new CustomEvent('learning-progress-updated'));
-      setStatus('已同步');
+      const skipped = await saveRemoteProgress(services.db, uid, merged, keys);
+      writeSyncState(uid, { downloadedAt: Date.now(), remoteAt: keys.length > skipped.length ? merged.updatedAt : meta.updatedAt, hashes: syncedHashes(merged, skipped) });
+      writeMarks(uid, syncedMarks(uid, merged, skipped));
+      writeOwner(uid);
+      if (skipped.length) notifyOnce(TOO_LARGE_NOTICE);
+      else setStatus('已同步');
     } catch (error) {
       console.error(error);
-      setStatus(getSyncErrorMessage(error));
+      notifyOnce(getSyncErrorMessage(error));
     } finally {
-      syncingRef.current = false;
       pullingRef.current = false;
     }
+  }, [blockForFormat, notifyOnce, prepare, syncLocalProgress]);
+
+  // Sends anything still waiting before signing out, here or from another component.
+  const flushPending = useCallback(async () => {
+    if (syncTimerRef.current) {
+      window.clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = null;
+    }
+    await syncLocalProgress('已同步');
   }, [syncLocalProgress]);
+
+  useEffect(() => {
+    setFlushPending(flushPending);
+    return () => setFlushPending(null);
+  }, [flushPending]);
 
   useEffect(() => {
     const services = getFirebaseServices();
@@ -245,15 +393,35 @@ export default function UserAccount({ compact = false }) {
     return onAuthStateChanged(services.auth, async (nextUser) => {
       userRef.current = nextUser;
       setUser(nextUser);
+      if (blockedRef.current === 'conflict') blockedRef.current = '';
+      setConflict(false);
 
       if (!nextUser) {
         setStatus('本機紀錄');
         return;
       }
 
+      // Progress last synced with another account stays out of this one unless the person says so.
+      const owner = readOwner();
+      if (owner && owner !== nextUser.uid) {
+        blockedRef.current = 'conflict';
+        setConflict(true);
+        setStatus('這台裝置的紀錄屬於另一個帳號，還沒有同步');
+        return;
+      }
+
       await pullRemote();
     });
   }, [pullRemote]);
+
+  function mergeIntoThisAccount() {
+    const currentUser = userRef.current;
+    if (!currentUser) return;
+    writeOwner(currentUser.uid);
+    blockedRef.current = '';
+    setConflict(false);
+    pullRemote();
+  }
 
   useEffect(() => {
     if (!user) return;
@@ -292,10 +460,10 @@ export default function UserAccount({ compact = false }) {
   }, [user, syncLocalProgress, pullRemote]);
 
   useEffect(() => {
-    const warn = () => notify('這台裝置的儲存空間不夠了，請先到第 1 課匯出備份。');
+    const warn = () => notifyOnce('這台裝置的儲存空間不夠了，請先到第 1 課匯出備份。');
     window.addEventListener('learning-storage-error', warn);
     return () => window.removeEventListener('learning-storage-error', warn);
-  }, []);
+  }, [notifyOnce]);
 
   async function handleGoogleLogin() {
     const services = getFirebaseServices();
@@ -338,6 +506,8 @@ export default function UserAccount({ compact = false }) {
   async function handleManualSync() {
     const services = getFirebaseServices();
     if (!services || !user) return;
+    if (blockedRef.current === 'format') { notify(FORMAT_NOTICE); return; }
+    if (blockedRef.current === 'conflict') { setConflict(true); return; }
 
     setStatus('同步中…');
     await syncLocalProgress('已同步');
@@ -346,13 +516,30 @@ export default function UserAccount({ compact = false }) {
   async function handleLogout() {
     const services = getFirebaseServices();
     if (!services) return;
+    await flushPending();
     await signOut(services.auth);
   }
+
+  const overlay = mounted ? createPortal(
+    <>
+      {notice && !conflict && <p role="alert" className="speech-toast">{notice}</p>}
+      {conflict && (
+        <div role="alertdialog" aria-labelledby="sync-conflict-text" className="sync-conflict">
+          <p id="sync-conflict-text">這台裝置上的學習紀錄，上次是和另一個帳號同步的。要把它合併到 {user?.email || '這個帳號'} 嗎？決定前不會同步，在這台做的練習先留在這台裝置。</p>
+          <div className="sync-conflict-actions">
+            <button type="button" onClick={mergeIntoThisAccount}>合併到這個帳號</button>
+            <button type="button" onClick={handleLogout}>登出</button>
+          </div>
+        </div>
+      )}
+    </>,
+    document.body
+  ) : null;
 
   if (compact) {
     return (
       <div className="flex shrink-0 items-center gap-2">
-        {notice && <p role="alert" className="speech-toast sm:hidden">{notice}</p>}
+        {overlay}
         <span className="hidden max-w-[14rem] truncate rounded-full bg-surface/90 border border-amber-line px-3 py-1.5 text-xs font-black text-ink-muted sm:inline-block">
           {user ? user.email || '已登入' : status}
         </span>
@@ -376,6 +563,7 @@ export default function UserAccount({ compact = false }) {
 
   return (
     <div className="rounded-2xl border border-amber-line bg-amber-soft/80 p-4">
+      {overlay}
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h3 className="text-base md:text-lg font-black text-ink">

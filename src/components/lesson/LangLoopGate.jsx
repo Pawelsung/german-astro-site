@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 import { getFirebaseServices } from '../../lib/firebase';
+import { flushBeforeSignOut } from '../../lib/cloudSync.mjs';
 
 const provider = new GoogleAuthProvider();
 // Always show the account chooser, so 「換一個帳號」 does not sign the same account straight back in.
@@ -29,7 +30,10 @@ export default function LangLoopGate({ access, feature }) {
   }
   async function switchAccount() {
     const services = getFirebaseServices();
-    if (services) await signOut(services.auth);
+    if (!services) return;
+    // Practice still waiting to upload belongs to the account being left.
+    await flushBeforeSignOut();
+    await signOut(services.auth);
   }
 
   if (access.status === 'loading') return <p className="calm-loading">確認帳號…</p>;
