@@ -16,7 +16,7 @@ const practisable = (row, level) => row[6] && row[3] === level;
 function toWord(row, detail, category, groupOrder) {
   const [id, article, word, level, , pos, , , altArticle] = row;
   const [plural, meaning, example, exampleZh, verb] = detail;
-  const practice = verb ? { practice: { praeteritum_3sg: verb[1], perfekt_3sg: verb[2] } } : {};
+  const practice = verb ? { practice: { ...(verb[0] ? { praesens_3sg: verb[0] } : {}), praeteritum_3sg: verb[1], perfekt_3sg: verb[2] } } : {};
   return { id, article, ...(altArticle ? { altArticle } : {}), word, plural, meaning, example, exampleZh, pos, level, category, groupOrder, ...practice };
 }
 

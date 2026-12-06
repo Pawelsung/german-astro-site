@@ -5,15 +5,16 @@ import { PROGRESS_KEYS, readJSON, writeJSON, isReviewRequested } from '../lib/pr
 import { useStoredProgress } from '../hooks/useStoredProgress';
 import { useSwipe } from '../hooks/useSwipe';
 import UmlautKeys from './lesson/UmlautKeys.jsx';
+import { archiveProgress } from '../lib/lesson1Sync.mjs';
 import { POS_LABELS, wordKey, normalizeVocabulary, mergeVocabularyProgress, chaptersFor, filterVocabulary, articleExplanation, migrateVocabularyUI } from '../lib/vocabulary.mjs';
 import { answerCue, useAnswerShortcuts, useRevealOnShow } from '../lib/answerFeedback';
-import { alignSavedWords, loadLevelPresets, loadLevelWords, migrateLessonProgress, mergeImportedReview, readStoredReview, recordLessonPractice } from '../lib/reviewBridge.js';
+import { alignSavedWords, secondArticles, loadLevelPresets, loadLevelWords, migrateLessonProgress, mergeImportedReview, readStoredReview, recordLessonPractice } from '../lib/reviewBridge.js';
 import VocabPicker from './VocabPicker.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import RoundSummary from './RoundSummary.jsx';
 import { LessonMenu } from './lesson/LessonMenu.jsx';
 import { articlesOf, genderKey } from '../lib/grammarColors.mjs';
-import { MISS_REASONS, checkProduction, checkTyped, findClozeTarget, productionAnswer, productionAnswers } from '../lib/vocabPractice.mjs';
+import { MISS_REASONS, checkProduction, checkTyped, correctNote, findClozeTarget, productionAnswer, productionAnswers } from '../lib/vocabPractice.mjs';
 
 const UI_KEY = 'german-vocabulary-workspace-v1';
 const CACHE_KEY = 'german-vocabulary-library-v1';
@@ -67,30 +68,25 @@ function FlashCard({ word, flipped, onFlip, onRate, speak, isBack }) {
       setTimeout(() => { setLeaving(0); setDx(0); onRate(dir > 0); }, 200);
     }
   });
-  function tap(e) {
-    // Buttons and the conjugation <details> on the back must not flip the card.
-    if (e.target.closest('button, summary, details, a')) return;
-    onFlip();
-  }
   const offset = leaving ? leaving * 600 : dx;
   const hint = dx > 30 ? 'known' : dx < -30 ? 'unknown' : '';
   return <div className={`flip-wrap fx-question${isBack ? ' is-back' : ''}`}>
     <div
       className={`flip-card${dx && !leaving ? ' is-dragging' : ''}`}
       style={{ transform: `translateX(${offset}px) rotate(${offset / 18}deg)`, opacity: leaving ? 0 : 1 }}
-      ref={swipe.ref} onClickCapture={swipe.onClickCapture} onClick={tap}
-      onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); onFlip(); } }}
-      role="button" tabIndex={0} aria-pressed={flipped} aria-label={flipped ? '翻回單字' : '翻面看解釋'}
+      ref={swipe.ref} onClickCapture={swipe.onClickCapture}
     >
+      {/* The whole card flips through one button underneath the faces, so the buttons on the faces are not nested in it. */}
+      <button type="button" className="flip-hit" data-swipe-surface aria-pressed={flipped} aria-label={flipped ? '翻回單字' : '翻面看解釋'} onClick={() => onFlip()}/>
       {hint && <span className={`flip-stamp ${hint}`} style={{ opacity: Math.min(Math.abs(dx) / SWIPE_THRESHOLD, 1) }}>{hint === 'known' ? '記住了' : '還不熟'}</span>}
       <div className={`flip-inner${flipped ? ' is-flipped' : ''}`}>
-        <div className="flip-face flip-front" aria-hidden={flipped} data-gender={genderKey(word.article) || undefined}>
+        <div className="flip-face flip-front" aria-hidden={flipped} inert={flipped || undefined} data-gender={genderKey(word.article) || undefined}>
           <span className="vocab-pos">{POS_LABELS[word.pos] || word.pos}</span>
           <h3 lang="de">{word.article && <ArticleLabel word={word} className="vocab-article "/>}{word.word}</h3>
           <SpeakButton label="播放單字發音" onSpeak={() => speak(word.word)}/>
           <span className="flip-tip">點一下翻面 · 左右滑動評分</span>
         </div>
-        <div className="flip-face flip-back" aria-hidden={!flipped}>
+        <div className="flip-face flip-back" aria-hidden={!flipped} inert={!flipped || undefined}>
           <strong className="flip-meaning">{word.meaning}</strong>
           {word.plural && word.plural !== '-' && <p>複數：{word.plural}</p>}
           {word.note && <p>補充：{word.note}</p>}
@@ -111,6 +107,7 @@ function PracticeDetails({ practice }) {
   if (!practice || typeof practice !== 'object') return null;
   const rows = [
     ['用法', practice.pattern || practice.examplePattern],
+    ['現在式', practice.present ? '' : practice.praesens_3sg],
     ['過去式', practice.praeteritum_3sg],
     ['完成式', practice.perfekt_3sg],
     ['格位', practice.case || practice.reflexiveCase],
@@ -190,21 +187,13 @@ export default function VocabularyTrainer() {
       if (!words.length || ui.preset === DEFAULT_PRESET) await loadPreset(all.find(p => p.id === ui.preset) || all.find(p => p.id === DEFAULT_PRESET), true);
       else {
         if (!readJSON(UI_KEY, null)) change({ preset: words.some(w => w.lesson) ? DEFAULT_PRESET : 'custom' });
+        // A bank saved before its nouns had a second article picks it up here.
+        secondArticles().then(add => { if (words.some(w => add(w) !== w)) setWords(prev => prev.map(add)); }).catch(() => {});
         setLoading(false);
       }
     }).catch(e => { if (e.name !== 'AbortError') { setError(e.message); setLoading(false); } });
     return () => { controller.abort(); request.current++; };
   }, []);
-  useEffect(() => {
-    const keydown = e => {
-      if (e.target.closest('input, select, textarea, button, a, summary') || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
-      if (e.key === ' ' && ui.mode === 'learn') { e.preventDefault(); setFlipped(f => !f); }
-    };
-    window.addEventListener('keydown', keydown);
-    return () => window.removeEventListener('keydown', keydown);
-  }, [current, ui, filtered]);
   function saveAudio(next) {
     const previous = readJSON(PROGRESS_KEYS.lesson1Stats, {});
     writeJSON(PROGRESS_KEYS.lesson1Stats, { ...previous, voices: { ...previous?.voices, rate, selectedURI: voice, ...next } });
@@ -220,12 +209,13 @@ export default function VocabularyTrainer() {
         if (!res.ok) throw new Error('字庫暫時無法載入，原有紀錄已保留。');
         raw = await res.json();
       }
-      const incoming = normalizeVocabulary(raw);
+      let incoming = normalizeVocabulary(raw);
+      if (!preset.level) incoming = await secondArticles().then(add => incoming.map(add)).catch(() => incoming);
       if (preset.id === DEFAULT_PRESET) mergedBank.current = incoming;
       if (!incoming.length) throw new Error('字庫沒有可用的單字。');
       if (id !== request.current) return 0;
-      const archive = readJSON(CACHE_KEY, {});
-      for (const w of readWords()) archive[wordKey(w)] = w;
+      // Other banks keep only their progress (see lesson1Sync.mjs); the full words come from the bank files.
+      const archive = archiveProgress(readJSON(CACHE_KEY, {}), readWords());
       writeJSON(CACHE_KEY, archive);
       const saved = preset.level ? await alignSavedWords(Object.values(archive)) : Object.values(archive);
       if (id !== request.current) return 0;
@@ -241,9 +231,7 @@ export default function VocabularyTrainer() {
     if (ui.preset !== DEFAULT_PRESET || !mergedBank.current || loading) return;
     const merged = mergeVocabularyProgress(mergedBank.current, words);
     if (JSON.stringify(merged) === JSON.stringify(words)) return;
-    const archive = readJSON(CACHE_KEY, {});
-    for (const word of words) archive[wordKey(word)] = word;
-    writeJSON(CACHE_KEY, archive);
+    writeJSON(CACHE_KEY, archiveProgress(readJSON(CACHE_KEY, {}), words));
     setWords(merged);
   }, [words, ui.preset, loading, setWords]);
 
@@ -258,12 +246,17 @@ export default function VocabularyTrainer() {
   function submit(value) {
     if (!current || feedback || submitting.current || !String(value).trim()) return;
     submitting.current = true;
+    // Focus left on a mode tab or other control would make the next Enter press it and reset the question.
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && focused.tagName === 'BUTTON' && !focused.hasAttribute('data-answer-option')) focused.blur();
     const cloze = ui.mode === 'cloze' ? findClozeTarget(current) : null;
     const expected = ui.mode === 'article' ? current.article : ui.mode === 'pos' ? current.pos : ui.mode === 'produce' ? productionAnswer(current) : cloze ? cloze.answer : current.word;
     // A noun with two articles (das/der Virus) accepts either one.
     const accepted = ui.mode === 'article' ? articlesOf(current) : ui.mode === 'produce' ? productionAnswers(current) : [expected];
     // Typed modes explain near misses (article, capitals, umlauts); spelling stays exact.
-    const check = ui.mode === 'produce' ? checkProduction(current, value) : TYPED_MODES.includes(ui.mode) ? checkTyped(expected, value, { sentenceStart: !!cloze && !cloze.before.trim() }) : null;
+    // Other words in the bank with the same meaning are right answers too (der Anfang / der Beginn).
+    const sameMeaning = ui.mode === 'produce' ? words.filter(w => w.meaning === current.meaning && wordKey(w) !== wordKey(current)) : [];
+    const check = ui.mode === 'produce' ? checkProduction(current, value, sameMeaning) : TYPED_MODES.includes(ui.mode) ? checkTyped(expected, value, { sentenceStart: !!cloze && !cloze.before.trim() }) : null;
     const correct = check ? check.correct : accepted.some(a => String(value).trim().normalize('NFC') === String(a).trim().normalize('NFC'));
     answerCue(correct, `${current.article ? `${current.article} ` : ''}${current.word}（${current.meaning}）`);
     setAnsweredWord(current); setFeedback({ correct, expected, accepted, given: value, reason: check?.reason, note: check?.note, base: cloze?.base });
@@ -315,6 +308,8 @@ export default function VocabularyTrainer() {
       else if (mode === 'learn' && e.key === 'ArrowRight') { e.preventDefault(); go(1); }
       else if (mode === 'learn' && (e.key === '1' || e.key === '2')) { e.preventDefault(); rateIt(e.key === '2'); }
       else if (e.key === 'ArrowLeft' && (mode === 'learn' || !answered)) { e.preventDefault(); go(-1); }
+      // After an answer, → belongs to useAnswerShortcuts (next question); before it, → skips.
+      else if (e.key === 'ArrowRight' && mode !== 'learn' && !answered) { e.preventDefault(); go(1); }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
@@ -336,9 +331,14 @@ export default function VocabularyTrainer() {
     try {
       if (file.size > 5 * 1024 * 1024) throw new Error('請使用 5 MB 以下的 JSON 字庫。');
       const parsed = JSON.parse(await file.text());
-      const imported = normalizeVocabulary(parsed);
+      // Imported words may exist nowhere else, so the archive keeps them whole (see archiveProgress).
+      const imported = normalizeVocabulary(parsed).map(w => ({ ...w, custom: true }));
       if (!imported.length) throw new Error('找不到有效單字，請確認 word 與 meaning 欄位。');
-      const archive = readJSON(CACHE_KEY, {}); words.forEach(w => { archive[wordKey(w)] = w; }); writeJSON(CACHE_KEY, archive);
+      const archive = archiveProgress(readJSON(CACHE_KEY, {}), words);
+      // Progress for other banks' words is exported by id alone; it goes back into the archive as it was.
+      const listed = Array.isArray(parsed?.vocabulary) ? parsed.vocabulary : [];
+      for (const w of listed) if (w && typeof w === 'object' && w.id && !w.word && !archive[`id:${w.id}`]) archive[`id:${w.id}`] = w;
+      writeJSON(CACHE_KEY, archive);
       if (parsed.review) mergeImportedReview(parsed.review);
       setWords(mergeVocabularyProgress(imported, Object.values(archive))); change({ preset: 'custom', chapter: 'all', filter: 'all' }); setQuery(''); setError(''); setMessage(`已匯入 ${imported.length} 個單字，原字庫紀錄已保留。`);
     } catch (e) { console.error(e); setError(e instanceof SyntaxError ? '這個檔案讀不出來。請選擇從這裡匯出的 JSON 備份檔，再匯入一次。' : `匯入沒有完成：${e.message}`); }
@@ -372,7 +372,7 @@ export default function VocabularyTrainer() {
           {ui.mode === 'pos' && <div className="vocab-answers is-pos">{answerOptions.map((p, i) => <button key={p} data-answer-option className={optionState(p)} disabled={!!feedback} onClick={() => submit(p)}>{!feedback && <span className="kbd-hint" aria-hidden="true">{i + 1}</span>}{feedback && p === feedback.expected && <Check size={18} className="vocab-option-mark" aria-hidden="true"/>}{feedback && p === feedback.given && p !== feedback.expected && <X size={18} className="vocab-option-mark" aria-hidden="true"/>}{POS_LABELS[p] || p}</button>)}</div>}
           {(ui.mode === 'spell' || TYPED_MODES.includes(ui.mode)) && <form className="vocab-spelling" onSubmit={e => {e.preventDefault();submit(answer);}}><label htmlFor="vocab-answer">{ui.mode === 'spell' ? '輸入聽到的單字（注意名詞大寫）' : ui.mode === 'cloze' ? '輸入空格中的字' : '輸入德文'}</label><input id="vocab-answer" ref={answerInput} className={field} autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={!!feedback} value={answer} onChange={e => setAnswer(e.target.value)}/><UmlautKeys disabled={!!feedback} field={() => answerInput.current} onChange={setAnswer}/>{TYPED_MODES.includes(ui.mode) && !feedback && (hint ? <p className="vocab-hint" lang="de">開頭：{hintFor(ui.mode === 'cloze' ? findClozeTarget(current).answer : productionAnswer(current))}</p> : <button type="button" className="vocab-hint-button" onClick={() => setHint(true)}>給我一點提示</button>)}<button className={button} disabled={!!feedback || !answer.trim()}>檢查答案</button></form>}
         </div>}
-        {feedback && <div ref={feedbackRef} role="status" className={`vocab-feedback fx-enter ${feedback.correct ? 'correct' : 'incorrect'}`}><strong className="vocab-verdict">{feedback.correct ? <CheckCircle size={20} aria-hidden="true"/> : <XCircle size={20} aria-hidden="true"/>}{feedback.correct ? '答對了！' : `正確答案：${ui.mode === 'pos' ? POS_LABELS[feedback.expected] || feedback.expected : feedback.accepted.join('／')}`}</strong><p>{ui.mode === 'article' ? articleExplanation(current) : ui.mode === 'spell' ? `正確拼寫：${current.word}。留意大小寫與變音字母。` : TYPED_MODES.includes(ui.mode) ? [feedback.correct ? (feedback.note === 'reflexive' ? `完整形式是 ${current.word}，記得連 sich 一起記。` : '') : (MISS_REASONS[feedback.reason] || ''), ui.mode === 'cloze' && feedback.expected !== current.word ? `原形：${current.word}` : ''].filter(Boolean).join(' ') : `${current.word} 是${POS_LABELS[current.pos] || current.pos}。`}</p>{current.example && <p lang="de">{current.example} <SpeakButton small label="播放例句" onSpeak={() => speak(current.example)}/></p>}{current.exampleZh && <p>{current.exampleZh}</p>}{current.note && <p className="vocab-task">補充：{current.note}</p>}<small>{feedback.correct ? '已從待複習清單移除。' : '已加入待複習清單。'}讀完後再繼續下一題。</small></div>}
+        {feedback && <div ref={feedbackRef} role="status" className={`vocab-feedback fx-enter ${feedback.correct ? 'correct' : 'incorrect'}`}><strong className="vocab-verdict">{feedback.correct ? <CheckCircle size={20} aria-hidden="true"/> : <XCircle size={20} aria-hidden="true"/>}{feedback.correct ? '答對了！' : ui.mode === 'pos' ? `正確答案：${POS_LABELS[feedback.expected] || feedback.expected}` : <>正確答案：<span lang="de">{feedback.accepted.join('／')}</span></>}</strong><p>{ui.mode === 'article' ? articleExplanation(current) : ui.mode === 'spell' ? `正確拼寫：${current.word}。留意大小寫與變音字母。` : TYPED_MODES.includes(ui.mode) ? [feedback.correct ? correctNote(feedback.note, current) : (MISS_REASONS[feedback.reason] || ''), ui.mode === 'cloze' && feedback.expected !== current.word ? `原形：${current.word}` : ''].filter(Boolean).join(' ') : `${current.word} 是${POS_LABELS[current.pos] || current.pos}。`}</p>{current.example && <p lang="de">{current.example} <SpeakButton small label="播放例句" onSpeak={() => speak(current.example)}/></p>}{current.exampleZh && <p>{current.exampleZh}</p>}{current.note && <p className="vocab-task">補充：{current.note}</p>}<small>{feedback.correct ? '已從待複習清單移除。' : '已加入待複習清單。'}讀完後再繼續下一題。</small></div>}
         <div className="vocab-navigation"><button className={button} onClick={() => move(-1)}><ArrowLeft size={17}/>{ui.mode === 'learn' ? '上一個' : '上一題'}</button><span>本次作答 {session.done} · 答對 {session.correct}</span><button className={`vocab-primary${feedback ? ' is-ready' : ''}`} onClick={() => move(1)}>{ui.mode === 'learn' ? '下一個' : '下一題'}<ArrowRight size={17}/>{(feedback || ui.mode === 'learn') && <span className="kbd-hint" aria-hidden="true">{feedback ? 'Enter' : '→'}</span>}</button></div>
       </>}
     </section>

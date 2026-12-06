@@ -55,6 +55,19 @@ export async function loadLevelWords(level) {
   return levelWords(rows, levelDetails, level);
 }
 
+// Older word banks list nouns such as Angehörige with der only; the lexicon also knows die.
+// Returns a function that adds the second article to a word (altArticle is not part of wordKey).
+export async function secondArticles() {
+  const rows = await loadIndex();
+  const second = new Map(rows.filter(row => row[8]).map(row => [row[0], row[8]]));
+  return word => {
+    if (!word?.article || word.altArticle) return word;
+    const id = (word.id && second.has(word.id) ? word.id : null) || resolver(word);
+    const alt = id && second.get(id);
+    return alt && alt !== word.article ? { ...word, altArticle: alt } : word;
+  };
+}
+
 export const alignSavedWords = saved => loadResolver().then(resolve => alignWithResolver(saved, resolve));
 
 export const readStoredReview = () => readJSON(PROGRESS_KEYS.review, null);

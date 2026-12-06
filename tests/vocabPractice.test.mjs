@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkProduction, checkTyped, findClozeTarget, productionAnswer, productionAnswers } from '../src/lib/vocabPractice.mjs';
+import { checkProduction, checkTyped, correctNote, findClozeTarget, productionAnswer, productionAnswers } from '../src/lib/vocabPractice.mjs';
 import { articleExplanation, normalizeVocabulary } from '../src/lib/vocabulary.mjs';
 import { articlesOf } from '../src/lib/grammarColors.mjs';
 
@@ -54,4 +54,35 @@ test('a noun with two articles accepts either one, the usual one first', () => {
   assert.equal(checkProduction(virus, 'das virus').reason, 'capitalization');
   assert.equal(checkProduction(virus, 'der Vírus').reason, 'wrong');
   assert.match(articleExplanation(virus), /das Virus.*der Virus/);
+});
+
+test('typed answers: sentence-style capitals on the article, final punctuation, "..." and ß written ss', () => {
+  assert.deepEqual(checkTyped('der Tisch', 'Der Tisch'), { correct: true });
+  assert.deepEqual(checkTyped('der Tisch', 'der Tisch.'), { correct: true });
+  assert.deepEqual(checkTyped('Angst haben vor ...', 'Angst haben vor'), { correct: true });
+  assert.deepEqual(checkTyped('die Straße', 'die Strasse'), { correct: true, note: 'eszett' });
+  assert.equal(checkTyped('der Tisch', 'der tisch').reason, 'capitalization');
+  assert.equal(checkTyped('der Tisch', 'Die Tisch').reason, 'wrong-article');
+});
+
+test('Chinese → German accepts another bank word with the same meaning, with a note', () => {
+  const anfang = { article: 'der', word: 'Anfang', meaning: '開始' };
+  const beginn = { article: 'der', word: 'Beginn', meaning: '開始' };
+  assert.deepEqual(checkProduction(anfang, 'der Beginn', [beginn]), { correct: true, note: 'synonym' });
+  assert.equal(checkProduction(anfang, 'der Beginn').correct, false);
+  assert.match(correctNote('synonym', anfang), /der Anfang/);
+  assert.match(correctNote('eszett', { article: 'die', word: 'Straße' }), /die Straße/);
+});
+
+test('cloze: a separable verb blanks its conjugated part, never the prefix alone', () => {
+  const anfangen = { word: 'anfangen', example: 'Der Kurs fängt um acht Uhr an.', practice: { present: { 'er/sie/es': 'fängt an' } } };
+  assert.equal(findClozeTarget(anfangen).answer, 'fängt');
+  assert.equal(findClozeTarget({ word: 'ankommen', example: 'Wann kommt der Zug an?', practice: { participleII: 'an' } }).answer, 'kommt');
+  assert.equal(findClozeTarget({ word: 'anfangen', example: 'Wann fängt der Film an?' }).answer, 'fängt');
+  assert.equal(findClozeTarget({ word: 'aussehen', example: 'Du siehst heute müde aus.' }), null, 'no blank rather than the prefix alone');
+});
+
+test('cloze: a stem guess keeps the word class', () => {
+  assert.equal(findClozeTarget({ word: 'drucken', example: 'Der Drucker ist schon wieder kaputt.' }), null);
+  assert.equal(findClozeTarget({ word: 'drucken', example: 'Ich druckte den Brief gestern aus.' })?.answer, 'druckte');
 });
