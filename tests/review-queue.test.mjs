@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  PLACEMENT_SIZE, advanceToday, buildDailyQueue, currentItem, getReviewSnapshot, newTodayState,
+  PLACEMENT_SIZE, advanceToday, lastSeenDay, buildDailyQueue, currentItem, getReviewSnapshot, newTodayState,
   pickPlacement, pickWeeklyCheck, placementPassed, rateQueueItem, reconcileToday, weeklyCheckDue, withBaseline, withDayDone, withoutBaseline
 } from '../src/lib/reviewQueue.mjs';
-import { RATINGS, emptyRecord, emptyReview } from '../src/lib/reviewStore.mjs';
+import { RATINGS, dayNumber, emptyRecord, emptyReview } from '../src/lib/reviewStore.mjs';
 
 const today = 20000;
 const DAY = 86400000;
@@ -163,4 +163,43 @@ test('at A2 with a baseline, marked words are not offered as new', () => {
   const review = reviewWith({ level: 'A2', baseline: { A1: today, A2: today } });
   const { items } = buildDailyQueue({ pool, review, today, goal: 10 });
   assert.ok(items.every(it => it.kind !== 'new' || it.id.startsWith('B1')));
+});
+
+// Node re-reads TZ when it changes, so the same instant can be checked on both sides of UTC midnight.
+function inZone(zone, run) {
+  const before = process.env.TZ;
+  process.env.TZ = zone;
+  try { return run(); } finally { if (before === undefined) delete process.env.TZ; else process.env.TZ = before; }
+}
+
+test('the day a word was last seen is the local calendar day, the same count as today', () => {
+  // 2026-12-06 07:30 in Taipei is still 2026-12-05 in UTC.
+  const morning = Date.UTC(2026, 11, 5, 23, 30);
+  inZone('Asia/Taipei', () => {
+    const local = dayNumber(new Date(morning));
+    assert.equal(local, dayNumber(new Date(2026, 11, 6)));
+    assert.equal(lastSeenDay({ t: morning }), local);
+    assert.notEqual(lastSeenDay({ t: morning }), Math.floor(morning / DAY));
+  });
+  // Evening in Los Angeles is already the next day in UTC.
+  const evening = Date.UTC(2026, 11, 6, 6, 0);
+  inZone('America/Los_Angeles', () => assert.equal(lastSeenDay({ t: evening }), dayNumber(new Date(2026, 11, 5))));
+  assert.equal(lastSeenDay({ t: 0 }), 0);
+  assert.equal(lastSeenDay(undefined), 0);
+});
+
+test('a revisit word rated this morning (before 08:00 in Taipei) still counts as rated today on another device', () => {
+  inZone('Asia/Taipei', () => {
+    const now = Date.UTC(2026, 11, 5, 23, 30);
+    const day = dayNumber(new Date(now));
+    const review = emptyReview();
+    review.settings.level = 'B1';
+    // Rated 29 days ago in the morning: not yet back in the low-level pool, which waits 30 days.
+    const t = now - 29 * DAY;
+    review.words['A1-0'] = { ...emptyRecord(), b: 5, d: day + 40, t };
+    const state = { ...newTodayState(day, 10), items: [{ id: 'A1-0', kind: 'revisit' }] };
+    assert.equal(reconcileToday(state, review, day).items.length, 0);
+    const { items } = buildDailyQueue({ pool, review, today: day, goal: 400 });
+    assert.ok(!items.some(item => item.id === 'A1-0'));
+  });
 });

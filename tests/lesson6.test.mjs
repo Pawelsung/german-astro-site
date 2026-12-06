@@ -60,3 +60,30 @@ test('new grammar areas are all present', () => {
   assert.ok(has((g) => g.articleType === 'negative'));
   assert.ok(has((g) => g.caseName === 'genitiv' && g.articleType === 'zero'));
 });
+
+// The stage name is the tag on every question card, so it must not name a case or article the question does not use
+// ("不定冠詞 / Akkusativ" used to sit on "Das ist ein gutes Brot.", a Nominativ question).
+test('every stage label only names cases and article types its questions use', () => {
+  const CASES = { nominativ: /Nom/, akkusativ: /Akk/, dativ: /Dat/, genitiv: /Gen/ };
+  const ARTICLES = { definite: /(^|[^不])定冠詞/, indefinite: /不定冠詞/, possessive: /mein/, negative: /kein/ };
+  for (const exercise of lesson.exercises) {
+    const label = lesson.stageLabels[exercise.stage];
+    assert.ok(label, `${exercise.id}: stage ${exercise.stage} has no label`);
+    const given = exercise.given;
+    if (!given?.caseName) continue;
+    const namedCases = Object.keys(CASES).filter((name) => CASES[name].test(label));
+    if (namedCases.length) assert.ok(namedCases.includes(given.caseName), `${exercise.id}: 「${label}」but ${given.caseName}: ${exercise.prompt}`);
+    const namedArticles = Object.keys(ARTICLES).filter((name) => ARTICLES[name].test(label));
+    if (namedArticles.length) assert.ok(namedArticles.includes(given.articleType), `${exercise.id}: 「${label}」but ${given.articleType}`);
+    if (/複數/.test(label)) assert.equal(given.number, 'pl', exercise.id);
+  }
+});
+
+test('a "Das ist …" or preposition frame agrees with the case the card shows', () => {
+  const cues = [[/^Das ist ____/, 'nominativ'], [/\b(mit|aus|bei|nach|von|zu|seit)\s+____/, 'dativ'], [/\b(wegen|trotz|während|statt)\s+____/i, 'genitiv'], [/\b(für|ohne|gegen|durch|um)\s+____/, 'akkusativ']];
+  for (const exercise of lesson.exercises) {
+    const caseName = exercise.given?.caseName;
+    if (!caseName) continue;
+    for (const [pattern, expectedCase] of cues) if (pattern.test(exercise.prompt)) assert.equal(caseName, expectedCase, `${exercise.id}: ${exercise.prompt}`);
+  }
+});

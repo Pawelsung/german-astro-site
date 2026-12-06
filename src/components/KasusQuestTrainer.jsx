@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Star } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
-import ChoiceCard from './lesson/ChoiceCard.jsx';
+import ChoiceCard, { answerTitle } from './lesson/ChoiceCard.jsx';
 import { PickerRow } from './lesson/BottomSheet.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
@@ -9,7 +9,7 @@ import { useStoredProgress } from '../hooks/useStoredProgress';
 import { kasusSpeechText } from '../lib/lessonSpeech.mjs';
 import { needsReview as itemNeedsReview, readProgressMap } from '../lib/progressStorage';
 import data from '../data/lesson4-kasus-quest-data.json';
-import { nextChoiceRecord, revealsAnswer } from '../lib/lessonRound.mjs';
+import { blankParts, nextChoiceRecord, revealsAnswer } from '../lib/lessonRound.mjs';
 import { analyzeCaseSentence } from '../lib/caseDiagram.mjs';
 import { genderKey } from '../lib/grammarColors.mjs';
 import CaseDiagram from './CaseDiagram.jsx';
@@ -225,8 +225,17 @@ const EXERCISES = data.exercises || [];
 const FILTERS = [
   { id: 'level', label: '程度', options: [{ id: 'all', label: '全部程度' }, ...['A1', 'A2', 'B1'].map(id => ({ id, label: id }))] },
   { id: 'mode', label: '題型', options: [{ id: 'all', label: '全部題型' }, ...Object.keys(MODE_LABELS).filter(mode => EXERCISES.some(item => item.mode === mode)).map(mode => ({ id: mode, label: MODE_LABELS[mode] }))] },
-  { id: 'only', label: '篩選', options: [{ id: 'all', label: '全部題目' }, { id: 'saved', label: '已整理' }] }
+  { id: 'only', label: '篩選', resetWhenEmpty: true, options: [{ id: 'all', label: '全部題目' }, { id: 'saved', label: '已整理' }] }
 ];
+
+// Blanks drawn like the other lessons'; once answered they are filled with the right answer (lessons 2, 7, 9 do the same).
+function KasusSentence({ sentence, answer, picked }) {
+  const parts = blankParts(sentence, answer);
+  if (!parts) return <p className="lc-sentence" lang="de">{sentence}</p>;
+  return <p className="lc-sentence" lang="de">{parts.map((part, index) => ('fill' in part
+    ? (picked ? <span key={index} className="lc-filled">{part.fill}</span> : <span key={index} className="lc-blank"/>)
+    : <React.Fragment key={index}>{part.text}</React.Fragment>))}</p>;
+}
 
 function KasusPrompt({ item, picked, style }) {
   const [hint, setHint] = useState(false);
@@ -236,12 +245,12 @@ function KasusPrompt({ item, picked, style }) {
   const target = !picked && revealsAnswer(item.targetNoun, item.answer) ? String(item.targetNoun).replace(/^(der|die|das)\s+/i, '') : item.targetNoun;
   return <>
     <p className="lc-sub">{item.prompt}</p>
-    <p className="lc-sentence" lang="de">{item.sentence}</p>
+    <KasusSentence sentence={item.sentence} answer={item.answer} picked={picked}/>
     <p className="lc-sub">{item.translation}</p>
     <div className="lc-chips">
-      <span>{genderKey(item.gender) && <i className={`g-dot g-${genderKey(item.gender)}`} />}目標詞：{target || '-'}</span>
+      <span>{genderKey(item.gender) && <i className={`g-dot g-${genderKey(item.gender)}`} />}目標詞：<span lang="de">{target || '-'}</span></span>
       {showClue && <span>線索：{clue}</span>}
-      {picked && <span className={CASE_STYLES[item.case]}>{item.case}</span>}
+      {picked && <span className={CASE_STYLES[item.case]} lang="de">{item.case}</span>}
     </div>
     {style === 'detective' && !hint && !picked && <button type="button" className="calm-link" onClick={() => setHint(true)}>顯示提示</button>}
   </>;
@@ -324,7 +333,7 @@ export default function KasusQuestTrainer() {
       answer={item.answer}
       wide={!isCompactOptionSet(item)}
       formatOption={cleanOption}
-      wrongTitle={`正確答案：${cleanOption(item.answer)}`}
+      wrongTitle={answerTitle(cleanOption(item.answer), item.mode === 'preposition-classify' ? undefined : 'de')}
       extra={<>
         {analyzeCaseSentence(item) ? <CaseDiagram exercise={item} /> : <p className="lc-solved" lang="de">{cleanOption(item.fullSentence)}</p>}
         {spoken && <div className="lc-listen"><SpeakButton small label="播放整句" onSpeak={() => speak(spoken)}/><span>聽整句</span></div>}

@@ -1,17 +1,17 @@
 import React, { useCallback, useMemo } from 'react';
 import { Star } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
-import ChoiceCard from './lesson/ChoiceCard.jsx';
+import ChoiceCard, { answerTitle } from './lesson/ChoiceCard.jsx';
 import { useStoredProgress } from '../hooks/useStoredProgress';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { PROGRESS_KEYS, needsReview, readProgressMap } from '../lib/progressStorage';
-import { nextChoiceRecord } from '../lib/lessonRound.mjs';
+import { nextChoiceRecord, savedFilter } from '../lib/lessonRound.mjs';
 import { tenseText } from '../lib/tenses.mjs';
 import { STAGES, tenseExercises } from '../data/lesson9-tenses';
 
 const ALL_ITEMS = tenseExercises;
 const loadProgress = () => readProgressMap(PROGRESS_KEYS.lesson9);
-const SAVED_FILTER = { id: 'only', label: '篩選', options: [{ id: 'all', label: '全部題目' }, { id: 'saved', label: '只看收藏' }] };
+const SAVED_FILTER = savedFilter();
 const FILTERS = [
   { id: 'level', label: '程度', options: [{ id: 'all', label: '全部程度' }, { id: 'A2', label: 'A2' }, { id: 'B1', label: 'B1' }, { id: 'B2', label: 'B2' }] },
   { id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] },
@@ -70,7 +70,7 @@ export default function TensesTrainer() {
       solved={solved}
       translation={item.trans}
       explain={item.explain}
-      wrongTitle={`正確答案：${answer}`}
+      wrongTitle={answerTitle(answer)}
       isLast={isLast}
       onSpeak={() => speak(solved)}
       onPrev={prev}

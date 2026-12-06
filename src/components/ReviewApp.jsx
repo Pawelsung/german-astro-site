@@ -9,7 +9,7 @@ import { POS_LABELS } from '../lib/vocabulary.mjs';
 import { readJSON, writeJSON } from '../lib/progressStorage';
 import { RATINGS, DEFAULT_DAILY_GOAL, dayNumber, decodeReview, emptyRecord, markArticleWrong, mergeReview, rateWord } from '../lib/reviewStore.mjs';
 import {
-  EXTRA_BATCH, LEVELS, TODAY_KEY, advanceToday, buildDailyQueue, currentItem, newTodayState, pickPlacement,
+  EXTRA_BATCH, LEVELS, TODAY_KEY, advanceToday, buildDailyQueue, currentItem, doneToday, newTodayState, pickPlacement,
   pickWeeklyCheck, placementPassed, rateQueueItem, reconcileToday, weeklyCheckDue, withBaseline, withDayDone, withoutBaseline
 } from '../lib/reviewQueue.mjs';
 import { loadLevelDetails, loadLexicon, migrateLessonProgress, readStoredReview, saveReview } from '../lib/reviewBridge.js';
@@ -65,14 +65,12 @@ function WordCard({ row, detail, revealed, onReveal, speak }) {
   const [plural, meaning, exampleDe, exampleZh, verb] = detail || ['', '', '', '', 0];
   const gender = genderKey(article);
   const say = text => event => { event.stopPropagation(); speak(text); };
+  // The card is not a button, so its German word is read out; revealing is a separate button covering the card
+  // underneath its content (which lets taps through), with the speaker buttons as siblings, not nested inside.
   return (
-    <div
-      className={`calm-card ${revealed ? 'is-revealed' : ''}`} role="button" tabIndex={0}
-      aria-label={revealed ? undefined : '點一下看意思'}
-      onClick={onReveal}
-      onKeyDown={event => { if (!revealed && (event.key === ' ' || event.key === 'Enter')) { event.preventDefault(); onReveal(); } }}
-    >
-      <SpeakButton className="calm-card-sound" onSpeak={() => speak(word)}/>
+    <div className={`calm-card ${revealed ? 'is-revealed' : 'has-hit'}`}>
+      {!revealed && <button type="button" className="calm-card-hit" aria-label="點一下看意思" onClick={onReveal}/>}
+      <SpeakButton className="calm-card-sound" label={`播放 ${word}`} onSpeak={() => speak(word)}/>
       <div className="calm-word-block">
         {revealed && article && (altArticle
           // das／der Virus: each article keeps its own gender colour.
@@ -146,7 +144,8 @@ export default function ReviewApp() {
   const [version, setVersion] = useState(0);
   const lexicon = useRef(null);
   const review = useRef(decodeReview(null));
-  const today = useRef(dayNumber()).current;
+  // The day changes while the page stays open overnight; rating and "more words" check it again (see freshDay).
+  const [today, setToday] = useState(() => dayNumber());
   const { speak } = useGermanSpeech();
 
   const persistReview = useCallback(() => {
@@ -170,18 +169,21 @@ export default function ReviewApp() {
   const extendQueue = useCallback(async (base, count) => {
     const exclude = new Set(base.items.map(it => it.id));
     const { items, slot } = buildDailyQueue({
-      pool: lexicon.current.pool, review: review.current, today, goal: count, exclude, slot: review.current.settings.slot || 0
+      pool: lexicon.current.pool, review: review.current, today: base.day, goal: count, exclude, slot: review.current.settings.slot || 0
     });
     if (!items.length) return null;
     await ensureDetails([...base.items.slice(base.pos), ...items]);
     review.current.settings = { ...review.current.settings, slot, t: Date.now() };
     persistReview();
     return { ...base, items: [...base.items, ...items] };
-  }, [ensureDetails, persistReview, today]);
+  }, [ensureDetails, persistReview]);
 
-  const startSession = useCallback(async () => {
+  // Always builds the queue for the real current date (also used as a click handler, so anything but a number is ignored).
+  const startSession = useCallback(async (day) => {
+    day = typeof day === 'number' ? day : dayNumber();
+    setToday(day);
     const goal = review.current.settings.dailyGoal || DEFAULT_DAILY_GOAL;
-    let current = reconcileToday(readToday(today) || newTodayState(today, goal), review.current, today);
+    let current = reconcileToday(readToday(day) || newTodayState(day, goal), review.current, day);
     current = { ...current, goal };
     const needed = goal - current.done - (current.items.length - current.pos);
     if (needed > 0) current = (await extendQueue(current, needed)) || current;
@@ -190,7 +192,7 @@ export default function ReviewApp() {
     setRevealed(false);
     setArticleNoted(false);
     setPhase(currentItem(current) ? 'session' : 'done');
-  }, [ensureDetails, extendQueue, persistState, today]);
+  }, [ensureDetails, extendQueue, persistState]);
 
   const beginPlacement = useCallback(async () => {
     const ids = pickPlacement({ pool: lexicon.current.pool, review: review.current, seed: today });
@@ -200,6 +202,9 @@ export default function ReviewApp() {
     setPhase(ids.length ? 'placement' : 'done');
   }, [today]);
 
+  // Loads once; startSession changes with the day, which must not reload the lexicon.
+  const startRef = useRef(startSession);
+  startRef.current = startSession;
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -209,14 +214,21 @@ export default function ReviewApp() {
         review.current = decodeReview(readStoredReview());
         if (!alive) return;
         if (!review.current.settings.level) setPhase('level');
-        else await startSession();
+        else await startRef.current();
       } catch (e) {
         console.error(e);
         if (alive) { setError('字庫載入失敗，請確認網路後重新整理。'); setPhase('error'); }
       }
     })();
     return () => { alive = false; };
-  }, [startSession]);
+  }, []);
+
+  // Today's date, read again; when midnight has passed since the page opened, `today` moves on with it.
+  const freshDay = useCallback(() => {
+    const day = dayNumber();
+    if (day !== today) setToday(day);
+    return day;
+  }, [today]);
 
   // Another device's work arrives a moment after this page has already started.
   const live = useRef({});
@@ -238,20 +250,33 @@ export default function ReviewApp() {
 
   const rate = useCallback(async rating => {
     if (!item || !revealed) return;
-    const next = advanceToday(state, rating);
-    if (!item.repeat) {
-      review.current.words[item.id] = rateQueueItem(item, review.current.words[item.id], rating);
-      if (next.done !== state.done) review.current.settings = withDayDone(review.current.settings, today, next.done, Date.now());
-      persistReview();
-    }
+    const day = freshDay();
     const [, article, word] = lexicon.current.rows.get(item.id);
     // Only 會了 makes a sound: not knowing a word here is information, not a failure.
-    answerCue(rating !== RATINGS.DONT_KNOW, `${article ? `${article} ` : ''}${word}`, { silent: rating !== RATINGS.KNOW });
+    const cue = () => answerCue(rating !== RATINGS.DONT_KNOW, `${article ? `${article} ` : ''}${word}`, { silent: rating !== RATINGS.KNOW });
+    if (day !== state.day) {
+      // Past midnight: the rating counts for the new day, whose queue is built afresh (yesterday's stays as it was).
+      if (!item.repeat) {
+        review.current.words[item.id] = rateQueueItem(item, review.current.words[item.id], rating, { today: day });
+        if (item.kind !== 'weekly') review.current.settings = withDayDone(review.current.settings, day, doneToday(review.current.settings, day) + 1, Date.now());
+        persistReview();
+      }
+      cue();
+      await startSession(day);
+      return;
+    }
+    const next = advanceToday(state, rating);
+    if (!item.repeat) {
+      review.current.words[item.id] = rateQueueItem(item, review.current.words[item.id], rating, { today: day });
+      if (next.done !== state.done) review.current.settings = withDayDone(review.current.settings, day, next.done, Date.now());
+      persistReview();
+    }
+    cue();
     persistState(next);
     setRevealed(false);
     setArticleNoted(false);
     if (!currentItem(next)) setPhase('done');
-  }, [item, persistReview, persistState, revealed, state, today]);
+  }, [freshDay, item, persistReview, persistState, revealed, startSession, state]);
 
   const noteArticle = useCallback(() => {
     if (!item || articleNoted) return;
@@ -282,12 +307,14 @@ export default function ReviewApp() {
   }, [persistReview, placement.missed, startSession, today]);
 
   const moreWords = useCallback(async () => {
+    const day = freshDay();
+    if (day !== state.day) { await startSession(day); return; }
     const extended = await extendQueue(state, EXTRA_BATCH);
     if (!extended) { setPhase('empty'); return; }
     persistState(extended);
     setRevealed(false);
     setPhase('session');
-  }, [extendQueue, persistState, state]);
+  }, [extendQueue, freshDay, persistState, startSession, state]);
 
   const startWeekly = useCallback(async () => {
     const exclude = new Set(state.items.map(it => it.id));

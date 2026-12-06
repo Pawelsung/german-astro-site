@@ -2438,6 +2438,21 @@ export const LESSON6_COMMON_MISTAKES = [
   },
 ];
 
+// The stage names shown as each question's tag and in the range picker. Each name may only mention the
+// article types and cases its questions really use (tests/lesson6.test.mjs checks this): stage 3 also has
+// "Das ist ein … " questions, which are Nominativ.
+export const LESSON6_STAGE_LABELS: Record<number, string> = {
+  1: "概念暖身",
+  2: "定冠詞",
+  3: "不定冠詞 Nom／Akk",
+  4: "Dativ",
+  5: "B1 挑戰",
+  6: "定冠詞 Akk／Dat",
+  7: "複數",
+  8: "mein／kein",
+  9: "Genitiv",
+};
+
 export const LESSON6_EXERCISES: LessonExercise[] = [
   ...buildCoreExercises(),
   ...LESSON6_ZERO_ARTICLE_EXERCISES,
@@ -2477,6 +2492,7 @@ export default {
   studyFlow: LESSON6_STUDY_FLOW,
   commonMistakes: LESSON6_COMMON_MISTAKES,
   exercises: LESSON6_EXERCISES,
+  stageLabels: LESSON6_STAGE_LABELS,
   getExercisesByMode: getLesson6ExercisesByMode,
   getExercisesByStage: getLesson6ExercisesByStage,
   getSummary: getLesson6Summary,

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronRight, Flame } from 'lucide-react';
-import { getLearningSummary, getReviewAction } from '../lib/progressStorage';
+import { getLearningSummary } from '../lib/progressStorage';
+import { grammarReviewLinks } from '../lib/lessonRound.mjs';
 import { readTodayReview } from '../lib/todayReview';
 import { getActivity, getLastLesson } from '../lib/dailyActivity.mjs';
 import LangLoopCard from './LangLoopCard.jsx';
@@ -142,9 +143,9 @@ export default function LearningDashboard({ lessons = [] }) {
 
   const ready = summary !== null;
   const stats = Object.fromEntries(lessons.map((lesson) => [lesson.order, ready ? lessonStats(lesson.order, summary) : { done: 0, review: 0 }]));
-  // Lesson 1 words live in the daily review now, so only the grammar lessons are counted here.
-  const grammarReview = Object.entries(stats).reduce((sum, [order, item]) => (order === '1' ? sum : sum + (item.review || 0)), 0);
-  const reviewAction = ready ? getReviewAction(summary, { skipLesson1: true }) : null;
+  // Lesson 1 words live in the daily review now, so only the grammar lessons are listed, each with its own count.
+  const reviewLinks = ready ? grammarReviewLinks(lessons.map((lesson) => ({ ...lesson, heading: lessonView(lesson, stats[lesson.order]).heading, review: stats[lesson.order].review }))) : [];
+  const grammarReview = reviewLinks.reduce((sum, link) => sum + link.count, 0);
   const goal = today?.goal ?? 15;
   const done = today?.done ?? 0;
   const percent = Math.min(100, Math.round((done / goal) * 100));
@@ -164,10 +165,13 @@ export default function LearningDashboard({ lessons = [] }) {
         <div className="today-bar" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={Math.min(done, goal)} aria-label="今日複習進度"><span style={{ transform: `scaleX(${percent / 100})` }} /></div>
         <a href="/review/" className="today-cta">{cta}<ArrowRight size={18} /></a>
         {/* Always rendered so the card keeps its height while the saved progress loads. */}
-        <p className="today-more">
-          {ready && grammarReview > 0 && <a href={reviewAction.href}>文法有 {grammarReview} 題待複習</a>}
+        <div className="today-more">
+          {grammarReview > 0 && <>
+            <span>文法待複習：</span>
+            {reviewLinks.map((link) => <a key={link.href} href={link.href} aria-label={`複習${link.label}，${link.count} 題`}>{link.label} {link.count} 題</a>)}
+          </>}
           {ready && !grammarReview && lastLesson && <a href={lastLesson.href}>繼續上次：{lastLesson.title}</a>}
-        </p>
+        </div>
       </section>
 
       <LangLoopCard />

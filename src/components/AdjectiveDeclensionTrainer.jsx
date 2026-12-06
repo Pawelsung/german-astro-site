@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { RotateCcw, Star } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
-import ChoiceCard from './lesson/ChoiceCard.jsx';
+import ChoiceCard, { answerTitle } from './lesson/ChoiceCard.jsx';
 import { PickerRow } from './lesson/BottomSheet.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
@@ -9,7 +9,7 @@ import { useStoredProgress } from '../hooks/useStoredProgress';
 import { adjectiveSpeechText } from '../lib/lessonSpeech.mjs';
 import { loadLesson6Progress, needsReview as itemNeedsReview } from '../lib/progressStorage';
 import lessonData from '../data/lesson6-adjective-declension';
-import { nextChoiceRecord } from '../lib/lessonRound.mjs';
+import { nextChoiceRecord, savedFilter } from '../lib/lessonRound.mjs';
 import { splitArticle } from '../lib/grammarColors.mjs';
 
 const MODE_LABELS = {
@@ -22,17 +22,7 @@ const MODE_LABELS = {
   'genitiv-focus': 'Genitiv 特訓'
 };
 
-const STAGE_LABELS = {
-  1: '概念暖身',
-  2: '定冠詞',
-  3: '不定冠詞 / Akkusativ',
-  4: 'Dativ',
-  5: 'B1 挑戰',
-  6: '定冠詞 Akk／Dat',
-  7: '複數',
-  8: 'mein／kein',
-  9: 'Genitiv'
-};
+const STAGE_LABELS = lessonData.stageLabels;
 
 const ARTICLE_LABELS = {
   definite: '定冠詞',
@@ -177,10 +167,19 @@ function ConceptPanel({ speak }) {
 }
 
 const EXERCISES = lessonData.exercises || [];
+
+// A study-flow step opens its stage and mode; when that stage has no such questions (step 6 is Genitiv,
+// which lives in stage 9), it opens the mode across all stages instead of an empty range.
+function flowFilters(step) {
+  const mode = step.modes.find(entry => EXERCISES.some(item => item.mode === entry)) || 'all';
+  const stage = String(step.step);
+  const hasStage = EXERCISES.some(item => String(item.stage) === stage && (mode === 'all' || item.mode === mode));
+  return { stage: hasStage ? stage : 'all', mode };
+}
 const FILTERS = [
   { id: 'stage', label: '學習階段', options: [{ id: 'all', label: '全部階段' }, ...[...new Set(EXERCISES.map(item => item.stage))].sort((a, b) => a - b).map(stage => ({ id: String(stage), label: STAGE_LABELS[stage] || `Stage ${stage}` }))] },
   { id: 'mode', label: '題型', options: [{ id: 'all', label: '全部題型' }, ...Object.keys(MODE_LABELS).filter(mode => EXERCISES.some(item => item.mode === mode)).map(mode => ({ id: mode, label: MODE_LABELS[mode] }))] },
-  { id: 'only', label: '篩選', options: [{ id: 'all', label: '全部題目' }, { id: 'saved', label: '只看收藏' }] }
+  savedFilter()
 ];
 
 function GivenChips({ given }) {
@@ -234,7 +233,7 @@ export default function AdjectiveDeclensionTrainer() {
     { id: 'tables', title: '文法速查', render: () => <ConceptPanel speak={speak}/> },
     { id: 'flow', title: '學習流程', render: ({ setFilters }) => lessonData.studyFlow.filter(step => !step.modes.includes('concept')).map(step => (
       <PickerRow key={step.step} title={`Step ${step.step} · ${step.title}`} detail={`${step.minutes} 分鐘 · ${step.description}`}
-        onClick={() => setFilters({ stage: String(step.step), mode: step.modes.find(entry => EXERCISES.some(item => item.mode === entry)) || 'all' })}/>
+        onClick={() => setFilters(flowFilters(step))}/>
     )) },
     { id: 'mistakes', title: '常見錯誤', render: () => lessonData.commonMistakes.map(item => (
       <div key={item.wrong} className="lf-card"><p className="is-bad">{item.wrong}</p><p className="is-good">{item.correct}</p><p>{item.reason}</p></div>
@@ -272,7 +271,7 @@ export default function AdjectiveDeclensionTrainer() {
       options={[...new Set(item.options)]}
       answer={item.answer}
       wide={optionIsLong(item.options)}
-      wrongTitle={`正確答案：${item.answer}`}
+      wrongTitle={answerTitle(item.answer)}
       solved={spoken}
       onSpeak={spoken ? () => speak(spoken) : undefined}
       extra={<>

@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { CheckCircle, Star, XCircle } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
-import ChoiceCard from './lesson/ChoiceCard.jsx';
+import ChoiceCard, { answerTitle } from './lesson/ChoiceCard.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import UmlautKeys from './lesson/UmlautKeys.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
@@ -345,7 +345,7 @@ export default function ConnectorTrainer() {
       wide={item.options.some(option => String(option.textZh || option.text).length > 14)}
       optionLang={item.options[0]?.textZh ? undefined : 'de'}
       formatOption={textOf}
-      wrongTitle={`正確答案：${textOf(item.answer)}`}
+      wrongTitle={answerTitle(textOf(item.answer), item.options[0]?.textZh ? undefined : 'de')}
       solved={spoken}
       onSpeak={spoken ? () => speak(spoken) : undefined}
       explain={item.explanationZh}

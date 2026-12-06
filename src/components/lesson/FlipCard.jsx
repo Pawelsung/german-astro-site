@@ -36,12 +36,14 @@ export default function FlipCard({ tag, level, actions, front, back, footer, onF
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // The card is a plain container, so screen readers read the word on it. Turning it over is a separate button that
+  // covers the whole card underneath the faces (they let taps through, except their own buttons), so star and
+  // speaker buttons are its siblings rather than nested inside a button. Taps, swipes and keys work as before.
   return <div className="lc fx-question">
-    <div ref={swipe.ref} onClickCapture={swipe.onClickCapture} role="button" tabIndex={0} aria-pressed={revealed} aria-label={revealed ? '翻回正面' : '翻面看答案'}
+    <div ref={swipe.ref} onClickCapture={swipe.onClickCapture}
       className={`lc-flip${revealed ? ' is-revealed' : ''}${dragX ? ' is-dragging' : ''}${turning ? ' is-turning' : ''}`}
-      style={{ transform: dragX ? `translateX(${dragX * 0.5}px) rotate(${dragX / 40}deg)` : undefined }}
-      onClick={event => { if (!event.target.closest('button, a, summary, details')) flip(); }}
-      onKeyDown={event => { if (event.key === 'Enter' && event.target === event.currentTarget) { event.preventDefault(); flip(); } }}>
+      style={{ transform: dragX ? `translateX(${dragX * 0.5}px) rotate(${dragX / 40}deg)` : undefined }}>
+      <button type="button" className="lc-flip-hit" data-swipe-surface aria-pressed={revealed} aria-label={revealed ? '翻回正面' : '翻面看答案'} onClick={flip}/>
       <div className="lc-top lc-flip-top">
         <p className="lc-tags">{tag && <span>{tag}</span>}{level && <span>{level}</span>}</p>
         {actions && <div className="lc-actions">{actions}</div>}

@@ -73,16 +73,31 @@ export function answerCue(correct, label = '', { silent = false } = {}) {
   }
 }
 
+// How far the page must scroll so a panel of this size is fully visible, the button at its foot included.
+// A panel taller than the screen is aligned to its top; its button sticks to the bottom (.lc-feedback CSS).
+export function revealDelta({ top, bottom }, viewportHeight, margin = 16) {
+  const room = viewportHeight - margin * 2;
+  if (top >= margin && bottom <= viewportHeight - margin) return 0;
+  if (bottom - top > room || top < margin) return top - margin;
+  return bottom - (viewportHeight - margin);
+}
+
 // Scrolls a freshly shown feedback panel into view only when it is (partly) off screen.
+// Smooth scrolling is skipped by some browsers (background tabs, some WebViews) or cut off by a re-render,
+// so the position is checked afterwards and set directly when the page did not move.
+// Called from an effect, so the panel is already laid out; no requestAnimationFrame, which never fires in a hidden tab.
 export function revealElement(node) {
   if (!node || typeof window === 'undefined') return;
-  requestAnimationFrame(() => {
-    const rect = node.getBoundingClientRect();
-    const margin = 16;
-    if (rect.top >= margin && rect.bottom <= window.innerHeight - margin) return;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
-  });
+  const viewport = window.visualViewport?.height || window.innerHeight;
+  const delta = revealDelta(node.getBoundingClientRect(), viewport);
+  if (!delta) return;
+  const start = window.scrollY;
+  const target = Math.max(0, start + delta);
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+  if (reduce) return;
+  // A little over --motion-300; only corrects a scroll that never started, not one the reader took over.
+  window.setTimeout(() => { if (Math.abs(window.scrollY - start) < 1) window.scrollTo({ top: target, behavior: 'auto' }); }, 350);
 }
 
 // Returns a ref callback that reveals the element whenever `key` changes to a truthy value.

@@ -47,7 +47,11 @@ export function useSwipe({ onSwipe, onDrag, threshold = 70 } = {}) {
       start = null;
     };
 
-    const ignore = (event) => event.target.closest?.('button, a, input, select, textarea, summary, details');
+    // Controls keep their taps; a button marked data-swipe-surface (FlipCard's full-card flip button) can still be swiped.
+    const ignore = (event) => {
+      const control = event.target.closest?.('button, a, input, select, textarea, summary, details');
+      return !!control && !control.hasAttribute('data-swipe-surface');
+    };
     const onTouchStart = (event) => {
       if (event.touches.length !== 1 || ignore(event)) return;
       begin(event.touches[0].clientX, event.touches[0].clientY);

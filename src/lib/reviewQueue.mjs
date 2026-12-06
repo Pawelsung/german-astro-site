@@ -1,5 +1,5 @@
 // Picks what to study today. Pure functions; `pool` is [{ id, level }] from the lexicon index.
-import { RATINGS, emptyRecord, hashText, rateWord } from './reviewStore.mjs';
+import { RATINGS, dayNumber, emptyRecord, hashText, rateWord } from './reviewStore.mjs';
 
 export const TODAY_KEY = 'gw-review-today-v1';
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -8,13 +8,14 @@ export const WEEKLY_CHECK_SIZE = 10;
 export const PLACEMENT_SIZE = 40;
 const MIN_NEW_SLOTS = 3;
 const RETURN_AFTER_DAYS = 30;
-const DAY_MS = 86400000;
 // Ten places: seven at the learner's level, two one level up, one from the levels below.
 const SLOT_PATTERN = ['main', 'main', 'stretch', 'main', 'main', 'main', 'low', 'main', 'stretch', 'main'];
 const KIND_OF_SLOT = { main: 'new', stretch: 'stretch', low: 'revisit' };
 
 const dailyOrder = (day, id) => hashText(`${day}:${id}`);
-const lastSeenDay = record => Math.floor((record.t || 0) / DAY_MS);
+// The local calendar day of the last rating, counted like `today` (dayNumber). Dividing the timestamp by a day
+// gave the UTC day, which in Taiwan is the day before for anything rated before 08:00.
+export const lastSeenDay = record => (record?.t ? dayNumber(new Date(record.t)) : 0);
 
 function candidates({ pool, review, today, exclude }) {
   const level = review.settings.level || 'B1';

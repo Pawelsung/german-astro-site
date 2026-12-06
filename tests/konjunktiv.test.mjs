@@ -67,3 +67,22 @@ test('usage exercises are well formed', () => {
     }
   }
 });
+
+// "sie/Sie ___ (gehen)" accepted only gingen, though "sie ginge" (she) is also right. The drill subject must
+// leave one reading only: no bare "sie" without a gloss, and no option that fits another reading of the subject.
+test('form drill subjects are unambiguous', () => {
+  const READINGS = { ich: [0], du: [1], 'er/sie/es': [2], wir: [3], ihr: [4], sie: [2, 5] };
+  for (const item of formExercises()) {
+    assert.ok(!item.pronoun.includes('Sie'), `${item.id}: ${item.pronoun}`);
+    let readings = READINGS[item.pronoun];
+    assert.ok(readings, `${item.id}: unknown subject ${item.pronoun}`);
+    // A Chinese gloss pins the plural reading of sie.
+    if (item.pronoun === 'sie') { assert.match(item.pronounNote, /他們/, item.id); readings = [5]; }
+    for (const option of item.options.slice(1)) {
+      assert.ok(!readings.some((p) => konjunktivForm(item.verb, p) === option), `${item.id}: ${option} also fits`);
+    }
+  }
+  const gehen = formExercises().find((item) => item.id === 'f-gehen-5');
+  assert.equal(gehen.options[0], 'gingen');
+  assert.match(gehen.explain, /gingen/);
+});

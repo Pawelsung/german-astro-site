@@ -6,7 +6,7 @@ import { answerCue, playAnswerSound, useRevealOnShow } from '../../lib/answerFee
 import { getActivity } from '../../lib/dailyActivity.mjs';
 import { readTodayReview } from '../../lib/todayReview';
 import { isReviewRequested, readJSON, writeJSON } from '../../lib/progressStorage';
-import { cleanSelection, emptySelection, roundVerdict, takeRound } from '../../lib/lessonRound.mjs';
+import { cleanSelection, emptyOptionNote, emptySelection, roundVerdict, settleSelection, takeRound } from '../../lib/lessonRound.mjs';
 import { ROUND_SIZE } from '../../lib/roundTracker.mjs';
 
 // With this as the random source, shuffling leaves the order unchanged.
@@ -15,7 +15,9 @@ const KEEP_ORDER = () => 0.9999;
 // The same start, question and result screens for every grammar lesson.
 // A lesson supplies its items and renderQuestion; progress stays in that lesson's own storage.
 // filters: [{ id, label, options: [{ id, label }], onStart? }], the first option being the default; itemsFor gets { [filterId]: optionId }.
-// A filter with onStart (flashcards or a quiz) is shown as buttons on the start page rather than in the range sheet.
+// A filter with onStart (flashcards or a quiz, 只看收藏) is shown as buttons on the start page rather than in the range sheet.
+// resetWhenEmpty: an option with nothing to practise is disabled, and a stored choice that ran empty falls back to the first option.
+// emptyNotes: { [optionId]: [nothing at all, nothing in this range] }, shown under the buttons when that option is empty.
 // panels open from the ⋯ menu (see LessonMenu); featuredPanels also get a link on the start page.
 // report(null) records a card that was looked at but not scored.
 export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, reviewItems, records = [], panels = [], featuredPanels = [], isSequential, unit = () => '題', renderQuestion }) {
@@ -40,6 +42,22 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
     return chosen && chosen.id !== filter.options[0].id ? [chosen.label] : [];
   });
   const results = run ? Object.values(run.results) : [];
+
+  // Outside a round, an emptied 只看收藏 goes back to all questions and is remembered that way.
+  const settled = phase === 'session' ? selection : settleSelection(selection, filters, choice => itemsFor(choice).length);
+  useEffect(() => {
+    if (settled === selection) return;
+    setSelection(settled);
+    queue.current = [];
+    writeJSON(scopeKey, settled);
+  }, [settled, selection, scopeKey]);
+
+  function optionState(filter, option) {
+    const count = itemsFor({ ...settled, [filter.id]: option.id }).length;
+    const anywhere = count ? count : itemsFor({ ...settled, ...Object.fromEntries(rangeFilters.map(range => [range.id, range.options[0].id])), [filter.id]: option.id }).length;
+    const isDefault = option.id === filter.options[0].id;
+    return { disabled: !!filter.resetWhenEmpty && !isDefault && !count, note: isDefault ? '' : emptyOptionNote(filter, option.id, count, anywhere) };
+  }
 
   function begin(review) {
     setIsBack(false);
@@ -109,9 +127,18 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
       {phase === 'start' && <section className="lf-start fx-enter">
         <h1>{title}</h1>
         <p>{blurb}</p>
-        {startFilters.map(filter => <div key={filter.id} className="lf-modes" role="group" aria-label={filter.label}>
-          {filter.options.map(option => <button key={option.id} type="button" aria-pressed={selection[filter.id] === option.id} onClick={() => chooseFilter(filter.id, option.id)}>{option.label}</button>)}
-        </div>)}
+        {startFilters.map(filter => {
+          const states = Object.fromEntries(filter.options.map(option => [option.id, optionState(filter, option)]));
+          // The chosen option's note first (lesson 3: 已收藏 chosen but empty), else the first disabled one's.
+          const note = states[selection[filter.id]]?.note || filter.options.map(option => (states[option.id].disabled ? states[option.id].note : '')).find(Boolean) || '';
+          const noteId = `lf-note-${lessonKey}-${filter.id}`;
+          return <React.Fragment key={filter.id}>
+            <div className="lf-modes" role="group" aria-label={filter.label} aria-describedby={note ? noteId : undefined}>
+              {filter.options.map(option => <button key={option.id} type="button" aria-pressed={selection[filter.id] === option.id} disabled={states[option.id].disabled} onClick={() => chooseFilter(filter.id, option.id)}>{option.label}</button>)}
+            </div>
+            {note && <p id={noteId} className="lf-modes-note">{note}</p>}
+          </React.Fragment>;
+        })}
         <button type="button" className="picker-trigger" aria-haspopup="dialog" onClick={() => scopeSheet.current?.open()}>
           <span>{scopeLabels.join(' · ') || '全部範圍'}</span>
           <span className="picker-trigger-group">{scopeCount} {unit(selection)}</span>
@@ -145,7 +172,8 @@ export default function LessonApp({ lessonKey, title, blurb, filters, itemsFor, 
         {scored.length > 0 && <p className="lf-score"><strong>{correctCount}</strong> / {scored.length}</p>}
         {today && scored.length > 0 && <p className="lf-today">今日複習 <strong>{today.done} / {today.goal}</strong> 個字{today.reached ? '，今天的目標完成了' : ''}</p>}
         {activity && scored.length > 0 && <p className="lf-today-sub">今天共作答 {activity.todayAnswered} 題 · 連續 {activity.streak || 1} 天</p>}
-        <button ref={resultActionRef} type="button" className="calm-primary" onClick={() => begin(run.review)}>{run.review ? '繼續複習' : '再來一輪'}</button>
+        {/* After the last wrong answer is cleared there is nothing left to review: offer a normal round instead. */}
+        <button ref={resultActionRef} type="button" className="calm-primary" onClick={() => begin(run.review && reviewCount > 0)}>{run.review && reviewCount > 0 ? '繼續複習' : '再來一輪'}</button>
         {!run.review && reviewCount > 0 && <button type="button" className="calm-secondary" onClick={() => begin(true)}>待複習 {reviewCount} 題</button>}
         <div className="lf-links">
           <button type="button" className="calm-link" onClick={openConcept}>看 1 分鐘重點</button>

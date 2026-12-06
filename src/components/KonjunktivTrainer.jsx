@@ -1,17 +1,17 @@
 import React, { useCallback, useMemo } from 'react';
 import { Star } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
-import ChoiceCard from './lesson/ChoiceCard.jsx';
+import ChoiceCard, { answerTitle } from './lesson/ChoiceCard.jsx';
 import { useStoredProgress } from '../hooks/useStoredProgress';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { PROGRESS_KEYS, needsReview, readProgressMap } from '../lib/progressStorage';
-import { nextChoiceRecord } from '../lib/lessonRound.mjs';
+import { nextChoiceRecord, savedFilter } from '../lib/lessonRound.mjs';
 import { fillBlank, formExercises, formPhrase } from '../lib/konjunktiv.mjs';
 import { STAGES, konjunktivExercises } from '../data/lesson7-konjunktiv';
 
 const ALL_ITEMS = [...formExercises(), ...konjunktivExercises];
 const loadProgress = () => readProgressMap(PROGRESS_KEYS.lesson7);
-const SAVED_FILTER = { id: 'only', label: '篩選', options: [{ id: 'all', label: '全部題目' }, { id: 'saved', label: '只看收藏' }] };
+const SAVED_FILTER = savedFilter();
 const FILTERS = [{ id: 'stage', label: '範圍', options: [{ id: 'all', label: '全部範圍' }, ...STAGES.map(({ id, label }) => ({ id, label }))] },
   SAVED_FILTER
 ];
@@ -30,6 +30,7 @@ function Prompt({ item, picked }) {
   if (item.stage === 'forms') {
     return <>
       <p lang="de" className="lc-sentence is-center">{item.pronoun} <Blank picked={picked} answer={item.options[0]}/></p>
+      {item.pronounNote && <p className="lc-sub is-center"><span lang="de">{item.pronoun}</span>：{item.pronounNote}</p>}
       <p className="lc-sub is-center"><span lang="de">{item.verb.infinitive}</span>（{item.verb.meaning}）的 Konjunktiv II</p>
     </>;
   }
@@ -84,7 +85,7 @@ export default function KonjunktivTrainer() {
       solved={solved}
       translation={item.trans}
       explain={item.explain}
-      wrongTitle={item.stage === 'transform' ? '正確答案如上' : `正確答案：${answer}`}
+      wrongTitle={item.stage === 'transform' ? '正確答案如上' : answerTitle(answer, item.stage === 'function' ? undefined : 'de')}
       isLast={isLast}
       onSpeak={() => speak(solved)}
       onPrev={prev}

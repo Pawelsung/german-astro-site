@@ -4,6 +4,9 @@ import SpeakButton from './SpeakButton.jsx';
 import { useAnswerShortcuts, useRevealOnShow } from '../../lib/answerFeedback';
 import { shuffle } from '../../lib/lessonRound.mjs';
 
+// The feedback title for a wrong answer, with the German answer marked for screen readers and hyphenation.
+export const answerTitle = (answer, lang = 'de') => <>正確答案：<span lang={lang}>{answer}</span></>;
+
 // One multiple-choice question. Mount with a new key per question: options are shuffled once on mount.
 export default function ChoiceCard({ tag, level, hint, prompt, options, answer, wide, optionLang = 'de', formatOption = option => option, actions, solved, solvedLang = 'de', translation, explain, extra, wrongTitle, onChoose, onNext, onPrev, onSkip, onSpeak, isLast }) {
   const [order] = useState(() => shuffle(options));

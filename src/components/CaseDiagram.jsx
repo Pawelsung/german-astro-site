@@ -36,11 +36,21 @@ export default function CaseDiagram({ exercise }) {
       const origin = box.current.getBoundingClientRect();
       const point = (role) => {
         const rect = nodes.current[role]?.getBoundingClientRect();
-        return rect ? { x: rect.left - origin.left + rect.width / 2, y: rect.top - origin.top } : null;
+        return rect ? { x: rect.left - origin.left + rect.width / 2, top: rect.top - origin.top, bottom: rect.bottom - origin.top } : null;
       };
+      // Same line: an arch over the words, inside the gap above the line. Different lines: the arrow runs through
+      // the gap between the two lines (from under the upper chunk to the top of the lower one), not across the words.
       const curve = (a, b) => {
-        const peak = Math.min(a.y, b.y) - 28;
-        return `M ${a.x} ${a.y - 2} C ${a.x} ${peak}, ${b.x} ${peak}, ${b.x} ${b.y - 4}`;
+        if (Math.abs(a.top - b.top) < 8) {
+          const peak = Math.min(a.top, b.top) - 24;
+          return `M ${a.x} ${a.top - 2} C ${a.x} ${peak}, ${b.x} ${peak}, ${b.x} ${b.top - 4}`;
+        }
+        if (b.top > a.top) {
+          const mid = (a.bottom + b.top) / 2;
+          return `M ${a.x} ${a.bottom + 2} C ${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${b.top - 4}`;
+        }
+        const mid = (b.bottom + a.top) / 2;
+        return `M ${a.x} ${a.top - 2} C ${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${b.bottom + 4}`;
       };
       const next = [];
       const target = point('t0');

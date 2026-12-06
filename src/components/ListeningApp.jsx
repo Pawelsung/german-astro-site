@@ -342,9 +342,13 @@ export function Player({ user, projectId, onBack, fetchProject = getProject }) {
             <span>第 {activeIndex + 1} / {segments.length} 句</span>
             {looping && <span className="listen-focus-badge">循環中</span>}
           </p>
-          <p className="listen-focus-text" lang="de" title="重播這一句" onClick={() => playOnce(active)}>
-            <SentenceWords words={wordsOf(active, words)} nowId={nowId} time={time} speaking={speaking} className="listen-w" onLookup={word => lookup(word, active)}/>
-          </p>
+          {/* Replaying is a real button behind the sentence (the word buttons stay on top), not a clickable <p>. */}
+          <div className="listen-hit-wrap">
+            <button type="button" className="listen-hit" aria-label="重播這一句" title="重播這一句" onClick={() => playOnce(active)}/>
+            <p className="listen-focus-text" lang="de">
+              <SentenceWords words={wordsOf(active, words)} nowId={nowId} time={time} speaking={speaking} className="listen-w" onLookup={word => lookup(word, active)}/>
+            </p>
+          </div>
           <p className="listen-hint">點單字查詢意思 · 點句子旁邊的空白重播<span className="listen-hint-keys"> · 空白鍵 播放／暫停 · ← → 換句 · R 循環</span></p>
         </div>
         {next
@@ -399,9 +403,12 @@ export function Player({ user, projectId, onBack, fetchProject = getProject }) {
           const isActive = segment.id === active?.id;
           return <li key={segment.id} id={`row-${segment.id}`} className={`listen-row${isActive ? ' is-active' : ''}`} aria-current={isActive ? 'true' : undefined}>
             <div className="listen-row-num">{String(index + 1).padStart(2, '0')}<span>{clock(segment.start)}</span></div>
-            <p className="listen-row-text" lang="de" onClick={() => { playSegment(segment); transcript.current?.close(); }}>
-              <SentenceWords words={wordsOf(segment, words)} nowId={nowId} time={time} speaking={false} className="listen-w" onLookup={word => lookup(word, segment)}/>
-            </p>
+            <div className="listen-hit-wrap">
+              <button type="button" className="listen-hit" aria-label={`從第 ${index + 1} 句開始播放`} onClick={() => { playSegment(segment); transcript.current?.close(); }}/>
+              <p className="listen-row-text" lang="de">
+                <SentenceWords words={wordsOf(segment, words)} nowId={nowId} time={time} speaking={false} className="listen-w" onLookup={word => lookup(word, segment)}/>
+              </p>
+            </div>
             <button type="button" className={`listen-tool${isActive ? ' is-on' : ''}`} aria-label={`播放第 ${index + 1} 句一次`} onClick={() => playOnce(segment)}><Play size={18} aria-hidden="true"/></button>
           </li>;
         })}

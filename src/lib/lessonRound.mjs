@@ -32,6 +32,49 @@ export function cleanSelection(saved, filters) {
   return Object.fromEntries(filters.map(filter => [filter.id, filter.options.some(option => option.id === saved?.[filter.id]) ? saved[filter.id] : filter.options[0].id]));
 }
 
+// A filter marked resetWhenEmpty (只看收藏) goes back to its first option once the chosen range has no items,
+// so un-starring the last question never leaves the start page with only a disabled button.
+// Returns the same object when nothing changes.
+export function settleSelection(selection, filters, countFor) {
+  if (countFor(selection) > 0) return selection;
+  let next = selection;
+  for (const filter of filters) {
+    const fallback = filter.options[0].id;
+    if (filter.resetWhenEmpty && next[filter.id] !== fallback) next = { ...next, [filter.id]: fallback };
+  }
+  return next;
+}
+
+export const SAVED_NOTES = [
+  '還沒有收藏的題目。作答時點題目右上角的星號，就能收藏起來在這裡練。',
+  '這個範圍沒有收藏的題目，把範圍改回全部就看得到。'
+];
+
+// The 全部／只看收藏 switch on a lesson's start page (lessons 2, 6–9).
+export function savedFilter({ allLabel = '全部題目', savedLabel = '只看收藏', notes = SAVED_NOTES } = {}) {
+  return { id: 'only', label: '篩選', onStart: true, resetWhenEmpty: true, emptyNotes: { saved: notes }, options: [{ id: 'all', label: allLabel }, { id: 'saved', label: savedLabel }] };
+}
+
+// What the start page says under a group of option buttons when one of them has nothing to practise.
+// countHere: items for that option in the current range; countAnywhere: with the range filters cleared.
+// emptyNotes[optionId] = [no items at all, none in this range].
+export function emptyOptionNote(filter, optionId, countHere, countAnywhere) {
+  const notes = filter.emptyNotes?.[optionId];
+  if (!notes || countHere > 0) return '';
+  return countAnywhere > 0 ? notes[1] || notes[0] : notes[0];
+}
+
+// The sentence split at its blanks (___ or longer), each blank paired with its part of the answer.
+// "meinem / das" fills two blanks in order. Returns null when the answer does not match the blanks.
+export function blankParts(sentence, answer) {
+  const pieces = String(sentence || '').split(/_{3,}/);
+  if (pieces.length < 2) return null;
+  const blanks = pieces.length - 1;
+  const fills = blanks === 1 ? [String(answer)] : String(answer).split(/\s+\/\s+/);
+  if (fills.length !== blanks) return null;
+  return pieces.flatMap((text, index) => (index < blanks ? [{ text }, { fill: fills[index] }] : [{ text }]));
+}
+
 // A shuffled copy that is never in the original order, because the original order is the answer.
 export function scrambled(list, random = Math.random) {
   if (new Set(list).size < 2) return [...list];
@@ -66,4 +109,13 @@ export function nextChoiceRecord(before = {}, correct, now = new Date().toISOStr
     needsReview: !correct,
     updatedAt: now
   };
+}
+
+// Home page: one link per grammar lesson with questions to review, each opening that lesson's review round,
+// so the number on a link is the number the lesson shows. lessons: [{ order, href, heading, review }].
+// Lesson 1's words belong to the daily review, so it is left out.
+export function grammarReviewLinks(lessons) {
+  return lessons
+    .filter(lesson => lesson.order !== 1 && lesson.review > 0)
+    .map(lesson => ({ order: lesson.order, href: `${String(lesson.href).replace(/\/?$/, '/')}?review=1`, label: lesson.heading, count: lesson.review }));
 }

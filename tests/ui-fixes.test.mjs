@@ -1,0 +1,114 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { blankParts, emptyOptionNote, grammarReviewLinks, savedFilter, SAVED_NOTES, settleSelection } from '../src/lib/lessonRound.mjs';
+import { revealDelta } from '../src/lib/answerFeedback.js';
+
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('revealDelta scrolls just enough to show the whole feedback panel', () => {
+  assert.equal(revealDelta({ top: 100, bottom: 500 }, 800), 0);
+  // Bottom below the fold: scroll so the bottom sits 16px above the screen edge.
+  assert.equal(revealDelta({ top: 400, bottom: 900 }, 800), 116);
+  // Taller than the screen: align its top instead.
+  assert.equal(revealDelta({ top: 300, bottom: 1300 }, 800), 284);
+  // Above the screen: bring the top back in.
+  assert.equal(revealDelta({ top: -50, bottom: 200 }, 800), -66);
+});
+
+test('只看收藏 falls back to all questions once nothing is starred', () => {
+  const filters = [{ id: 'stage', options: [{ id: 'all' }, { id: 's1' }] }, savedFilter()];
+  const saved = { stage: 's1', only: 'saved' };
+  assert.deepEqual(settleSelection(saved, filters, () => 0), { stage: 's1', only: 'all' });
+  assert.equal(settleSelection(saved, filters, () => 3), saved);
+  const plain = { stage: 's1', only: 'all' };
+  assert.equal(settleSelection(plain, filters, () => 0), plain);
+});
+
+test('the start page explains an empty 只看收藏', () => {
+  const filter = savedFilter();
+  assert.equal(filter.onStart, true);
+  assert.equal(filter.resetWhenEmpty, true);
+  assert.equal(emptyOptionNote(filter, 'saved', 0, 0), SAVED_NOTES[0]);
+  assert.equal(emptyOptionNote(filter, 'saved', 0, 4), SAVED_NOTES[1]);
+  assert.equal(emptyOptionNote(filter, 'saved', 2, 2), '');
+  assert.equal(emptyOptionNote(filter, 'all', 0, 0), '');
+});
+
+test('blankParts pairs each blank with its part of the answer', () => {
+  assert.deepEqual(blankParts('Ich brauche ___ Tasche.', 'eine'), [{ text: 'Ich brauche ' }, { fill: 'eine' }, { text: ' Tasche.' }]);
+  assert.deepEqual(blankParts('Ich gebe ___ Bruder ___ Buch.', 'meinem / das').filter(p => p.fill).map(p => p.fill), ['meinem', 'das']);
+  assert.equal(blankParts('Kein Platzhalter.', 'x'), null);
+  assert.equal(blankParts('___ und ___', 'nur eins'), null);
+});
+
+test('lesson 4 blanks rebuild the full sentence', () => {
+  const data = JSON.parse(read('src/data/lesson4-kasus-quest-data.json'));
+  let checked = 0;
+  for (const e of data.exercises) {
+    const parts = blankParts(e.sentence, e.answer);
+    if (!parts || !e.fullSentence || e.sentence.includes('→')) continue;
+    assert.equal(parts.map(p => p.text ?? p.fill).join(''), e.fullSentence, e.id);
+    checked += 1;
+  }
+  assert.ok(checked > 100, `only ${checked} blanks checked`);
+});
+
+test('home review links name each lesson and open its review round', () => {
+  const links = grammarReviewLinks([
+    { order: 1, href: '/lesson1-wort', heading: '單字學習', review: 5 },
+    { order: 2, href: '/lesson2-VerbWithPreposition/', heading: '動詞與介系詞', review: 13 },
+    { order: 3, href: '/lesson3-irregular-verbs', heading: '不規則動詞', review: 0 }
+  ]);
+  assert.deepEqual(links, [{ order: 2, href: '/lesson2-VerbWithPreposition/?review=1', label: '動詞與介系詞', count: 13 }]);
+  const dashboard = read('src/components/LearningDashboard.jsx');
+  assert.match(dashboard, /grammarReviewLinks\(/);
+  assert.doesNotMatch(dashboard, /getReviewAction/);
+});
+
+test('lesson screens keep the answer panel and next button in view', () => {
+  const css = read('src/styles/global.css');
+  assert.match(css, /\.lc-feedback > \.calm-primary:last-child \{[^}]*position: sticky;/);
+  assert.match(css, /html \{ scrollbar-gutter: stable; \}/);
+  const lesson = read('src/components/lesson/LessonApp.jsx');
+  assert.match(lesson, /settleSelection\(/);
+  assert.match(lesson, /reviewCount > 0 \? '繼續複習' : '再來一輪'/);
+});
+
+test('flip and review cards have no button inside a button', () => {
+  const flip = read('src/components/lesson/FlipCard.jsx');
+  assert.doesNotMatch(flip, /role="button"/);
+  assert.doesNotMatch(flip, /tabIndex/);
+  assert.match(flip, /className="lc-flip-hit" data-swipe-surface/);
+  assert.match(read('src/hooks/useSwipe.js'), /hasAttribute\('data-swipe-surface'\)/);
+  const review = read('src/components/ReviewApp.jsx');
+  assert.doesNotMatch(review, /role="button"/);
+  assert.match(review, /className="calm-card-hit"/);
+});
+
+test('listening lines are replayed with real buttons', () => {
+  const listening = read('src/components/ListeningApp.jsx');
+  assert.doesNotMatch(listening, /<p[^>]*onClick/);
+  assert.match(listening, /className="listen-hit"/);
+});
+
+test('German answers are marked lang="de"', () => {
+  assert.match(read('src/components/lesson/ChoiceCard.jsx'), /export const answerTitle = \(answer, lang = 'de'\) => <>正確答案：<span lang=\{lang\}>/);
+  for (const file of ['KonjunktivTrainer', 'PassivTrainer', 'TensesTrainer', 'KasusQuestTrainer', 'ConnectorTrainer', 'AdjectiveDeclensionTrainer', 'IrregularVerbTrainer', 'VerbWithPreposition']) {
+    const source = read(`src/components/${file}.jsx`);
+    assert.match(source, /wrongTitle=\{[^\n]*answerTitle\(/, file);
+    assert.doesNotMatch(source, /wrongTitle=\{`正確答案：/, file);
+  }
+});
+
+test('lesson 3 compares typed answers in the same Unicode form', () => {
+  const source = read('src/components/IrregularVerbTrainer.jsx');
+  assert.match(source, /value\.normalize\('NFC'\)/);
+  assert.match(source, /normalizeText\(past\) === normalizeText\(verb\.praeteritum\)/);
+});
+
+test('today\'s review checks the date again when a word is rated', () => {
+  const review = read('src/components/ReviewApp.jsx');
+  assert.match(review, /const freshDay = useCallback/);
+  assert.match(review, /if \(day !== state\.day\)/);
+});

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { wordSize } from '../lib/wordSize.mjs';
 import { Star, Search, ChevronDown, ChevronUp, Calendar } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
-import ChoiceCard from './lesson/ChoiceCard.jsx';
+import ChoiceCard, { answerTitle } from './lesson/ChoiceCard.jsx';
 import FlipCard from './lesson/FlipCard.jsx';
 import VoiceSettings from './lesson/VoiceSettings.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
@@ -19,7 +19,7 @@ const CASE_NAME = { A: 'Akkusativ', D: 'Dativ' };
 const PRACTICE_LABELS = { word: '單字測驗', sentence: '例句測驗', case: '格位測驗', woda: 'wo/da 測驗', flash: '字卡' };
 const FILTERS = [
   { id: 'practice', label: '練習方式', onStart: true, options: Object.entries(PRACTICE_LABELS).map(([id, label]) => ({ id, label })) },
-  { id: 'only', label: '篩選', options: [{ id: 'all', label: '全部' }, { id: 'saved', label: '只看收藏' }] }
+  { id: 'only', label: '篩選', resetWhenEmpty: true, options: [{ id: 'all', label: '全部' }, { id: 'saved', label: '只看收藏' }] }
 ];
 const ALL_PREPS = [...new Set(verbData.map(item => item.prep))];
 const randomly = list => [...list].sort(() => 0.5 - Math.random());
@@ -246,7 +246,7 @@ export default function VerbWithPreposition() {
         prompt={picked => <p className="lc-sentence" lang="de">{before}{picked ? <span className="lc-filled">{answer}</span> : <span className="lc-blank"/>}{after}</p>}
         options={woDaOptions(item, entry, randomly(ALL_PREPS))}
         answer={answer}
-        wrongTitle={`正確答案：${answer}`}
+        wrongTitle={answerTitle(answer)}
         solved={solved}
         translation={item.trans}
         extra={<p className="lc-rule"><span lang="de">{entry.verb} {entry.prep} + {entry.case === 'A' ? 'Akk' : 'Dat'}</span>　{WO_DA_RULES[item.kind]}</p>}
@@ -277,7 +277,7 @@ export default function VerbWithPreposition() {
         : <><p className="lc-sentence is-center" lang="de">{item.verb} + {item.prep}</p><p className="lc-sub is-center">後面應該接什麼格位？</p></>}
       options={options}
       answer={answer}
-      wrongTitle={`正確答案：${answer}`}
+      wrongTitle={answerTitle(answer)}
       solved={item.example}
       translation={item.exampleTrans}
       extra={<p className="lc-rule"><span lang="de">{item.verb} {item.prep} + {CASE_NAME[item.case]}</span></p>}

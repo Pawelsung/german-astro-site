@@ -39,11 +39,16 @@ export function pastForm(verb, person) {
 // sollen and wollen are the only ones where both are identical.
 export const sameAsPast = (verb) => PERSONS.every((_, person) => konjunktivForm(verb, person) === pastForm(verb, person));
 
+// What the drill shows as the subject. A bare "sie/Sie" could be read as "she" (sie ginge) as well as
+// "they / you" (sie gingen), so the plural person is shown as sie with a Chinese gloss; Sie takes the same form.
+export const DRILL_SUBJECTS = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie'];
+export const DRILL_SUBJECT_NOTES = ['', '', '', '', '', '他們（複數）；Sie（您）也用同一個形式'];
+
 // One drill item per verb and person: the answer, the Präteritum (where it differs) and wrong persons.
 export function formExercises() {
   const items = [];
   for (const verb of KONJUNKTIV_VERBS) {
-    PERSONS.forEach((pronoun, person) => {
+    PERSONS.forEach((_, person) => {
       const answer = konjunktivForm(verb, person);
       const pool = [pastForm(verb, person), ...PERSONS.map((_, other) => konjunktivForm(verb, other)), ...PERSONS.map((_, other) => pastForm(verb, other))];
       const options = [answer];
@@ -57,7 +62,8 @@ export function formExercises() {
         stage: 'forms',
         level: verb.level,
         verb,
-        pronoun,
+        pronoun: DRILL_SUBJECTS[person],
+        pronounNote: DRILL_SUBJECT_NOTES[person],
         person,
         options,
         explain: formExplain(verb, person, answer)
@@ -69,9 +75,9 @@ export function formExercises() {
 
 function formExplain(verb, person, answer) {
   if (sameAsPast(verb)) return `${verb.infinitive} 的 Konjunktiv II 和過去式同形（${answer}），要靠上下文判斷。`;
-  if (verb.infinitive === 'gehen') return `gehen → ging → ginge：沒有變音，在過去式後面加 -e。`;
+  if (verb.infinitive === 'gehen') return `gehen → ging → ginge：沒有變音，在過去式後面加 -e；${PERSONS[person]} 用 ${answer}。`;
   const umlaut = verb.k2 !== verb.past;
-  return `${verb.infinitive} → 過去式 ${pastForm(verb, 2)} → Konjunktiv II ${konjunktivForm(verb, 2)}${umlaut ? '（加變音）' : ''}；${PERSONS[person]} 用 ${answer}。`;
+  return `${verb.infinitive} → 過去式 ${pastForm(verb, 2)} → Konjunktiv II ${konjunktivForm(verb, 2)}${umlaut ? (konjunktivForm(verb, 2).endsWith('e') && !pastForm(verb, 2).endsWith('e') ? '（加變音並加 -e）' : '（加變音）') : ''}；${PERSONS[person]} 用 ${answer}。`;
 }
 
 // "du hättest", the text shown and spoken after a form item.

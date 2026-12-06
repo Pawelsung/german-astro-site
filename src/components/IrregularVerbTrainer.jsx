@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { wordSize } from '../lib/wordSize.mjs';
 import { CheckCircle, Star, XCircle } from 'lucide-react';
 import LessonApp from './lesson/LessonApp.jsx';
-import ChoiceCard from './lesson/ChoiceCard.jsx';
+import ChoiceCard, { answerTitle } from './lesson/ChoiceCard.jsx';
 import FlipCard from './lesson/FlipCard.jsx';
 import VoiceSettings from './lesson/VoiceSettings.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
@@ -23,13 +23,19 @@ const FILTERS = [
   { id: 'level', label: '程度', options: [{ id: 'all', label: '全部等級' }, ...LEVELS.map(id => ({ id, label: id }))] },
   { id: 'type', label: '動詞類型', options: [{ id: 'all', label: '全部類型' }, { id: 'strong', label: '強變化' }, { id: 'mixed', label: '混合變化' }, { id: 'modal', label: '情態動詞' }, { id: 'special', label: '特殊核心' }] },
   { id: 'aux', label: 'Perfekt 助動詞', options: [{ id: 'all', label: '全部助動詞' }, { id: 'hat', label: 'haben' }, { id: 'ist', label: 'sein' }] },
-  { id: 'only', label: '篩選', onStart: true, options: [{ id: 'all', label: '全部動詞' }, { id: 'wrong', label: '錯誤紀錄' }, { id: 'hard', label: '需要複習' }, { id: 'starred', label: '已收藏' }] },
+  { id: 'only', label: '篩選', onStart: true, options: [{ id: 'all', label: '全部動詞' }, { id: 'wrong', label: '錯誤紀錄' }, { id: 'hard', label: '需要複習' }, { id: 'starred', label: '已收藏' }],
+    emptyNotes: {
+      wrong: ['還沒有答錯的動詞，先做幾題測驗吧。', '這個範圍沒有答錯的動詞，把範圍改回全部就看得到。'],
+      hard: ['還沒有需要複習的動詞。答錯或點題目右上角的「複習」，就會放到這裡。', '這個範圍沒有需要複習的動詞，把範圍改回全部就看得到。'],
+      starred: ['還沒有收藏的動詞。練習時點題目右上角的星號，就能收藏起來在這裡練。', '這個範圍沒有收藏的動詞，把範圍改回全部就看得到。']
+    } },
   { id: 'order', label: '字卡順序', options: [{ id: 'seq', label: '依序' }, { id: 'random', label: '隨機' }] }
 ];
 const MODAL_FORMS = ['darf', 'kann', 'mag', 'muss', 'soll', 'will'];
 
 function normalizeText(value = '') {
-  return value.trim().toLowerCase().replace(/\s+/g, ' ');
+  // NFC first: an ü typed as u + combining diaeresis (some keyboards, pasted text) must equal the stored ü.
+  return value.normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
 function splitPerfekt(perfekt = '') {
@@ -451,7 +457,7 @@ export default function IrregularVerbTrainer() {
       </>}
       options={options}
       answer={answer}
-      wrongTitle={`正確答案：${answer}`}
+      wrongTitle={answerTitle(answer)}
       solved={verb.example}
       onSpeak={() => speak(verb.example)}
       extra={<>
