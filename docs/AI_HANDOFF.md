@@ -149,11 +149,12 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
-### 2026-12-08 網站改名 Tagwerk、換標誌（Claude Code；未 commit、未上線）
+### 2026-12-08 網站改名 Tagwerk、換標誌（Claude Code；已上線）
 - 使用者覺得原本的國旗漸層「DE」標誌和「德語學習工作台」太土，從 6 組提案選了：標誌「D.」（深色底、金色 D、紅色句點）＋名稱 Tagwerk、副標「每天的德語功課」。
 - 標誌只有一份圖形：`public/favicon.svg`（圓角，頁首 `<img class="home-logo">` 也用它）、`tools/icons/app-icon.svg`（方形原始檔），D 是路徑不是文字，不依賴字型。`public/favicon.ico`（32px PNG）和 `public/apple-touch-icon.png`（180px）由 sharp 從這兩份轉出。上一筆的 Äöü 對話框圖示已被取代。
 - 改名的地方：`index.astro` 頁首與 title、`Layout.astro` 預設 title 和 `apple-mobile-web-app-title`、review／listening／writing 的 title。`.home-logo` 樣式拿掉漸層和文字設定。
 - 驗證：`npm test` 231 項全過；本機 dev 首頁在淺色、深色下看過頁首，title 和三個 icon link 正確。沒在 iPhone 實機試。
+- 上線：main 快轉到本分支，主目錄 `npm test` 231 全過、建置、`npm run check:deploy` 通過後部署 Hosting。正式站首頁 title 是 Tagwerk，favicon 與 apple-touch-icon 是新標誌。已 push。
 - 沒做：README 和這份文件概覽裡的舊名稱沒改；`--flag-*` 三個色彩變數現在沒有任何地方使用，還留在 `global.css`，可以刪。
 
 ### 2026-12-08 iPhone 主畫面圖示（Claude Code；已上線）
