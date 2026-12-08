@@ -69,6 +69,7 @@
   },
   "meaning": {
     "jemand-jemanden-jemandem": "某人",
+    "umgehen": "處理；應對；對待（某人）",
     "die-polizei": "警察；警察局",
     "die-hoehe": "高度",
     "die-schwester": "姊姊；妹妹；護理師",
@@ -1915,7 +1916,15 @@
   "preserveFlags": [
     "der-brokkoli-auflauf"
   ],
+  "word": {
+    "der-jugendlicher": "Jugendliche"
+  },
+  "separable": [
+    "hinfallen",
+    "umgehen"
+  ],
   "altArticle": {
+    "der-jugendlicher": "die",
     "der-angehoerige": "die",
     "der-angestellte": "die",
     "der-auszubildende": "die",
@@ -2131,7 +2140,7 @@
       "praesens3": "trinkt aus"
     },
     "backen": {
-      "praesens3": "backt"
+      "praesens3": "backt/bäckt"
     },
     "beben": {
       "praesens3": "bebt"

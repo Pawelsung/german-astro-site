@@ -15056,7 +15056,7 @@
    "push": true,
    "flag": "",
    "verb": {
-    "praesens3": "backt",
+    "praesens3": "backt/bäckt",
     "praeteritum": "backte",
     "perfekt": "hat gebacken",
     "aux": "haben"
@@ -65069,7 +65069,7 @@
     "type": "verb",
     "infinitive": "hinfallen",
     "reflexive": false,
-    "separable": false,
+    "separable": true,
     "auxiliary": "sein",
     "participleII": "hingefallen",
     "perfekt_3sg": "ist hingefallen",
@@ -71832,7 +71832,7 @@
   {
    "id": "der-jugendlicher",
    "article": "der",
-   "word": "Jugendlicher",
+   "word": "Jugendliche",
    "pos": "noun",
    "kind": "word",
    "plural": "die Jugendlichen",
@@ -71859,7 +71859,11 @@
    "level": "A2",
    "topic": "people",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "variants": [
+    "der Jugendlicher"
+   ],
+   "altArticle": "die"
   },
   {
    "id": "der-juli",
@@ -139767,7 +139771,7 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "處理；應對"
+    "處理；應對；對待（某人）"
    ],
    "examples": [
     {
@@ -139781,7 +139785,7 @@
     "infinitive": "umgehen",
     "reflexive": false,
     "reflexiveCase": null,
-    "separable": false,
+    "separable": true,
     "auxiliary": "sein",
     "participleII": "umgegangen",
     "perfekt_3sg": "ist umgegangen",

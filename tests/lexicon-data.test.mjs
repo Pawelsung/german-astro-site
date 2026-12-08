@@ -138,3 +138,19 @@ test('a list holds each word once, and the bank manifest counts what lesson 1 lo
     assert.equal(normalizeVocabulary(bank).length, preset.count, preset.id);
   }
 });
+
+test('a corrected citation form keeps its id, and the old spelling still finds it', () => {
+  const youth = entries.find(e => e.id === 'der-jugendlicher');
+  assert.deepEqual([youth.article, youth.altArticle, youth.word, youth.plural], ['der', 'die', 'Jugendliche', 'die Jugendlichen']);
+  assert.ok(youth.variants.includes('der Jugendlicher'));
+  // Nouns declined like adjectives are listed in the form that follows der/die: der Angestellte, never der Angestellter.
+  for (const e of entries.filter(e => e.altArticle === 'die' && e.article === 'der')) assert.doesNotMatch(e.word, /er$/, e.id);
+});
+
+test('a verb whose past tense splits off a prefix is marked separable', () => {
+  for (const e of entries.filter(e => e.pos === 'verb' && e.practice?.separable === false)) {
+    const past = String(e.verb?.praeteritum || e.practice.praeteritum_3sg || '').replace(/\bsich\b/g, '').trim();
+    assert.doesNotMatch(past, /\s/, e.id);
+  }
+  assert.deepEqual(siteDetails().backen[4], ['backt/bäckt', 'backte', 'hat gebacken']);
+});

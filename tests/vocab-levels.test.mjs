@@ -67,7 +67,7 @@ test('Virus keeps its id and offers both articles to lesson 1', () => {
 const SECOND_ARTICLES = {
   'das-virus': 'der',
   'der-angehoerige': 'die', 'der-angestellte': 'die', 'der-auszubildende': 'die', 'der-bekannte': 'die',
-  'der-deutsche': 'die', 'der-erwachsene': 'die', 'der-hotelangestellte': 'die', 'der-verdaechtige': 'die',
+  'der-deutsche': 'die', 'der-erwachsene': 'die', 'der-hotelangestellte': 'die', 'der-jugendlicher': 'die', 'der-verdaechtige': 'die',
   'der-verwandte': 'die', 'der-vorgesetzte': 'die',
   'der-blog': 'das', 'der-joghurt': 'das', 'der-kaugummi': 'das', 'der-liter': 'das',
   'das-bonbon': 'der', 'die-cola': 'das', 'das-event': 'der', 'der-laptop': 'das', 'das-sandwich': 'der', 'die-paprika': 'der'

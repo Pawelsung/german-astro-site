@@ -102,6 +102,22 @@ for (const [from, to] of Object.entries(fix.merge)) {
   redirects.set(from, to);
 }
 
+// word: { id: "Jugendliche" }   a wrong citation form (der Jugendlicher). Unlike rename the id stays,
+//       so review records keep pointing at the entry; the old spelling stays findable as a variant.
+for (const [id, word] of Object.entries(fix.word || {})) {
+  const e = need(id);
+  if (typeof word !== 'string' || !word.trim() || word === e.word) throw new Error(`corrections.json word ${id}: 要是不同於現有詞形的字`);
+  e.variants = [...(e.variants || []), lemma(e)];
+  e.word = word;
+}
+
+// separable: [id]   bank verbs whose practice data wrongly says they do not split (fiel hin).
+for (const id of fix.separable || []) {
+  const e = byId.get(id);
+  if (e?.pos !== 'verb' || !e.practice || e.practice.separable !== false) throw new Error(`corrections.json separable ${id}: 要是 practice.separable 為 false 的動詞`);
+  e.practice = { ...e.practice, separable: true };
+}
+
 // Second articles and verb forms for existing words. Like example supplements they never resolve
 // grading flags, so they do not mark the entry as touched. The main article and the id never change.
 // altArticle: { id: "die" }   adjectival nouns (der/die Angehörige) and nouns with two standard genders
