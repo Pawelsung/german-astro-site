@@ -149,6 +149,12 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-12-08 iPhone 主畫面圖示（Claude Code；已 commit、未上線）
+- 新增 `public/apple-touch-icon.png`（180×180，深色底對話框＋三色 Äöü，使用者從 6 個版本選的第 6 版），原始檔 `tools/icons/app-icon.svg`（用系統的 Avenir Next 字型，重新輸出要在 macOS 用 sharp 轉）。
+- `src/layouts/Layout.astro` 的 head 加 `apple-touch-icon` 和 `apple-mobile-web-app-title`（主畫面名稱「德語學習」）。使用者選擇不做全螢幕 app 模式，所以沒有 manifest，也沒加 `apple-mobile-web-app-capable`。
+- 驗證：`npm run build` 13 頁，`dist` 各頁都有這個 link，圖示檔有輸出；`npm test` 231 項全過。沒在 iPhone 實機加入主畫面試過。
+- 沒做：瀏覽器分頁的 `favicon.svg`／`favicon.ico` 還是 Astro 預設火箭。已加過主畫面的舊捷徑不會自動換圖示，要刪掉重加。
+
 ### 2026-12-08 字庫詞形修正（Claude Code 實作；german-reviewer 代理 opus／high 校對；已上線）
 - `corrections.json` 新增兩個區段，`apply-tags.mjs` 套用：`word`（改詞形、id 不變，舊拼法留在 variants 供舊進度對應）、`separable`（把題庫標錯的 practice.separable 改成 true）。
 - 改動：`der-jugendlicher` 詞形改為 Jugendliche，補第二冠詞 die；backen 現在式顯示「backt/bäckt」；hinfallen、umgehen 的 separable 改 true；umgehen 釋義補「對待（某人）」（校對建議）。
