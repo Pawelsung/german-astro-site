@@ -26,7 +26,6 @@
 ### 2. 判題與操作錯誤
 - [x] 2026-12-06 完成（見進度紀錄）。
 - [x] 2026-12-08 完成詞形修正（見進度紀錄）。
-- [ ] 詞形修正與音檔已 commit 在分支 `claude/sweet-jepsen-0b1ba6`，還沒併入 main、沒部署。
 
 ### 3. 介面
 - [x] 2026-12-06 完成：作答後捲動、只看收藏卡住、跨午夜、首頁分課待複習連結、觸控目標、第 4 課填回答案與箭頭、字卡巢狀按鈕、lang="de"。
@@ -150,13 +149,14 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
-### 2026-12-08 字庫詞形修正（Claude Code 實作；german-reviewer 代理 opus／high 校對；已 commit、已補音檔，未併入 main、未部署）
+### 2026-12-08 字庫詞形修正（Claude Code 實作；german-reviewer 代理 opus／high 校對；已上線）
 - `corrections.json` 新增兩個區段，`apply-tags.mjs` 套用：`word`（改詞形、id 不變，舊拼法留在 variants 供舊進度對應）、`separable`（把題庫標錯的 practice.separable 改成 true）。
 - 改動：`der-jugendlicher` 詞形改為 Jugendliche，補第二冠詞 die；backen 現在式顯示「backt/bäckt」；hinfallen、umgehen 的 separable 改 true；umgehen 釋義補「對待（某人）」（校對建議）。
 - 校對：四筆都正確，例句「Als Jugendlicher …」不用換。
 - 音檔：在這個 worktree 用主目錄 `.env` 的金鑰（以環境變數帶入）補了「Jugendliche」一段，移除舊的「Jugendlicher」。
 - 驗證：`check-tags`、`check-drafts` 通過；`npm test` 231 項全過。沒有在瀏覽器實測，新音檔沒聽過。
-- 沒做：併入 main、push、上線。第 3 課 `irregular-verbs.ts` 的 backen 仍只寫 backt（那裡是選擇題，不會把 bäckt 判錯，只是和主字庫顯示不一致）。umgehen 的 plural 是 "-"，其他動詞是空字串。
+- 上線：main 快轉到本分支，主目錄 `npm test` 231 全過、建置 13 頁、`npm run check:deploy` 通過，用 `npx firebase-tools deploy --only hosting` 部署並 push。正式站的字庫檔已有 Jugendliche 和 backt/bäckt，新音檔回 200。沒在正式站點按，新音檔沒聽過。
+- 沒做：第 3 課 `irregular-verbs.ts` 的 backen 仍只寫 backt（那裡是選擇題，不會把 bäckt 判錯，只是和主字庫顯示不一致）。umgehen 的 plural 是 "-"，其他動詞是空字串。
 - 另外封存了對話「Fable 5.2 工作流程規劃」（worktree task-confirmation-055dc8）。
 
 ### 2026-12-06 同步安全、判題修正、介面修正（Claude Code 實作同步與第 1 課；撰寫代理改字庫、介面代理改各課元件；german-reviewer 校對、general-purpose 獨立審查同步程式，皆 opus／high；使用者說「一次做完不要問」）
