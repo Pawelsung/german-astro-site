@@ -5,7 +5,7 @@ interface Props {
   title?: string;
 }
 
-const { title = '德語學習工作台' } = Astro.props;
+const { title = 'Tagwerk' } = Astro.props;
 const firebaseConfigForClient = {
   apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
   authDomain: import.meta.env.PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -28,7 +28,7 @@ const firebaseAppIdForClient = import.meta.env.PUBLIC_FIREBASE_APP_ID || 'german
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="德語學習" />
+    <meta name="apple-mobile-web-app-title" content="Tagwerk" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <script is:inline>

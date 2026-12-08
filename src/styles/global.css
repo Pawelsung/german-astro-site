@@ -348,7 +348,7 @@ button:disabled { cursor: default; }
 
 /* Home page */
 .home-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--page-bg) 85%, transparent); backdrop-filter: blur(14px); }
-.home-logo { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: 0.85rem; background: linear-gradient(135deg, var(--flag-black) 0 33%, var(--flag-red) 33% 66%, var(--flag-gold) 66%); color: var(--on-solid); font-size: 0.8rem; font-weight: 900; letter-spacing: 0.04em; text-shadow: 0 1px 2px color-mix(in srgb, var(--shadow) 50%, transparent); box-shadow: 0 6px 16px color-mix(in srgb, var(--shadow) 18%, transparent); }
+.home-logo { width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: 0.85rem; box-shadow: 0 6px 16px color-mix(in srgb, var(--shadow) 18%, transparent); }
 
 /* Lesson 1: 3D flashcard with swipe rating */
 .flip-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
