@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { blankParts, emptyOptionNote, grammarReviewLinks, savedFilter, SAVED_NOTES, settleSelection } from '../src/lib/lessonRound.mjs';
-import { ignorePracticeKey, revealDelta } from '../src/lib/answerFeedback.js';
+import { answerCue, ignorePracticeKey, revealDelta } from '../src/lib/answerFeedback.js';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -133,4 +133,19 @@ test('練習快捷鍵不穿透選單或結算，也不攔截原生控制項', t 
   const target = { closest: selector => selector.includes('button') };
   assert.equal(ignorePracticeKey({ key: ' ', target }), true);
   assert.equal(ignorePracticeKey({ key: '2', target }), false);
+});
+
+test('第十題作答後 answerCue 回傳這一輪的結算，第 1 課用整頁顯示', () => {
+  const results = Array.from({ length: 10 }, (_, i) => answerCue(i !== 3, `Wort ${i}`, { silent: true }));
+  assert.deepEqual(results.slice(0, 9), Array(9).fill(null));
+  assert.deepEqual(results[9], { round: 1, total: 10, correct: 9, mistakes: ['Wort 3'] });
+  const summary = read('src/components/RoundSummary.jsx');
+  assert.match(summary, /className="lf-start fx-enter" data-round-summary/);
+  assert.doesNotMatch(summary, /role="dialog"/);
+});
+
+test('每個全域快捷鍵處理都經過 ignorePracticeKey', () => {
+  for (const file of ['VocabularyTrainer', 'ReviewApp', 'ListeningApp', 'lesson/FlipCard']) {
+    assert.match(read(`src/components/${file}.jsx`), /ignorePracticeKey\((e|event)\)/, file);
+  }
 });

@@ -48,29 +48,28 @@ export function playAnswerSound(correct) {
   }
 }
 
-export const ROUND_EVENT = 'gw-round-complete';
 export const ROUND_PROGRESS_EVENT = 'gw-round-progress';
 
 // One tracker per page: all trainers on a lesson page share it through this module instance.
-const rounds = createRoundTracker((summary) => {
-  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(ROUND_EVENT, { detail: summary }));
-});
+const rounds = createRoundTracker();
 
 export function roundProgress() {
   return rounds.progress();
 }
 
 // `label` is the correct sentence or word, listed in the round summary when the answer was wrong.
+// Returns the summary when this answer fills a round, otherwise null.
 export function answerCue(correct, label = '', { silent = false } = {}) {
   recordAnswer(correct);
-  rounds.record(correct, label);
+  const finished = rounds.record(correct, label);
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(ROUND_PROGRESS_EVENT, { detail: rounds.progress() }));
-  if (silent) return;
+  if (silent) return finished;
   playAnswerSound(correct);
   // Browsers block vibrate until the user has tapped the page.
   if (!correct && typeof navigator !== 'undefined' && navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) {
     try { navigator.vibrate(60); } catch { /* unsupported */ }
   }
+  return finished;
 }
 
 // How far the page must scroll so a panel of this size is fully visible, the button at its foot included.
