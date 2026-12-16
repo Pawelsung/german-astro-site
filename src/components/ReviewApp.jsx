@@ -3,7 +3,7 @@ import { wordSize } from '../lib/wordSize.mjs';
 import { ArrowLeft, Settings } from 'lucide-react';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
-import { answerCue } from '../lib/answerFeedback';
+import { answerCue, ignorePracticeKey } from '../lib/answerFeedback';
 import { genderKey } from '../lib/grammarColors.mjs';
 import { POS_LABELS } from '../lib/vocabulary.mjs';
 import { readJSON, writeJSON } from '../lib/progressStorage';
@@ -330,7 +330,7 @@ export default function ReviewApp() {
   useEffect(() => {
     if (phase !== 'session') return undefined;
     const onKey = event => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (ignorePracticeKey(event)) return;
       if (!revealed && event.key === ' ') { event.preventDefault(); setRevealed(true); return; }
       const button = RATING_BUTTONS[Number(event.key) - 1];
       if (revealed && button) rate(button.rating);

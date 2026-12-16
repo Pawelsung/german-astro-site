@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { blankParts, emptyOptionNote, grammarReviewLinks, savedFilter, SAVED_NOTES, settleSelection } from '../src/lib/lessonRound.mjs';
-import { revealDelta } from '../src/lib/answerFeedback.js';
+import { ignorePracticeKey, revealDelta } from '../src/lib/answerFeedback.js';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -111,4 +111,26 @@ test('today\'s review checks the date again when a word is rated', () => {
   const review = read('src/components/ReviewApp.jsx');
   assert.match(review, /const freshDay = useCallback/);
   assert.match(review, /if \(day !== state\.day\)/);
+});
+
+test('練習快捷鍵不穿透選單或結算，也不攔截原生控制項', t => {
+  let open = '';
+  globalThis.document = { querySelector: selector => open && selector.includes(open) };
+  t.after(() => { delete globalThis.document; });
+  for (open of ['dialog[open]', '[data-round-summary]']) {
+    for (const key of ['1', '2', 'ArrowRight', ' ']) assert.equal(ignorePracticeKey({ key }), true);
+  }
+  open = '';
+  for (const key of ['1', '2', 'ArrowRight', ' ', 'Enter']) {
+    assert.equal(ignorePracticeKey({ key }), false);
+    for (const flag of ['repeat', 'isComposing', 'defaultPrevented', 'metaKey', 'ctrlKey', 'altKey']) {
+      assert.equal(ignorePracticeKey({ key, [flag]: true }), true);
+    }
+  }
+  for (const target of [{ tagName: 'INPUT' }, { tagName: 'SELECT' }, { tagName: 'TEXTAREA' }, { isContentEditable: true }]) {
+    assert.equal(ignorePracticeKey({ key: '1', target }), true);
+  }
+  const target = { closest: selector => selector.includes('button') };
+  assert.equal(ignorePracticeKey({ key: ' ', target }), true);
+  assert.equal(ignorePracticeKey({ key: '2', target }), false);
 });

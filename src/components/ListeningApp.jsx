@@ -5,6 +5,7 @@ import { BottomSheet } from './lesson/BottomSheet.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import LangLoopGate from './lesson/LangLoopGate.jsx';
 import { getProject, listChoices, listProjects, openLangLoop, setShowOnSite, useLangLoopAccess } from '../lib/langloopClient';
+import { ignorePracticeKey } from '../lib/answerFeedback';
 import { segmentAt, splitWords } from '../lib/listening.mjs';
 
 const SPEED_KEY = 'gw-listening-speed-v1';
@@ -304,9 +305,7 @@ export function Player({ user, projectId, onBack, fetchProject = getProject }) {
   }
 
   shortcut.current = event => {
-    if (document.querySelector('dialog[open]') || event.metaKey || event.ctrlKey || event.altKey) return;
-    const target = event.target;
-    if (target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName))) return;
+    if (ignorePracticeKey(event)) return;
     if (event.key === ' ') { event.preventDefault(); toggle(); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
     else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }

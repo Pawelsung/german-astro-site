@@ -7,7 +7,7 @@ import { useSwipe } from '../hooks/useSwipe';
 import UmlautKeys from './lesson/UmlautKeys.jsx';
 import { archiveProgress } from '../lib/lesson1Sync.mjs';
 import { POS_LABELS, wordKey, normalizeVocabulary, mergeVocabularyProgress, chaptersFor, filterVocabulary, articleExplanation, migrateVocabularyUI } from '../lib/vocabulary.mjs';
-import { answerCue, useAnswerShortcuts, useRevealOnShow } from '../lib/answerFeedback';
+import { answerCue, ignorePracticeKey, useAnswerShortcuts, useRevealOnShow } from '../lib/answerFeedback';
 import { alignSavedWords, secondArticles, loadLevelPresets, loadLevelWords, migrateLessonProgress, mergeImportedReview, readStoredReview, recordLessonPractice } from '../lib/reviewBridge.js';
 import VocabPicker from './VocabPicker.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
@@ -288,7 +288,7 @@ export default function VocabularyTrainer() {
     setFeedback(null); setAnsweredWord(null); setFlipped(false); setAnswer(''); setHint(false); submitting.current = false;
   }
   const answerOptions = !current ? [] : ui.mode === 'article' ? ['der', 'die', 'das'] : ui.mode === 'pos' ? posOptions(current) : [];
-  useAnswerShortcuts({ options: answerOptions, answered: !!feedback, onSelect: submit, onNext: () => move(1), enabled: ui.mode !== 'learn' && ui.mode !== 'list' });
+  useAnswerShortcuts({ options: answerOptions, answered: !!feedback, onSelect: submit, onNext: () => move(1), enabled: !loading && ui.mode !== 'learn' && ui.mode !== 'list' });
   const feedbackRef = useRevealOnShow(feedback);
   // Focus the answer box for typed questions on devices with a real keyboard (no pop-up keyboard jump on phones).
   useEffect(() => {
@@ -297,14 +297,12 @@ export default function VocabularyTrainer() {
   }, [ui.mode, ui.index, feedback]);
   // Flashcard keys: Space flips, 1/2 rate, ←/→ move between words.
   const cardKeys = useRef({});
-  cardKeys.current = { mode: ui.mode, hasCurrent: !!current, answered: !!feedback, toggleFlip, move, rateCard };
+  cardKeys.current = { mode: ui.mode, hasCurrent: !loading && !!current, answered: !!feedback, toggleFlip, move, rateCard };
   useEffect(() => {
     const handler = (e) => {
       const { mode, hasCurrent, answered, toggleFlip: flip, move: go, rateCard: rateIt } = cardKeys.current;
-      if (!hasCurrent || mode === 'list' || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) || e.target?.isContentEditable) return;
-      if (document.querySelector('[data-round-summary]')) return;
-      if (mode === 'learn' && e.key === ' ' && e.target?.tagName !== 'BUTTON') { e.preventDefault(); flip(); }
+      if (!hasCurrent || mode === 'list' || ignorePracticeKey(e)) return;
+      if (mode === 'learn' && e.key === ' ') { e.preventDefault(); flip(); }
       else if (mode === 'learn' && e.key === 'ArrowRight') { e.preventDefault(); go(1); }
       else if (mode === 'learn' && (e.key === '1' || e.key === '2')) { e.preventDefault(); rateIt(e.key === '2'); }
       else if (e.key === 'ArrowLeft' && (mode === 'learn' || !answered)) { e.preventDefault(); go(-1); }

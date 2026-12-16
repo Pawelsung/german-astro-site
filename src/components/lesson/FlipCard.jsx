@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ignorePracticeKey } from '../../lib/answerFeedback';
 import { useSwipe } from '../../hooks/useSwipe';
 
 // A card that shows its back on tap. Mount with a new key per card.
@@ -26,9 +27,8 @@ export default function FlipCard({ tag, level, actions, front, back, footer, onF
   latest.current = { flip, onNext, onPrev };
   useEffect(() => {
     const onKey = event => {
-      if (event.metaKey || event.ctrlKey || event.altKey || document.querySelector('dialog[open]')) return;
-      if (/^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName || '')) return;
-      if (event.key === ' ' && !event.target?.closest('button, a, summary, details')) { event.preventDefault(); latest.current.flip(); }
+      if (ignorePracticeKey(event)) return;
+      if (event.key === ' ') { event.preventDefault(); latest.current.flip(); }
       if (event.key === 'ArrowRight') latest.current.onNext();
       if (event.key === 'ArrowLeft') latest.current.onPrev?.();
     };

@@ -115,6 +115,14 @@ function isTypingTarget(target) {
   return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
 }
 
+// A held key must never rate successive cards or operate a lesson behind a modal.
+export function ignorePracticeKey(event) {
+  if (event.defaultPrevented || event.repeat || event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return true;
+  if (isTypingTarget(event.target)) return true;
+  if (event.key === ' ' && event.target?.closest?.('button, a, summary, details')) return true;
+  return !!document.querySelector('[data-round-summary], dialog[open]');
+}
+
 // 1–9 picks an option while unanswered; Enter / → goes to the next question once answered.
 export function useAnswerShortcuts({ options = [], answered, onSelect, onNext, enabled = true }) {
   const latest = useRef({});
@@ -123,9 +131,7 @@ export function useAnswerShortcuts({ options = [], answered, onSelect, onNext, e
   useEffect(() => {
     if (!enabled) return undefined;
     const handler = (event) => {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (document.querySelector('[data-round-summary], dialog[open]')) return;
-      if (isTypingTarget(event.target)) return;
+      if (ignorePracticeKey(event)) return;
       const { options: opts, answered: done, onSelect: select, onNext: goNext } = latest.current;
       if (!done && /^[1-9]$/.test(event.key)) {
         const option = opts[Number(event.key) - 1];
