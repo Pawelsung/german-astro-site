@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { GENDER_LABELS } from '../lib/grammarColors.mjs';
@@ -8,7 +8,7 @@ import { MASTERY_LABELS, MASTERY_STEPS, PROGRESS_EVENT, readMastery } from '../l
 
 // Wide-screen canvas, in SVG user units. Narrow screens ignore these and show the same branches as a list.
 const W = 1200;
-const MIN_H = 660;
+const MIN_H = 560;
 const PAD = 40;
 const HUB_X = { left: 408, right: 792 };
 const LEAF_X = { left: 318, right: 882 };
@@ -57,6 +57,25 @@ function layoutMap(branches) {
   };
 }
 
+const CARD_W = 320;
+
+// Where the selected word's card goes on the canvas: beside the word, on its inner edge, above it in the lower part of the map.
+function cardPlace(id, map, { height, center, branches }) {
+  let spot = map.center?.id === id ? { ...center, kind: 'center', gap: 82 } : null;
+  for (const branch of branches) {
+    if (branch.hub?.id === id) spot = { ...branch.hubPos, kind: 'hub', gap: 40 };
+    const leaf = branch.leaves.find(item => item.word.id === id);
+    if (leaf) spot = { x: leaf.x, y: leaf.y, kind: branch.side, gap: 22 };
+  }
+  if (!spot) return null;
+  const x = pct(spot.x, W);
+  const above = spot.y > height * 0.5;
+  const left = spot.kind === 'left' ? `max(0px, calc(${x} - ${CARD_W}px))`
+    : spot.kind === 'right' ? `min(calc(100% - ${CARD_W}px), ${x})`
+    : `calc(${x} - ${CARD_W / 2}px)`;
+  return { left, top: `calc(${pct(spot.y, height)} ${above ? '-' : '+'} ${spot.gap}px)`, transform: above ? 'translateY(-100%)' : undefined, width: CARD_W };
+}
+
 function Mastery({ status }) {
   return (
     <span className="mm-mastery" data-step={MASTERY_STEPS[status]} role="img" aria-label={MASTERY_LABELS[status]} title={MASTERY_LABELS[status]}>
@@ -65,15 +84,17 @@ function Mastery({ status }) {
   );
 }
 
-function Detail({ entry, status, onSpeak }) {
-  if (!entry) return <p className="mm-empty">點一個字，看例句、聽發音。</p>;
+function Detail({ entry, status, onSpeak, onClose }) {
   return (
     <div className="mm-detail-body">
       <div className="mm-detail-head">
         <p className="mm-detail-word" lang="de">
           {entry.article && <span className={`g-${entry.article}`}>{entry.article} </span>}{entry.word}
         </p>
-        <SpeakButton small label={`播放 ${entry.word}`} onSpeak={() => onSpeak(entry.word)} />
+        <span className="mm-detail-actions">
+          <SpeakButton small label={`播放 ${entry.word}`} onSpeak={() => onSpeak(entry.word)} />
+          {onClose && <button type="button" className="mm-detail-close" aria-label="關閉" onClick={onClose}><X size={18} aria-hidden="true" /></button>}
+        </span>
       </div>
       <p className="mm-detail-meta">
         <span>{entry.level}</span>
@@ -109,7 +130,8 @@ export default function MindMap({ map }) {
     return () => window.removeEventListener(PROGRESS_EVENT, refresh);
   }, []);
 
-  const { height, center, branches } = layoutMap(map.branches);
+  const laidOut = layoutMap(map.branches);
+  const { height, center, branches } = laidOut;
   const entries = [map.center, ...branches.flatMap(branch => [branch.hub, ...branch.words])].filter(Boolean);
   // Only words the review can schedule (entry.review) show a level or can be added.
   const unseen = entries.filter(entry => entry.review && mastery(entry.id) === 'new');
@@ -149,7 +171,7 @@ export default function MindMap({ map }) {
         <div className="mm-intro">
           <div>
             <h1><span lang="de">{map.de}</span> <small>{map.zh}</small></h1>
-            <p className="mm-count">{entries.length} 個字，已熟 {learned} 個</p>
+            <p className="mm-count">{entries.length} 個字，已熟 {learned} 個。點一個字看例句、聽發音。</p>
           </div>
           <div className="mm-tools">
             <button type="button" className="mm-toggle" aria-pressed={hideZh} onClick={() => setHideZh(value => !value)}>
@@ -218,7 +240,9 @@ export default function MindMap({ map }) {
               </ul>
             </section>
           ))}
-          <aside className="mm-detail mm-detail-canvas" aria-live="polite"><Detail entry={selected} status={statusOfSelected} onSpeak={speak} /></aside>
+          <aside className="mm-detail mm-detail-canvas" aria-live="polite" style={selected ? cardPlace(selected.id, map, laidOut) : undefined}>
+            {selected && <Detail entry={selected} status={statusOfSelected} onSpeak={speak} onClose={() => setSelected(null)} />}
+          </aside>
         </div>
 
         {(map.prev || map.next) && (
