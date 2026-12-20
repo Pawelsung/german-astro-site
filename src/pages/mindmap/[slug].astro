@@ -1,0 +1,18 @@
+---
+// One mind map of the lexicon (see docs/mindmap-plan.md).
+import Layout from '../../layouts/Layout.astro';
+import MindMap from '../../components/MindMap.jsx';
+import UserAccount from '../../components/UserAccount.jsx';
+import { MAP_PAGES } from '../../lib/mindmapData';
+import '../../styles/mindmap.css';
+
+export function getStaticPaths() {
+  return MAP_PAGES.map(page => ({ params: { slug: page.slug }, props: { map: page.map } }));
+}
+const { map } = Astro.props;
+---
+
+<Layout title={`${map.de} ${map.zh}｜心智圖 | Tagwerk`}>
+  <div hidden><UserAccount client:only="react" compact /></div>
+  <MindMap client:only="react" map={map} />
+</Layout>

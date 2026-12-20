@@ -176,6 +176,14 @@ export default function LearningDashboard({ lessons = [] }) {
 
       <LangLoopCard />
 
+      <a href="/mindmap/" className="flex min-h-16 items-center gap-3 rounded-3xl border border-line bg-surface px-4 py-3 shadow-sm">
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-black text-ink">主題心智圖</span>
+          <span className="mt-0.5 block text-sm text-ink-muted">先看一整組字的關係，再把不會的加入今日複習</span>
+        </span>
+        <ChevronRight size={18} className="shrink-0 text-ink-muted" aria-hidden="true" />
+      </a>
+
       <section>
         <div className="mb-4 flex items-baseline justify-between gap-3">
           <h2 className="text-lg font-black text-ink">全部課程</h2>

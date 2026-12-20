@@ -7,7 +7,7 @@
 - 網站：德語學習工作台，正式站 https://german-astro-site.web.app/（Firebase Hosting，`firebase.json` 指向 `dist`）
 - 技術：Astro 7 + React 19（練習元件都是 `client:only="react"`；首頁 `LearningDashboard` 是 `client:load`，先 SSR 再於 useEffect 讀 localStorage，避免 hydration 不一致）+ Tailwind 4 + Firebase（選用的雲端同步）
 - 指令：`npm run dev`（本機 4321）、`npm run build`、`npm test`（node test，2026-12-05 時 186 個測試；push 到 GitHub 時 Actions 也會跑）、`npm run check:deploy`（部署前確認建置含 Firebase 設定）、`npm run audio`（Google TTS 補音檔，金鑰在主目錄 `.env`）
-- 頁面：`src/pages/lesson1-wort.astro`～`lesson9-tenses.astro`，另有 `review.astro`（今日複習）、`listening.astro`、`writing.astro`；共用外框 `src/components/LessonFrame.astro`
+- 頁面：`src/pages/lesson1-wort.astro`～`lesson9-tenses.astro`，另有 `review.astro`（今日複習）、`listening.astro`、`writing.astro`、`mindmap/`（主題心智圖）；共用外框 `src/components/LessonFrame.astro`
 - 練習元件（第 2–9 課共用 `src/components/lesson/LessonApp.jsx` 的開始、作答、結算畫面和 `ChoiceCard.jsx` 選擇題）：
   - 第 1 課 `VocabularyTrainer.jsx`（字卡／中→德／填空／冠詞／聽寫／詞性／字典）
   - 第 2 課 `VerbWithPreposition.jsx`、第 3 課 `IrregularVerbTrainer.jsx`、第 4 課 `KasusQuestTrainer.jsx`、第 5 課 `ConnectorTrainer.jsx`
@@ -39,6 +39,7 @@
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
+- [ ] 主題心智圖 M3：其餘 13 個主題（shop、travel、city、people、health、school、work、leisure、media、nature、time、feel、society），照 `tools/mindmap/README.md` 分組、german-reviewer 另外校對。shop 要做完整的服裝圖並刪掉 daily 的 Kleidung。已知問題見 2026-12-20 進度紀錄。
 - [ ] 文法間隔複習：文法題現在答對一次就不再出現。
 - [ ] 分級短文閱讀（「用」是最弱的一段）。
 - [ ] B1 文法缺口：間接問句與 ob、lassen、比較級、現在式變化、可分動詞、命令式、位置動詞。
@@ -51,6 +52,7 @@
 - [ ] worktree `german-learning-site-skills-b09c61`（有 5 行沒提交的 AI_HANDOFF.md 改動）和 `graphify-c33646` 還在，由使用者決定去留。
 
 ### 固定要記得的
+- 心智圖只引用字庫 id、只唸字庫已有的純單字和例句；改完圖的資料跑 `node tools/mindmap/check-maps.mjs`。
 - 新增或修改任何會被 `speak()` 唸出的文字後，在主目錄執行 `npm run audio`（先用 `-- --dry-run` 看數量）。新增會唸出聲的欄位時，把它加進 `tools/audioTexts.mjs` 的 `collectTexts()`。
 - 新增進度文件時，`PROGRESS_KEYS` 和 `firestore.rules` 的 `progressDocs()` 要一起改。
 - 部署 Hosting：在主目錄 `npm test` → `npm run build` → `npm run check:deploy` → 部署。
@@ -149,6 +151,26 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-20 主題心智圖：引擎＋food、home、daily 三個主題（Claude Code；部署狀態見本筆最後一行）
+- 規劃在 `docs/mindmap-plan.md`。做完 M1（引擎）、M2（三個主題 27 張圖）和首頁入口；M3（其餘 13 個主題）還沒做。
+- 頁面：`/mindmap/`（清單，`MindMapIndex.jsx`）、`/mindmap/<slug>`（`MindMap.jsx`，1180px 以上是放射圖，以下是清單）。樣式在 `src/styles/mindmap.css`（全站第一個獨立樣式檔，`design-tokens`、`motion-tokens` 兩個測試只掃 `global.css`，改這個檔要自己守顏色與動態規則）。建置資料在 `src/lib/mindmapData.ts`。首頁入口在 `LearningDashboard.jsx`，LangLoop 卡片和「全部課程」之間。
+- 內容：`src/data/mindmaps/{food,home,daily}.mjs`，只引用字庫 id，不含釋義；分支顏色和左右由程式分配。分組規則和工具在 `tools/mindmap/`（`README.md`、`check-maps.mjs`、`list-topic.mjs`）；`tests/mindmaps.test.mjs` 會跑檢查。限制是 3–6 組、每組 2–7 字、整張 12–40 字。
+- 複習：`reviewStore.mjs` 新增 `queueNewWords()`、`reviewBridge.js` 新增 `learnFromMap()`，把圖上沒有紀錄的字設成今天到期（`b:0, r:0, t:0`；不加星、不算答錯）。`t:0` 是刻意的：跨裝置合併時，任何真的練過的紀錄都會贏過這筆佔位紀錄（有雙向合併測試）。儲存格式、`PROGRESS_KEYS`、`firestore.rules` 都沒變。只有可推送的字（`index.json` 第 7 欄）能排進複習，其他字不顯示掌握程度的小點。`mindmapProgress.js` 把「加入但還沒練」標成 `queued`。
+- 發音：只唸字庫已有的純單字和例句（音檔都有）。不要唸「冠詞＋單字」，manifest 沒有這種鍵，會退回系統語音。
+- 內容流程：三個一般代理分組（`content-writer` 只能寫草稿資料夾，所以沒用它）→ german-reviewer 獨立校對（6 條必改、約 40 條建議）→ 我套用必改和組名修正，套用後沒有再複查。
+- 檢查：release-checker 提出 3 項上線前應修（跨裝置降級、名詞音檔對不到、把「都已在複習裡」誤報成失敗），都修了。ux-reviewer 提出 4 項重要、9 項次要，修了：長字超出中心圓和分支節點（依字長縮字級＋斷字）、清單模式焦點框被裁、清單頁進度條加入後就滿格、選取和焦點樣式相同、手機看不到中心詞、重新整理後沒有「去今日複習」、加入後焦點遺失、圖例缺一級、沒有小點的字沒有說明。
+- 驗證：`npm test` 238 全過、建置 41 頁。修完後我自己看過 Wohnungssuche 1280px 淺色、Süßes 375px 淺色，並用腳本掃過 27 張圖在 1280px 沒有節點重疊、長字溢出或超出畫面。ux-reviewer 實測加入 15 個字後 `/review` 顯示 1 / 15、第一張是圖裡的字。
+- 沒驗證：修正後沒有再請兩個檢查代理複查；發音有沒有實際出聲；1180–1279px；登入後的雲端同步；`prefers-reduced-motion`；對比度數值；真實手機。
+- 已知、還沒修：
+  - 放射圖下鍵盤選字後，要 Tab 過其餘的字才到詳細卡片的播放鈕（卡片已移到分支之後，但不是緊接著）。
+  - 1280×800 點上半部的字，詳細卡片可能在畫面下緣外；字少的圖上方有空白。
+  - 放射圖左側的中文釋義太早被截斷；葉節點在寬版高 32px（iPad 橫向低於 44px）。
+  - 兩頁都是 `client:only`，載入前是空白；「遮住中文」不會帶到下一張。
+  - 一次加入超過每日目標兩倍的字，今日複習當天只排到期字、不排新字（既有規則）。
+  - `die-decke`、`verlegen` 的字庫例句和所在的組不符，要改字庫例句。
+  - `daily` 的 Kleidung 圖只有 14 個字：使用者已決定做 shop 主題時併成完整的服裝圖，再刪掉這張。
+  - `docs/hallmark-audit/` 是這次之前就有的未追蹤資料夾，不屬於這批。
 
 ### 2026-12-16 接續 Codex 建議：聽力頁快捷鍵、第 1 課結算與星號（Claude Code；已上線）
 - 以 Codex 的修正（下一筆）為基礎。commit `d8612ee`（快捷鍵）、`b12a5ad`（第 1 課）。主目錄原本未提交的 6 個檔案已還原，備份在主目錄 `.git/backup/codex-2026-12-16-shortcuts.patch`。

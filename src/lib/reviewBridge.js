@@ -7,7 +7,7 @@ import b1Url from '../data/lexicon/site/B1.json?url';
 import b2Url from '../data/lexicon/site/B2.json?url';
 import c1Url from '../data/lexicon/site/C1.json?url';
 import { PROGRESS_KEYS, readJSON, writeJSON } from './progressStorage';
-import { applyLessonAnswer, decodeReview, encodeReview, mergeReview } from './reviewStore.mjs';
+import { applyLessonAnswer, decodeReview, encodeReview, mergeReview, queueNewWords } from './reviewStore.mjs';
 import { buildResolver, migrateLegacyWords } from './reviewMigrate.mjs';
 import { importLangLoopWords } from './langloopWords.mjs';
 import { alignSavedWords as alignWithResolver, levelPresets, levelWords } from './vocabLevels.mjs';
@@ -122,3 +122,11 @@ export async function loadWordMatcher() {
 
 // A word saved from the listening or writing page joins the review now, like a LangLoop save.
 export const addToReview = ids => importFromLangLoop(ids.map(lexiconId => ({ lexiconId, updatedAt: new Date().toISOString() })));
+
+// A mind map's unseen words join the review, due today; returns how many were added, or -1 when saving failed.
+export async function learnFromMap(ids) {
+  const { pool } = await loadLexicon();
+  const { review, added } = queueNewWords(decodeReview(readStoredReview()), ids, new Set(pool.map(word => word.id)));
+  if (added.length && !saveReview(review)) return -1;
+  return added.length;
+}

@@ -61,6 +61,19 @@ export function markArticleWrong(record, { now = Date.now() } = {}) {
 }
 export const markArticleRight = (record, { now = Date.now() } = {}) => ({ ...record, aw: 0, t: now });
 
+// Words picked from a mind map join the review as new and due today. A word that already has a record is left alone.
+// t stays 0 so that, when devices merge, any record that was actually practised elsewhere wins over this placeholder.
+export function queueNewWords(review, ids, knownIds, { today = dayNumber() } = {}) {
+  const next = { ...review, words: { ...review.words } };
+  const added = [];
+  for (const id of Array.isArray(ids) ? ids : []) {
+    if (typeof id !== 'string' || !knownIds.has(id) || next.words[id]) continue;
+    next.words[id] = { ...emptyRecord(), d: today };
+    added.push(id);
+  }
+  return { review: next, added };
+}
+
 export function encodeReview(review) {
   const words = Object.entries(review.words).sort(([a], [b]) => (a < b ? -1 : 1))
     .map(([id, r]) => [id, ...WORD_FIELDS.map(f => r[f] || 0)].join(',')).join('\n');
