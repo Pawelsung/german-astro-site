@@ -171,6 +171,7 @@ CSS class（`src/styles/global.css` 檔尾）：
   - `die-decke`、`verlegen` 的字庫例句和所在的組不符，要改字庫例句。
   - `daily` 的 Kleidung 圖只有 14 個字：使用者已決定做 shop 主題時併成完整的服裝圖，再刪掉這張。
   - `docs/hallmark-audit/` 是這次之前就有的未追蹤資料夾，不屬於這批。
+- 上線（使用者要求）：commit `3bfbf02` 在 main 並 push；主目錄 `npm test`、建置、`check:deploy` 通過後，用 `npx -y firebase-tools@15.37.0 deploy --only hosting --project german-astro-site --non-interactive` 部署。正式站 `/mindmap/` 顯示 27 張圖、`/mindmap/kueche/` 載入 34 個字且主控台無錯誤、首頁有入口。沒在正式站按「加入複習」，沒登入測同步。
 
 ### 2026-12-16 接續 Codex 建議：聽力頁快捷鍵、第 1 課結算與星號（Claude Code；已上線）
 - 以 Codex 的修正（下一筆）為基礎。commit `d8612ee`（快捷鍵）、`b12a5ad`（第 1 課）。主目錄原本未提交的 6 個檔案已還原，備份在主目錄 `.git/backup/codex-2026-12-16-shortcuts.patch`。
