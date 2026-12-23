@@ -35,3 +35,23 @@ test('a word queued from a mind map never overrides a record practised on anothe
     assert.deepEqual(merged.words['das-messer'], queued.words['das-messer']);
   }
 });
+
+test('map counts separate learned words from review and exclude queued words from the meter', async () => {
+  const { mapStats } = await import('../src/lib/mindmapStats.mjs');
+  assert.deepEqual(mapStats(['new', 'queued', 'learning', 'almost', 'learned'], id => id),
+    { inReview: 3, started: 3, learned: 1 });
+});
+
+test('map search matches German keyboard variants, Chinese meanings, groups and topics', async () => {
+  const { searchMaps } = await import('../src/lib/mindmapSearch.mjs');
+  const words = [['cold', 'der Kühlschrank', '冰箱'], ['sweet', 'süß', '甜的']];
+  const topics = [{ label: '居家', maps: [{ de: 'Küche', zh: '廚房', groups: ['Geräte', '電器'], words }] }];
+  const search = query => searchMaps(topics, query);
+  for (const query of ['冰箱', ' KUEHLSCHRANK ', 'Kühlschrank', 'kuhlschrank', 'der Kühl']) {
+    assert.deepEqual(search(query)[0].maps[0].hits, [words[0]]);
+  }
+  assert.deepEqual(search('suess')[0].maps[0].hits, [words[1]]);
+  for (const query of ['電器', 'Geraete', '居家', '廚房']) assert.deepEqual(search(query)[0].maps[0].hits, []);
+  assert.deepEqual(search('xyz'), []);
+  assert.equal(search(' '), topics);
+});

@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Clock3, X } from 'lucide-react';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { GENDER_LABELS } from '../lib/grammarColors.mjs';
 import { learnFromMap } from '../lib/reviewBridge.js';
 import { MASTERY_LABELS, MASTERY_STEPS, PROGRESS_EVENT, readMastery } from '../lib/mindmapProgress.js';
+import { mapStats } from '../lib/mindmapStats.mjs';
 
 // Wide-screen canvas, in SVG user units. Narrow screens ignore these and show the same branches as a list.
 const W = 1200;
@@ -79,7 +80,7 @@ function cardPlace(id, map, { height, center, branches }) {
 function Mastery({ status }) {
   return (
     <span className="mm-mastery" data-step={MASTERY_STEPS[status]} role="img" aria-label={MASTERY_LABELS[status]} title={MASTERY_LABELS[status]}>
-      <i /><i /><i />
+      {status === 'queued' ? <Clock3 size={14} aria-hidden="true" /> : <><i /><i /><i /></>}
     </span>
   );
 }
@@ -116,11 +117,59 @@ function Detail({ entry, status, onSpeak, onClose }) {
 }
 
 export default function MindMap({ map }) {
-  const [selected, setSelected] = useState(null);
-  const [hideZh, setHideZh] = useState(false);
+  const params = new URLSearchParams(window.location.search);
+  const entries = [map.center, ...map.branches.flatMap(branch => [branch.hub, ...branch.words])].filter(Boolean);
+  const [mode, setMode] = useState(() => params.has('hideDe') ? 'hideDe' : params.has('hideZh') ? 'hideZh' : null);
+  const hideZh = mode === 'hideZh';
+  const hideDe = mode === 'hideDe';
+  const [selected, setSelected] = useState(() => mode ? null : entries.find(entry => entry.id === params.get('word')) || null);
+  const search = params.get('q') ? `?q=${encodeURIComponent(params.get('q'))}` : '';
+  const pagerSuffix = search + (mode ? `${search ? '&' : '?'}${mode}=1` : '');
+  const toggleMode = target => {
+    const next = target === mode ? null : target;
+    const url = new URL(window.location.href);
+    for (const key of ['hideZh', 'hideDe', 'word']) url.searchParams.delete(key);
+    if (next) url.searchParams.set(next, '1');
+    window.history.replaceState(window.history.state, '', url);
+    setSelected(null);
+    setMode(next);
+  };
+  const canvas = useRef(null);
+  useEffect(() => {
+    const trigger = canvas.current.querySelector('[aria-pressed="true"]');
+    trigger?.focus({ preventScroll: true });
+    trigger?.scrollIntoView({ block: 'center' });
+  }, []);
+  const closeCard = () => {
+    canvas.current.querySelector('[aria-pressed="true"]')?.focus();
+    setSelected(null);
+  };
+  const handleKeys = event => {
+    if (!selected) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeCard();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const card = canvas.current.querySelector('.mm-detail-canvas');
+    if (!card.offsetWidth) return; // Inline cards already follow their word in the tab order.
+    const trigger = canvas.current.querySelector('[aria-pressed="true"]');
+    const controls = card.querySelectorAll('button');
+    if (!event.shiftKey && event.target === trigger) {
+      event.preventDefault();
+      controls[0].focus();
+    } else if (event.shiftKey && event.target === controls[0]) {
+      event.preventDefault();
+      trigger.focus();
+    } else if (!event.shiftKey && event.target === controls[controls.length - 1]) {
+      // Let the browser continue from the original word to the next focusable element.
+      closeCard();
+    }
+  };
   const [mastery, setMastery] = useState(() => () => 'new');
   const [addState, setAddState] = useState({ busy: false, added: null });
-  const { speak } = useGermanSpeech();
+  const { speak, speechMessage } = useGermanSpeech();
   const reviewLink = useRef(null);
   useEffect(() => { if (addState.added !== null && addState.added >= 0) reviewLink.current?.focus(); }, [addState]);
   useEffect(() => {
@@ -132,11 +181,9 @@ export default function MindMap({ map }) {
 
   const laidOut = layoutMap(map.branches);
   const { height, center, branches } = laidOut;
-  const entries = [map.center, ...branches.flatMap(branch => [branch.hub, ...branch.words])].filter(Boolean);
   // Only words the review can schedule (entry.review) show a level or can be added.
   const unseen = entries.filter(entry => entry.review && mastery(entry.id) === 'new');
-  const learned = entries.filter(entry => mastery(entry.id) === 'learned').length;
-  const inReview = entries.filter(entry => entry.review && !['new', 'learned'].includes(mastery(entry.id))).length;
+  const { learned, inReview } = mapStats(entries.filter(entry => entry.review).map(entry => entry.id), mastery);
   const outside = entries.filter(entry => !entry.review).length;
   const pick = entry => setSelected(current => (current?.id === entry.id ? null : entry));
   const statusOfSelected = selected ? mastery(selected.id) : 'new';
@@ -150,8 +197,8 @@ export default function MindMap({ map }) {
 
   const wordButton = (entry, className, sized = false) => (
     <button type="button" className={className} aria-pressed={selected?.id === entry.id} onClick={() => pick(entry)}>
-      {entry.article && <span className={`g-dot g-${entry.article}`} aria-hidden="true" />}
-      <span className="mm-de" lang="de" data-size={sized ? nodeSize(entry.word) : undefined}>{entry.article && <span className={`mm-art g-${entry.article}`}>{entry.article} </span>}{entry.word}</span>
+      {!hideDe && entry.article && <span className={`g-dot g-${entry.article}`} aria-hidden="true" />}
+      {!hideDe && <span className="mm-de" lang="de" data-size={sized ? nodeSize(entry.word) : entry.word.length > 20 ? 'compact' : undefined}>{entry.article && <span className={`mm-art g-${entry.article}`}>{entry.article} </span>}{entry.word}</span>}
       <span className="mm-zh">{entry.meaning}</span>
       {entry.review && <Mastery status={mastery(entry.id)} />}
     </button>
@@ -161,21 +208,24 @@ export default function MindMap({ map }) {
   );
 
   return (
-    <div className="calm-page mm" data-hide-zh={hideZh || undefined}>
+    <div className="calm-page mm" data-hide-zh={hideZh || undefined} data-hide-de={hideDe || undefined}>
       <header className="calm-bar">
-        <div className="calm-bar-side"><a className="calm-icon" href="/mindmap/" aria-label="回主題清單"><ArrowLeft size={22} /></a></div>
+        <div className="calm-bar-side"><a className="calm-icon" href={`/mindmap/${search}`} aria-label="回主題清單"><ArrowLeft size={22} /></a></div>
         <div className="calm-bar-center">{map.topicLabel}</div>
         <div className="calm-bar-side calm-bar-end" />
       </header>
       <main className="mm-main">
         <div className="mm-intro">
           <div>
-            <h1><span lang="de">{map.de}</span> <small>{map.zh}</small></h1>
-            <p className="mm-count">{entries.length} 個字，已熟 {learned} 個。點一個字看例句、聽發音。</p>
+            <h1>{hideDe ? map.zh : <><span lang="de">{map.de}</span> {!hideZh && <small>{map.zh}</small>}</>}</h1>
+            <p className="mm-count">{entries.length} 個字，已熟 {learned} 個。{mode ? '先回想答案，再點字核對。' : '點一個字看例句、聽發音。'}</p>
           </div>
           <div className="mm-tools">
-            <button type="button" className="mm-toggle" aria-pressed={hideZh} onClick={() => setHideZh(value => !value)}>
+            <button type="button" className="mm-toggle" aria-pressed={hideZh} onClick={() => toggleMode('hideZh')}>
               {hideZh ? '顯示中文' : '遮住中文'}
+            </button>
+            <button type="button" className="mm-toggle" aria-pressed={hideDe} onClick={() => toggleMode('hideDe')}>
+              {hideDe ? '顯示德文' : '遮住德文'}
             </button>
             {unseen.length > 0 && (
               <button type="button" className="mm-add" disabled={addState.busy} onClick={addUnseen}>
@@ -192,16 +242,20 @@ export default function MindMap({ map }) {
             )}
           </div>
         </div>
+        {speechMessage && <p className="mm-added" role="status">{speechMessage}</p>}
         <p className="mm-legend">
-          {['der', 'die', 'das'].map(article => <span key={article}><span className={`g-dot g-${article}`} aria-hidden="true" />{article}</span>)}
+          {!hideDe && ['der', 'die', 'das'].map(article => <span key={article}><span className={`g-dot g-${article}`} aria-hidden="true" />{article}</span>)}
           <span><Mastery status="new" />還沒學</span>
+          {entries.some(entry => entry.review && mastery(entry.id) === 'queued') && (
+            <span><Mastery status="queued" />已加入待練</span>
+          )}
           <span><Mastery status="learning" />學習中</span>
           <span><Mastery status="almost" />快記住了</span>
           <span><Mastery status="learned" />已熟</span>
           {outside > 0 && <span>沒有小點的字不在複習字庫</span>}
         </p>
 
-        <div className="mm-canvas" style={{ '--mm-ratio': `${W} / ${height}` }}>
+        <div className="mm-canvas" ref={canvas} onKeyDown={handleKeys} style={{ '--mm-ratio': `${W} / ${height}` }}>
           <svg className="mm-lines" viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" aria-hidden="true">
             {branches.map(branch => (
               <g key={branch.de} data-tone={branch.tone}>
@@ -216,7 +270,7 @@ export default function MindMap({ map }) {
           <div className="mm-center" style={{ left: pct(center.x, W), top: pct(center.y, height) }}>
             {map.center
               ? wordButton(map.center, 'mm-center-node', true)
-              : <p className="mm-center-node"><span className="mm-de" lang="de" data-size={nodeSize(map.de)}>{map.de}</span><span className="mm-zh">{map.zh}</span></p>}
+              : <p className="mm-center-node">{!hideDe && <span className="mm-de" lang="de" data-size={nodeSize(map.de)}>{map.de}</span>}<span className="mm-zh">{map.zh}</span></p>}
             {map.center && inlineDetail(map.center)}
           </div>
 
@@ -225,9 +279,13 @@ export default function MindMap({ map }) {
               <div className="mm-hub" style={{ left: pct(branch.hubPos.x, W), top: pct(branch.hubPos.y, height) }}>
                 {branch.hub
                   ? <button type="button" className="mm-hub-node" aria-pressed={selected?.id === branch.hub.id} onClick={() => pick(branch.hub)}>
-                      <span lang="de" data-size={nodeSize(branch.de)}>{branch.de}</span><small>{branch.zh}</small>
+                      {!hideDe && <span lang="de" data-size={nodeSize(branch.de)}>{branch.de}</span>}
+                      <span className="mm-hub-meta">
+                        <small>{hideDe ? branch.hub.meaning : branch.zh}</small>
+                        {branch.hub.review && <Mastery status={mastery(branch.hub.id)} />}
+                      </span>
                     </button>
-                  : <h2 className="mm-hub-node"><span lang="de" data-size={nodeSize(branch.de)}>{branch.de}</span><small>{branch.zh}</small></h2>}
+                  : <h2 className="mm-hub-node">{!hideDe && <span lang="de" data-size={nodeSize(branch.de)}>{branch.de}</span>}<small>{branch.zh}</small></h2>}
               </div>
               {branch.hub && inlineDetail(branch.hub)}
               <ul className="mm-leaves">
@@ -241,14 +299,14 @@ export default function MindMap({ map }) {
             </section>
           ))}
           <aside className="mm-detail mm-detail-canvas" aria-live="polite" style={selected ? cardPlace(selected.id, map, laidOut) : undefined}>
-            {selected && <Detail entry={selected} status={statusOfSelected} onSpeak={speak} onClose={() => setSelected(null)} />}
+            {selected && <Detail entry={selected} status={statusOfSelected} onSpeak={speak} onClose={closeCard} />}
           </aside>
         </div>
 
         {(map.prev || map.next) && (
           <nav className="mm-pager" aria-label="同主題的其他圖">
-            {map.prev ? <a href={`/mindmap/${map.prev.slug}`}><ChevronLeft size={18} aria-hidden="true" /><span lang="de">{map.prev.de}</span></a> : <span />}
-            {map.next ? <a href={`/mindmap/${map.next.slug}`}><span lang="de">{map.next.de}</span><ChevronRight size={18} aria-hidden="true" /></a> : <span />}
+            {map.prev ? <a href={`/mindmap/${map.prev.slug}${pagerSuffix}`}><ChevronLeft size={18} aria-hidden="true" /><span lang="de">{map.prev.de}</span></a> : <span />}
+            {map.next ? <a href={`/mindmap/${map.next.slug}${pagerSuffix}`}><span lang="de">{map.next.de}</span><ChevronRight size={18} aria-hidden="true" /></a> : <span />}
           </nav>
         )}
       </main>

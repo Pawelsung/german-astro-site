@@ -26,13 +26,6 @@ export default [
       { de: 'bleiben', zh: '坐下與停留', hub: 'bleiben', words: ['sich-setzen', 'setzen-sie-sich', 'sitzen', 'warten'] },
       { de: 'gehen', zh: '離開', hub: 'gehen', words: ['nach-hause', 'heimgehen', 'weggehen', 'frueher-gehen-muessen', 'wiederkommen', 'fortgehen'] }
     ] },
-  { slug: 'kleidung', de: 'Kleidung', zh: '衣物穿著', center: 'die-kleidung',
-    branches: [
-      { de: 'Kleidungsstücke', zh: '衣服鞋子', words: ['das-kleid', 'der-mantel', 'der-anzug', 'der-stiefel', 'die-regensachen'] },
-      { de: 'anziehen', zh: '穿與脫', hub: 'anziehen', words: ['ausziehen', 'tragen', 'der-knopf'] },
-      { de: 'Schmuck', zh: '首飾', hub: 'der-schmuck', words: ['der-ring', 'die-kette'] },
-      { de: 'alte Kleidung', zh: '舊衣處理', words: ['naehen', 'die-altkleider', 'der-sack'] }
-    ] },
   { slug: 'handgriffe', de: 'mit den Händen', zh: '手上的動作',
     branches: [
       { de: 'holen', zh: '拿、帶、用', hub: 'holen', words: ['nehmen', 'mitnehmen', 'zurueckbringen', 'kriegen', 'gebrauchen'] },

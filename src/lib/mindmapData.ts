@@ -30,7 +30,15 @@ const idsOf = (map: any) => [map.center, ...map.branches.flatMap((b: any) => [b.
 export const TOPICS = Object.keys(TOPIC_LABELS).filter(topic => byTopic[topic]?.length).map(topic => ({
   topic,
   label: TOPIC_LABELS[topic],
-  maps: byTopic[topic].map(map => ({ slug: map.slug as string, de: map.de as string, zh: map.zh as string, count: idsOf(map).length, ids: idsOf(map).filter(id => rows.get(id)?.[6]) }))
+  maps: byTopic[topic].map(map => {
+    const entries = idsOf(map).map(entry);
+    return {
+      slug: map.slug as string, de: map.de as string, zh: map.zh as string,
+      count: entries.length, ids: entries.filter(e => e.review).map(e => e.id),
+      groups: map.branches.flatMap((branch: any) => [branch.de, branch.zh]),
+      words: entries.map(e => [e.id, [e.article, e.word].filter(Boolean).join(' '), e.meaning])
+    };
+  })
 }));
 
 // One page per map, with every word resolved and links to its neighbours in the same topic.
