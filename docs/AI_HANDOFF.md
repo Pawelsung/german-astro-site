@@ -36,10 +36,11 @@
 - [ ] 分層抽查已上線但沒抽查的內容：Menschen A2（247 筆）、課本全文（865 筆）、第 9 課（94 題）。建議比照 Schritte 6，每批抽 20–40 筆。
 - [ ] 對照原書紅筆確認 4 個 OCR 還原：geraten（可能是 raten）、rechten → rechts（最可疑）、spannt → entspannt、Bau。
 - [ ] iPhone 實機測一次（翻卡、滑動、音檔、登入同步）；兩台裝置同步實測。
+- [ ] 抽查購物、交通旅行兩個主題的心智圖，並決定字庫剩下的 43 筆建議（`docs/reviews/2026-12-23-mindmap-shop-travel.md` 第 4 節）。
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
-- [ ] 主題心智圖 M3：其餘 13 個主題（shop、travel、city、people、health、school、work、leisure、media、nature、time、feel、society），照 `tools/mindmap/README.md` 分組、german-reviewer 另外校對。shop 要做完整的服裝圖並刪掉 daily 的 Kleidung。已知問題見 2026-12-20 進度紀錄。
+- [ ] 主題心智圖 M3：shop、travel 已校對、修正並複查（2026-12-23），等使用者抽查後再上線。其餘 11 個主題（city、people、health、school、work、leisure、media、nature、time、feel、society），照 `tools/mindmap/README.md` 分組、german-reviewer 另外校對。已知問題見 2026-12-21、12-20 進度紀錄。
 - [ ] 文法間隔複習：文法題現在答對一次就不再出現。
 - [ ] 分級短文閱讀（「用」是最弱的一段）。
 - [ ] B1 文法缺口：間接問句與 ob、lassen、比較級、現在式變化、可分動詞、命令式、位置動詞。
@@ -66,6 +67,7 @@
 - **動態規則（紙本練習簿）**：動畫一律寫成 `global.css` 共用 class（`fx-*`）。時間只用 `--motion-100/150/200/300`，進場用 `--ease-out`、離場用 `--ease-in`；純顏色轉場可用 `ease`，不超過 150ms。只動畫 `transform`／`opacity`，不回彈、不從透明淡入整個容器（動畫沒跑時仍須可見）；答對裝飾偽元素蓋章例外。SVG 格位畫線與進度圓環保留 stroke-dashoffset；骨架循環 1.4s、tooltip 等待 400ms 是有註解的時間例外。`tests/motion-tokens.test.mjs` 檢查時間、曲線、inline transition 與 keyframes。全站 `prefers-reduced-motion` 用 `!important` 縮短元素、偽元素及 inline transition／animation 的 duration 和 delay。
 - 換題 `.fx-question` 預設從右 8px 進場；往回由 `.is-back` 設 `--page-enter-x: -8px`（可繼承）。第 2～8 課由 `LessonApp` 的 next／prev 設方向，第 1 課由 `move(delta)`／評分設方向；保持每題的 React key，才會重新播放。
 - 答題回饋請使用共用模組 `src/lib/answerFeedback.js`，不要在各元件重寫。
+- **只有複數的名詞**（die Eltern、die Möbel）用複數灰和「複數」標籤，不算陰性。元件要顯示名詞的冠詞顏色時用 `src/lib/grammarColors.mjs` 的 `nounGender({ article, word, plural })`，不要直接用冠詞。複數欄寫法：這個意思沒有單數寫「(只有複數)」（單數詞條也要查，Duden 有 Bauchschmerz、Altkleid，那兩個就不算），字庫列的就是複數形則寫成同形（die Süßigkeiten），沒有複數寫「(無複數)」；要改就寫進 `corrections.json` 的 `plural`。
 - Git：維持「一個主題一個 commit」，push／deploy 前先和使用者確認。
 
 ## 顏色規則（Codex、Claude Code 都要照做）
@@ -151,6 +153,33 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-23 購物、交通旅行心智圖德文校對，圖、字庫、卡片都已修正（Claude Code；已提交，未推送、未部署）
+- **提交在分支 `claude/mindmap-shop-travel`，主目錄目前就在這個分支，還沒併回 main。** 心智圖 `d0e1ef8`（含 Codex 12-21 沒提交的搜尋、自測和兩個新主題）、字庫與字卡 `e681d8e`、文件一筆。使用者抽查通過後，在主目錄 `git switch main`、`git merge --ff-only claude/mindmap-shop-travel`，再問過使用者才推送、部署。
+- 做法：兩個 german-reviewer 代理（opus／xhigh）各看一個主題；套用後另開兩個複查定稿，複查後再改的地方由兩人交換主題確認。代理只回報，由我用 Duden、DWDS 和字庫資料核對後套用。每一處的原本、改成、理由都在 `docs/reviews/2026-12-23-mindmap-shop-travel.md`，標 ※ 的和使用者同意的寫法不同。
+- 圖（`shop.mjs`、`travel.mjs`）：9 處錯誤，加上使用者同意的 63 處建議。兩張圖換網址，都還沒上線過：`verkehrsmittel` → `transportmittel`，`hin-und-her` → `wo-und-wohin`。收錄購物 151/155、交通旅行 248/252。
+- 字庫 50 筆（釋義、例句、完成式、複數）：寫在 `corrections.json`、`examples/batch-02.json`、`examples/batch-04.json`，同步到 `course-notes.json`、`a1-b1-part1.json`、`schritte-overrides.json`。改過釋義的字，舊的進度鍵留在 `legacyKeys`，有測試確認舊進度接得上。
+- 工具：`corrections.json` 新增 `plural` 區段。186 筆非名詞的複數欄是「-」，改在 `build-site-data.mjs` 匯出時清掉。
+- 介面：只有複數的 48 個名詞原本標成陰性紅色，心智圖、今日複習、第 1 課字卡都改成複數灰（見「重要慣例」）。填空題找分詞時略過（）裡的註記。心智圖的德文組名不再拆短字（kal-te Getränke），中文組名不再掉一個字到下一行，正式站也有這兩個問題。Codex 當時沒提交的 `MindMap.jsx`、`mindmap.css` 只改了這幾行，其他未提交的檔案沒動。
+- 音檔：已在主目錄跑 `npm run audio`，新增 8 段、移除 3 段沒再用到的，清單共 11,241 段。
+- 驗證：主目錄 `npm test` 246 項全過（新增 6 項），check-maps、check-tags、check-drafts 通過；第 1 課和今日複習的填空題修正前後都是 6,428 題。兩筆程式提交都另外抽出來單獨測試、建置過（240、246 項全過，各 60 頁）。用第二筆的建置成品量過 46 張圖（1280、900、768、375px，共 184 次），沒有溢出或重疊；目視看過 10 張（淺色、深色、手機寬度），今日複習和第 1 課的複數名詞卡片也看過。主目錄沒有重新建置，`dist` 仍是 12-21 的。
+- 沒驗證：真實手機、音檔實際出聲、母語者複核、介面沒有另請代理檢查。
+- 沒做：使用者抽查、推送、部署。字庫還有 43 筆「可以更好」待決定。`docs/hallmark-audit/`（11 月的舊檢查報告）不是這次的，沒有提交。一般 `npm run build` 會把這 20 張圖一起建進去，部署前先確認抽查進度。
+- 動手前就有的落差，沒動、也沒查原因：重跑 `build-lexicon.mjs` 會讓 `lexicon.draft.json` 多出 14 筆和這次無關的變動（例如 die-polizei、das-programm、links）。
+
+### 2026-12-21 心智圖搜尋、反向自測已上線，購物及交通旅行仍為本機草稿（Codex）
+- 只部署 Firebase Hosting，正式站仍為原本 27 張圖，保留所有網址。主目錄用 Astro build 的臨時 Vite load 外掛讀取 edccd9b 版 daily，shop/travel 回傳空陣列（本機腳本 /tmp/mm-ready.mjs，不納入 git）。建置 41 頁，check:deploy 通過；正式站 Chrome 375、1280px 驗證搜尋、開卡、反向自測、換圖、返回清單皆通過。未 commit、push 或更改資料庫。
+- 注意：一般 npm run build 會建出包含草稿的 46 張圖，下一次部署前先確認新內容校對及抽查進度。
+- 清單可搜尋主題、分組、冠詞和單字、中譯，接受 ä/ae/a、ö/oe/o、ü/ue/u、ß/ss。點搜尋結果的單字直接定位字卡，返回保留 q。新增「遮住德文」看中文回想，與遮中文互斥，換圖保留模式。搜尋與自測不寫學習紀錄。
+- `src/data/mindmaps/travel.mjs` 12 張，涵蓋 247/252 個可推送詞。本機共 5 主題 46 張。購物、交通旅行分組待獨立德文校對及使用者抽查。請特別核對方向詞、組名和 hub 詞義是否吻合。
+- 交通旅行無同名字庫詞的非 hub 分組有 Reisearten（旅行方式）、Reiseverlauf（行程安排）、Check-in（報到與行李）、Empfang（接待大廳）、Verpflegung（住宿餐飲）、Orientierung（認路）、Tourismus（觀光旅遊）、Erinnerungen（旅行紀念）、über die Straße（過馬路）、zurück（折返）、Himmelsrichtungen（東南西北）、auf der Karte（圖上位置）、mit Motor（機動二輪車）、auf dem Wasser（水上交通）、wo?（在哪裡）、wohin?（往哪裡）、hinein und hinaus（進出）、auf und ab（上下移動）、am Steuer（駕駛上路）、Fahrmanöver（行車操作）、Verkehrsregeln（通行規則）。
+- 驗證：check-maps 通過，npm test 240 項通過，npm run build 60 頁，check:deploy 通過。Chrome 測手機與桌面搜尋、直接開卡、換圖與返回、無結果與清除。46 張圖一般與反向模式在 375、720、1180、1280px 掃描；瞬間縮放 Kleidung 反向 1180px 曾報重疊，待版面穩定後複測正常。未實測真機、發音及登入同步。
+
+### 2026-12-21 心智圖操作修正與購物分組草稿（Codex，本機未部署）
+- `src/data/mindmaps/shop.mjs` 8 張，含從 daily 搬來並擴充的 Kleidung（保留原 slug）。共 4 主題 34 張，購物可推送詞覆蓋 149/155。只引用現成詞條，未改進度格式。
+- `MindMap.jsx`、`MindMapIndex.jsx`、`mindmapStats.mjs`、`mindmap.css`：已熟與複習中分開計算，分支詞補掌握程度，用時鐘區別待練。放射圖 Tab 進字卡、Esc 關閉回到原詞；遮中文用 ?hideZh=1 延續至換圖及重整。觸控裝置使用清單，長句換行。
+- 待獨立德文校對及使用者抽查。字庫查無同名詞的分組有 Einkaufsziele（逛街去處）、vor dem Besuch（出發前）、im Laden（店裡的人）、Oberteile（上衣）、Hosen und Röcke（褲子與裙子）、für den Anlass（場合穿著）、an den Füßen（鞋襪）、Pflege und Abgabe（修補與回收）、Accessoires（配件）、Geschenke（送禮）、Mengen（計量）、mit Karte（刷卡）、Geld zurück（退款）、bei der Bank（銀行業務）。請特別檢查服裝與保固的分組、各 hub 與組名對應。
+- 驗證：`node tools/mindmap/check-maps.mjs` 通過、npm test 239 項通過、npm run build 48 頁。Chrome 掃描 34 張圖在 375、720、1180、1280px 無節點重疊或橫向溢出，隔離環境測試鍵盤、遮中文、觸控平板、服裝圖加入 22 詞並重新整理核對。未測真機、實際音訊及登入同步。未做清單搜尋（待功能確認），未改 die-decke、verlegen 的例句。
 
 ### 2026-12-20 主題心智圖：引擎＋food、home、daily 三個主題（Claude Code；部署狀態見本筆最後一行）
 - 規劃在 `docs/mindmap-plan.md`。做完 M1（引擎）、M2（三個主題 27 張圖）和首頁入口；M3（其餘 13 個主題）還沒做。
