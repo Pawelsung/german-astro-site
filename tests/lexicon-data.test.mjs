@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { normalizeVocabulary } from '../src/lib/vocabulary.mjs';
+import { nounGender } from '../src/lib/grammarColors.mjs';
 
 const dataUrl = path => new URL(`../src/data/lexicon/${path}`, import.meta.url);
 const read = path => JSON.parse(readFileSync(dataUrl(path), 'utf8'));
@@ -153,4 +154,26 @@ test('a verb whose past tense splits off a prefix is marked separable', () => {
     assert.doesNotMatch(past, /\s/, e.id);
   }
   assert.deepEqual(siteDetails().backen[4], ['backt/bäckt', 'backte', 'hat gebacken']);
+});
+
+test('a verb that takes haben in one sense and sein in another says which is which', () => {
+  const details = siteDetails();
+  assert.deepEqual(details.ausziehen[4], ['zieht aus', 'zog aus', 'ist ausgezogen（搬出）／hat ausgezogen（脫）']);
+  assert.deepEqual(details.starten[4], ['startet', 'startete', 'ist gestartet（帶受詞時 hat gestartet）']);
+});
+
+test('the plural column holds a plural or nothing, and nouns listed in the plural are not feminine', () => {
+  const details = siteDetails();
+  // Banks write "-" for words without a plural; the cards would print it.
+  for (const [id, [plural]] of Object.entries(details)) assert.notEqual(plural, '-', id);
+  const gender = id => {
+    const e = entries.find(e => e.id === id);
+    return nounGender({ article: e.article, word: e.word, plural: details[id][0] });
+  };
+  for (const id of ['die-moebel', 'die-eltern', 'die-ferien', 'die-geschwister', 'die-suessigkeiten', 'die-regensachen',
+    'die-gliederschmerzen', 'die-kohlenhydrate', 'die-meeresfruechte', 'die-nachkommen', 'die-niederlande',
+    'die-salzburger-festspiele', 'die-spezialkraefte', 'die-studierenden', 'die-usa', 'die-vorfahren']) assert.equal(gender(id), 'pl', id);
+  for (const id of ['die-sms', 'die-schifffahrt', 'die-butter', 'die-jacke']) assert.equal(gender(id), 'die', id);
+  assert.equal(details['die-schifffahrt'][0], '(無複數)');
+  assert.equal(details['die-bank'][0], 'die Banken（銀行）／die Bänke（長椅）');
 });

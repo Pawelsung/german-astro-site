@@ -6,6 +6,13 @@ export function genderKey(value) {
   return GENDER_KEYS[String(value || '').trim().toLowerCase()] || null;
 }
 
+// A noun listed in the plural (die Eltern, die Möbel) takes the plural die, not the feminine one. The lexicon marks it
+// "(只有複數)" or repeats the word as its own plural; an abbreviation (die SMS) does that too and stays feminine.
+export function nounGender({ article, word, plural }) {
+  const listedInPlural = article === 'die' && (plural === '(只有複數)' || (plural === `die ${word}` && /[a-zäöüß]/.test(word)));
+  return listedInPlural ? 'pl' : genderKey(article);
+}
+
 // Every article a noun takes, the usual one first: das Virus also takes der → ['das', 'der'].
 export function articlesOf(word) {
   return [word?.article, word?.altArticle].filter(Boolean);

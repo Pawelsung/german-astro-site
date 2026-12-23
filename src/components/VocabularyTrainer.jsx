@@ -13,7 +13,7 @@ import VocabPicker from './VocabPicker.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { RoundPill, RoundResult } from './RoundSummary.jsx';
 import { LessonMenu } from './lesson/LessonMenu.jsx';
-import { articlesOf, genderKey } from '../lib/grammarColors.mjs';
+import { articlesOf, nounGender } from '../lib/grammarColors.mjs';
 import { MISS_REASONS, checkProduction, checkTyped, correctNote, findClozeTarget, productionAnswer, productionAnswers } from '../lib/vocabPractice.mjs';
 
 const UI_KEY = 'german-vocabulary-workspace-v1';
@@ -26,7 +26,7 @@ const TYPED_MODES = ['produce', 'cloze'];
 // word stays inside the last span, so a one-article noun renders exactly as before.
 function ArticleLabel({ word, className = '' }) {
   const articles = articlesOf(word);
-  return articles.map((article, i) => <React.Fragment key={article}>{i > 0 && '／'}<span className={`${className}g-${genderKey(article)}`}>{article}{i === articles.length - 1 ? ' ' : ''}</span></React.Fragment>);
+  return articles.map((article, i) => <React.Fragment key={article}>{i > 0 && '／'}<span className={`${className}g-${nounGender({ ...word, article })}`}>{article}{i === articles.length - 1 ? ' ' : ''}</span></React.Fragment>);
 }
 const readWords = () => { try { return normalizeVocabulary(readJSON(PROGRESS_KEYS.lesson1Words, [])); } catch { return []; } };
 const button = 'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-bold transition-colors hover:border-sky-solid hover:bg-sky-soft/60 disabled:opacity-40';
@@ -80,7 +80,7 @@ function FlashCard({ word, flipped, onFlip, onRate, speak, isBack, star }) {
       <button type="button" className="flip-hit" data-swipe-surface aria-pressed={flipped} aria-label={flipped ? '翻回單字' : '翻面看解釋'} onClick={() => onFlip()}/>
       {hint && <span className={`flip-stamp ${hint}`} style={{ opacity: Math.min(Math.abs(dx) / SWIPE_THRESHOLD, 1) }}>{hint === 'known' ? '記住了' : '還不熟'}</span>}
       <div className={`flip-inner${flipped ? ' is-flipped' : ''}`}>
-        <div className="flip-face flip-front" aria-hidden={flipped} inert={flipped || undefined} data-gender={genderKey(word.article) || undefined}>
+        <div className="flip-face flip-front" aria-hidden={flipped} inert={flipped || undefined} data-gender={nounGender(word) || undefined}>
           {star}
           <span className="vocab-pos">{POS_LABELS[word.pos] || word.pos}</span>
           <h3 lang="de">{word.article && <ArticleLabel word={word} className="vocab-article "/>}{word.word}</h3>

@@ -29,6 +29,9 @@ function verbForms(e) {
   return [bare(p.present?.['er/sie/es']), p.praeteritum_3sg || '', p.perfekt_3sg || ''];
 }
 
+// The older banks write "-" where a word has no plural; a card would print it as if it were one.
+const pluralOf = e => (e.plural === '-' ? '' : e.plural || '');
+
 const { entries } = readJson(new URL('lexicon.graded.json', DATA));
 const rowOf = new Map(entries.map((e, i) => [e.id, i]));
 
@@ -45,7 +48,7 @@ writeFileSync(new URL('index.json', SITE), JSON.stringify(index));
 for (const level of LEVELS) {
   const details = Object.fromEntries(entries.filter(e => e.level === level).map(e => {
     const example = e.examples[0] || { de: '', zh: '' };
-    return [e.id, [e.plural || '', e.meanings[0] || '', example.de, example.zh || '', verbForms(e)]];
+    return [e.id, [pluralOf(e), e.meanings[0] || '', example.de, example.zh || '', verbForms(e)]];
   }));
   writeFileSync(new URL(`${level}.json`, SITE), JSON.stringify(details));
 }

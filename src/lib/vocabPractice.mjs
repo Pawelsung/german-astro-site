@@ -10,8 +10,8 @@ function practiceForms(word, base = '') {
   const phrases = [
     String(word.plural || '').replace(/^die\s+/i, ''),
     practice.participleII,
-    // "hat gutgetan" → the participle; the auxiliary is not the word.
-    String(practice.perfekt_3sg || '').trim().split(/\s+/).pop(),
+    // "hat gutgetan" → the participle; the auxiliary is not the word, and neither is a note such as （帶受詞時 hat …）.
+    String(practice.perfekt_3sg || '').replace(/（[^）]*）/g, '').trim().split(/\s+/).pop(),
     practice.praesens_3sg,
     practice.praeteritum_3sg,
     ...Object.values(practice.present || {})

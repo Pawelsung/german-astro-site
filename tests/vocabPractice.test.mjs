@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkProduction, checkTyped, correctNote, findClozeTarget, productionAnswer, productionAnswers } from '../src/lib/vocabPractice.mjs';
 import { articleExplanation, normalizeVocabulary } from '../src/lib/vocabulary.mjs';
-import { articlesOf } from '../src/lib/grammarColors.mjs';
+import { articlesOf, nounGender } from '../src/lib/grammarColors.mjs';
 
 const words = normalizeVocabulary(JSON.parse(readFileSync(new URL('../public/vocab/schritte-b1-1-complete.json', import.meta.url))));
 const find = (word) => words.find((w) => w.word === word);
@@ -54,6 +54,27 @@ test('a noun with two articles accepts either one, the usual one first', () => {
   assert.equal(checkProduction(virus, 'das virus').reason, 'capitalization');
   assert.equal(checkProduction(virus, 'der Vírus').reason, 'wrong');
   assert.match(articleExplanation(virus), /das Virus.*der Virus/);
+});
+
+test('a note next to the perfect is not taken for the participle', () => {
+  const cloze = (word, perfekt_3sg, example) => findClozeTarget({ word, example, practice: { perfekt_3sg } })?.answer;
+  assert.equal(cloze('starten', 'ist gestartet（帶受詞時 hat gestartet）', 'Unser Flug ist mit zwei Stunden Verspätung gestartet.'), 'gestartet');
+  assert.equal(cloze('verbrennen', 'hat verbrannt（燒掉某物）／ist verbrannt（被燒毀）', 'Bei dem Feuer sind viele Bücher verbrannt.'), 'verbrannt');
+  assert.equal(cloze('starten', 'ist gestartet', 'Unser Flug ist mit zwei Stunden Verspätung gestartet.'), 'gestartet');
+});
+
+test('a noun listed in the plural takes the plural die, not the feminine one', () => {
+  assert.equal(nounGender({ article: 'die', word: 'Eltern', plural: '(只有複數)' }), 'pl');
+  assert.equal(nounGender({ article: 'die', word: 'Möbel', plural: 'die Möbel' }), 'pl');
+  // An abbreviation keeps its form in the plural and is still feminine; USA has no singular and says so.
+  assert.equal(nounGender({ article: 'die', word: 'SMS', plural: 'die SMS' }), 'die');
+  assert.equal(nounGender({ article: 'die', word: 'USA', plural: '(只有複數)' }), 'pl');
+  assert.equal(nounGender({ article: 'die', word: 'Lampe', plural: 'die Lampen' }), 'die');
+  assert.equal(nounGender({ article: 'die', word: 'Butter', plural: '' }), 'die');
+  // Many der and das nouns look the same in the plural (der Lehrer, die Lehrer).
+  assert.equal(nounGender({ article: 'der', word: 'Lehrer', plural: 'die Lehrer' }), 'der');
+  assert.equal(nounGender({ article: 'das', word: 'Fenster', plural: 'die Fenster' }), 'das');
+  assert.equal(nounGender({ article: '', word: 'gehen', plural: '' }), null);
 });
 
 test('typed answers: sentence-style capitals on the article, final punctuation, "..." and ß written ss', () => {

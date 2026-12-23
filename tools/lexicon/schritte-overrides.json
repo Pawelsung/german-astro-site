@@ -1,4 +1,14 @@
 {
+  "b1_1_l01_w005": {
+    "exampleZh": "獲利需要繳稅。"
+  },
+  "b1_1_l01_w017": {
+    "translationZh": "上車；上（船、飛機）",
+    "meaning": "上車；上（船、飛機）"
+  },
+  "b1_1_l01_w044": {
+    "exampleZh": "他騎速克達去上班。"
+  },
   "b1_1_l02_supp_006": {
     "translationZh": "播出；（人的）魅力、感染力",
     "meaning": "播出；（人的）魅力、感染力"
@@ -26,10 +36,13 @@
     "meaning": "學徒；受培訓者",
     "note": "女性是 die Auszubildende"
   },
-  "b1_1_l07_supp_005": {
-    "translationZh": "合租公寓",
-    "meaning": "合租公寓",
-    "note": "縮寫 WG"
+  "b1_1_l06_supp_009": {
+    "translationZh": "配送；交貨；送來的貨",
+    "exampleZh": "貨大概明天會送到。",
+    "meaning": "配送；交貨；送來的貨"
+  },
+  "b1_1_l06_supp_012": {
+    "exampleZh": "這台印表機壞了，我想退換。"
   },
   "b1_1_l07_hidden_006": {
     "translationZh": "高度",
@@ -38,5 +51,10 @@
     "meaning": "高度",
     "example": "Der Turm hat eine Höhe von 80 Metern.",
     "note": "慣用語 Das ist die Höhe!：太過分了"
+  },
+  "b1_1_l07_supp_005": {
+    "translationZh": "合租公寓",
+    "meaning": "合租公寓",
+    "note": "縮寫 WG"
   }
 }

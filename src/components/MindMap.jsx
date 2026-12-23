@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Clock3, X } from 'lucide-react';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
-import { GENDER_LABELS } from '../lib/grammarColors.mjs';
+import { GENDER_LABELS, nounGender } from '../lib/grammarColors.mjs';
 import { learnFromMap } from '../lib/reviewBridge.js';
 import { MASTERY_LABELS, MASTERY_STEPS, PROGRESS_EVENT, readMastery } from '../lib/mindmapProgress.js';
 import { mapStats } from '../lib/mindmapStats.mjs';
@@ -86,11 +86,12 @@ function Mastery({ status }) {
 }
 
 function Detail({ entry, status, onSpeak, onClose }) {
+  const gender = nounGender(entry);
   return (
     <div className="mm-detail-body">
       <div className="mm-detail-head">
         <p className="mm-detail-word" lang="de">
-          {entry.article && <span className={`g-${entry.article}`}>{entry.article} </span>}{entry.word}
+          {entry.article && <span className={`g-${gender}`}>{entry.article} </span>}{entry.word}
         </p>
         <span className="mm-detail-actions">
           <SpeakButton small label={`播放 ${entry.word}`} onSpeak={() => onSpeak(entry.word)} />
@@ -99,8 +100,8 @@ function Detail({ entry, status, onSpeak, onClose }) {
       </div>
       <p className="mm-detail-meta">
         <span>{entry.level}</span>
-        {entry.article && <span>{GENDER_LABELS[entry.article]}</span>}
-        {entry.plural && <span lang="de">{entry.plural}</span>}
+        {entry.article && <span>{GENDER_LABELS[gender]}</span>}
+        {entry.plural && gender !== 'pl' && <span lang="de">{entry.plural}</span>}
         {entry.review && <span>{MASTERY_LABELS[status]}</span>}
       </p>
       {entry.forms && <p className="mm-detail-forms" lang="de">{entry.forms.join(' · ')}</p>}
@@ -185,6 +186,8 @@ export default function MindMap({ map }) {
   const unseen = entries.filter(entry => entry.review && mastery(entry.id) === 'new');
   const { learned, inReview } = mapStats(entries.filter(entry => entry.review).map(entry => entry.id), mastery);
   const outside = entries.filter(entry => !entry.review).length;
+  // Group names carry no gender dot, so the legend explains the hollow one only when a word on the map has it.
+  const dotted = [map.center, ...map.branches.flatMap(branch => branch.words)].filter(Boolean);
   const pick = entry => setSelected(current => (current?.id === entry.id ? null : entry));
   const statusOfSelected = selected ? mastery(selected.id) : 'new';
 
@@ -197,8 +200,8 @@ export default function MindMap({ map }) {
 
   const wordButton = (entry, className, sized = false) => (
     <button type="button" className={className} aria-pressed={selected?.id === entry.id} onClick={() => pick(entry)}>
-      {!hideDe && entry.article && <span className={`g-dot g-${entry.article}`} aria-hidden="true" />}
-      {!hideDe && <span className="mm-de" lang="de" data-size={sized ? nodeSize(entry.word) : entry.word.length > 20 ? 'compact' : undefined}>{entry.article && <span className={`mm-art g-${entry.article}`}>{entry.article} </span>}{entry.word}</span>}
+      {!hideDe && entry.article && <span className={`g-dot g-${nounGender(entry)}`} aria-hidden="true" />}
+      {!hideDe && <span className="mm-de" lang="de" data-size={sized ? nodeSize(entry.word) : entry.word.length > 20 ? 'compact' : undefined}>{entry.article && <span className={`mm-art g-${nounGender(entry)}`}>{entry.article} </span>}{entry.word}</span>}
       <span className="mm-zh">{entry.meaning}</span>
       {entry.review && <Mastery status={mastery(entry.id)} />}
     </button>
@@ -245,6 +248,7 @@ export default function MindMap({ map }) {
         {speechMessage && <p className="mm-added" role="status">{speechMessage}</p>}
         <p className="mm-legend">
           {!hideDe && ['der', 'die', 'das'].map(article => <span key={article}><span className={`g-dot g-${article}`} aria-hidden="true" />{article}</span>)}
+          {!hideDe && dotted.some(entry => nounGender(entry) === 'pl') && <span><span className="g-dot g-pl" aria-hidden="true" />{GENDER_LABELS.pl}</span>}
           <span><Mastery status="new" />還沒學</span>
           {entries.some(entry => entry.review && mastery(entry.id) === 'queued') && (
             <span><Mastery status="queued" />已加入待練</span>

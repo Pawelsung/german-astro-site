@@ -138,6 +138,15 @@ for (const [id, alt] of Object.entries(fix.altArticle || {})) {
   }
   e.altArticle = alt;
 }
+// plural: { id: "die Süßigkeiten" }   a missing or wrong plural. "(無複數)" marks a noun without a plural, "(只有複數)" one
+//         without a singular in this meaning (check Duden for a singular entry too); any other noun listed in the plural repeats itself.
+for (const [id, plural] of Object.entries(fix.plural || {})) {
+  const e = known('plural', id);
+  if (e.pos !== 'noun' || !/^(?:die \S|\((?:只有|無)複數\)$)/.test(plural)) {
+    throw new Error(`corrections.json plural ${id}: 要是名詞，寫成「die …」、「(只有複數)」或「(無複數)」`);
+  }
+  e.plural = plural;
+}
 const practiceForms = p => ({
   praesens3: String(p?.present?.['er/sie/es'] || '').replace(PRONOUN, ''),
   praeteritum: p?.praeteritum_3sg || '', perfekt: p?.perfekt_3sg || '', aux: p?.auxiliary || ''

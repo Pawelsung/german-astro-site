@@ -2072,11 +2072,14 @@
     "article": "der",
     "word": "Kassenbon",
     "plural": "die Kassenbons",
-    "meaning": "收據",
+    "meaning": "收銀機收據；購物明細",
     "example": "Brauchen Sie den Kassenbon?",
     "category": "🛍️ 購物與物品",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "der|Kassenbon|收據"
+    ]
   },
   {
     "article": "der",
@@ -2142,11 +2145,14 @@
     "article": "das",
     "word": "Angebot",
     "plural": "die Angebote",
-    "meaning": "特價/提供",
+    "meaning": "優惠；報價；提議",
     "example": "Das ist ein gutes Angebot.",
     "category": "🛍️ 購物與物品",
     "errors": 0,
-    "starred": false
+    "starred": false,
+    "legacyKeys": [
+      "das|Angebot|特價/提供"
+    ]
   },
   {
     "article": "das",

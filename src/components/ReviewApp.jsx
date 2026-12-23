@@ -4,7 +4,7 @@ import { ArrowLeft, Settings } from 'lucide-react';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { answerCue, ignorePracticeKey } from '../lib/answerFeedback';
-import { genderKey } from '../lib/grammarColors.mjs';
+import { genderKey, nounGender } from '../lib/grammarColors.mjs';
 import { POS_LABELS } from '../lib/vocabulary.mjs';
 import { readJSON, writeJSON } from '../lib/progressStorage';
 import { RATINGS, DEFAULT_DAILY_GOAL, dayNumber, decodeReview, emptyRecord, markArticleWrong, mergeReview, rateWord } from '../lib/reviewStore.mjs';
@@ -63,7 +63,7 @@ function ChoiceGrid({ value, options, onChange, format = String }) {
 function WordCard({ row, detail, revealed, onReveal, speak }) {
   const [, article, word, level, , pos, , , altArticle] = row;
   const [plural, meaning, exampleDe, exampleZh, verb] = detail || ['', '', '', '', 0];
-  const gender = genderKey(article);
+  const gender = nounGender({ article, word, plural });
   const say = text => event => { event.stopPropagation(); speak(text); };
   // The card is not a button, so its German word is read out; revealing is a separate button covering the card
   // underneath its content (which lets taps through), with the speaker buttons as siblings, not nested inside.

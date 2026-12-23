@@ -529,6 +529,7 @@
         {
           "id": "personal_notes_0043",
           "article": "die",
+          "plural": "(只有複數)",
           "word": "Ferien",
           "meaning": "假期",
           "exampleDe": "In den Ferien fahre ich ans Meer.",
@@ -537,8 +538,7 @@
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": "die Ferien",
-            "usageNoteZh": "只有複數形"
+            "plural": "(只有複數)"
           }
         },
         {
@@ -1195,6 +1195,7 @@
         {
           "id": "personal_notes_0085",
           "article": "die",
+          "plural": "(只有複數)",
           "word": "USA",
           "meaning": "美國",
           "exampleDe": "Meine Cousine studiert seit zwei Jahren in den USA.",
@@ -1203,8 +1204,7 @@
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null,
-            "usageNoteZh": "只有複數形"
+            "plural": "(只有複數)"
           }
         },
         {
@@ -2883,6 +2883,7 @@
         {
           "id": "personal_notes_0191",
           "article": "die",
+          "plural": "(只有複數)",
           "word": "Meeresfrüchte",
           "translationZh": "海鮮",
           "exampleDe": "Ich esse gern Meeresfrüchte.",
@@ -2891,7 +2892,7 @@
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": "die Meeresfrüchte"
+            "plural": "(只有複數)"
           }
         },
         {
@@ -4671,6 +4672,7 @@
         {
           "id": "personal_notes_0304",
           "article": "die",
+          "plural": "die Studierenden",
           "word": "Studierenden",
           "translationZh": "大學生（複數）",
           "exampleDe": "Die Studierenden schreiben morgen eine Klausur.",
@@ -4679,7 +4681,7 @@
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null
+            "plural": "die Studierenden"
           },
           "legacyKeys": [
             "der|Studierende|大學生（性別中性複數）",
@@ -4705,6 +4707,7 @@
         {
           "id": "personal_notes_0306",
           "article": "die",
+          "plural": "die Süßigkeiten",
           "word": "Süßigkeiten",
           "translationZh": "甜食",
           "exampleDe": "Kinder essen gern Süßigkeiten.",
@@ -4713,7 +4716,7 @@
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null
+            "plural": "die Süßigkeiten"
           }
         },
         {
@@ -6628,15 +6631,18 @@
           "article": "der",
           "word": "Mantel",
           "plural": "die Mäntel",
-          "translationZh": "外套",
+          "translationZh": "大衣",
           "exampleDe": "Im Winter trage ich einen warmen Mantel.",
-          "exampleZh": "冬天我穿一件保暖的外套。",
+          "exampleZh": "冬天我穿一件保暖的大衣。",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "der",
             "plural": "die Mäntel"
-          }
+          },
+          "legacyKeys": [
+            "der|Mantel|外套"
+          ]
         },
         {
           "id": "personal_notes_0431",
@@ -7427,13 +7433,16 @@
         {
           "id": "personal_notes_0484",
           "word": "inklusiv",
-          "translationZh": "包括在內的",
+          "translationZh": "包容的；融合的",
           "exampleDe": "Wir brauchen eine inklusive Lernumgebung.",
           "exampleZh": "我們需要包容且具融合性的學習環境。",
           "pos": "adjective",
           "practice": {
             "type": "adjective"
-          }
+          },
+          "legacyKeys": [
+            "|inklusiv|包括在內的"
+          ]
         },
         {
           "id": "personal_notes_0485",
@@ -7687,7 +7696,7 @@
         {
           "id": "personal_notes_0503",
           "word": "schenken",
-          "translationZh": "贈送",
+          "translationZh": "送（禮物）",
           "exampleDe": "Ich schenke meiner Schwester ein Buch.",
           "exampleZh": "我送我姊姊一本書。",
           "pos": "verb",
@@ -7701,7 +7710,10 @@
             "perfekt_3sg": "hat geschenkt",
             "praeteritum_3sg": "schenkte",
             "present": null
-          }
+          },
+          "legacyKeys": [
+            "|schenken|贈送"
+          ]
         },
         {
           "id": "personal_notes_0504",
@@ -9529,13 +9541,16 @@
           "article": "das",
           "word": "Angebot",
           "plural": "die Angebote",
-          "translationZh": "提供；優惠",
+          "translationZh": "優惠；報價；提議",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "das",
             "plural": "die Angebote"
-          }
+          },
+          "legacyKeys": [
+            "das|Angebot|提供；優惠"
+          ]
         },
         {
           "id": "personal_notes_0624",
@@ -9804,13 +9819,16 @@
           "article": "das",
           "word": "Einkommen",
           "plural": "die Einkommen",
-          "translationZh": "收入",
+          "translationZh": "收入（個人的）；所得",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "das",
             "plural": "die Einkommen"
-          }
+          },
+          "legacyKeys": [
+            "das|Einkommen|收入"
+          ]
         },
         {
           "id": "personal_notes_0645",
@@ -13287,14 +13305,14 @@
         {
           "id": "personal_notes_0915",
           "article": "die",
+          "plural": "die Deutschen",
           "word": "Deutschen",
           "meaning": "德國人",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": "die Deutschen",
-            "usageNoteZh": "只有複數形"
+            "plural": "die Deutschen"
           }
         },
         {
@@ -13663,26 +13681,27 @@
         {
           "id": "personal_notes_0944",
           "article": "die",
+          "plural": "(只有複數)",
           "word": "Geschwister",
           "meaning": "兄弟姊妹",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null,
-            "usageNoteZh": "只有複數形"
+            "plural": "(只有複數)"
           }
         },
         {
           "id": "personal_notes_0945",
           "article": "die",
+          "plural": "die Gliederschmerzen",
           "word": "Gliederschmerzen",
           "translationZh": "四肢酸痛",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null
+            "plural": "die Gliederschmerzen"
           }
         },
         {
@@ -14149,13 +14168,14 @@
         {
           "id": "personal_notes_0982",
           "article": "die",
+          "plural": "die Kohlenhydrate",
           "word": "Kohlenhydrate",
           "translationZh": "碳水化合物",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null
+            "plural": "die Kohlenhydrate"
           }
         },
         {
@@ -14521,13 +14541,14 @@
         {
           "id": "personal_notes_1011",
           "article": "die",
+          "plural": "die Nachkommen",
           "word": "Nachkommen",
           "translationZh": "後代",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null
+            "plural": "die Nachkommen"
           }
         },
         {
@@ -14597,14 +14618,14 @@
         {
           "id": "personal_notes_1017",
           "article": "die",
+          "plural": "(只有複數)",
           "word": "Niederlande",
           "meaning": "荷蘭",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null,
-            "usageNoteZh": "只有複數形"
+            "plural": "(只有複數)"
           }
         },
         {
@@ -14802,14 +14823,18 @@
         {
           "id": "personal_notes_1033",
           "article": "die",
+          "plural": "die Regensachen",
           "word": "Regensachen",
-          "translationZh": "雨具",
+          "translationZh": "防雨衣物（雨衣、雨褲等）",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
             "plural": "die Regensachen"
-          }
+          },
+          "legacyKeys": [
+            "die|Regensachen|雨具"
+          ]
         },
         {
           "id": "personal_notes_1034",
@@ -14904,15 +14929,16 @@
         {
           "id": "personal_notes_1041",
           "article": "die",
+          "plural": "(只有複數)",
           "word": "Salzburger Festspiele",
           "translationZh": "薩爾斯堡音樂節",
           "exampleDe": "Die Salzburger Festspiele finden jedes Jahr in Salzburg statt.",
-          "exampleZh": "薩爾斯堡藝術節每年在薩爾斯堡舉辦。",
+          "exampleZh": "薩爾斯堡音樂節每年在薩爾斯堡舉辦。",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null
+            "plural": "(只有複數)"
           }
         },
         {
@@ -15034,13 +15060,14 @@
         {
           "id": "personal_notes_1051",
           "article": "die",
+          "plural": "die Sonderkräfte",
           "word": "Sonderkräfte",
           "translationZh": "特種部隊；（虛構作品）特殊能力",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null
+            "plural": "die Sonderkräfte"
           }
         },
         {
@@ -15500,14 +15527,14 @@
         {
           "id": "personal_notes_1087",
           "article": "die",
+          "plural": "die Vorfahren",
           "word": "Vorfahren",
           "meaning": "祖先",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": null,
-            "usageNoteZh": "只有複數形"
+            "plural": "die Vorfahren"
           }
         },
         {
@@ -15642,13 +15669,16 @@
           "article": "die",
           "word": "Zahlung",
           "plural": "die Zahlungen",
-          "translationZh": "付款",
+          "translationZh": "款項；付款（名詞）",
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die",
             "plural": "die Zahlungen"
-          }
+          },
+          "legacyKeys": [
+            "die|Zahlung|付款"
+          ]
         },
         {
           "id": "personal_notes_1099",

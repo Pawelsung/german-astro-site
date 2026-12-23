@@ -115,7 +115,27 @@
     "der-deutsche": "德國人",
     "der-hotelangestellte": "飯店員工",
     "der-verdaechtige": "嫌疑人",
-    "das-ipad": "蘋果公司的平板電腦"
+    "das-ipad": "蘋果公司的平板電腦",
+    "der-mantel": "大衣",
+    "inklusiv": "包容的；融合的",
+    "dahin": "往那裡；（前面加 bis）到那時",
+    "die-einnahme": "進帳；收入；服用（藥物）",
+    "tragen": "穿；戴；提；搬",
+    "die-auswahl": "選擇；可選的種類",
+    "das-angebot": "優惠；報價；提議",
+    "die-regensachen": "防雨衣物（雨衣、雨褲等）",
+    "der-kassenbon": "收銀機收據；購物明細",
+    "der-einkaufszettel": "購物清單（紙條）",
+    "die-lieferung": "配送；交貨；送來的貨",
+    "anschnallen": "（反身）繫上安全帶；替人繫安全帶",
+    "einsteigen": "上車；上（船、飛機）",
+    "die-schifffahrt": "航運；船舶航行",
+    "die-stadtrundfahrt": "搭車遊覽市區（觀光巴士行程）",
+    "das-gleis": "軌道；（有編號的）月台",
+    "schenken": "送（禮物）",
+    "verschenken": "送人；送掉（自己的東西）",
+    "die-zahlung": "款項；付款（名詞）",
+    "das-einkommen": "收入（個人的）；所得"
   },
   "example": {
     "ersparen": {
@@ -231,8 +251,8 @@
       "zh": "這間小飯店能看到非凡的山景。"
     },
     "die-auswahl": {
-      "de": "Mit einem schlechten Abschluss ist die Auswahl halt nicht so groß.",
-      "zh": "畢業成績不好，能選擇的機會就是沒那麼多。"
+      "de": "In diesem Supermarkt ist die Auswahl an Käse sehr groß.",
+      "zh": "這家超市的起司種類很多。"
     },
     "der-ausweis": {
       "de": "Zeigen Sie mir bitte Ihren Ausweis.",
@@ -1813,6 +1833,62 @@
     "sich-anstrengen": {
       "de": "Beim Tragen der schweren Kisten musste ich mich sehr anstrengen.",
       "zh": "搬那些沉重的箱子時，我費了很大的力氣。"
+    },
+    "der-mantel": {
+      "de": "Im Winter trage ich einen warmen Mantel.",
+      "zh": "冬天我穿一件保暖的大衣。"
+    },
+    "dahin": {
+      "de": "Wie komme ich dahin?",
+      "zh": "我要怎麼去那裡？"
+    },
+    "ausziehen": {
+      "de": "Zieh bitte die Schuhe aus. Wir ziehen morgen aus, und die Wohnung ist schon geputzt.",
+      "zh": "請把鞋子脫掉。我們明天要搬出去，房子已經打掃好了。"
+    },
+    "die-einnahme": {
+      "de": "Die Einnahmen vom Flohmarkt spenden wir an ein Tierheim.",
+      "zh": "我們把跳蚤市場的收入捐給動物收容所。"
+    },
+    "tragen": {
+      "de": "Im Winter trage ich immer eine Mütze.",
+      "zh": "冬天我總是戴帽子。"
+    },
+    "die-kette": {
+      "de": "Zum Geburtstag hat sie eine goldene Kette bekommen.",
+      "zh": "她生日時收到一條金項鍊。"
+    },
+    "reklamieren": {
+      "de": "Ich möchte den kaputten Drucker reklamieren.",
+      "zh": "這台印表機壞了，我想退換。"
+    },
+    "die-steuer": {
+      "de": "Auf den Gewinn muss man Steuern zahlen.",
+      "zh": "獲利需要繳稅。"
+    },
+    "die-lieferung": {
+      "de": "Die Lieferung kommt wahrscheinlich morgen.",
+      "zh": "貨大概明天會送到。"
+    },
+    "die-stadtrundfahrt": {
+      "de": "Die Stadtrundfahrt dauert zwei Stunden.",
+      "zh": "搭車遊覽市區一趟要兩小時。"
+    },
+    "die-salzburger-festspiele": {
+      "de": "Die Salzburger Festspiele finden jedes Jahr in Salzburg statt.",
+      "zh": "薩爾斯堡音樂節每年在薩爾斯堡舉辦。"
+    },
+    "der-hafen": {
+      "de": "Im Hafen liegen viele kleine Boote.",
+      "zh": "港口停著許多小船。"
+    },
+    "ausfallen": {
+      "de": "Der Zug um acht Uhr fällt heute aus.",
+      "zh": "八點的火車今天停開。"
+    },
+    "der-motorroller": {
+      "de": "Er fährt mit dem Motorroller zur Arbeit.",
+      "zh": "他騎速克達去上班。"
     }
   },
   "pos": {
@@ -2650,6 +2726,38 @@
     },
     "zwingen": {
       "praesens3": "zwingt"
+    },
+    "ausziehen": {
+      "perfekt": "ist ausgezogen（搬出）／hat ausgezogen（脫）",
+      "aux": "haben/sein"
+    },
+    "starten": {
+      "perfekt": "ist gestartet（帶受詞時 hat gestartet）"
     }
+  },
+  "plural": {
+    "die-ferien": "(只有複數)",
+    "die-geschwister": "(只有複數)",
+    "die-meeresfruechte": "(只有複數)",
+    "die-niederlande": "(只有複數)",
+    "die-usa": "(只有複數)",
+    "die-salzburger-festspiele": "(只有複數)",
+    "die-fahrtkosten": "(只有複數)",
+    "die-pommes-frites": "(只有複數)",
+    "die-semesterferien": "(只有複數)",
+    "die-sommerferien": "(只有複數)",
+    "die-spielsachen": "(只有複數)",
+    "die-sprachkenntnisse": "(只有複數)",
+    "die-zugangsdaten": "(只有複數)",
+    "die-gliederschmerzen": "die Gliederschmerzen",
+    "die-kohlenhydrate": "die Kohlenhydrate",
+    "die-nachkommen": "die Nachkommen",
+    "die-regensachen": "die Regensachen",
+    "die-spezialkraefte": "die Spezialkräfte",
+    "die-studierenden": "die Studierenden",
+    "die-suessigkeiten": "die Süßigkeiten",
+    "die-vorfahren": "die Vorfahren",
+    "die-schifffahrt": "(無複數)",
+    "die-bank": "die Banken（銀行）／die Bänke（長椅）"
   }
 }

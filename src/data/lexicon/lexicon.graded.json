@@ -5372,8 +5372,7 @@
    "kind": "word",
    "plural": "die Angebote",
    "meanings": [
-    "提供；優惠",
-    "特價/提供"
+    "優惠；報價；提議"
    ],
    "examples": [
     {
@@ -6770,7 +6769,7 @@
    },
    "noArticle": false,
    "meanings": [
-    "繫上安全帶"
+    "（反身）繫上安全帶；替人繫安全帶"
    ],
    "examples": [
     {
@@ -12194,8 +12193,8 @@
    ],
    "examples": [
     {
-     "de": "Der Unterricht fällt heute aus.",
-     "zh": "今天停課。"
+     "de": "Der Zug um acht Uhr fällt heute aus.",
+     "zh": "八點的火車今天停開。"
     }
    ],
    "sourceLevel": null,
@@ -14324,12 +14323,12 @@
    "kind": "word",
    "plural": "die Auswahlen",
    "meanings": [
-    "選擇"
+    "選擇；可選的種類"
    ],
    "examples": [
     {
-     "de": "Mit einem schlechten Abschluss ist die Auswahl halt nicht so groß.",
-     "zh": "畢業成績不好，能選擇的機會就是沒那麼多。"
+     "de": "In diesem Supermarkt ist die Auswahl an Käse sehr groß.",
+     "zh": "這家超市的起司種類很多。"
     }
    ],
    "sourceLevel": "B1",
@@ -14463,8 +14462,8 @@
    ],
    "examples": [
     {
-     "de": "Sie zieht Ende des Monats aus.",
-     "zh": "她月底搬出去。"
+     "de": "Zieh bitte die Schuhe aus. Wir ziehen morgen aus, und die Wohnung ist schon geputzt.",
+     "zh": "請把鞋子脫掉。我們明天要搬出去，房子已經打掃好了。"
     }
    ],
    "sourceLevel": "B1",
@@ -14503,7 +14502,13 @@
    "level": "A1",
    "topic": "home",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "zieht aus",
+    "praeteritum": "zog aus",
+    "perfekt": "ist ausgezogen（搬出）／hat ausgezogen（脫）",
+    "aux": "haben/sein"
+   }
   },
   {
    "article": "der",
@@ -15717,7 +15722,7 @@
    "word": "Bank",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Banken",
+   "plural": "die Banken（銀行）／die Bänke（長椅）",
    "meanings": [
     "銀行；長椅"
    ],
@@ -28887,12 +28892,12 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "往那裡；到那時"
+    "往那裡；（前面加 bis）到那時"
    ],
    "examples": [
     {
-     "de": "Der Termin ist im Mai. Bis dahin haben wir noch Zeit.",
-     "zh": "時間定在五月，在那之前我們還有時間。"
+     "de": "Wie komme ich dahin?",
+     "zh": "我要怎麼去那裡？"
     }
    ],
    "sourceLevel": null,
@@ -36799,7 +36804,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "購物紙條；購物清單"
+    "購物清單（紙條）"
    ],
    "examples": [
     {
@@ -36828,7 +36833,7 @@
    "kind": "word",
    "plural": "die Einkommen",
    "meanings": [
-    "收入"
+    "收入（個人的）；所得"
    ],
    "examples": [
     {
@@ -37095,12 +37100,12 @@
    "kind": "word",
    "plural": "die Einnahmen",
    "meanings": [
-    "服用；收入"
+    "進帳；收入；服用（藥物）"
    ],
    "examples": [
     {
-     "de": "Die Einnahme des Medikaments ist wichtig.",
-     "zh": "服用這個藥很重要。"
+     "de": "Die Einnahmen vom Flohmarkt spenden wir an ein Tierheim.",
+     "zh": "我們把跳蚤市場的收入捐給動物收容所。"
     }
    ],
    "sourceLevel": null,
@@ -37631,8 +37636,7 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "上車；進入",
-    "上車"
+    "上車；上（船、飛機）"
    ],
    "examples": [
     {
@@ -45069,7 +45073,7 @@
    "word": "Fahrtkosten",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Fahrtkosten",
+   "plural": "(只有複數)",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -46379,7 +46383,7 @@
    "word": "Ferien",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "(只有複數)",
    "meanings": [
     "假期"
    ],
@@ -56860,7 +56864,7 @@
    "word": "Geschwister",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "(只有複數)",
    "meanings": [
     "兄弟姊妹"
    ],
@@ -58388,7 +58392,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "月台編號；軌道"
+    "軌道；（有編號的）月台"
    ],
    "examples": [
     {
@@ -58449,7 +58453,7 @@
    "word": "Gliederschmerzen",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "die Gliederschmerzen",
    "meanings": [
     "四肢酸痛"
    ],
@@ -60901,7 +60905,7 @@
    ],
    "examples": [
     {
-     "de": "Am Hafen liegen viele kleine Boote.",
+     "de": "Im Hafen liegen viele kleine Boote.",
      "zh": "港口停著許多小船。"
     }
    ],
@@ -69098,7 +69102,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "包括在內的"
+    "包容的；融合的"
    ],
    "examples": [
     {
@@ -73540,7 +73544,7 @@
    "kind": "word",
    "plural": "die Kassenbons",
    "meanings": [
-    "收據"
+    "收銀機收據；購物明細"
    ],
    "examples": [
     {
@@ -74460,8 +74464,8 @@
    ],
    "examples": [
     {
-     "de": "Die Kette an meinem Fahrrad ist kaputt.",
-     "zh": "我腳踏車的鏈條壞了。"
+     "de": "Zum Geburtstag hat sie eine goldene Kette bekommen.",
+     "zh": "她生日時收到一條金項鍊。"
     }
    ],
    "sourceLevel": null,
@@ -76796,7 +76800,7 @@
    "word": "Kohlenhydrate",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "die Kohlenhydrate",
    "meanings": [
     "碳水化合物"
    ],
@@ -84109,12 +84113,12 @@
    "kind": "word",
    "plural": "die Lieferungen",
    "meanings": [
-    "配送；交貨"
+    "配送；交貨；送來的貨"
    ],
    "examples": [
     {
      "de": "Die Lieferung kommt wahrscheinlich morgen.",
-     "zh": "配送可能明天到。"
+     "zh": "貨大概明天會送到。"
     }
    ],
    "sourceLevel": "B1",
@@ -86573,17 +86577,12 @@
    "kind": "word",
    "plural": "die Mäntel",
    "meanings": [
-    "外套",
     "大衣"
    ],
    "examples": [
     {
      "de": "Im Winter trage ich einen warmen Mantel.",
-     "zh": "冬天我穿一件保暖的外套。"
-    },
-    {
-     "de": "Zieh deinen Mantel an.",
-     "zh": ""
+     "zh": "冬天我穿一件保暖的大衣。"
     }
    ],
    "sourceLevel": null,
@@ -87373,7 +87372,7 @@
    "word": "Meeresfrüchte",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "(只有複數)",
    "meanings": [
     "海鮮"
    ],
@@ -92840,7 +92839,7 @@
    "examples": [
     {
      "de": "Er fährt mit dem Motorroller zur Arbeit.",
-     "zh": "他騎機車/速克達去上班。"
+     "zh": "他騎速克達去上班。"
     }
    ],
    "sourceLevel": null,
@@ -94564,7 +94563,7 @@
    "word": "Nachkommen",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "die Nachkommen",
    "meanings": [
     "後代"
    ],
@@ -96948,7 +96947,7 @@
    "word": "Niederlande",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "(只有複數)",
    "meanings": [
     "荷蘭"
    ],
@@ -97424,7 +97423,7 @@
    "examples": [
     {
      "de": "Im Nordosten der Stadt liegt ein großer See.",
-     "zh": "城市的東北方有一座大湖。"
+     "zh": "城市東北部有一座大湖。"
     }
    ],
    "sourceLevel": null,
@@ -102945,7 +102944,7 @@
    "word": "Pommes frites",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Pommes frites",
+   "plural": "(只有複數)",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -107544,14 +107543,14 @@
    "word": "Regensachen",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "die Regensachen",
    "meanings": [
-    "雨具"
+    "防雨衣物（雨衣、雨褲等）"
    ],
    "examples": [
     {
      "de": "Pack deine Regensachen ein, denn morgen soll es den ganzen Tag regnen.",
-     "zh": "把雨具帶上，因為明天預報會下整天雨。"
+     "zh": "把防雨的衣物帶上，因為明天預報會下整天雨。"
     }
    ],
    "sourceLevel": null,
@@ -108490,7 +108489,7 @@
    "examples": [
     {
      "de": "Ich möchte den kaputten Drucker reklamieren.",
-     "zh": "我想投訴/退換這台壞掉的印表機。"
+     "zh": "這台印表機壞了，我想退換。"
     }
    ],
    "sourceLevel": "B1",
@@ -111652,14 +111651,14 @@
    "word": "Salzburger Festspiele",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "(只有複數)",
    "meanings": [
     "薩爾斯堡音樂節"
    ],
    "examples": [
     {
      "de": "Die Salzburger Festspiele finden jedes Jahr in Salzburg statt.",
-     "zh": "薩爾斯堡藝術節每年在薩爾斯堡舉辦。"
+     "zh": "薩爾斯堡音樂節每年在薩爾斯堡舉辦。"
     }
    ],
    "sourceLevel": null,
@@ -113043,7 +113042,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "贈送"
+    "送（禮物）"
    ],
    "examples": [
     {
@@ -113562,11 +113561,11 @@
    "word": "Schifffahrt",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Schifffahrten",
+   "plural": "(無複數)",
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "船運；乘船航行"
+    "航運；船舶航行"
    ],
    "examples": [
     {
@@ -118382,7 +118381,7 @@
    "word": "Semesterferien",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Semesterferien",
+   "plural": "(只有複數)",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -124187,7 +124186,7 @@
    "word": "Sommerferien",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Sommerferien",
+   "plural": "(只有複數)",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -126234,7 +126233,7 @@
    "word": "Spezialkräfte",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "die Spezialkräfte",
    "meanings": [
     "特種部隊；（警方的）特勤人員"
    ],
@@ -126561,7 +126560,7 @@
    "word": "Spielsachen",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Spielsachen",
+   "plural": "(只有複數)",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -127081,7 +127080,7 @@
    "word": "Sprachkenntnisse",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Sprachkenntnisse",
+   "plural": "(只有複數)",
    "verb": null,
    "noArticle": false,
    "meanings": [
@@ -127981,12 +127980,12 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "城市遊覽行程"
+    "搭車遊覽市區（觀光巴士行程）"
    ],
    "examples": [
     {
      "de": "Die Stadtrundfahrt dauert zwei Stunden.",
-     "zh": "城市遊覽行程需要兩小時。"
+     "zh": "搭車遊覽市區一趟要兩小時。"
     }
    ],
    "sourceLevel": null,
@@ -128535,7 +128534,7 @@
    "verb": {
     "praesens3": "startet",
     "praeteritum": "startete",
-    "perfekt": "ist gestartet",
+    "perfekt": "ist gestartet（帶受詞時 hat gestartet）",
     "aux": "haben/sein",
     "note": "不及物（出發、起飛、開始）用 sein；及物（發動機器、啟動計畫）用 haben"
    },
@@ -129547,7 +129546,7 @@
    "examples": [
     {
      "de": "Auf den Gewinn muss man Steuern zahlen.",
-     "zh": "獎金需要繳稅。"
+     "zh": "獲利需要繳稅。"
     }
    ],
    "sourceLevel": null,
@@ -131085,7 +131084,7 @@
    "word": "Studierenden",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "die Studierenden",
    "meanings": [
     "大學生（複數）"
    ],
@@ -131831,7 +131830,7 @@
    "word": "Süßigkeiten",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "die Süßigkeiten",
    "meanings": [
     "甜食"
    ],
@@ -136000,12 +135999,12 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "穿戴；攜帶"
+    "穿；戴；提；搬"
    ],
    "examples": [
     {
-     "de": "Er trägt einen schweren Koffer.",
-     "zh": "他提著一個很重的行李箱。"
+     "de": "Im Winter trage ich immer eine Mütze.",
+     "zh": "冬天我總是戴帽子。"
     }
    ],
    "sourceLevel": null,
@@ -143193,7 +143192,7 @@
    "word": "USA",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "(只有複數)",
    "meanings": [
     "美國"
    ],
@@ -147029,7 +147028,7 @@
    },
    "noArticle": false,
    "meanings": [
-    "送人；贈送"
+    "送人；送掉（自己的東西）"
    ],
    "examples": [
     {
@@ -150430,7 +150429,7 @@
    "word": "Vorfahren",
    "pos": "noun",
    "kind": "word",
-   "plural": "",
+   "plural": "die Vorfahren",
    "meanings": [
     "祖先"
    ],
@@ -159749,7 +159748,7 @@
    "kind": "word",
    "plural": "die Zahlungen",
    "meanings": [
-    "付款"
+    "款項；付款（名詞）"
    ],
    "examples": [
     {
@@ -162238,7 +162237,7 @@
    "word": "Zugangsdaten",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Zugangsdaten",
+   "plural": "(只有複數)",
    "verb": null,
    "noArticle": false,
    "meanings": [

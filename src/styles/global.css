@@ -568,7 +568,7 @@ a.langloop-card:focus-visible, .langloop-card-link:focus-visible, .langloop-card
   --calm-accent: #7a5a0c; --calm-on-accent: #ffffff; --calm-soft: #f8ecc2;
   --calm-fill: #f3d36b; --calm-on-fill: #2b2722; --calm-fill-line: #dcb94a;
   --calm-card: #faeec4; --calm-card-line: #ecd590; --calm-cta: #2b2722; --calm-on-cta: #f3d36b;
-  --calm-der: var(--g-der); --calm-die: var(--g-die); --calm-das: var(--g-das);
+  --calm-der: var(--g-der); --calm-die: var(--g-die); --calm-das: var(--g-das); --calm-pl: var(--g-pl);
   --calm-good: var(--good-strong); --calm-good-soft: #e0f3e7; --calm-bad: var(--bad-strong); --calm-bad-soft: #fbe5e9;
 }
 .dark {
@@ -576,7 +576,7 @@ a.langloop-card:focus-visible, .langloop-card-link:focus-visible, .langloop-card
   --calm-accent: #ebcb6b; --calm-on-accent: #221e17; --calm-soft: #3a3220;
   --calm-fill: #e9c85f; --calm-on-fill: #221e17; --calm-fill-line: #e9c85f;
   --calm-card: #2f2a1c; --calm-card-line: #4a4126; --calm-cta: #e9c85f; --calm-on-cta: #221e17;
-  --calm-der: var(--g-der); --calm-die: var(--g-die); --calm-das: var(--g-das);
+  --calm-der: var(--g-der); --calm-die: var(--g-die); --calm-das: var(--g-das); --calm-pl: var(--g-pl);
   --calm-good: var(--good-strong); --calm-good-soft: #1b3a2b; --calm-bad: var(--bad-strong); --calm-bad-soft: #43202a;
 }
 body:has(.calm-page) { background: var(--calm-bg); }
@@ -614,6 +614,7 @@ body:has(.calm-page) .theme-switcher { display: none; }
 .calm-article[data-gender="der"], .calm-article [data-gender="der"] { color: var(--calm-der); }
 .calm-article[data-gender="die"], .calm-article [data-gender="die"] { color: var(--calm-die); }
 .calm-article[data-gender="das"], .calm-article [data-gender="das"] { color: var(--calm-das); }
+.calm-article[data-gender="pl"], .calm-article [data-gender="pl"] { color: var(--calm-pl); }
 .calm-word { font-size: clamp(38px, 12vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; color: var(--calm-ink); }
 /* Long compounds shrink instead of breaking mid-word on a phone. */
 .calm-word[data-size="long"] { font-size: clamp(28px, 8.4vw, 46px); }
