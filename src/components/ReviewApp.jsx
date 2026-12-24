@@ -1,132 +1,26 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { wordSize } from '../lib/wordSize.mjs';
-import { ArrowLeft, Settings } from 'lucide-react';
-import SpeakButton from './lesson/SpeakButton.jsx';
+import { Settings } from 'lucide-react';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { answerCue, ignorePracticeKey } from '../lib/answerFeedback';
 import { genderKey } from '../lib/grammarColors.mjs';
-import { POS_LABELS } from '../lib/vocabulary.mjs';
 import { readJSON, writeJSON } from '../lib/progressStorage';
-import { RATINGS, DEFAULT_DAILY_GOAL, dayNumber, decodeReview, emptyRecord, markArticleWrong, mergeReview, rateWord } from '../lib/reviewStore.mjs';
+import { RATINGS, DEFAULT_DAILY_GOAL, dayNumber, decodeReview, emptyRecord, isLeech, isWaiting, markArticleWrong, mergeReview, rateWord } from '../lib/reviewStore.mjs';
 import {
-  EXTRA_BATCH, LEVELS, TODAY_KEY, advanceToday, buildDailyQueue, currentItem, doneToday, newTodayState, pickPlacement,
-  pickWeeklyCheck, placementPassed, rateQueueItem, reconcileToday, weeklyCheckDue, withBaseline, withDayDone, withoutBaseline
+  DEFAULT_NEW_PER_DAY, EXTRA_BATCH, LEVELS, TODAY_KEY, advanceToday, buildDailyQueue, currentItem, doneToday, newTodayState, newWordsToday,
+  pickPlacement, pickWeeklyCheck, placementPassed, planToday, rateQueueItem, reconcileToday, shortDayGoal, weeklyCheckDue, withBaseline, withDayDone,
+  withoutBaseline
 } from '../lib/reviewQueue.mjs';
+import { STATS_KEY, tallyOutcome } from '../lib/reviewStats.mjs';
 import { loadLevelDetails, loadLexicon, migrateLessonProgress, readStoredReview, saveReview } from '../lib/reviewBridge.js';
-
-const LEVEL_CHOICES = LEVELS.slice(0, 4);
-const GOAL_CHOICES = [5, 10, 15, 20, 25, 30, 40, 50];
+import { BackHome, ChoiceGrid, Notice, PageFrame } from './review/ReviewParts.jsx';
+import ReviewSettings, { LEVEL_CHOICES } from './review/ReviewSettings.jsx';
+import WordCard from './review/WordCard.jsx';
 
 const RATING_BUTTONS = [
   { rating: RATINGS.DONT_KNOW, label: '不會', tone: 'miss' },
   { rating: RATINGS.UNSURE, label: '有點印象', tone: 'unsure' },
   { rating: RATINGS.KNOW, label: '會了', tone: 'know' }
 ];
-
-function PageFrame({ left, center, right, children }) {
-  return (
-    <div className="calm-page">
-      <header className="calm-bar">
-        <div className="calm-bar-side">{left}</div>
-        <div className="calm-bar-center">{center}</div>
-        <div className="calm-bar-side calm-bar-end">{right}</div>
-      </header>
-      <main className="calm-main">{children}</main>
-    </div>
-  );
-}
-
-const BackHome = () => <a className="calm-icon" href="/" aria-label="回首頁"><ArrowLeft size={22} /></a>;
-
-function Notice({ title, body, children }) {
-  return (
-    <div className="calm-notice fx-enter">
-      <h1>{title}</h1>
-      {body && <p>{body}</p>}
-      <div className="calm-stack">{children}</div>
-    </div>
-  );
-}
-
-function ChoiceGrid({ value, options, onChange, format = String }) {
-  return (
-    <div className="calm-choices">
-      {options.map(option => (
-        <button key={option} type="button" className={option === value ? 'is-on' : ''} aria-pressed={option === value} onClick={() => onChange(option)}>
-          {format(option)}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function WordCard({ row, detail, revealed, onReveal, speak }) {
-  const [, article, word, level, , pos, , , altArticle] = row;
-  const [plural, meaning, exampleDe, exampleZh, verb] = detail || ['', '', '', '', 0];
-  const gender = genderKey(article);
-  const say = text => event => { event.stopPropagation(); speak(text); };
-  // The card is not a button, so its German word is read out; revealing is a separate button covering the card
-  // underneath its content (which lets taps through), with the speaker buttons as siblings, not nested inside.
-  return (
-    <div className={`calm-card ${revealed ? 'is-revealed' : 'has-hit'}`}>
-      {!revealed && <button type="button" className="calm-card-hit" aria-label="點一下看意思" onClick={onReveal}/>}
-      <SpeakButton className="calm-card-sound" label={`播放 ${word}`} onSpeak={() => speak(word)}/>
-      <div className="calm-word-block">
-        {revealed && article && (altArticle
-          // das／der Virus: each article keeps its own gender colour.
-          ? <span className="calm-article fx-enter" lang="de">
-              <span data-gender={gender || undefined}>{article}</span>／<span data-gender={genderKey(altArticle) || undefined}>{altArticle}</span>
-            </span>
-          : <span className="calm-article fx-enter" lang="de" data-gender={gender || undefined}>{article}</span>)}
-        <h1 className="calm-word" data-size={wordSize(word)} lang="de">{word}</h1>
-      </div>
-      {revealed ? (
-        <div className="calm-answer fx-enter">
-          <p className="calm-meaning">{meaning}</p>
-          <p className="calm-tags">
-            <span>{POS_LABELS[pos] || pos}</span><span>{level}</span>
-            {plural && <span lang="de">{plural}</span>}
-          </p>
-          {verb ? <p className="calm-forms" lang="de">{verb.filter(Boolean).join(' · ')}</p> : null}
-        </div>
-      ) : <p className="calm-hint">點一下看意思</p>}
-      {exampleDe && (
-        <div className="calm-example">
-          <p lang="de">{exampleDe}
-            <SpeakButton small label="播放例句" onSpeak={() => speak(exampleDe)}/>
-          </p>
-          {revealed && exampleZh && <p className="calm-example-zh fx-enter">{exampleZh}</p>}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function Settings_({ review, onSave, onRetest, onUndoBaseline, onClose }) {
-  const settings = review.settings;
-  return (
-    <PageFrame left={<button type="button" className="calm-icon" aria-label="返回" onClick={onClose}><ArrowLeft size={22} /></button>} center="設定">
-      <div className="calm-settings fx-enter">
-        <section>
-          <h2>每日目標</h2>
-          <p>達到目標就算完成，想多做可以繼續。</p>
-          <ChoiceGrid value={settings.dailyGoal} options={GOAL_CHOICES} format={n => `${n} 字`} onChange={dailyGoal => onSave({ dailyGoal })} />
-        </section>
-        <section>
-          <h2>我的程度</h2>
-          <p>新字主要從這個程度挑選，也會加入少量高一級的字。</p>
-          <ChoiceGrid value={settings.level} options={LEVEL_CHOICES} onChange={level => onSave({ level })} />
-        </section>
-        <section>
-          <h2>A1–A2 的字</h2>
-          {settings.baseline
-            ? <><p>已標記為學會，只會偶爾抽考。</p><button type="button" className="calm-secondary" onClick={onUndoBaseline}>取消標記</button></>
-            : <><p>做一次快速檢測，太簡單的字就不用再出現。</p><button type="button" className="calm-secondary" onClick={onRetest}>開始檢測</button></>}
-        </section>
-      </div>
-    </PageFrame>
-  );
-}
 
 const readToday = today => {
   const stored = readJSON(TODAY_KEY, null);
@@ -166,10 +60,14 @@ export default function ReviewApp() {
     setDetails(prev => ({ ...prev, ...loaded }));
   }, []);
 
-  const extendQueue = useCallback(async (base, count) => {
+  // The day's own queue keeps to the new-word limit. `extra` is the learner asking for more: words that are due
+  // come first, and only when none are left does it go on to new words past the limit.
+  const extendQueue = useCallback(async (base, count, { extra = false } = {}) => {
     const exclude = new Set(base.items.map(it => it.id));
+    const perDay = review.current.settings.newPerDay ?? DEFAULT_NEW_PER_DAY;
+    const limits = extra ? { minNew: 0 } : { newLimit: Math.max(0, perDay - newWordsToday(base)) };
     const { items, slot } = buildDailyQueue({
-      pool: lexicon.current.pool, review: review.current, today: base.day, goal: count, exclude, slot: review.current.settings.slot || 0
+      pool: lexicon.current.pool, review: review.current, today: base.day, goal: count, exclude, slot: review.current.settings.slot || 0, ...limits
     });
     if (!items.length) return null;
     await ensureDetails([...base.items.slice(base.pos), ...items]);
@@ -184,10 +82,12 @@ export default function ReviewApp() {
     setToday(day);
     const goal = review.current.settings.dailyGoal || DEFAULT_DAILY_GOAL;
     let current = reconcileToday(readToday(day) || newTodayState(day, goal), review.current, day);
-    current = { ...current, goal };
-    const needed = goal - current.done - (current.items.length - current.pos);
-    if (needed > 0) current = (await extendQueue(current, needed)) || current;
+    const plan = planToday(current, review.current.settings, day);
+    if (plan.needed > 0) current = (await extendQueue(current, plan.needed)) || current;
     else await ensureDetails(current.items.slice(current.pos));
+    // Little due and the new-word limit used up: today is complete at what there is to do.
+    const short = plan.settled ? (plan.short ? plan.goal : 0) : shortDayGoal(current, goal);
+    current = { ...current, goal: short || goal, short: !!short };
     persistState(current);
     setRevealed(false);
     setArticleNoted(false);
@@ -267,8 +167,10 @@ export default function ReviewApp() {
     }
     const next = advanceToday(state, rating);
     if (!item.repeat) {
-      review.current.words[item.id] = rateQueueItem(item, review.current.words[item.id], rating, { today: day });
-      if (next.done !== state.done) review.current.settings = withDayDone(review.current.settings, day, next.done, Date.now());
+      const before = review.current.words[item.id];
+      if (item.kind === 'due' && before) writeJSON(STATS_KEY, tallyOutcome(readJSON(STATS_KEY, null), before.b, rating, day));
+      review.current.words[item.id] = rateQueueItem(item, before, rating, { today: day });
+      if (next.done !== state.done) review.current.settings = withDayDone(review.current.settings, day, next.done, Date.now(), state.short ? state.goal : 0);
       persistReview();
     }
     cue();
@@ -309,7 +211,7 @@ export default function ReviewApp() {
   const moreWords = useCallback(async () => {
     const day = freshDay();
     if (day !== state.day) { await startSession(day); return; }
-    const extended = await extendQueue(state, EXTRA_BATCH);
+    const extended = await extendQueue(state, EXTRA_BATCH, { extra: true });
     if (!extended) { setPhase('empty'); return; }
     persistState(extended);
     setRevealed(false);
@@ -347,7 +249,7 @@ export default function ReviewApp() {
 
   if (phase === 'settings') {
     return (
-      <Settings_
+      <ReviewSettings
         key={version} review={review.current} onSave={updateSettings} onClose={startSession} onRetest={beginPlacement}
         onUndoBaseline={() => { review.current.settings = withoutBaseline(review.current.settings, Date.now()); persistReview(); }}
       />
@@ -416,11 +318,13 @@ export default function ReviewApp() {
   if (phase === 'done') {
     const reached = state && state.done >= state.goal;
     const weekly = weeklyCheckDue(settings, today);
+    // Words the learner added (from a mind map) that are still waiting for a new-word place.
+    const waiting = Object.values(review.current.words).filter(isWaiting).length;
     return (
       <PageFrame left={<BackHome />} right={gear}>
         <Notice
           title={reached ? '今天完成了' : '先到這裡'}
-          body={`今天已經複習 ${state?.done || 0} 個字${reached ? `，達成 ${state.goal} 字目標。` : '。'}`}
+          body={`今天已經複習 ${state?.done || 0} 個字${!reached ? '。' : state.short ? '，今天要做的都做完了。' : `，達成 ${state.goal} 字目標。`}${waiting ? `還有 ${waiting} 個你加入的字在排隊，每天會照新字上限出現，想先學就再做幾個。` : ''}`}
         >
           <button type="button" className="calm-primary" onClick={moreWords}>再做 {EXTRA_BATCH} 個</button>
           {weekly && <button type="button" className="calm-secondary" onClick={startWeekly}>每週抽考舊字</button>}
@@ -436,7 +340,7 @@ export default function ReviewApp() {
     <PageFrame left={<BackHome />} center={item.kind === 'weekly' ? '每週抽考' : `${Math.min(state.done + 1, total)} / ${total}`} right={gear}>
       <div className="calm-progress" aria-hidden="true"><span style={{ transform: `scaleX(${Math.min(1, state.done / total)})` }} /></div>
       <div className="calm-session">
-        <WordCard key={`${item.id}-${state.pos}`} row={row} detail={details[item.id]} revealed={revealed} onReveal={() => setRevealed(true)} speak={speak} />
+        <WordCard key={`${item.id}-${state.pos}`} row={row} detail={details[item.id]} revealed={revealed} onReveal={() => setRevealed(true)} speak={speak} misses={isLeech(review.current.words[item.id]) ? review.current.words[item.id].me : 0} />
         {revealed ? (
           <div className="calm-answer-actions fx-enter">
             {row[1] && genderKey(row[1]) && (

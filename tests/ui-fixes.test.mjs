@@ -81,9 +81,10 @@ test('flip and review cards have no button inside a button', () => {
   assert.doesNotMatch(flip, /tabIndex/);
   assert.match(flip, /className="lc-flip-hit" data-swipe-surface/);
   assert.match(read('src/hooks/useSwipe.js'), /hasAttribute\('data-swipe-surface'\)/);
-  const review = read('src/components/ReviewApp.jsx');
-  assert.doesNotMatch(review, /role="button"/);
-  assert.match(review, /className="calm-card-hit"/);
+  assert.doesNotMatch(read('src/components/ReviewApp.jsx'), /role="button"/);
+  const card = read('src/components/review/WordCard.jsx');
+  assert.doesNotMatch(card, /role="button"/);
+  assert.match(card, /className="calm-card-hit"/);
 });
 
 test('listening lines are replayed with real buttons', () => {
@@ -148,4 +149,26 @@ test('每個全域快捷鍵處理都經過 ignorePracticeKey', () => {
   for (const file of ['VocabularyTrainer', 'ReviewApp', 'ListeningApp', 'lesson/FlipCard']) {
     assert.match(read(`src/components/${file}.jsx`), /ignorePracticeKey\((e|event)\)/, file);
   }
+});
+
+// The scheduling rules are pure functions with their own tests; these lines are where the pages hand them their inputs.
+test('the review and lesson 1 pages pass the scheduling rules what they need', () => {
+  const app = read('src/components/ReviewApp.jsx');
+  assert.match(app, /newLimit: Math\.max\(0, perDay - newWordsToday\(base\)\)/);
+  assert.match(app, /extra \? \{ minNew: 0 \}/);
+  assert.match(app, /settings\.newPerDay \?\? DEFAULT_NEW_PER_DAY/);
+  assert.match(app, /planToday\(current, review\.current\.settings, day\)/);
+  assert.match(app, /extendQueue\(current, plan\.needed\)/);
+  assert.match(app, /plan\.settled \? \(plan\.short \? plan\.goal : 0\) : shortDayGoal\(current, goal\)/);
+  assert.match(app, /withDayDone\(review\.current\.settings, day, next\.done, Date\.now\(\), state\.short \? state\.goal : 0\)/);
+  assert.match(app, /item\.kind === 'due' && before\) writeJSON\(STATS_KEY, tallyOutcome\(readJSON\(STATS_KEY, null\), before\.b, rating, day\)\)/);
+  assert.match(app, /extendQueue\(state, EXTRA_BATCH, \{ extra: true \}\)/);
+  assert.match(app, /misses=\{isLeech\(review\.current\.words\[item\.id\]\) \? review\.current\.words\[item\.id\]\.me : 0\}/);
+  assert.match(read('src/components/review/WordCard.jsx'), /\{misses > 0 && <span>忘過 \{misses\} 次<\/span>\}/);
+  assert.match(read('src/components/review/ReviewSettings.jsx'), /value=\{settings\.newPerDay \?\? DEFAULT_NEW_PER_DAY\}[^\n]*onSave\(\{ newPerDay \}\)/);
+  const lesson = read('src/components/VocabularyTrainer.jsx');
+  assert.match(lesson, /recordLessonPractice\(current, \{ mode: ui\.mode, correct, reason: check\?\.reason, hinted: hint \}\)/);
+  assert.match(lesson, /if \(known && !flipped\) \{ toggleFlip\(\); return; \}/);
+  assert.match(lesson, /if \(direction === 'right' && !flipped\) \{ setDx\(0\); onFlip\(\); return; \}/);
+  assert.match(read('src/lib/reviewBridge.js'), /applyLessonAnswer\(id, review\.words\[id\], outcome\)/);
 });

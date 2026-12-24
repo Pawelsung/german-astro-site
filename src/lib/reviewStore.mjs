@@ -35,15 +35,32 @@ export function statusOf(box) {
   return box >= 2 ? 'almost' : 'learning';
 }
 
+// A word missed at least twice whose right answers have not yet outnumbered the misses two to one.
+// Its intervals are halved until they do; getting it right often enough lifts the rule by itself.
+// Proposed thresholds (2026-12-24), to be checked against real records: see docs/vocab-memory-plan.md.
+export const HARD_MISSES = 2;
+export const isHard = record => !!record && record.me >= HARD_MISSES && record.c < record.me * 2;
+// Forgotten many times and still at the bottom: the card says so, and later features offer extra help.
+export const LEECH_MISSES = 4;
+export const isLeech = record => !!record && record.me >= LEECH_MISSES && record.b <= 2;
+
+// Days until the next look. `counts` is the record before this rating, which decides whether the word is hard.
+function spacing(box, id, counts) {
+  const days = intervalFor(box, id);
+  return isHard(counts) ? Math.max(1, Math.ceil(days / 2)) : days;
+}
+
 export function rateWord(id, record, rating, { today = dayNumber(), now = Date.now() } = {}) {
   const old = record || emptyRecord();
   const next = { ...old, r: old.r + 1, t: now };
   if (rating === RATINGS.KNOW) {
     next.b = Math.min(old.b + 1, TOP_BOX);
     next.c = old.c + 1;
-    next.d = today + intervalFor(next.b, id);
+    next.d = today + spacing(next.b, id, old);
   } else if (rating === RATINGS.UNSURE) {
-    next.d = today + Math.max(1, Math.floor(intervalFor(old.b, id) / 2));
+    // Half-remembered is a step back, not a pass: from box 2 up the word drops one box and waits that box's interval.
+    if (old.b >= 2) next.b = old.b - 1;
+    next.d = today + Math.max(1, spacing(next.b, id, old));
   } else if (rating === RATINGS.DONT_KNOW) {
     next.b = 1;
     next.me = old.me + 1;
@@ -136,7 +153,9 @@ function mergeMap(a, b, combine) {
 function laterDayDone(a, b) {
   if (!a || !b) return a || b;
   if (a.day !== b.day) return a.day > b.day ? a : b;
-  return a.done >= b.done ? a : b;
+  if (a.done !== b.done) return a.done > b.done ? a : b;
+  // Same count: the lower goal wins (none means the full goal), whichever side it is on, so devices converge.
+  return (a.goal || Infinity) <= (b.goal || Infinity) ? a : b;
 }
 
 export function mergeReview(a, b) {
@@ -147,15 +166,32 @@ export function mergeReview(a, b) {
   return { words: mergeMap(a.words, b.words, mergeRecord), stars: mergeMap(a.stars, b.stars, mergeStar), settings: dayDone ? { ...settings, dayDone } : settings };
 }
 
+// A word that joined the review but was never rated (added from a mind map, or only its article was practised).
+// It is a new word still waiting to be learned, not a word that is due.
+export const isWaiting = record => !!record && record.r === 0 && record.b === 0;
+
+const NEAR_MISSES = ['capitalization', 'umlaut'];
+
 // How lesson 1 practice feeds the record. Returns the record unchanged when the answer should not count.
-export function applyLessonAnswer(id, record, { mode, correct, reason }, { today = dayNumber(), now = Date.now() } = {}) {
-  if (mode === 'pos') return record;
+export function applyLessonAnswer(id, record, { mode, correct, reason, hinted }, { today = dayNumber(), now = Date.now() } = {}) {
+  // Dictation shows the meaning and asks for the spelling, so it says nothing about knowing the meaning.
+  if (mode === 'pos' || mode === 'spell') return record;
   const articleSlip = reason === 'wrong-article' || reason === 'missing-article';
   if (mode === 'article' || articleSlip) {
     if (!correct) return markArticleWrong(record, { now });
     return record?.aw ? markArticleRight(record, { now }) : record;
   }
-  if (!correct) return rateWord(id, record, RATINGS.DONT_KNOW, { today, now });
-  // Correct answers only advance a word that is new or due, so one sitting cannot inflate a box.
-  return !record || record.d <= today ? rateWord(id, record, RATINGS.KNOW, { today, now }) : record;
+  // Right answers, and near misses, only move a word that is new or due, so one sitting cannot swing a box.
+  const open = !record || record.d <= today;
+  if (!correct) {
+    // The right word with a capital or umlaut slip is half-remembered, not forgotten.
+    if (NEAR_MISSES.includes(reason)) return open ? rateWord(id, record, RATINGS.UNSURE, { today, now }) : record;
+    // Missing the same word again in one sitting is still one time forgotten: a word that was put in box 1 for
+    // tomorrow earlier today is not counted again, or a single session would mark it as often forgotten.
+    if (record && record.b === 1 && record.d === today + 1 && record.me > 0 && dayNumber(new Date(record.t)) === today) return record;
+    return rateWord(id, record, RATINGS.DONT_KNOW, { today, now });
+  }
+  // An answer given with the hint shown is not recall.
+  if (hinted) return record;
+  return open ? rateWord(id, record, RATINGS.KNOW, { today, now }) : record;
 }

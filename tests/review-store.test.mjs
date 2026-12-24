@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  RATINGS, TOP_BOX, emptyRecord, emptyReview, rateWord, statusOf, topBoxInterval,
+  RATINGS, TOP_BOX, emptyRecord, emptyReview, isHard, isLeech, isWaiting, rateWord, statusOf, topBoxInterval,
   markArticleWrong, markArticleRight, encodeReview, decodeReview, mergeReview
 } from '../src/lib/reviewStore.mjs';
 
@@ -35,13 +35,77 @@ test('not knowing returns to box 1, due tomorrow, and counts a meaning error', (
   assert.equal(record.me, 1);
 });
 
-test('unsure keeps the box, halves the interval with a one day minimum, and is not an error', () => {
-  const fromBox3 = rateWord('das-buch', { ...emptyRecord(), b: 3 }, RATINGS.UNSURE, at);
-  assert.equal(fromBox3.b, 3);
-  assert.equal(fromBox3.d, at.today + 3);
-  assert.equal(fromBox3.me, 0);
-  assert.equal(rateWord('das-buch', { ...emptyRecord(), b: 0 }, RATINGS.UNSURE, at).d, at.today + 1);
-  assert.equal(rateWord('das-buch', { ...emptyRecord(), b: 1 }, RATINGS.UNSURE, at).d, at.today + 1);
+test('unsure steps back one box from box 2 up, waits that box in full, and is not an error', () => {
+  const dropped = [2, 3, 4, 5, 6].map(b => rateWord('das-buch', { ...emptyRecord(), b }, RATINGS.UNSURE, at));
+  assert.deepEqual(dropped.map(r => r.b), [1, 2, 3, 4, 5]);
+  assert.deepEqual(dropped.map(r => r.d - at.today), [1, 3, 7, 16, 35]);
+  assert.ok(dropped.every(r => r.me === 0 && r.c === 0 && r.r === 1));
+  for (const b of [0, 1]) {
+    const low = rateWord('das-buch', { ...emptyRecord(), b }, RATINGS.UNSURE, at);
+    assert.equal(low.b, b);
+    assert.equal(low.d, at.today + 1);
+  }
+});
+
+test('unsure then know no longer skips ahead: box 4 comes back at 7 and 16 days, not 35', () => {
+  const unsure = rateWord('das-buch', { ...emptyRecord(), b: 4 }, RATINGS.UNSURE, at);
+  const know = rateWord('das-buch', unsure, RATINGS.KNOW, at);
+  assert.equal(unsure.d - at.today, 7);
+  assert.equal(know.b, 4);
+  assert.equal(know.d - at.today, 16);
+});
+
+test('a word missed twice gets half intervals until right answers outnumber misses two to one', () => {
+  assert.equal(isHard(undefined), false);
+  assert.equal(isHard({ ...emptyRecord(), me: 1, c: 0 }), false);
+  assert.equal(isHard({ ...emptyRecord(), me: 2, c: 3 }), true);
+  assert.equal(isHard({ ...emptyRecord(), me: 2, c: 4 }), false);
+  let record = { ...emptyRecord(), b: 1, me: 2, c: 0 };
+  const dueIn = [];
+  for (let i = 0; i < 6; i++) {
+    record = rateWord('das-buch', record, RATINGS.KNOW, at);
+    dueIn.push(record.d - at.today);
+  }
+  // Boxes 2–5 at half (3→2, 7→4, 16→8, 35→18); by then c is 4, so the top box is back to its full 60–90 days.
+  assert.deepEqual(dueIn.slice(0, 4), [2, 4, 8, 18]);
+  assert.ok(dueIn[4] >= 60 && dueIn[4] <= 90);
+  assert.equal(rateWord('x', { ...emptyRecord(), b: 0, me: 3 }, RATINGS.KNOW, at).d, at.today + 1);
+  // Unsure on a hard word: one box down and half of that box's interval.
+  const unsure = rateWord('x', { ...emptyRecord(), b: 4, me: 2 }, RATINGS.UNSURE, at);
+  assert.equal(unsure.b, 3);
+  assert.equal(unsure.d, at.today + 4);
+});
+
+test('a hard word in the top box waits half of its own top-box interval', () => {
+  for (const id of ['das-buch', 'zurzeit']) {
+    const record = rateWord(id, { ...emptyRecord(), b: 5, me: 3, c: 4 }, RATINGS.KNOW, at);
+    assert.equal(record.b, TOP_BOX);
+    assert.equal(record.d - at.today, Math.ceil(topBoxInterval(id) / 2));
+  }
+});
+
+test('the rule only reads counters every record already has, so stored data needs no migration', () => {
+  const stored = encodeReview({ ...emptyReview(), words: { x: { ...emptyRecord(), b: 3, d: 900, t: 1, r: 7, c: 2, me: 3 } } });
+  assert.equal(stored.words, 'x,3,900,1,7,2,3,0,0');
+  assert.equal(stored.v, 1);
+  const record = decodeReview(stored).words.x;
+  assert.equal(isHard(record), true);
+  assert.deepEqual(Object.keys(rateWord('x', record, RATINGS.KNOW, at)).sort(), Object.keys(emptyRecord()).sort());
+});
+
+test('a leech is a word missed four times that is still in the bottom boxes', () => {
+  assert.equal(isLeech(undefined), false);
+  assert.equal(isLeech({ ...emptyRecord(), me: 4, b: 2 }), true);
+  assert.equal(isLeech({ ...emptyRecord(), me: 4, b: 3 }), false);
+  assert.equal(isLeech({ ...emptyRecord(), me: 3, b: 1 }), false);
+});
+
+test('a waiting word is one that joined the review and was never rated', () => {
+  assert.equal(isWaiting(undefined), false);
+  assert.equal(isWaiting({ ...emptyRecord(), d: 500 }), true);
+  assert.equal(isWaiting({ ...emptyRecord(), ae: 1, aw: 1, t: 9 }), true);
+  assert.equal(isWaiting({ ...emptyRecord(), r: 1 }), false);
+  assert.equal(isWaiting({ ...emptyRecord(), b: 1 }), false);
 });
 
 test('unknown ratings are rejected', () => {
@@ -123,4 +187,22 @@ test('merging is order independent and repeatable, so two devices converge', () 
   assert.deepEqual(mergeReview(ab, a), ab);
   assert.equal(ab.stars['der-apfel'].on, false);
   assert.equal(ab.settings.dailyGoal, 25);
+});
+
+test('today\'s count merges the same way from either side, also when the goals differ', () => {
+  const side = dayDone => { const review = emptyReview(); review.settings = { dailyGoal: 15, t: 5, dayDone }; return review; };
+  const cases = [
+    [{ day: 9, done: 4, goal: 4 }, { day: 9, done: 4 }, { day: 9, done: 4, goal: 4 }],
+    [{ day: 9, done: 4, goal: 4 }, { day: 9, done: 4, goal: 6 }, { day: 9, done: 4, goal: 4 }],
+    [{ day: 9, done: 3, goal: 3 }, { day: 9, done: 5 }, { day: 9, done: 5 }],
+    [{ day: 9, done: 5, goal: 9 }, { day: 9, done: 3, goal: 3 }, { day: 9, done: 5, goal: 9 }],
+    [{ day: 8, done: 9, goal: 9 }, { day: 9, done: 1 }, { day: 9, done: 1 }]
+  ];
+  for (const [a, b, expected] of cases) {
+    assert.deepEqual(mergeReview(side(a), side(b)).settings.dayDone, expected);
+    assert.deepEqual(mergeReview(side(b), side(a)).settings.dayDone, expected);
+    const ab = mergeReview(side(a), side(b));
+    assert.deepEqual(mergeReview(ab, side(a)), ab);
+    assert.deepEqual(mergeReview(ab, side(b)), ab);
+  }
 });
