@@ -36,6 +36,34 @@
     "meaning": "學徒；受培訓者",
     "note": "女性是 die Auszubildende"
   },
+  "b1_1_l05_w005": {
+    "exampleDe": "Der Bau der neuen Schule dauert zwei Jahre.",
+    "exampleZh": "新學校的興建要花兩年。",
+    "example": "Der Bau der neuen Schule dauert zwei Jahre."
+  },
+  "b1_1_l05_w045": {
+    "practice": {
+      "type": "verb",
+      "infinitive": "sich verändern",
+      "reflexive": true,
+      "reflexiveCase": "Akkusativ",
+      "separable": false,
+      "auxiliary": "haben",
+      "participleII": "sich verändert",
+      "perfekt_3sg": "hat sich verändert",
+      "praeteritum_3sg": "veränderte sich",
+      "present": {
+        "ich": "ich verändere mich",
+        "du": "du veränderst dich",
+        "er/sie/es": "er verändert sich",
+        "wir": "wir verändern uns",
+        "ihr": "ihr verändert euch",
+        "sie/Sie": "sie verändern sich"
+      },
+      "pattern": "",
+      "usageNoteZh": "動詞練習建議同時練：現在式六人稱、Perfekt、常見介系詞/格位。"
+    }
+  },
   "b1_1_l06_supp_009": {
     "translationZh": "配送；交貨；送來的貨",
     "exampleZh": "貨大概明天會送到。",
@@ -52,9 +80,37 @@
     "example": "Der Turm hat eine Höhe von 80 Metern.",
     "note": "慣用語 Das ist die Höhe!：太過分了"
   },
+  "b1_1_l07_hidden_007": {
+    "exampleDe": "Ist eine Holzheizung wirklich umweltfreundlich?",
+    "exampleZh": "用木材取暖真的環保嗎？",
+    "example": "Ist eine Holzheizung wirklich umweltfreundlich?"
+  },
   "b1_1_l07_supp_005": {
     "translationZh": "合租公寓",
     "meaning": "合租公寓",
     "note": "縮寫 WG"
+  },
+  "b1_1_l07_w011": {
+    "practice": {
+      "type": "verb",
+      "infinitive": "erfordern",
+      "reflexive": false,
+      "reflexiveCase": null,
+      "separable": false,
+      "auxiliary": "haben",
+      "participleII": "erfordert",
+      "perfekt_3sg": "hat erfordert",
+      "praeteritum_3sg": "erforderte",
+      "present": {
+        "ich": "ich erfordere",
+        "du": "du erforderst",
+        "er/sie/es": "er erfordert",
+        "wir": "wir erfordern",
+        "ihr": "ihr erfordert",
+        "sie/Sie": "sie erfordern"
+      },
+      "pattern": "",
+      "usageNoteZh": "動詞練習建議同時練：現在式六人稱、Perfekt、常見介系詞/格位。"
+    }
   }
 }

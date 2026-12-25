@@ -136,7 +136,23 @@
     "verschenken": "送人；送掉（自己的東西）",
     "die-zahlung": "款項；付款（名詞）",
     "das-einkommen": "收入（個人的）；所得",
-    "der-passagier": "乘客（飛機、船的）"
+    "der-passagier": "乘客（飛機、船的）",
+    "der-bau": "建造；建築物；工地",
+    "der-charakter": "性格；個性；（作品中的）角色",
+    "die-herkunft": "出身；來源；產地",
+    "die-aufsichtsperson": "負責看管的人；監督人員",
+    "willkommen": "歡迎；受到歡迎的（客人）",
+    "verbrennen": "燙傷；燒傷；燒掉",
+    "merken": "記住（反身）；察覺",
+    "die-buchhaltung": "會計部門；會計（記帳）",
+    "das-tor": "球門；進球；大門",
+    "laden": "充電；裝貨；載入（網頁、資料）",
+    "halb": "一半的；……點前半小時（報時）",
+    "das-viertel": "一刻鐘；四分之一；街區",
+    "gleich": "馬上（就要）；相同的",
+    "rechnen": "計算；預期（搭配 mit）",
+    "insgesamt": "總共；整體來說",
+    "der-aerger": "生氣；惱怒；麻煩"
   },
   "example": {
     "ersparen": {
@@ -204,8 +220,8 @@
       "zh": "我今天有很多工作。"
     },
     "der-aerger": {
-      "de": "Ich will keinen Ärger machen.",
-      "zh": "我不想惹麻煩。"
+      "de": "Ich kann deinen Ärger gut verstehen.",
+      "zh": "我很能理解你為什麼生氣。"
     },
     "der-arm": {
       "de": "Mein rechter Arm ist gebrochen.",
@@ -1648,8 +1664,8 @@
       "zh": "我們必須保護環境。"
     },
     "umweltfreundlich": {
-      "de": "Und überhaupt ist unsere Holzheizung umweltfreundlich?",
-      "zh": "再說，我們用木材取暖真的環保嗎？"
+      "de": "Ist eine Holzheizung wirklich umweltfreundlich?",
+      "zh": "用木材取暖真的環保嗎？"
     },
     "der-umweltschutz": {
       "de": "Umweltschutz ist heute sehr wichtig.",
@@ -1890,6 +1906,98 @@
     "der-motorroller": {
       "de": "Er fährt mit dem Motorroller zur Arbeit.",
       "zh": "他騎速克達去上班。"
+    },
+    "der-bau": {
+      "de": "Der Bau der neuen Schule dauert zwei Jahre.",
+      "zh": "新學校的興建要花兩年。"
+    },
+    "duenn": {
+      "de": "Nach der langen Krankheit ist mein Opa sehr dünn geworden.",
+      "zh": "久病之後，我爺爺變得很瘦。"
+    },
+    "dick": {
+      "de": "Unser Hund ist zu dick, er braucht mehr Bewegung.",
+      "zh": "我們的狗太胖了，需要多運動。"
+    },
+    "der-charakter": {
+      "de": "Die beiden Brüder haben einen ganz unterschiedlichen Charakter.",
+      "zh": "這兩兄弟的個性完全不同。"
+    },
+    "vielseitig": {
+      "de": "Sie ist sehr vielseitig: Sie singt, malt und spielt Theater.",
+      "zh": "她多才多藝，會唱歌、畫畫，還會演戲。"
+    },
+    "die-herkunft": {
+      "de": "Sie erzählt gern von ihrer Herkunft und ihrer Familie.",
+      "zh": "她喜歡談自己的出身和家庭。"
+    },
+    "die-aufsichtsperson": {
+      "de": "Kinder dürfen nur mit einer Aufsichtsperson ins Wasser.",
+      "zh": "兒童必須有人在旁看管才能下水。"
+    },
+    "das-virus": {
+      "de": "Dieses Virus ist sehr ansteckend.",
+      "zh": "這種病毒的傳染力很強。"
+    },
+    "verbrennen": {
+      "de": "Ich habe mir an der heißen Pfanne die Finger verbrannt.",
+      "zh": "我的手指被熱鍋燙傷了。"
+    },
+    "merken": {
+      "de": "Diese Telefonnummer kann ich mir einfach nicht merken.",
+      "zh": "這個電話號碼我就是記不住。"
+    },
+    "wiederholen": {
+      "de": "Vor dem Test wiederhole ich alle neuen Wörter.",
+      "zh": "考試前我會複習所有的新單字。"
+    },
+    "die-buchhaltung": {
+      "de": "Sie arbeitet in der Buchhaltung und prüft alle Rechnungen.",
+      "zh": "她在會計部門工作，核對所有帳單。"
+    },
+    "laden": {
+      "de": "Kann ich hier kurz mein Handy laden?",
+      "zh": "我可以在這裡幫手機充一下電嗎？"
+    },
+    "die-schlange": {
+      "de": "Vorsicht, im hohen Gras liegt eine Schlange!",
+      "zh": "小心，高草叢裡有一條蛇！"
+    },
+    "das-blatt": {
+      "de": "An dem Baum hängt nur noch ein Blatt.",
+      "zh": "那棵樹上只剩一片葉子。"
+    },
+    "das-feld": {
+      "de": "Der Bauer arbeitet den ganzen Tag auf dem Feld.",
+      "zh": "農夫整天在田裡工作。"
+    },
+    "halb": {
+      "de": "Wir treffen uns um halb acht.",
+      "zh": "我們七點半見。"
+    },
+    "das-viertel": {
+      "de": "Wir treffen uns um Viertel nach acht.",
+      "zh": "我們八點十五分見。"
+    },
+    "der-sonntag": {
+      "de": "Am Sonntag schlafe ich lange.",
+      "zh": "我星期天都睡到很晚。"
+    },
+    "gleich": {
+      "de": "Wir sind gleich zu Hause.",
+      "zh": "我們馬上就到家。"
+    },
+    "rechnen": {
+      "de": "Mein Sohn kann schon gut im Kopf rechnen.",
+      "zh": "我兒子已經很會心算了。"
+    },
+    "insgesamt": {
+      "de": "Insgesamt haben sich zwanzig Personen angemeldet.",
+      "zh": "總共有二十個人報名。"
+    },
+    "sozial": {
+      "de": "Hohe Mieten sind in vielen Städten ein soziales Problem.",
+      "zh": "在許多城市，高房租是一個社會問題。"
     }
   },
   "pos": {
@@ -2627,7 +2735,8 @@
     },
     "verbrennen": {
       "praesens3": "verbrennt",
-      "aux": "haben/sein"
+      "aux": "haben/sein",
+      "perfekt": "hat verbrannt（燒掉某物；燙傷）／ist verbrannt（燒毀；燒焦）"
     },
     "verbringen": {
       "praesens3": "verbringt"
@@ -2734,6 +2843,21 @@
     },
     "starten": {
       "perfekt": "ist gestartet（帶受詞時 hat gestartet）"
+    },
+    "frieren": {
+      "perfekt": "hat gefroren（覺得冷）／ist gefroren（水、地面等結冰）"
+    },
+    "erfordern": {
+      "praesens3": "erfordert",
+      "praeteritum": "erforderte",
+      "perfekt": "hat erfordert",
+      "aux": "haben"
+    },
+    "sich-veraendern": {
+      "praesens3": "verändert sich",
+      "praeteritum": "veränderte sich",
+      "perfekt": "hat sich verändert",
+      "aux": "haben"
     }
   },
   "plural": {
@@ -2759,6 +2883,9 @@
     "die-suessigkeiten": "die Süßigkeiten",
     "die-vorfahren": "die Vorfahren",
     "die-schifffahrt": "(無複數)",
-    "die-bank": "die Banken（銀行）／die Bänke（長椅）"
+    "die-bank": "die Banken（銀行）／die Bänke（長椅）",
+    "der-streit": "die Streite（少用）",
+    "der-sport": "(無複數)",
+    "der-strom": "die Ströme（大河）"
   }
 }

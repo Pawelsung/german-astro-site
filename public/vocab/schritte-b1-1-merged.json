@@ -16615,7 +16615,7 @@
     "word": "Bau",
     "plural": "die Bauten",
     "translationZh": "建築；建造",
-    "exampleDe": "Er arbeitet auf dem Bau.",
+    "exampleDe": "Der Bau der neuen Schule dauert zwei Jahre.",
     "lessonTag": "Lektion 5｜Eine Arbeit finden",
     "pos": "noun",
     "practice": {
@@ -16624,7 +16624,7 @@
       "plural": "die Bauten",
       "practicePromptZh": "練習：冠詞 + 單數、複數、Akkusativ/Dativ 例句。"
     },
-    "exampleZh": "他在工地工作。",
+    "exampleZh": "新學校的興建要花兩年。",
     "isSupplement": false,
     "lesson": 5,
     "lessonTitle": "Eine Arbeit finden",
@@ -16632,7 +16632,7 @@
     "source": "Schritte International Neu 5 B1.1 complete curated vocabulary",
     "groupOrder": 4,
     "meaning": "建築；建造",
-    "example": "Er arbeitet auf dem Bau.",
+    "example": "Der Bau der neuen Schule dauert zwei Jahre.",
     "errors": 0,
     "starred": false,
     "underlined": true,
@@ -16640,7 +16640,8 @@
       "der-bau"
     ],
     "legacyKeys": [
-      "der|Bau|建築；建造"
+      "der|Bau|建築；建造",
+      "der|Bau|建造；建築物；工地"
     ]
   },
   {
@@ -17527,7 +17528,8 @@
       "rechnen"
     ],
     "legacyKeys": [
-      "|rechnen|計算；預期"
+      "|rechnen|計算；預期",
+      "|rechnen|計算；預期（搭配 mit）"
     ]
   },
   {
@@ -18035,11 +18037,11 @@
       "perfekt_3sg": "hat sich verändert",
       "praeteritum_3sg": "veränderte sich",
       "present": {
-        "ich": "ich verändee mich",
-        "du": "du verändest dich",
-        "er/sie/es": "er verändet sich",
+        "ich": "ich verändere mich",
+        "du": "du veränderst dich",
+        "er/sie/es": "er verändert sich",
         "wir": "wir verändern uns",
-        "ihr": "ihr verändet euch",
+        "ihr": "ihr verändert euch",
         "sie/Sie": "sie verändern sich"
       },
       "pattern": "",
@@ -22770,11 +22772,11 @@
       "perfekt_3sg": "hat erfordert",
       "praeteritum_3sg": "erforderte",
       "present": {
-        "ich": "ich erfordee",
-        "du": "du erfordest",
-        "er/sie/es": "er erfordet",
+        "ich": "ich erfordere",
+        "du": "du erforderst",
+        "er/sie/es": "er erfordert",
         "wir": "wir erfordern",
-        "ihr": "ihr erfordet",
+        "ihr": "ihr erfordert",
         "sie/Sie": "sie erfordern"
       },
       "pattern": "",
@@ -24177,8 +24179,8 @@
     "word": "umweltfreundlich",
     "plural": "",
     "translationZh": "環保的",
-    "exampleDe": "Und überhaupt ist unsere Holzheizung umweltfreundlich?",
-    "exampleZh": "",
+    "exampleDe": "Ist eine Holzheizung wirklich umweltfreundlich?",
+    "exampleZh": "用木材取暖真的環保嗎？",
     "lessonTag": "Lektion 7｜Nachbarschaft und Zusammenleben｜隱藏版進階詞",
     "pos": "adjective",
     "practice": {
@@ -24196,7 +24198,7 @@
     "source": "Schritte International Neu 5 B1.1 Hidden Advanced Vocabulary 100 Selection",
     "groupOrder": 6,
     "meaning": "環保的",
-    "example": "Und überhaupt ist unsere Holzheizung umweltfreundlich?",
+    "example": "Ist eine Holzheizung wirklich umweltfreundlich?",
     "errors": 0,
     "starred": false,
     "underlined": false,

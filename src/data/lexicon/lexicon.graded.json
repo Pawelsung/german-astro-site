@@ -8926,12 +8926,12 @@
    "kind": "word",
    "plural": "(無複數)",
    "meanings": [
-    "麻煩/生氣"
+    "生氣；惱怒；麻煩"
    ],
    "examples": [
     {
-     "de": "Ich will keinen Ärger machen.",
-     "zh": "我不想惹麻煩。"
+     "de": "Ich kann deinen Ärger gut verstehen.",
+     "zh": "我很能理解你為什麼生氣。"
     }
    ],
    "sourceLevel": null,
@@ -11238,12 +11238,12 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "看管人員；監護人"
+    "負責看管的人；監督人員"
    ],
    "examples": [
     {
      "de": "Kinder dürfen nur mit einer Aufsichtsperson ins Wasser.",
-     "zh": "兒童必須有照顧人員陪同才能下水。"
+     "zh": "兒童必須有人在旁看管才能下水。"
     }
    ],
    "sourceLevel": null,
@@ -15912,12 +15912,12 @@
    "kind": "word",
    "plural": "die Bauten",
    "meanings": [
-    "建築；建造"
+    "建造；建築物；工地"
    ],
    "examples": [
     {
-     "de": "Er arbeitet auf dem Bau.",
-     "zh": "他在工地工作。"
+     "de": "Der Bau der neuen Schule dauert zwei Jahre.",
+     "zh": "新學校的興建要花兩年。"
     }
    ],
    "sourceLevel": null,
@@ -24200,8 +24200,8 @@
    ],
    "examples": [
     {
-     "de": "Gib mir bitte ein leeres Blatt Papier.",
-     "zh": "請給我一張白紙。"
+     "de": "An dem Baum hängt nur noch ein Blatt.",
+     "zh": "那棵樹上只剩一片葉子。"
     }
    ],
    "sourceLevel": null,
@@ -26234,12 +26234,12 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "會計；記帳"
+    "會計部門；會計（記帳）"
    ],
    "examples": [
     {
-     "de": "Für die Buchhaltung sammle ich alle Rechnungen.",
-     "zh": "我把所有發票收好，方便記帳。"
+     "de": "Sie arbeitet in der Buchhaltung und prüft alle Rechnungen.",
+     "zh": "她在會計部門工作，核對所有帳單。"
     }
    ],
    "sourceLevel": null,
@@ -27508,12 +27508,12 @@
    "kind": "word",
    "plural": "die Charaktere",
    "meanings": [
-    "角色；個性"
+    "性格；個性；（作品中的）角色"
    ],
    "examples": [
     {
-     "de": "Der Charakter ist sympathisch.",
-     "zh": "這個角色很討喜。"
+     "de": "Die beiden Brüder haben einen ganz unterschiedlichen Charakter.",
+     "zh": "這兩兄弟的個性完全不同。"
     }
    ],
    "sourceLevel": null,
@@ -31411,8 +31411,8 @@
    ],
    "examples": [
     {
-     "de": "Dieses Buch ist sehr dick.",
-     "zh": "這本書很厚。"
+     "de": "Unser Hund ist zu dick, er braucht mehr Bewegung.",
+     "zh": "我們的狗太胖了，需要多運動。"
     }
    ],
    "sourceLevel": null,
@@ -33714,8 +33714,8 @@
    ],
    "examples": [
     {
-     "de": "Das Papier ist sehr dünn.",
-     "zh": "這張紙很薄。"
+     "de": "Nach der langen Krankheit ist mein Opa sehr dünn geworden.",
+     "zh": "久病之後，我爺爺變得很瘦。"
     }
    ],
    "sourceLevel": null,
@@ -41086,7 +41086,13 @@
    "level": "B1",
    "topic": "general",
    "push": false,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "erfordert",
+    "praeteritum": "erforderte",
+    "perfekt": "hat erfordert",
+    "aux": "haben"
+   }
   },
   {
    "id": "erfrischend",
@@ -46296,8 +46302,8 @@
    ],
    "examples": [
     {
-     "de": "Die Kinder spielen auf dem Feld.",
-     "zh": "孩子們在田野/球場上玩。"
+     "de": "Der Bauer arbeitet den ganzen Tag auf dem Feld.",
+     "zh": "農夫整天在田裡工作。"
     }
    ],
    "sourceLevel": null,
@@ -50822,7 +50828,7 @@
    "verb": {
     "praesens3": "friert",
     "praeteritum": "fror",
-    "perfekt": "hat gefroren",
+    "perfekt": "hat gefroren（覺得冷）／ist gefroren（水、地面等結冰）",
     "aux": "haben/sein",
     "note": "表「結冰」時助動詞用 sein"
    },
@@ -58222,14 +58228,9 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "相同的；立刻",
-    "馬上；立刻；一樣的"
+    "馬上（就要）；相同的"
    ],
    "examples": [
-    {
-     "de": "Wir haben die gleiche Meinung.",
-     "zh": "我們有相同的意見。"
-    },
     {
      "de": "Wir sind gleich zu Hause.",
      "zh": "我們馬上就到家。"
@@ -61026,12 +61027,12 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "一半的"
+    "一半的；……點前半小時（報時）"
    ],
    "examples": [
     {
-     "de": "Ich brauche eine halbe Stunde.",
-     "zh": "我需要半小時。"
+     "de": "Wir treffen uns um halb acht.",
+     "zh": "我們七點半見。"
     }
    ],
    "sourceLevel": null,
@@ -64121,12 +64122,12 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "來源；出身"
+    "出身；來源；產地"
    ],
    "examples": [
     {
-     "de": "Auf der Packung steht die Herkunft des Kaffees.",
-     "zh": "包裝上寫著咖啡的產地。"
+     "de": "Sie erzählt gern von ihrer Herkunft und ihrer Familie.",
+     "zh": "她喜歡談自己的出身和家庭。"
     }
    ],
    "sourceLevel": null,
@@ -69500,12 +69501,12 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "總共"
+    "總共；整體來說"
    ],
    "examples": [
     {
-     "de": "Insgesamt hat das Gespräch gut geklappt.",
-     "zh": "整體來說，這場談話很順利。"
+     "de": "Insgesamt haben sich zwanzig Personen angemeldet.",
+     "zh": "總共有二十個人報名。"
     }
    ],
    "sourceLevel": null,
@@ -81180,12 +81181,12 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "裝載；充電"
+    "充電；裝貨；載入（網頁、資料）"
    ],
    "examples": [
     {
-     "de": "Ich lade den Akku auf.",
-     "zh": "我把電池充電。"
+     "de": "Kann ich hier kurz mein Handy laden?",
+     "zh": "我可以在這裡幫手機充一下電嗎？"
     }
    ],
    "sourceLevel": null,
@@ -88212,12 +88213,12 @@
    },
    "noArticle": false,
    "meanings": [
-    "察覺；記住（反身）"
+    "記住（反身）；察覺"
    ],
    "examples": [
     {
-     "de": "Ich habe gar nicht gemerkt, dass es schon so spät ist.",
-     "zh": "我根本沒發現已經這麼晚了。"
+     "de": "Diese Telefonnummer kann ich mir einfach nicht merken.",
+     "zh": "這個電話號碼我就是記不住。"
     }
    ],
    "sourceLevel": null,
@@ -106852,12 +106853,12 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "計算；預期"
+    "計算；預期（搭配 mit）"
    ],
    "examples": [
     {
-     "de": "Ich rechne mit einer Antwort.",
-     "zh": "我預期會收到回覆。"
+     "de": "Mein Sohn kann schon gut im Kopf rechnen.",
+     "zh": "我兒子已經很會心算了。"
     }
    ],
    "sourceLevel": null,
@@ -113877,8 +113878,8 @@
    ],
    "examples": [
     {
-     "de": "Vor der Kasse bildet sich eine lange Schlange.",
-     "zh": "收銀台前排起了長長的人龍。"
+     "de": "Vorsicht, im hohen Gras liegt eine Schlange!",
+     "zh": "小心，高草叢裡有一條蛇！"
     }
    ],
    "sourceLevel": null,
@@ -122085,7 +122086,13 @@
    "level": "B1",
    "topic": "general",
    "push": true,
-   "flag": ""
+   "flag": "",
+   "verb": {
+    "praesens3": "verändert sich",
+    "praeteritum": "veränderte sich",
+    "perfekt": "hat sich verändert",
+    "aux": "haben"
+   }
   },
   {
    "article": "",
@@ -124704,7 +124711,7 @@
    "examples": [
     {
      "de": "Am Sonntag schlafe ich lange.",
-     "zh": "我星期天睡得很晚。"
+     "zh": "我星期天都睡到很晚。"
     }
    ],
    "sourceLevel": null,
@@ -125181,8 +125188,8 @@
    ],
    "examples": [
     {
-     "de": "Soziale Kontakte sind wichtig.",
-     "zh": "社交關係很重要。"
+     "de": "Hohe Mieten sind in vielen Städten ein soziales Problem.",
+     "zh": "在許多城市，高房租是一個社會問題。"
     }
    ],
    "sourceLevel": null,
@@ -126734,7 +126741,7 @@
    "word": "Sport",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Sportarten",
+   "plural": "(無複數)",
    "meanings": [
     "運動"
    ],
@@ -130463,7 +130470,7 @@
    "word": "Streit",
    "pos": "noun",
    "kind": "word",
-   "plural": "die Streitigkeiten",
+   "plural": "die Streite（少用）",
    "meanings": [
     "爭吵"
    ],
@@ -130649,7 +130656,7 @@
    "word": "Strom",
    "pos": "noun",
    "kind": "word",
-   "plural": "(無複數)",
+   "plural": "die Ströme（大河）",
    "meanings": [
     "電；電流；大河"
    ],
@@ -135605,7 +135612,7 @@
    "kind": "word",
    "plural": "die Tore",
    "meanings": [
-    "球門；大門"
+    "球門；進球；大門"
    ],
    "examples": [
     {
@@ -140229,8 +140236,8 @@
    ],
    "examples": [
     {
-     "de": "Und überhaupt ist unsere Holzheizung umweltfreundlich?",
-     "zh": "再說，我們用木材取暖真的環保嗎？"
+     "de": "Ist eine Holzheizung wirklich umweltfreundlich?",
+     "zh": "用木材取暖真的環保嗎？"
     }
    ],
    "sourceLevel": "B1",
@@ -144474,12 +144481,12 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "燒傷；燃燒"
+    "燙傷；燒傷；燒掉"
    ],
    "examples": [
     {
-     "de": "Das Papier verbrennt schnell.",
-     "zh": "紙張很快就燃燒了。"
+     "de": "Ich habe mir an der heißen Pfanne die Finger verbrannt.",
+     "zh": "我的手指被熱鍋燙傷了。"
     }
    ],
    "sourceLevel": null,
@@ -144510,7 +144517,7 @@
    "verb": {
     "praesens3": "verbrennt",
     "praeteritum": "verbrannte",
-    "perfekt": "hat verbrannt（燒掉某物）／ist verbrannt（被燒毀）",
+    "perfekt": "hat verbrannt（燒掉某物；燙傷）／ist verbrannt（燒毀；燒焦）",
     "aux": "haben/sein"
    }
   },
@@ -148963,8 +148970,8 @@
    ],
    "examples": [
     {
-     "de": "Mit diesem vielseitigen Gerät kann man kochen und backen.",
-     "zh": "這台多功能機器可以煮東西，也能烘焙。"
+     "de": "Sie ist sehr vielseitig: Sie singt, malt und spielt Theater.",
+     "zh": "她多才多藝，會唱歌、畫畫，還會演戲。"
     }
    ],
    "sourceLevel": null,
@@ -149020,14 +149027,9 @@
    "kind": "word",
    "plural": "die Viertel",
    "meanings": [
-    "四分之一；一刻鐘",
-    "四分之一；街區"
+    "一刻鐘；四分之一；街區"
    ],
    "examples": [
-    {
-     "de": "Ein Viertel der Menschen schläft zu wenig.",
-     "zh": "四分之一的人睡太少。"
-    },
     {
      "de": "Wir treffen uns um Viertel nach acht.",
      "zh": "我們八點十五分見。"
@@ -149184,8 +149186,8 @@
    ],
    "examples": [
     {
-     "de": "Ein Virus hat mehrere Computer im Büro beschädigt.",
-     "zh": "一種電腦病毒損壞了辦公室的好幾台電腦。"
+     "de": "Dieses Virus ist sehr ansteckend.",
+     "zh": "這種病毒的傳染力很強。"
     }
    ],
    "sourceLevel": null,
@@ -156352,8 +156354,8 @@
    ],
    "examples": [
     {
-     "de": "Kannst du den Satz bitte wiederholen?",
-     "zh": "你可以再說一次那個句子嗎？"
+     "de": "Vor dem Test wiederhole ich alle neuen Wörter.",
+     "zh": "考試前我會複習所有的新單字。"
     }
    ],
    "sourceLevel": null,
@@ -156816,7 +156818,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "受歡迎的"
+    "歡迎；受到歡迎的（客人）"
    ],
    "examples": [
     {
