@@ -26,7 +26,7 @@ export default [
       { de: 'bleiben', zh: '坐下與停留', hub: 'bleiben', words: ['sich-setzen', 'setzen-sie-sich', 'sitzen', 'warten'] },
       { de: 'gehen', zh: '離開', hub: 'gehen', words: ['nach-hause', 'heimgehen', 'weggehen', 'frueher-gehen-muessen', 'wiederkommen', 'fortgehen'] }
     ] },
-  { slug: 'handgriffe', de: 'mit den Händen', zh: '手上的動作',
+  { slug: 'handgriffe', de: 'Mit den Händen', zh: '手上的動作',
     branches: [
       { de: 'holen', zh: '拿、帶、用', hub: 'holen', words: ['nehmen', 'mitnehmen', 'zurueckbringen', 'kriegen', 'gebrauchen'] },
       { de: 'stellen', zh: '放與擺', hub: 'stellen', words: ['setzen', 'abstellen', 'legen', 'haengen', 'aufstellen', 'stecken', 'schieben'] },
