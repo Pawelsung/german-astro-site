@@ -40,7 +40,7 @@
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
-- [ ] 主題心智圖 M3：shop、travel 已上線（2026-12-24），正式站 5 個主題 46 張。其餘 11 個主題 141 張圖和 33 條字庫修正都做完、複核完（2026-12-25，worktree `task-confirmation-055dc8`），使用者抽查全部通過，已 commit 在分支 `claude/nostalgic-newton-e893de`（未 push）。剩下：合併到 main → **在主目錄跑 `npm run audio`（使用者已選這個做法；約 21 段新例句）** → `npm test`、`npm run build`、`npm run check:deploy` → 問過才部署。見 `docs/reviews/2026-12-25-mindmap-m3.md`。
+- [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
 - [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
 - [ ] 文法間隔複習：文法題現在答對一次就不再出現。
 - [ ] 分級短文閱讀（「用」是最弱的一段）。
@@ -155,6 +155,14 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-25（上線）主題心智圖 M3 上線：16 個主題 187 張圖（Claude Code；已推送、已部署）
+- 使用者用選單同意「合併並產音檔」，再同意「commit、push 並部署」。主目錄 `git merge --ff-only claude/nostalgic-newton-e893de`（`f11db64` 心智圖、`2bf1633` 字庫、`ba84c87` 文件）。
+- 音檔：在主目錄跑 `npm run audio`，新產 21 段、0 失敗，移除 8 段不再使用的舊音檔，commit `2edd6a5`。
+- 驗證（主目錄）：`npm test` 246 項全過（`audio-coverage` 已通過）、建置 201 頁、`npm run check:deploy` 通過。
+- 上線：main push 到 `2edd6a5`，用 `npx -y firebase-tools@15.37.0 deploy --only hosting --project german-astro-site` 部署。正式站的 `/mindmap/`、`/mindmap/uhrzeit/`、`/mindmap/geschaeftsleben/` 和一段新音檔都回 200。
+- 沒驗證：沒有實際播放新音檔聽過；真實手機、登入後同步。
+- 沒動：主目錄未追蹤的 `docs/hallmark-audit/`（不是這次的東西）。worktree `task-confirmation-055dc8` 已全部合併，可以清掉。
 
 ### 2026-12-25（再續）M3 收尾：6 筆再複核、第 1 課例句同步、版面重掃、使用者抽查通過（Claude Code；已 commit 在分支上，未 push、未合併、未部署、音檔未產生）
 - 接手時重跑確認和上一筆一致：`check-maps` 通過、`npm test` 245／246（只有 `audio-coverage` 失敗）、建置 201 頁。
