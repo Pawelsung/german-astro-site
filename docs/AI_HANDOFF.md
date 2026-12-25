@@ -40,7 +40,8 @@
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
-- [ ] 主題心智圖 M3：shop、travel 已上線（2026-12-24），目前 5 個主題 46 張。其餘 11 個主題（city、people、health、school、work、leisure、media、nature、time、feel、society），照 `tools/mindmap/README.md` 分組、german-reviewer 另外校對。已知問題見 2026-12-21、12-20 進度紀錄。
+- [ ] 主題心智圖 M3：shop、travel 已上線（2026-12-24），正式站 5 個主題 46 張。其餘 11 個主題 141 張圖和 33 條字庫修正都做完、複核完（2026-12-25，worktree `task-confirmation-055dc8`），使用者抽查全部通過，已 commit 在分支 `claude/nostalgic-newton-e893de`（未 push）。剩下：合併到 main → **在主目錄跑 `npm run audio`（使用者已選這個做法；約 21 段新例句）** → `npm test`、`npm run build`、`npm run check:deploy` → 問過才部署。見 `docs/reviews/2026-12-25-mindmap-m3.md`。
+- [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
 - [ ] 文法間隔複習：文法題現在答對一次就不再出現。
 - [ ] 分級短文閱讀（「用」是最弱的一段）。
 - [ ] B1 文法缺口：間接問句與 ob、lassen、比較級、現在式變化、可分動詞、命令式、位置動詞。
@@ -154,6 +155,37 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-25（再續）M3 收尾：6 筆再複核、第 1 課例句同步、版面重掃、使用者抽查通過（Claude Code；已 commit 在分支上，未 push、未合併、未部署、音檔未產生）
+- 接手時重跑確認和上一筆一致：`check-maps` 通過、`npm test` 245／246（只有 `audio-coverage` 失敗）、建置 201 頁。
+- 文件：`docs/reviews/2026-12-25-mindmap-m3-lexicon.md` 的「錯誤」一節已標為已處理，並列出最終寫法和原建議不同的 9 筆（willkommen、halb、gleich、verbrennen、frieren、das-blatt、das-viertel、die-herkunft、das-virus）。
+- 複核：第三位 german-reviewer（opus／xhigh）看上一筆沒人複核的 6 筆，德文和中譯都沒有錯。照意見再改兩處：halb 釋義改「一半的；……點前半小時（報時）」（括號放後面）、verbrennen 完成式註記改「ist verbrannt（燒毀；燒焦）」（不是被動，不寫「被」）。這兩處是校對給的原文，沒有再給別人看。沒採用：frieren 例句中譯可改「我的耳朵馬上就會覺得冷」、das-papier 例句可改成 ein Blatt Papier、gleich 可能該標 A1。
+- 使用者用選單決定：(1) 音檔「合併後在主目錄跑」；(2) 第 1 課舊字庫「只改例句」。已做：`schritte-overrides.json` 給 `b1_1_l07_hidden_007`（umweltfreundlich）換例句並補中譯、給 `b1_1_l05_w005`（der Bau）換成「Der Bau der neuen Schule dauert zwei Jahre.」；`course-notes.json` 的 laden 例句改「Kann ich hier kurz mein Handy laden?」。釋義都沒動，merged 只有這兩筆的例句欄變動，進度鍵不變。das Tor 沒動（釋義仍是「球門；大門」，例句是進球）。
+- 驗證：重跑 `apply-tags.mjs`、`build-site-data.mjs`、`check-tags.mjs`、`check-maps.mjs` 都通過；`npm test` 245／246（同上）；`npm run audio -- --dry-run`：要新產 21 段（995 字元）、移除 8 段舊音檔；worktree 建置 201 頁。版面：本機開發伺服器上 187 張圖各量 375、768、1180、1280px（共 748 次，量節點溢出、互相重疊、德文被切），結果見本筆最後一行。
+- 沒驗證：音檔出聲、真實手機、登入同步；版面只靠量測，這次沒有逐張目視。預覽視窗在背景時計時器會被放慢，量測要用不靠計時器的寫法。
+- **使用者抽查：全部通過**（用選單回覆；清單是每個新主題 3 張圖加 33 張改過的卡片）。
+- 使用者用選單同意分三個 commit（不 push）：`f11db64` 心智圖、`2bf1633` 字庫與第 1 課例句、再一個是文件（這筆紀錄所在的 commit）。都在分支 `claude/nostalgic-newton-e893de`，還沒合併。
+- 下一步：問過再合併到 main → 主目錄 `npm run audio` → 上線檢查 → 問過再部署。
+- 版面重掃結果：748 次量測（共 17,364 個節點）沒有橫向溢出、節點超出畫面、節點重疊或德文被切。375、768px 是清單版面，1180、1280px 是放射圖；有直向捲軸時實際寬度少 15px（375 實際 360）。抽查清單在 `docs/reviews/2026-12-25-mindmap-m3-spotcheck.md`。
+
+### 2026-12-25（續）M3 校對的 33 條字庫錯誤已修正並複核（Claude Code；未提交、未部署、音檔未產生；因 context 用完在此交接）
+- 使用者用選單選了「只改 33 條錯誤」和「字庫改完再抽查」。其餘 334 條留在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`，沒動。**那份清單還沒標出哪 33 條已處理**（就是 severity＝錯誤的那一節），接手的人請補一句。
+- 改了：`tools/lexicon/corrections.json`（meaning 16、example 25、plural 3、verb 4），重跑 `apply-tags.mjs`、`build-site-data.mjs`，site 剛好 33 個詞條變動。`schritte-overrides.json` 給 `b1_1_l05_w045`（sich verändern）、`b1_1_l07_w011`（erfordern）放了完整 practice，修正六人稱變化。`a1-b1-part1.json` 改 der Sport「(無複數)」、der Streit「die Streite（少用）」。第 1 課沒有改任何釋義，合併字庫 742 筆的進度鍵全部不變（比對過）。
+- 圖跟著改：das-virus 從 `media.mjs` 的資安組拿掉（例句改成疾病義，只留 health）；das-blatt 從 `school.mjs` 的 schulsachen 拿掉（例句改成樹葉）。
+- 複核：另一個 german-reviewer（opus／xhigh）看過 33 筆，27 筆沒問題，6 筆的意見已套用（willkommen、halb、gleich、verbrennen 的釋義，frieren 的完成式註記，das-blatt 改用拿掉的做法）。**這 6 筆套用後沒有再給第二人看。**
+- 驗證：`check-maps` 通過；`npm test` 245／246，唯一失敗是 `audio-coverage`（預期）：試算要新產 21 段、移除 7 段舊音檔（數字是複核修正前算的，只改了釋義所以應該不變，請重跑 `npm run audio -- --dry-run` 確認）。套用 6 筆後沒有重新建置、沒有重掃版面。
+- 還沒做、要問使用者：(1) 產生音檔（用使用者的 Google TTS 金鑰；沒有金鑰不要在 worktree 跑正式指令，它會先刪舊音檔）；(2) 第 1 課舊字庫要不要同步這幾筆——merged 的 umweltfreundlich（`b1_1_l07_hidden_007`）仍是不成立的句子且沒有中譯、course-notes 的 laden 仍是「Ich lade den Akku auf.」、merged 的 der Bau／das Tor 釋義和例句對不上；改釋義就要加 `legacyKeys` 並把字加進 `tests/vocabulary.test.mjs` 的 reworded 清單；(3) 使用者抽查 141 張新圖和這 33 張卡；(4) commit（圖、字庫分開）、合併、上線。
+- 沒動：第 3 課 `src/data/irregular-verbs.ts` 的 frieren 仍只寫 hat gefroren；`lexicon.draft.json`、舊 Schritte 字庫的 `practice.present` 仍有錯拼（網站不讀）。
+
+### 2026-12-25 主題心智圖 M3：其餘 11 個主題 141 張圖，已校對並套用（Claude Code 調度；未提交、未部署，等使用者抽查）
+- 位置：worktree `.claude/worktrees/task-confirmation-055dc8`（分支 `claude/nostalgic-newton-e893de`）。新增 `src/data/mindmaps/` 下 11 個檔（city、people、health、school、work、leisure、media、nature、time、feel、society），改了 `daily.mjs` 一個標題的大小寫，新增兩份 `docs/reviews/2026-12-25-mindmap-m3*.md`。都還沒 commit。
+- 做法（使用者用選單選的：撰寫 opus／high、校對 opus／xhigh）：11 個 content-writer 各寫一個主題 → 11 個 german-reviewer 校對，每個主題再由另一個 german-reviewer 逐條複核補漏 → 11 個代理各改自己的檔，另一個 german-reviewer 對照原檔驗收，有問題再修一輪 → 跨主題的搬字、重疊、標題大小寫由總指揮處理。
+- 結果：全站 187 張圖。圖面修正套用 277 處、沒套用 17 條、複核駁回 18 條，逐條紀錄在 `docs/reviews/2026-12-25-mindmap-m3.md`。11 個主題的可推送字收錄率都在 97% 以上。
+- 沒做：校對另外提出 367 條字庫問題（錯誤 33、建議 240、提醒 94，涉及 433 個詞條），**字庫完全沒動**，清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。所以抽查時會看到卡片例句和圖的場景對不上的字（dünn 講紙、das Blatt 講白紙、die Schlange 講排隊），以及幾個詞形錯誤（sich verändern、erfordern 的現在式，frieren 的完成式，der Sport 的複數）。das-virus 目前同時在 health 和 media 的圖，要和字庫一起決定留哪邊。
+- 驗證：`check-maps` 通過，`npm test` 246 項全過，worktree 建置 201 頁（沒有 `.env`，不能拿來部署）。本機開發伺服器上 187 張圖各量 375、768、1180、1280px，共 748 次，沒有溢出、重疊或文字被切；目視看過 Zahlen、Krank sein。
+- 沒驗證：真實手機、音檔實際出聲、登入後同步、母語者複核；觸控平板的清單模式只靠寬度量測。校對代理註明德文判斷多數憑語感，少數查過 Duden、DWDS。
+- 工具注意：`check-maps.mjs --missing <topic>` 的輸出接管線會被截斷（結尾的 `process.exit`），要導到檔案再讀。README 寫整張 12–40 個字含 center，檢查程式實際不算 center。兩個都還沒修。
+- 下一步：使用者抽查（建議每個主題看 2–3 張，加上報告裡標 ※ 的地方）→ 決定字庫問題的處理範圍 → 在主目錄 `npm test`、`npm run build`、`npm run check:deploy` 後才上線。只引用現有詞條，圖本身不需要新音檔。
 
 ### 2026-12-24 購物、交通旅行心智圖抽查通過並上線（Claude Code；已推送、已部署）
 - 抽查：使用者逐張看過 Nahverkehr、Flughafen、Kleidung、Preisvergleich，其餘 16 張看過和同意版本不同的 6 處，全部通過。
