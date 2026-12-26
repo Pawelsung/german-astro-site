@@ -61,6 +61,11 @@ export function toSavedCards(words, language) {
   return [...cards.values()];
 }
 
+// The type filter (全部／單字／片語／俚語). A type nothing was saved under, or a made-up one, falls back to all.
+export const ALL_KINDS = 'all';
+export const kindIn = (cards, kind) => (cards.some(card => card.kind === kind) ? kind : ALL_KINDS);
+export const ofKind = (cards, kind) => (kind === ALL_KINDS ? cards : cards.filter(card => card.kind === kind));
+
 // 754 → 12:34, 3725 → 1:02:05
 export function clock(seconds) {
   const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];

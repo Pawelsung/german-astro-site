@@ -1,5 +1,5 @@
 ---
-// The bar at the top of both home pages: name, 德文｜英文 and the account.
+// The bar at the top of both home pages: name, 德文｜英文 (invited accounts only, see siteLanguage.mjs) and the account.
 import LanguageSwitch from './LanguageSwitch.jsx';
 import UserAccount from './UserAccount.jsx';
 
@@ -25,4 +25,4 @@ const { side, tagline } = Astro.props;
   </div>
 </header>
 {/* Next to the account buttons there is only room on wide screens; elsewhere it gets its own row, which scrolls away. */}
-<div class="mx-auto max-w-6xl px-4 pt-4 lg:hidden"><LanguageSwitch client:load current={side} /></div>
+<div class="lang-row mx-auto max-w-6xl px-4 pt-4 lg:hidden"><LanguageSwitch client:load current={side} /></div>

@@ -40,7 +40,7 @@
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
-- [ ] 英文區：E1 已 commit；接著 E2（真資料）、E3（同步與上線）、E4（練習題）。見 `docs/英文區規劃書.md`。
+- [ ] 英文區：E1、E2 已在本機完成；接著 E3（同步與上線）、E4（練習題）。見 `docs/英文區規劃書.md`。
 - [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
 - [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
 - [ ] 文法間隔複習：文法題現在答對一次就不再出現。
@@ -156,6 +156,16 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-26 英文區 E2：讀自己的收藏、類型篩選、離線備份、只給受邀帳號看（Claude Code；已 commit，未推送、未部署）
+- 位置：worktree `task-confirmation-055dc8`，分支 `claude/english-section-31c8a5`。做法和決定在 `docs/英文區規劃書.md` 第 8 節 E2。
+- 做了：英文卡片改讀 LangLoop 生字本（`GET /api/words` 裡 `language` 是 `en` 的）；全部／單字／片語／俚語篩選；離線備份；沒登入、沒受邀、連不上、沒有收藏各有說明；範例資料已刪。
+- 使用者決定：**英文區只有受邀帳號登入後才看得到**，切換鈕預設隱藏（`siteLanguage.mjs` 的 `ENGLISH_KEY`、`global.css` 的 `data-english`）。真正的權限檢查在 LangLoop 伺服器。
+- 德文這邊動到的：`LangLoopCard`（順便更新英文備份）、`LangLoopGate`（登入程式抽成 `useGoogleSignIn`，畫面不變）、`listSavedWords`（20 秒逾時、權杖過期會換一次、回傳不是清單就算錯誤）、`TodayCard`（按鈕可以是動作，德文沒用到）。
+- 獨立檢查（一個代理）找到並已修：德文首頁登出後，晚到的回答讓英文入口又出現（`useLangLoopAccess` 原本就不擋過期回答，聽力和寫作頁也一起修了）；還沒評分就切走再回來會換卡；選類型時張數容易誤會；補了 6 項測試，11 種故意改壞都抓得到。
+- 驗證：`npm test` 280 項全過、worktree 建置通過、`dist` 沒有範例資料。用無頭 Chrome 模擬帳號和 LangLoop 回應，走過各種狀態、篩選做題、途中名單更新、刪除、離線、登出、別人的帳號；320 到 1440 寬沒有橫向溢出，含登入後的頁首；375 深淺色、1280 深淺色看過畫面。
+- 沒驗證：使用者真的帳號和真的收藏、iPhone、Safari、實際英文語音。完全沒網路時網頁打不開（沒有 service worker）。
+- 下一步：使用者看畫面 → E3（先解決同一台裝置換帳號時英文紀錄算誰的；英文進度同步、`PROGRESS_KEYS` 與 `firestore.rules` 一起改、先部署規則再部署網頁）。
 
 ### 2026-12-26 英文區 E1：語言切換與英文今日複習（Claude Code；已 commit，未推送、未部署）
 - 規劃書：`docs/英文區規劃書.md`（第 6 節里程碑，第 8 節是 E1 的決定與給 E2 的提醒）。位置：worktree `task-confirmation-055dc8`，分支 `claude/english-section-31c8a5`。

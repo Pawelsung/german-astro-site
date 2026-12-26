@@ -354,6 +354,8 @@ button:disabled { cursor: default; }
 .lang-switch a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 72px; min-height: 44px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 800; color: var(--text-muted); white-space: nowrap; }
 .lang-switch a[aria-current] { background: var(--calm-fill); color: var(--calm-on-fill); }
 .lang-switch b { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Only invited accounts see it: the page head sets data-english before anything is drawn (siteLanguage.mjs). */
+:root:not([data-english]) :is(.lang-switch, .lang-row) { display: none; }
 
 /* Lesson 1: 3D flashcard with swipe rating */
 .flip-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
@@ -670,8 +672,18 @@ body:has(.calm-page) .theme-switcher { display: none; }
 .today-sub { margin-top: 6px; color: var(--calm-muted); }
 .today-bar { height: 6px; margin-top: 20px; border-radius: 999px; background: var(--calm-line); overflow: hidden; }
 .today-bar span { display: block; height: 100%; background: var(--calm-ink); transform-origin: left center; }
-.today-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; margin-top: 20px; border-radius: 18px; font-size: 18px; font-weight: 800; background: var(--calm-cta); color: var(--calm-on-cta); transition: transform var(--motion-100) var(--ease-out); }
+.today-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; margin-top: 20px; border-radius: 18px; font-size: 18px; font-weight: 800; background: var(--calm-cta); color: var(--calm-on-cta); transition: transform var(--motion-100) var(--ease-out); cursor: pointer; }
 .today-cta:active { transform: scale(0.98); }
+.today-cta:disabled { background: var(--calm-line); color: var(--calm-muted); cursor: not-allowed; }
+/* English home: 全部／單字／片語／俚語 above the start button. */
+.today-filter { margin-top: 20px; text-align: center; }
+.today-filter .lf-modes { margin-top: 0; }
+.today-filter .lf-modes-note { margin-top: 8px; }
+.saving-steps { margin-top: 20px; text-align: left; font-size: 15px; line-height: 1.6; }
+.saving-steps h2 { font-weight: 800; }
+.saving-steps ol { margin: 6px 0 10px; padding-left: 1.5em; list-style: decimal; }
+.saving-steps li { margin-top: 4px; }
+.saving-steps p { color: var(--calm-muted); }
 .today-more { margin-top: 12px; min-height: 44px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 14px; text-align: center; font-size: 14px; font-weight: 700; color: var(--calm-muted); }
 .today-more a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--calm-line); text-underline-offset: 4px; }
 .dark .calm-main { background: transparent !important; }

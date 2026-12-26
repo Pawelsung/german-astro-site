@@ -48,7 +48,19 @@ export async function checkAccess(user, freshToken = false) {
   }
 }
 
-export const listSavedWords = async user => (await call(user, '/api/words'))?.words || [];
+// The whole word list (生字本), every language. The first call after a quiet spell has to wake the server up.
+const WORDS_TIMEOUT_MS = 20000;
+export async function listSavedWords(user, freshToken = false) {
+  try {
+    const words = (await call(user, '/api/words', { timeoutMs: WORDS_TIMEOUT_MS, freshToken }))?.words;
+    // Anything but a list is a broken answer, not an empty word list.
+    if (!Array.isArray(words)) throw new LangLoopError('LangLoop 回傳的內容讀不懂，請稍後再試。', 'BAD_RESPONSE', 0);
+    return words;
+  } catch (error) {
+    if (error?.status === 401 && !freshToken) return listSavedWords(user, true);
+    throw error;
+  }
+}
 export const listProjects = async user => (await call(user, '/api/site/projects'))?.projects || [];
 export const listChoices = async user => (await call(user, '/api/site/projects?all=1'))?.projects || [];
 export const setShowOnSite = (user, id, showOnSite) => call(user, `/api/site/projects/${encodeURIComponent(id)}`, { method: 'PATCH', json: { showOnSite } });
@@ -84,14 +96,15 @@ export function useLangLoopAccess() {
   useEffect(() => {
     const services = getFirebaseServices();
     if (!services) { setState({ status: 'signed-out', user: null, email: '' }); return undefined; }
-    let cancelled = false;
+    let run = 0; // an answer about an account that has since signed out is dropped
     const unsubscribe = onAuthStateChanged(services.auth, async user => {
-      if (!user) { if (!cancelled) setState({ status: 'signed-out', user: null, email: '' }); return; }
-      if (!cancelled) setState({ status: 'loading', user: null, email: user.email || '' });
+      const mine = ++run;
+      if (!user) { setState({ status: 'signed-out', user: null, email: '' }); return; }
+      setState({ status: 'loading', user: null, email: user.email || '' });
       const status = await checkAccess(user);
-      if (!cancelled) setState({ status, user: status === 'ok' ? user : null, email: user.email || '' });
+      if (mine === run) setState({ status, user: status === 'ok' ? user : null, email: user.email || '' });
     });
-    return () => { cancelled = true; unsubscribe(); };
+    return () => { run++; unsubscribe(); };
   }, [attempt]);
   return { ...state, retry: () => setAttempt(count => count + 1) };
 }

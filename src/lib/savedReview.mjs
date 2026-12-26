@@ -2,6 +2,7 @@
 // review's own (reviewStore.mjs, reviewQueue.mjs); this only fits them to a small, ungraded collection.
 // Pure functions: the caller reads and writes storage.
 import { DEFAULT_DAILY_GOAL } from './reviewStore.mjs';
+import { ALL_KINDS, ofKind } from './savedCards.mjs';
 import { advanceToday, buildDailyQueue, currentItem, doneToday, newTodayState, rateQueueItem, reconcileToday, withDayDone } from './reviewQueue.mjs';
 
 // The queue picks new words by level. Saved cards have none, so they all sit at the level it falls back to.
@@ -15,15 +16,23 @@ export function extendToday(state, cards, review, count) {
 }
 
 // Today's queue: what this device already had, without cards deleted in LangLoop or rated elsewhere, topped up to the goal.
-export function planToday({ cards, review, stored, today }) {
+// With a type filter only that type is queued. The second look at a missed card of another type waits in `aside`
+// until the filter is off; other cards need no place kept, because they are still due.
+export function planToday({ cards, review, stored, today, kind = ALL_KINDS }) {
   const goal = review.settings.dailyGoal || DEFAULT_DAILY_GOAL;
   const known = new Set(cards.map(card => card.id));
+  const pool = ofKind(cards, kind);
+  const wanted = new Set(pool.map(card => card.id));
   const saved = stored?.day === today && Array.isArray(stored.items) ? stored : newTodayState(today, goal);
-  let state = reconcileToday({ ...saved, goal }, review, today);
-  const ahead = state.items.slice(state.pos).filter(item => known.has(item.id));
-  state = { ...state, items: [...state.items.slice(0, state.pos), ...ahead] };
+  const { aside = [], ...queue } = reconcileToday({ ...saved, goal }, review, today);
+  const ahead = [...queue.items.slice(queue.pos), ...aside].filter(item => known.has(item.id));
+  const state = {
+    ...queue,
+    items: [...queue.items.slice(0, queue.pos), ...ahead.filter(item => wanted.has(item.id))],
+    aside: ahead.filter(item => item.repeat && !wanted.has(item.id))
+  };
   const needed = goal - state.done - remaining(state);
-  return needed > 0 ? extendToday(state, cards, review, needed) : state;
+  return needed > 0 ? extendToday(state, pool, review, needed) : state;
 }
 
 // Cards still to do; the second look at a missed card is not counted.
@@ -44,9 +53,6 @@ export function rateCurrent({ state, review, rating, today, now = Date.now() }) 
   return { state: next, review: { ...review, words, settings: withDayDone(review.settings, today, done, now) } };
 }
 
-// What both English pages say before anything has been saved.
-export const NO_CARDS = { title: '還沒有英文收藏', body: '看影片時存下的英文單字、片語、俚語，會出現在這裡。' };
-
 // Days until the next card is due, or null when nothing is waiting.
 export function daysUntilNext(cards, review, today) {
   const days = cards.map(card => review.words[card.id]?.d).filter(day => day > today);
@@ -55,16 +61,18 @@ export function daysUntilNext(cards, review, today) {
 
 export const nextDueText = days => (days === null ? '' : days === 1 ? '下一張明天到期。' : `下一張 ${days} 天後到期。`);
 
-export function todaySnapshot({ cards, review, stored, today }) {
-  const state = planToday({ cards, review, stored, today });
+// cards: how many there are to review with this filter on. done counts every type, because the daily goal is one number.
+export function todaySnapshot({ cards, review, stored, today, kind = ALL_KINDS }) {
+  const pool = ofKind(cards, kind);
+  const state = planToday({ cards, review, stored, today, kind });
   const left = remaining(state);
   return {
-    cards: cards.length,
+    cards: pool.length,
     done: state.done,
     left,
     again: state.items.length - state.pos - left,
     total: state.done + left,
-    more: left > 0 || canExtend(state, cards, review),
-    nextIn: daysUntilNext(cards, review, today)
+    more: left > 0 || canExtend(state, pool, review),
+    nextIn: daysUntilNext(pool, review, today)
   };
 }

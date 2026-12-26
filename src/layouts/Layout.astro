@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { LANG_KEY, enterSite } from '../lib/siteLanguage.mjs';
+import { ENGLISH_KEY, LANG_KEY, enterSite } from '../lib/siteLanguage.mjs';
 
 interface Props {
   title?: string;
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { title = 'Tagwerk', side = 'de' } = Astro.props;
-const enterOptions = JSON.stringify({ lang: side, isGermanHome: Astro.url.pathname === '/', key: LANG_KEY });
+const enterOptions = JSON.stringify({ lang: side, isGermanHome: Astro.url.pathname === '/', key: LANG_KEY, englishKey: ENGLISH_KEY });
 const firebaseConfigForClient = {
   apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
   authDomain: import.meta.env.PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -26,6 +26,7 @@ const firebaseAppIdForClient = import.meta.env.PUBLIC_FIREBASE_APP_ID || 'german
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {side === 'en' && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
