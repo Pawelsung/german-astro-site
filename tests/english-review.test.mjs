@@ -5,7 +5,7 @@ import { clock, kindIn, ofKind, toSavedCard, toSavedCards } from '../src/lib/sav
 import { canExtend, daysUntilNext, extendToday, planToday, rateCurrent, remaining, todaySnapshot } from '../src/lib/savedReview.mjs';
 import { currentItem } from '../src/lib/reviewQueue.mjs';
 import { cardsNotice } from '../src/lib/englishNotices.mjs';
-import { RATINGS, decodeReview, emptyReview, encodeReview, rateWord } from '../src/lib/reviewStore.mjs';
+import { EN_REVIEW_KEY, RATINGS, decodeReview, emptyReview, encodeReview, rateWord } from '../src/lib/reviewStore.mjs';
 import { PROGRESS_KEYS } from '../src/lib/progressStorage.ts';
 import { ACTIVITY_KEY } from '../src/lib/dailyActivity.mjs';
 import { TODAY_KEY } from '../src/lib/reviewQueue.mjs';
@@ -190,7 +190,8 @@ function fakeBrowser(t) {
   return { store, copies, events, marks };
 }
 
-const germanKeys = [...Object.values(PROGRESS_KEYS), ACTIVITY_KEY, TODAY_KEY, 'german-vocabulary-library-v1', 'gw-last-lesson-v1'];
+const { englishReview, ...GERMAN_PROGRESS } = PROGRESS_KEYS;
+const germanKeys = [...Object.values(GERMAN_PROGRESS), ACTIVITY_KEY, TODAY_KEY, 'german-vocabulary-library-v1', 'gw-last-lesson-v1'];
 
 test('English practice leaves every German key byte for byte as it was', async t => {
   const { store } = fakeBrowser(t);
@@ -218,9 +219,9 @@ test('English practice leaves every German key byte for byte as it was', async t
   await forgetEnglishCards();
 
   for (const [key, value] of before) assert.equal(store.get(key), value, key);
-  assert.deepEqual([...store.keys()].filter(key => !before.has(key)).sort(), [english.EN_REVIEW_KEY, english.EN_TODAY_KEY].sort());
+  assert.deepEqual([...store.keys()].filter(key => !before.has(key)).sort(), [EN_REVIEW_KEY, english.EN_TODAY_KEY].sort());
   assert.equal(Object.keys(english.readEnglishReview().words).length, 6);
-  assert.ok(!germanKeys.includes(english.EN_REVIEW_KEY) && !germanKeys.includes(english.EN_TODAY_KEY));
+  assert.ok(!germanKeys.includes(EN_REVIEW_KEY) && !germanKeys.includes(english.EN_TODAY_KEY));
 });
 
 // Runs loadEnglishCards the way useEnglishCards does and returns every state it went through.
@@ -293,13 +294,13 @@ test('records of the made-up cards from the first version are dropped', async t 
   const review = emptyReview();
   for (const id of ['sample-01', 'real-1']) review.words[id] = rateWord(id, undefined, RATINGS.KNOW, { today: DAY, now: 1 });
   review.settings.dayDone = { day: DAY, done: 2 };
-  store.set(english.EN_REVIEW_KEY, JSON.stringify(encodeReview(review)));
+  store.set(EN_REVIEW_KEY, JSON.stringify(encodeReview(review)));
   store.set(english.EN_TODAY_KEY, JSON.stringify({ day: DAY, goal: 15, items: [{ id: 'sample-01', kind: 'new' }], pos: 1, done: 1 }));
   assert.deepEqual(Object.keys(english.readEnglishReview().words), ['real-1']);
   assert.equal(english.readEnglishReview().settings.dayDone, undefined);
   assert.equal(english.readEnglishToday(), null);
   english.saveEnglishReview(english.readEnglishReview());
-  assert.doesNotMatch(store.get(english.EN_REVIEW_KEY), /sample-/);
+  assert.doesNotMatch(store.get(EN_REVIEW_KEY), /sample-/);
 });
 
 test('every way of having no cards is explained, and the empty page says how to start', () => {

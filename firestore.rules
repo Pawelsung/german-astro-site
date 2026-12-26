@@ -17,7 +17,7 @@ service cloud.firestore {
       function progressDocs() {
         return ['lesson1Words', 'lesson1Stats', 'lesson2', 'lesson3', 'lesson4',
                 'lesson5', 'lesson6', 'lesson7', 'lesson8', 'lesson9', 'review',
-                'activity'];
+                'englishReview', 'activity'];
       }
 
       // Older docs may still carry fields from earlier formats, and the app

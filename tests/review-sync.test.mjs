@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { changedKeys, hashProgress, hashValue, readSyncState, mergeReviewValues, shouldDownload, stableStringify, writeSyncState } from '../src/lib/cloudSync.mjs';
+import { changedKeys, hashProgress, newerFormat, hashValue, readSyncState, mergeReviewValues, shouldDownload, stableStringify, writeSyncState } from '../src/lib/cloudSync.mjs';
 import { RATINGS, applyLessonAnswer, decodeReview, emptyRecord, emptyReview, encodeReview, mergeReview } from '../src/lib/reviewStore.mjs';
-import { MERGED_LESSON_KEYS, PROGRESS_KEYS, collectLocalProgress, mergeRemoteProgress } from '../src/lib/progressStorage.ts';
+import { MERGED_LESSON_KEYS, PROGRESS_KEYS, collectLocalProgress, mergeRemoteProgress, readReviewValue } from '../src/lib/progressStorage.ts';
 
 const data = new Map();
 const localStorage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) };
@@ -111,8 +111,8 @@ test('article mistakes never lower the box', () => {
   assert.equal(RATINGS.KNOW, 'know');
 });
 
-// lesson1Words, lesson1Stats and review have their own merge rules; every other key is a lesson.
-const OWN_RULES = ['lesson1Words', 'lesson1Stats', 'review'];
+// lesson1Words, lesson1Stats and the review records have their own merge rules; every other key is a lesson.
+const OWN_RULES = ['lesson1Words', 'lesson1Stats', 'review', 'englishReview'];
 
 test('every lesson with a progress key is merged on sync', () => {
   const lessons = Object.keys(PROGRESS_KEYS).filter((key) => !OWN_RULES.includes(key));
@@ -139,4 +139,60 @@ test('sign-in keeps what only the other device has, for every lesson', () => {
     assert.deepEqual([...ids].sort(), ['local', 'remote'], key);
     assert.deepEqual(collectLocalProgress()[key], stored, key);
   }
+});
+
+const record = (words, settings = {}) => {
+  const review = emptyReview();
+  for (const [id, more] of Object.entries(words)) review.words[id] = { ...emptyRecord(), ...more };
+  return encodeReview({ ...review, settings: { ...review.settings, ...settings } });
+};
+const put = (key, value) => data.set(PROGRESS_KEYS[key], JSON.stringify(value));
+const idsOf = value => Object.keys(decodeReview(value).words).sort();
+
+test('English and German records sync side by side and never into each other', () => {
+  data.clear();
+  put('review', record({ haus: { b: 3, t: 10 } }));
+  put('englishReview', record({ 'en-1': { b: 1, t: 10 }, 'en-2': { b: 1, t: 10 } }));
+  const merged = mergeRemoteProgress({
+    review: record({ baum: { b: 2, t: 20 } }),
+    englishReview: record({ 'en-2': { b: 4, t: 20 }, 'en-3': { b: 2, t: 20 } })
+  });
+  assert.deepEqual([idsOf(merged.review), idsOf(merged.englishReview)], [['baum', 'haus'], ['en-1', 'en-2', 'en-3']]);
+  assert.equal(decodeReview(merged.englishReview).words['en-2'].b, 4, 'the later rating wins');
+  for (const key of ['review', 'englishReview']) assert.deepEqual(JSON.parse(data.get(PROGRESS_KEYS[key])), merged[key], key);
+  assert.deepEqual(collectLocalProgress().englishReview, merged.englishReview);
+});
+
+// The cloud of someone who has only used the site before the English side existed, or whose other device still does.
+test('a sync without any English record changes nothing German, and writes no English one', () => {
+  data.clear();
+  put('review', record({ haus: { b: 3, t: 10 } }, { dailyGoal: 20, t: 5 }));
+  put('lesson3', { gehen: { updatedAt: '2026-11-17T00:00:00.000Z', correctCount: 2 } });
+  const before = new Map(data);
+  const remote = { review: JSON.parse(data.get(PROGRESS_KEYS.review)), lesson3: JSON.parse(data.get(PROGRESS_KEYS.lesson3)) };
+  const merged = mergeRemoteProgress(remote);
+  for (const key of ['review', 'lesson3']) assert.equal(data.get(PROGRESS_KEYS[key]), before.get(PROGRESS_KEYS[key]), key);
+  assert.equal(merged.englishReview, null);
+  assert.equal(data.has(PROGRESS_KEYS.englishReview), false);
+  assert.deepEqual(changedKeys(merged, ['englishReview'], hashProgress(remote, ['englishReview'])), [], 'nothing to upload');
+});
+
+test('a device without English cards yet takes the record from the cloud', () => {
+  data.clear();
+  const cloud = record({ 'en-1': { b: 2, d: 300, t: 10 } }, { t: 9, dayDone: { day: 7, done: 4 } });
+  mergeRemoteProgress({ englishReview: cloud });
+  assert.deepEqual(readReviewValue('englishReview'), cloud);
+});
+
+test('made-up cards from the first version are never uploaded', () => {
+  data.clear();
+  put('englishReview', record({ 'sample-01': { b: 1, t: 10 }, real: { b: 2, t: 10 } }, { dayDone: { day: 7, done: 2 } }));
+  const mine = collectLocalProgress().englishReview;
+  assert.deepEqual([idsOf(mine), decodeReview(mine).settings.dayDone], [['real'], undefined]);
+  assert.deepEqual(idsOf(mergeRemoteProgress({}).englishReview), ['real']);
+});
+
+test('an English record from a newer version of the site is recognised', () => {
+  assert.equal(newerFormat('englishReview', { v: 2 }), true);
+  assert.equal(newerFormat('englishReview', record({})), false);
 });

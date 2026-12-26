@@ -1,5 +1,5 @@
 import { ACTIVITY_KEY, readActivity, getDeviceId, activityToCloud, activityToLocal, mergeActivityValues } from './dailyActivity.mjs';
-import { REVIEW_KEY, decodeReview, encodeReview, mergeReview } from './reviewStore.mjs';
+import { EN_REVIEW_KEY, REVIEW_KEY, decodeReview, encodeReview, mergeReview, withoutSamples } from './reviewStore.mjs';
 import { stampMs, syncNow, trustedStamp } from './syncTime.mjs';
 import { ARCHIVE_KEY, encodeLesson1, localRecords, mergeLesson1 } from './lesson1Sync.mjs';
 
@@ -14,8 +14,12 @@ export const PROGRESS_KEYS = {
   lesson7: 'german-lesson7-konjunktiv-progress',
   lesson8: 'german-lesson8-passiv-progress',
   lesson9: 'german-lesson9-tenses-progress',
-  review: REVIEW_KEY
+  review: REVIEW_KEY,
+  englishReview: EN_REVIEW_KEY
 };
+
+// The spaced-review records, German and English: the same format and merge rules, never merged with each other.
+export const REVIEW_KEYS = ['review', 'englishReview'] as const;
 
 export const defaultLesson2Progress = {
   starred: [],
@@ -323,6 +327,21 @@ export function mergeLesson1Remote(remote: any, now = syncNow()) {
   return { value: result.value, changed: Boolean(result.words) };
 }
 
+// A review record as it is stored on this device; made-up English cards never leave it.
+export function readReviewValue(key: string) {
+  const value = readJSON(storageKey(key), null);
+  if (key !== 'englishReview' || !value) return value;
+  const review = decodeReview(value);
+  const real = withoutSamples(review);
+  return real === review ? value : encodeReview(real);
+}
+
+function mergeReviewRecords(local: any, remote: any) {
+  return local || remote ? encodeReview(mergeReview(decodeReview(local), decodeReview(remote))) : null;
+}
+
+const mapReviews = (fn: (key: string) => any) => Object.fromEntries(REVIEW_KEYS.map((key) => [key, fn(key)]));
+
 // Activity has a distinct local shape; never put its key in PROGRESS_KEYS.
 // Without a stored device id (storage full or blocked) activity stays local: null means "do not upload".
 function localActivity() {
@@ -352,7 +371,7 @@ export function collectLocalProgress() {
     lesson1Stats: readJSON(PROGRESS_KEYS.lesson1Stats, null),
     ...mapLessons(readLesson),
     activity: localActivity(),
-    review: readJSON(PROGRESS_KEYS.review, null),
+    ...mapReviews(readReviewValue),
     updatedAt: new Date().toISOString()
   };
 }
@@ -365,15 +384,13 @@ export function mergeRemoteProgress(remoteProgress: any = {}, context: MergeCont
     lesson1Words: mergeLesson1Remote(remoteProgress.lesson1Words, now).value,
     lesson1Stats: local.lesson1Stats || remoteProgress.lesson1Stats || null,
     ...mapLessons((key) => mergeLessonValue(key, local[key], remoteProgress[key], { ...context, now })),
-    review: local.review || remoteProgress.review
-      ? encodeReview(mergeReview(decodeReview(local.review), decodeReview(remoteProgress.review)))
-      : null,
+    ...mapReviews((key) => mergeReviewRecords(local[key], remoteProgress[key])),
     updatedAt: new Date().toISOString()
   };
 
   if (merged.lesson1Stats) writeJSON(PROGRESS_KEYS.lesson1Stats, merged.lesson1Stats);
   MERGED_LESSON_KEYS.forEach((key) => writeJSON(storageKey(key), merged[key]));
-  if (merged.review) writeJSON(PROGRESS_KEYS.review, merged.review);
+  REVIEW_KEYS.forEach((key) => { if (merged[key]) writeJSON(storageKey(key), merged[key]); });
 
   return merged;
 }

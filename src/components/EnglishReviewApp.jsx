@@ -9,7 +9,7 @@ import { useEnglishSpeech } from '../hooks/useEnglishSpeech';
 import { playAnswerSound } from '../lib/answerFeedback';
 import { readEnglishReview, readEnglishToday, saveEnglishReview, saveEnglishToday } from '../lib/englishReview';
 import { EXTRA_BATCH, currentItem } from '../lib/reviewQueue.mjs';
-import { RATINGS, dayNumber } from '../lib/reviewStore.mjs';
+import { RATINGS, dayNumber, mergeReview } from '../lib/reviewStore.mjs';
 import { ALL_KINDS, KIND_LABELS, kindIn, ofKind } from '../lib/savedCards.mjs';
 import { canExtend, daysUntilNext, extendToday, nextDueText, planToday, rateCurrent, remaining, todaySnapshot } from '../lib/savedReview.mjs';
 
@@ -70,16 +70,25 @@ function Session({ cards }) {
   }, []);
   const reveal = useCallback(() => setRevealed(true), []);
 
-  // Looked at again: another tab may have rated these cards, or a new day begun. A card already turned over stays.
+  // Another device (a sync just finished) or another tab may have rated these cards, or a new day begun. The card on
+  // screen stays, turned over or not, unless it is no longer up next.
   useEffect(() => {
-    const onShow = () => {
-      if (document.visibilityState !== 'visible' || (revealed && dayNumber() === state.day)) return;
-      review.current = readEnglishReview();
-      show(replan());
+    const refresh = makePlan => {
+      review.current = mergeReview(review.current, readEnglishReview());
+      const next = makePlan();
+      saveEnglishToday(next);
+      setState(next);
+      if (currentItem(next)?.id !== item?.id) setRevealed(false);
     };
+    const onShow = () => { if (document.visibilityState === 'visible') refresh(replan); };
+    const onSync = event => { if (!event.detail?.key) refresh(() => plan(state)); }; // a key means one record saved on this page
     document.addEventListener('visibilitychange', onShow);
-    return () => document.removeEventListener('visibilitychange', onShow);
-  }, [plan, revealed, show, state]);
+    window.addEventListener('learning-progress-updated', onSync);
+    return () => {
+      document.removeEventListener('visibilitychange', onShow);
+      window.removeEventListener('learning-progress-updated', onSync);
+    };
+  });
 
   const rate = rating => {
     if (!item || !revealed) return;

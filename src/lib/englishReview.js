@@ -1,27 +1,18 @@
 // The English side's own storage. Its record has the same format as the German one but lives under its own
-// keys, and nothing here reads or writes a German key.
+// keys, and nothing here reads or writes a German key. The record syncs like the German one (PROGRESS_KEYS);
+// the queue below stays on this device.
 import { readJSON, writeJSON } from './progressStorage.ts';
-import { dayNumber, decodeReview, encodeReview, mergeReview } from './reviewStore.mjs';
+import { EN_REVIEW_KEY, dayNumber, decodeReview, encodeReview, mergeReview, withoutSamples } from './reviewStore.mjs';
 import { todaySnapshot } from './savedReview.mjs';
 
-export const EN_REVIEW_KEY = 'gw-en-review-v1';
 export const EN_TODAY_KEY = 'gw-en-review-today-v1';
 
-// The first version was tried out with made-up cards (ids sample-…) on the development server. Anything rated
-// then is dropped here, together with that day's count, so it can never be synced as if it were real.
-const isSample = id => String(id).startsWith('sample-');
+export const readEnglishReview = () => withoutSamples(decodeReview(readJSON(EN_REVIEW_KEY, null)));
 
-export function readEnglishReview() {
-  const review = decodeReview(readJSON(EN_REVIEW_KEY, null));
-  const real = Object.entries(review.words).filter(([id]) => !isSample(id));
-  if (real.length === Object.keys(review.words).length) return review;
-  const { dayDone, ...settings } = review.settings;
-  return { ...review, words: Object.fromEntries(real), settings };
-}
-
+// null when it still holds made-up cards from the first version (withoutSamples).
 export function readEnglishToday() {
   const stored = readJSON(EN_TODAY_KEY, null);
-  return Array.isArray(stored?.items) && stored.items.some(item => isSample(item?.id)) ? null : stored;
+  return Array.isArray(stored?.items) && stored.items.some(item => String(item?.id).startsWith('sample-')) ? null : stored;
 }
 export const saveEnglishToday = state => writeJSON(EN_TODAY_KEY, state);
 

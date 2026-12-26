@@ -53,7 +53,7 @@ export function writeSyncState(uid, state, store = storage()) {
 // written back over. Values without a version number are the original formats.
 export const SCHEMA = 'split-progress-v1';
 const KNOWN_SCHEMAS = new Set(['', SCHEMA]);
-export const FORMAT_VERSIONS = { review: 1, lesson1Words: 2 };
+export const FORMAT_VERSIONS = { review: 1, englishReview: 1, lesson1Words: 2 };
 
 export function newerFormat(key, value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;

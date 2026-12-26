@@ -10,7 +10,7 @@ import {
 } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { getFirebaseServices, hasFirebaseConfig } from '../lib/firebase';
-import { collectLocalProgress, marksOf, mergeLesson1Remote, mergeRemoteActivity, mergeLessonValue, mergeRemoteProgress, MERGED_LESSON_KEYS, PROGRESS_KEYS, readJSON, writeJSON } from '../lib/progressStorage';
+import { collectLocalProgress, marksOf, mergeLesson1Remote, mergeRemoteActivity, mergeLessonValue, mergeRemoteProgress, MERGED_LESSON_KEYS, PROGRESS_KEYS, REVIEW_KEYS, readJSON, readReviewValue, writeJSON } from '../lib/progressStorage';
 import { changedKeys, hashProgress, mergeReviewValues, newerFormat, readMarks, readOwner, readSyncState, SCHEMA, setFlushPending, shouldDownload, stableStringify, tooLarge, unknownSchema, withTimeout, writeMarks, writeOwner, writeSyncState } from '../lib/cloudSync.mjs';
 import { CLOCK_SKEW_MS, serverTimeFrom, setClockOffset, syncNow } from '../lib/syncTime.mjs';
 
@@ -260,7 +260,7 @@ export default function UserAccount({ compact = false }) {
       // Activity could not be read with a device id; never overwrite the cloud copy with nothing.
       if (progress.activity === null) keys = keys.filter((key) => key !== 'activity');
       // An upload replaces the cloud copy, so every key first takes in what other devices put there.
-      const toMerge = keys.filter((key) => key === 'activity' || key === 'review' || key === 'lesson1Words' || MERGED_LESSON_KEYS.includes(key));
+      const toMerge = keys.filter((key) => key === 'activity' || REVIEW_KEYS.includes(key) || key === 'lesson1Words' || MERGED_LESSON_KEYS.includes(key));
       if (toMerge.length) {
         const snaps = await withTimeout(Promise.all(toMerge.map((key) => getDoc(doc(services.db, 'users', uid, 'learning', key)))));
         if (userRef.current?.uid !== uid) return false;
@@ -288,8 +288,9 @@ export default function UserAccount({ compact = false }) {
               changed = changed || result.changed;
               return;
             }
-            const current = readJSON(PROGRESS_KEYS[key], null);
-            progress[key] = key === 'review' ? mergeReviewValues(current, remote) : mergeLessonValue(key, current, remote, context);
+            const isReview = REVIEW_KEYS.includes(key);
+            const current = isReview ? readReviewValue(key) : readJSON(PROGRESS_KEYS[key], null);
+            progress[key] = isReview ? mergeReviewValues(current, remote) : mergeLessonValue(key, current, remote, context);
             if (stableStringify(progress[key]) !== stableStringify(current)) {
               writeJSON(PROGRESS_KEYS[key], progress[key]);
               changed = true;
@@ -300,8 +301,12 @@ export default function UserAccount({ compact = false }) {
           syncingRef.current = false;
         }
       }
+      // Nothing recorded here (or not downloaded yet) must not become an empty document in the cloud.
+      keys = keys.filter((key) => progress[key] !== null && progress[key] !== undefined);
+      // Another device uploaded since this tab last looked: the old time is kept, so the next look downloads it.
+      const behind = keys.length > 0 && (await withTimeout(readRemoteMeta(services.db, uid))).updatedAt !== state.remoteAt;
       const skipped = await saveRemoteProgress(services.db, uid, progress, keys);
-      writeSyncState(uid, { ...state, remoteAt: keys.length > skipped.length ? progress.updatedAt : state.remoteAt, hashes: syncedHashes(progress, skipped) });
+      writeSyncState(uid, { ...state, remoteAt: keys.length > skipped.length && !behind ? progress.updatedAt : state.remoteAt, hashes: syncedHashes(progress, skipped) });
       writeMarks(uid, syncedMarks(uid, progress, skipped));
       writeOwner(uid);
       if (skipped.length) notifyOnce(TOO_LARGE_NOTICE);
@@ -434,7 +439,7 @@ export default function UserAccount({ compact = false }) {
         syncTimerRef.current = null;
         setStatus('自動同步中…');
         syncLocalProgress('已自動同步');
-      }, event.detail?.key === PROGRESS_KEYS.review ? REVIEW_SYNC_DELAY : LESSON_SYNC_DELAY);
+      }, REVIEW_KEYS.some((key) => PROGRESS_KEYS[key] === event.detail?.key) ? REVIEW_SYNC_DELAY : LESSON_SYNC_DELAY);
     };
 
     // A review session ends by leaving the page, so anything still waiting goes out now.

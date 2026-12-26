@@ -7,6 +7,8 @@
 import { trustedStamp } from './syncTime.mjs';
 
 export const REVIEW_KEY = 'gw-review-v1';
+// The English side keeps a record of the same shape, entirely apart from the German one (englishReview.js).
+export const EN_REVIEW_KEY = 'gw-en-review-v1';
 export const DEFAULT_DAILY_GOAL = 15;
 export const INTERVALS = [0, 1, 3, 7, 16, 35];
 export const TOP_BOX = 6;
@@ -101,6 +103,16 @@ export function decodeReview(stored) {
     if (settings && typeof settings === 'object') review.settings = { ...review.settings, ...settings };
   } catch { /* keep defaults when settings are corrupt */ }
   return review;
+}
+
+// The English side was first tried out with made-up cards (ids sample-…) on the development server. Anything rated
+// then is dropped wherever the record is read, together with that day's count, so it is never shown or synced.
+const isSample = id => String(id).startsWith('sample-');
+export function withoutSamples(review) {
+  const real = Object.entries(review.words).filter(([id]) => !isSample(id));
+  if (real.length === Object.keys(review.words).length) return review;
+  const { dayDone, ...settings } = review.settings;
+  return { ...review, words: Object.fromEntries(real), settings };
 }
 
 // A stamp from a clock far ahead (see syncTime.mjs) loses to any believable one.
