@@ -3,7 +3,9 @@ import { wordSize } from '../lib/wordSize.mjs';
 import { ArrowLeft, Settings } from 'lucide-react';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
-import { answerCue, ignorePracticeKey } from '../lib/answerFeedback';
+import { BackHome, CardShell, Notice, PageFrame, RatingButtons, useRatingKeys } from './review/ReviewParts.jsx';
+import LanguageSwitch from './LanguageSwitch.jsx';
+import { answerCue } from '../lib/answerFeedback';
 import { genderKey, nounGender } from '../lib/grammarColors.mjs';
 import { POS_LABELS } from '../lib/vocabulary.mjs';
 import { readJSON, writeJSON } from '../lib/progressStorage';
@@ -16,37 +18,6 @@ import { loadLevelDetails, loadLexicon, migrateLessonProgress, readStoredReview,
 
 const LEVEL_CHOICES = LEVELS.slice(0, 4);
 const GOAL_CHOICES = [5, 10, 15, 20, 25, 30, 40, 50];
-
-const RATING_BUTTONS = [
-  { rating: RATINGS.DONT_KNOW, label: '不會', tone: 'miss' },
-  { rating: RATINGS.UNSURE, label: '有點印象', tone: 'unsure' },
-  { rating: RATINGS.KNOW, label: '會了', tone: 'know' }
-];
-
-function PageFrame({ left, center, right, children }) {
-  return (
-    <div className="calm-page">
-      <header className="calm-bar">
-        <div className="calm-bar-side">{left}</div>
-        <div className="calm-bar-center">{center}</div>
-        <div className="calm-bar-side calm-bar-end">{right}</div>
-      </header>
-      <main className="calm-main">{children}</main>
-    </div>
-  );
-}
-
-const BackHome = () => <a className="calm-icon" href="/" aria-label="回首頁"><ArrowLeft size={22} /></a>;
-
-function Notice({ title, body, children }) {
-  return (
-    <div className="calm-notice fx-enter">
-      <h1>{title}</h1>
-      {body && <p>{body}</p>}
-      <div className="calm-stack">{children}</div>
-    </div>
-  );
-}
 
 function ChoiceGrid({ value, options, onChange, format = String }) {
   return (
@@ -65,12 +36,8 @@ function WordCard({ row, detail, revealed, onReveal, speak }) {
   const [plural, meaning, exampleDe, exampleZh, verb] = detail || ['', '', '', '', 0];
   const gender = nounGender({ article, word, plural });
   const say = text => event => { event.stopPropagation(); speak(text); };
-  // The card is not a button, so its German word is read out; revealing is a separate button covering the card
-  // underneath its content (which lets taps through), with the speaker buttons as siblings, not nested inside.
   return (
-    <div className={`calm-card ${revealed ? 'is-revealed' : 'has-hit'}`}>
-      {!revealed && <button type="button" className="calm-card-hit" aria-label="點一下看意思" onClick={onReveal}/>}
-      <SpeakButton className="calm-card-sound" label={`播放 ${word}`} onSpeak={() => speak(word)}/>
+    <CardShell word={word} revealed={revealed} onReveal={onReveal} speak={speak}>
       <div className="calm-word-block">
         {revealed && article && (altArticle
           // das／der Virus: each article keeps its own gender colour.
@@ -98,7 +65,7 @@ function WordCard({ row, detail, revealed, onReveal, speak }) {
           {revealed && exampleZh && <p className="calm-example-zh fx-enter">{exampleZh}</p>}
         </div>
       )}
-    </div>
+    </CardShell>
   );
 }
 
@@ -327,17 +294,7 @@ export default function ReviewApp() {
     setPhase('session');
   }, [ensureDetails, persistState, state, today, updateSettings]);
 
-  useEffect(() => {
-    if (phase !== 'session') return undefined;
-    const onKey = event => {
-      if (ignorePracticeKey(event)) return;
-      if (!revealed && event.key === ' ') { event.preventDefault(); setRevealed(true); return; }
-      const button = RATING_BUTTONS[Number(event.key) - 1];
-      if (revealed && button) rate(button.rating);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [phase, rate, revealed]);
+  useRatingKeys({ enabled: phase === 'session', revealed, onReveal: () => setRevealed(true), onRate: rate });
 
   const settings = review.current.settings;
   const gear = <button type="button" className="calm-icon" aria-label="設定" onClick={() => setPhase('settings')}><Settings size={21} /></button>;
@@ -410,14 +367,14 @@ export default function ReviewApp() {
   }
 
   if (phase === 'empty') {
-    return <PageFrame left={<BackHome />} right={gear}><Notice title="今天沒有更多字了" body="到期的字和新字都做完了。"><a className="calm-primary" href="/">回首頁</a></Notice></PageFrame>;
+    return <PageFrame left={<BackHome />} center={<LanguageSwitch current="de" />} right={gear}><Notice title="今天沒有更多字了" body="到期的字和新字都做完了。"><a className="calm-primary" href="/">回首頁</a></Notice></PageFrame>;
   }
 
   if (phase === 'done') {
     const reached = state && state.done >= state.goal;
     const weekly = weeklyCheckDue(settings, today);
     return (
-      <PageFrame left={<BackHome />} right={gear}>
+      <PageFrame left={<BackHome />} center={<LanguageSwitch current="de" />} right={gear}>
         <Notice
           title={reached ? '今天完成了' : '先到這裡'}
           body={`今天已經複習 ${state?.done || 0} 個字${reached ? `，達成 ${state.goal} 字目標。` : '。'}`}
@@ -442,13 +399,7 @@ export default function ReviewApp() {
             {row[1] && genderKey(row[1]) && (
               <button type="button" className="calm-link" disabled={articleNoted} onClick={noteArticle}>{articleNoted ? '已記下冠詞' : '冠詞沒想對'}</button>
             )}
-            <div className="calm-actions">
-              {RATING_BUTTONS.map((button, index) => (
-                <button key={button.rating} type="button" className="calm-rate" data-tone={button.tone} onClick={() => rate(button.rating)}>
-                  {button.label}<kbd className="kbd-hint">{index + 1}</kbd>
-                </button>
-              ))}
-            </div>
+            <RatingButtons onRate={rate} />
           </div>
         ) : <div className="calm-actions-spacer" />}
       </div>

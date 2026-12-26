@@ -73,3 +73,9 @@ test('a chosen system voice skips pre-generated audio, and a failed clip falls b
   assert.equal(created.length, 1);
   assert.deepEqual(spoken, ['Hallo', 'Hallo']);
 });
+test('the English side speaks with an English voice through the same player', () => {
+  const said = [];
+  const env = { speechSynthesis: { getVoices: () => [], speak: u => said.push(u) }, SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } }, setTimeout: () => 1, clearTimeout: () => {} };
+  createGermanSpeechPlayer(env, () => {}, { lang: 'en-US' }).speak('figure out');
+  assert.equal(said[0].lang, 'en-US');
+});

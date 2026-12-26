@@ -21,7 +21,9 @@ export function loadAudioManifest(fetchImpl = globalThis.fetch) {
 
 // Keep speak() synchronous with the button's user gesture (required on iOS).
 // With no voice chosen, pre-generated natural audio plays first; system speech is the fallback.
-export function createGermanSpeechPlayer(env, notify = () => {}, { resolveAudio = () => null } = {}) {
+// lang is for the English side, which has no recordings (useEnglishSpeech.js); the messages stay German-only.
+export function createGermanSpeechPlayer(env, notify = () => {}, { resolveAudio = () => null, lang = 'de-DE' } = {}) {
+  const speaksLang = voice => voice.lang?.slice(0, 2).toLowerCase() === lang.slice(0, 2);
   let active = null;
   let audio = null;
   let timer = null;
@@ -38,13 +40,13 @@ export function createGermanSpeechPlayer(env, notify = () => {}, { resolveAudio 
       stop();
       const utterance = new env.SpeechSynthesisUtterance(text);
       active = utterance; // Retain the utterance for the entire playback lifecycle.
-      utterance.lang = 'de-DE';
+      utterance.lang = lang;
       utterance.rate = rate;
       utterance.pitch = pitch;
       utterance.volume = 1;
       // Refresh at tap time; voices can arrive after the page first renders.
       // Leave voice unset by default so Safari chooses its system German voice.
-      const voice = synth.getVoices().find(v => v.voiceURI === voiceURI && /^de[-_]/i.test(v.lang));
+      const voice = synth.getVoices().find(v => v.voiceURI === voiceURI && speaksLang(v));
       if (voice) utterance.voice = voice;
       utterance.onstart = () => { if (active === utterance) { clearTimer(); notify('正在播放德語發音…'); } };
       utterance.onend = () => { if (active === utterance) { active = null; clearTimer(); notify(''); } };

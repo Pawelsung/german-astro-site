@@ -1,11 +1,15 @@
 ---
 import '../styles/global.css';
+import { LANG_KEY, enterSite } from '../lib/siteLanguage.mjs';
 
 interface Props {
   title?: string;
+  /** Which side of the site the page belongs to; remembered as the language used last. */
+  side?: 'de' | 'en';
 }
 
-const { title = 'Tagwerk' } = Astro.props;
+const { title = 'Tagwerk', side = 'de' } = Astro.props;
+const enterOptions = JSON.stringify({ lang: side, isGermanHome: Astro.url.pathname === '/', key: LANG_KEY });
 const firebaseConfigForClient = {
   apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
   authDomain: import.meta.env.PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -31,6 +35,7 @@ const firebaseAppIdForClient = import.meta.env.PUBLIC_FIREBASE_APP_ID || 'german
     <meta name="apple-mobile-web-app-title" content="Tagwerk" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <script is:inline set:html={`(${enterSite.toString()})(window, ${enterOptions});`} />
     <script is:inline>
       (() => {
         const saved = localStorage.getItem('theme-mode') || 'system';

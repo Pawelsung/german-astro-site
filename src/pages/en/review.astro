@@ -1,0 +1,10 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EnglishReviewApp from '../../components/EnglishReviewApp.jsx';
+import UserAccount from '../../components/UserAccount.jsx';
+---
+
+<Layout title="英文今日複習 | Tagwerk" side="en">
+  <div hidden><UserAccount client:only="react" compact /></div>
+  <EnglishReviewApp client:only="react" />
+</Layout>

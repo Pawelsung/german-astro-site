@@ -1,0 +1,28 @@
+---
+// The bar at the top of both home pages: name, 德文｜英文 and the account.
+import LanguageSwitch from './LanguageSwitch.jsx';
+import UserAccount from './UserAccount.jsx';
+
+interface Props {
+  side: 'de' | 'en';
+  tagline: string;
+}
+
+const { side, tagline } = Astro.props;
+---
+
+<header class="home-header">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
+    <a href={side === 'en' ? '/en/' : '/'} class="flex min-h-11 min-w-0 items-center gap-3">
+      <img class="home-logo" src="/favicon.svg" alt="" width="40" height="40" />
+      <span class="min-w-0">
+        <span class="block truncate text-lg font-black leading-tight text-ink">Tagwerk</span>
+        <span class="hidden text-xs font-bold text-ink-muted sm:block">{tagline}</span>
+      </span>
+    </a>
+    <div class="hidden lg:block"><LanguageSwitch client:load current={side} /></div>
+    <UserAccount client:only="react" compact />
+  </div>
+</header>
+{/* Next to the account buttons there is only room on wide screens; elsewhere it gets its own row, which scrolls away. */}
+<div class="mx-auto max-w-6xl px-4 pt-4 lg:hidden"><LanguageSwitch client:load current={side} /></div>

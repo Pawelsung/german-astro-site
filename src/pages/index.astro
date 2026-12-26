@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LearningDashboard from '../components/LearningDashboard.jsx';
-import UserAccount from '../components/UserAccount.jsx';
+import HomeHeader from '../components/HomeHeader.astro';
 import { verbPrepositions } from '../data/verb-prepositions';
 import { irregularVerbs } from '../data/irregular-verbs';
 import kasusData from '../data/lesson4-kasus-quest-data.json';
@@ -49,18 +49,7 @@ const lessons = allLessons.map(({ url, frontmatter }: any) => ({
 ---
 
 <Layout title="Tagwerk | 每天的德語功課">
-  <header class="home-header">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
-      <a href="/" class="flex min-h-11 min-w-0 items-center gap-3">
-        <img class="home-logo" src="/favicon.svg" alt="" width="40" height="40" />
-        <span class="min-w-0">
-          <span class="block truncate text-lg font-black leading-tight text-ink">Tagwerk</span>
-          <span class="hidden text-xs font-bold text-ink-muted sm:block">每天的德語功課</span>
-        </span>
-      </a>
-      <UserAccount client:only="react" compact />
-    </div>
-  </header>
+  <HomeHeader side="de" tagline="每天的德語功課" />
 
   <main class="mx-auto max-w-6xl px-4 pb-24 pt-4 md:pt-6">
     {lessons.length === 0 ? (

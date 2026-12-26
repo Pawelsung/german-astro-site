@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ChevronRight, Flame } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { getLearningSummary } from '../lib/progressStorage';
 import { grammarReviewLinks } from '../lib/lessonRound.mjs';
+import { onProgressChange } from '../lib/progressEvents';
 import { readTodayReview } from '../lib/todayReview';
 import { getActivity, getLastLesson } from '../lib/dailyActivity.mjs';
 import LangLoopCard from './LangLoopCard.jsx';
+import TodayCard from './TodayCard.jsx';
 
 const THEMES = {
   sky: { badge: 'bg-sky-soft text-sky-ink', bar: 'bg-sky-solid', ring: 'hover:border-sky-solid', accent: 'text-sky-ink' },
@@ -28,15 +30,6 @@ function lessonStats(order, summary) {
     case 9: return { done: summary.lesson9AnsweredCount, review: summary.lesson9WrongCount };
     default: return { done: 0, review: 0 };
   }
-}
-
-function greeting(date) {
-  const hour = date.getHours();
-  if (hour < 5) return '夜深了，還在努力';
-  if (hour < 11) return '早安';
-  if (hour < 14) return '午安';
-  if (hour < 18) return '下午好';
-  return '晚安';
 }
 
 // What a lesson shows on the home page, shared by the phone row and the desktop card.
@@ -122,7 +115,6 @@ export default function LearningDashboard({ lessons = [] }) {
   const [activity, setActivity] = useState(EMPTY_ACTIVITY);
   const [lastLesson, setLastLesson] = useState(null);
   const [today, setToday] = useState(null);
-  const [hello, setHello] = useState('\u00a0');
 
   useEffect(() => {
     const refresh = () => {
@@ -132,13 +124,7 @@ export default function LearningDashboard({ lessons = [] }) {
       setToday(readTodayReview());
     };
     refresh();
-    setHello(greeting(new Date()));
-    window.addEventListener('storage', refresh);
-    window.addEventListener('learning-progress-updated', refresh);
-    return () => {
-      window.removeEventListener('storage', refresh);
-      window.removeEventListener('learning-progress-updated', refresh);
-    };
+    return onProgressChange(refresh);
   }, []);
 
   const ready = summary !== null;
@@ -148,31 +134,19 @@ export default function LearningDashboard({ lessons = [] }) {
   const grammarReview = reviewLinks.reduce((sum, link) => sum + link.count, 0);
   const goal = today?.goal ?? 15;
   const done = today?.done ?? 0;
-  const percent = Math.min(100, Math.round((done / goal) * 100));
   const headline = today?.reached ? '今天完成了' : `今日複習 ${goal} 個字`;
   const subline = today?.reached ? `已複習 ${done} 個字，想多做可以繼續。` : done ? `已完成 ${done} 個，還剩 ${goal - done} 個。` : '看字、想一下、翻開，一次一個就好。';
   const cta = today?.reached ? '再做幾個' : done ? '繼續複習' : '開始複習';
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:gap-8">
-      <section className="today-card">
-        <div className="today-top">
-          <p>{hello}</p>
-          {activity.streak > 0 && <span className="today-streak"><Flame size={15} />{activity.streak} 天</span>}
-        </div>
-        <h1>{today ? headline : '今日複習'}</h1>
-        <p className="today-sub">{today ? subline : '\u00a0'}</p>
-        <div className="today-bar" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={Math.min(done, goal)} aria-label="今日複習進度"><span style={{ transform: `scaleX(${percent / 100})` }} /></div>
-        <a href="/review/" className="today-cta">{cta}<ArrowRight size={18} /></a>
-        {/* Always rendered so the card keeps its height while the saved progress loads. */}
-        <div className="today-more">
-          {grammarReview > 0 && <>
-            <span>文法待複習：</span>
-            {reviewLinks.map((link) => <a key={link.href} href={link.href} aria-label={`複習${link.label}，${link.count} 題`}>{link.label} {link.count} 題</a>)}
-          </>}
-          {ready && !grammarReview && lastLesson && <a href={lastLesson.href}>繼續上次：{lastLesson.title}</a>}
-        </div>
-      </section>
+      <TodayCard headline={today ? headline : '今日複習'} subline={today ? subline : '\u00a0'} streak={activity.streak} done={done} goal={goal} href="/review/" cta={cta}>
+        {grammarReview > 0 && <>
+          <span>文法待複習：</span>
+          {reviewLinks.map((link) => <a key={link.href} href={link.href} aria-label={`複習${link.label}，${link.count} 題`}>{link.label} {link.count} 題</a>)}
+        </>}
+        {ready && !grammarReview && lastLesson && <a href={lastLesson.href}>繼續上次：{lastLesson.title}</a>}
+      </TodayCard>
 
       <LangLoopCard />
 

@@ -349,6 +349,11 @@ button:disabled { cursor: default; }
 /* Home page */
 .home-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--page-bg) 85%, transparent); backdrop-filter: blur(14px); }
 .home-logo { width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: 0.85rem; box-shadow: 0 6px 16px color-mix(in srgb, var(--shadow) 18%, transparent); }
+/* 德文｜英文: same look as the site's other segmented controls (.vocab-tabs). */
+.lang-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface-muted); }
+.lang-switch a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 72px; min-height: 44px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 800; color: var(--text-muted); white-space: nowrap; }
+.lang-switch a[aria-current] { background: var(--calm-fill); color: var(--calm-on-fill); }
+.lang-switch b { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* Lesson 1: 3D flashcard with swipe rating */
 .flip-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
@@ -628,7 +633,14 @@ body:has(.calm-page) .theme-switcher { display: none; }
 .calm-example { width: 100%; margin-top: 8px; padding: 14px 16px; border-radius: 18px; background: var(--calm-bg); font-size: 17px; line-height: 1.5; }
 .calm-inline-sound { min-width: 32px; min-height: 32px; vertical-align: middle; }
 .calm-example-zh { margin-top: 4px; font-size: 15px; color: var(--calm-muted); }
+/* Saved cards: what the German word cards have no place for. */
+.calm-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; width: 100%; margin-top: 8px; padding: 14px 16px; border-radius: 18px; background: var(--calm-bg); font-size: 15px; line-height: 1.5; text-align: left; }
+.calm-facts dt { font-size: 13px; font-weight: 800; line-height: 22px; color: var(--calm-muted); }
+.calm-source { max-width: 100%; overflow-wrap: anywhere; text-align: left; line-height: 1.4; text-decoration: underline; text-decoration-color: var(--calm-line); text-underline-offset: 4px; }
+.calm-note { font-size: 13px; line-height: 1.5; color: var(--calm-muted); }
 .calm-answer-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+/* A saved card can be longer than the screen; the ratings stay in reach (as .lc-feedback's button does). */
+.calm-answer-actions.is-sticky { position: sticky; bottom: 0; z-index: 3; margin: 0 -16px; padding: 8px 16px max(12px, env(safe-area-inset-bottom)); background: var(--calm-bg); }
 .calm-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 .calm-actions-two { grid-template-columns: repeat(2, 1fr); }
 .calm-actions-spacer { height: 62px; }

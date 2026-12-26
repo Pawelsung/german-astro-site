@@ -81,9 +81,10 @@ test('flip and review cards have no button inside a button', () => {
   assert.doesNotMatch(flip, /tabIndex/);
   assert.match(flip, /className="lc-flip-hit" data-swipe-surface/);
   assert.match(read('src/hooks/useSwipe.js'), /hasAttribute\('data-swipe-surface'\)/);
-  const review = read('src/components/ReviewApp.jsx');
-  assert.doesNotMatch(review, /role="button"/);
-  assert.match(review, /className="calm-card-hit"/);
+  const parts = read('src/components/review/ReviewParts.jsx');
+  assert.match(parts, /className="calm-card-hit"/);
+  for (const file of ['ReviewApp', 'review/ReviewParts', 'review/SavedCard']) assert.doesNotMatch(read(`src/components/${file}.jsx`), /role="button"/, file);
+  for (const file of ['ReviewApp', 'review/SavedCard']) assert.match(read(`src/components/${file}.jsx`), /<CardShell /, file);
 });
 
 test('listening lines are replayed with real buttons', () => {
@@ -145,7 +146,9 @@ test('第十題作答後 answerCue 回傳這一輪的結算，第 1 課用整頁
 });
 
 test('每個全域快捷鍵處理都經過 ignorePracticeKey', () => {
-  for (const file of ['VocabularyTrainer', 'ReviewApp', 'ListeningApp', 'lesson/FlipCard']) {
+  for (const file of ['VocabularyTrainer', 'review/ReviewParts', 'ListeningApp', 'lesson/FlipCard']) {
     assert.match(read(`src/components/${file}.jsx`), /ignorePracticeKey\((e|event)\)/, file);
   }
+  // Both daily reviews take their keys from the shared hook.
+  for (const file of ['ReviewApp', 'EnglishReviewApp']) assert.match(read(`src/components/${file}.jsx`), /useRatingKeys\(/, file);
 });
