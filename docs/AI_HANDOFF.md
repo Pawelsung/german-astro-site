@@ -35,7 +35,7 @@
 ### 4. 等使用者做的事
 - [ ] 分層抽查已上線但沒抽查的內容：Menschen A2（247 筆）、課本全文（865 筆）、第 9 課（94 題）。建議比照 Schritte 6，每批抽 20–40 筆。
 - [ ] 對照原書紅筆確認 4 個 OCR 還原：geraten（可能是 raten）、rechten → rechts（最可疑）、spannt → entspannt、Bau。
-- [ ] iPhone 實機測一次（翻卡、滑動、音檔、登入同步）；兩台裝置同步實測。
+- [ ] iPhone 實機測一次（翻卡、滑動、音檔、登入同步，英文今日複習的 LangLoop 發音）；兩台裝置同步實測。
 - [ ] （不急）字庫還有 43 筆「可以更好」的建議，使用者 2026-12-23 選擇先不改（`docs/reviews/2026-12-23-mindmap-shop-travel.md` 第 4 節）。
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
@@ -59,6 +59,7 @@
 - 新增或修改任何會被 `speak()` 唸出的文字後，在主目錄執行 `npm run audio`（先用 `-- --dry-run` 看數量）。新增會唸出聲的欄位時，把它加進 `tools/audioTexts.mjs` 的 `collectTexts()`。
 - 新增進度文件時，`PROGRESS_KEYS` 和 `firestore.rules` 的 `progressDocs()` 要一起改。
 - 部署 Hosting：在主目錄 `npm test` → `npm run build` → `npm run check:deploy` → 部署。
+- 部署 LangLoop：推送不會自動上線，要在 `~/Codex/LangLoop` 主目錄跑 `npx vercel deploy --prod`。兩邊都有改時先部署 LangLoop。
 
 ## 重要慣例與陷阱
 
@@ -157,7 +158,15 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
-### 2026-12-28 LangLoop 語音：上線前待修 7 項全部修好（Claude Code；已 commit，上線狀態見最上面一筆）
+### 2026-12-28（上線）LangLoop 語音上線（Claude Code；兩邊都已推送、已部署）
+- 使用者用選單同意「commit、推送並部署」。
+- LangLoop：main 快轉到 `4c55889` 並推送；推送**不會**自動上線，在 LangLoop 主目錄用 `npx vercel deploy --prod --yes` 部署。線上 `/api/site/speak` 沒有有效權限回 401，跨網域只開放德語網站，舊接口照常。
+- 網站：main 快轉到 `e700060` 並推送，GitHub 測試通過；主目錄 315 項測試、建置 203 頁、`check:deploy` 通過，00:54 只部署 `hosting`（規則沒動）。
+- 正式站：9 個網址都回 200、和建置檔逐字相同，`_astro` 67 個檔案也相同；`voice.mjs`、`voice2.mjs` 對正式站全過（帳號和 LangLoop 是模擬的）；沒登入時德文複習照常播錄音。
+- 沒驗證：使用者真帳號點一次真的 LangLoop 發音、iPhone 實機、接近 1200 字元要幾秒。
+- 下一步：使用者用自己的帳號在 iPhone 試聽英文今日複習；之後 E4 練習題（先補規格）。
+
+### 2026-12-28 LangLoop 語音：上線前待修 7 項全部修好（Claude Code；已上線，見上一筆）
 - 接續下一筆，七項都在網站這邊改；LangLoop 程式沒有再動，只重測。
   1. 錄音清單載入失敗（斷線、非 200、HTML、沒有 `files`）會 reject 且不快取；`recordingOrClip` 這時不問 LangLoop，改用裝置語音並重抓清單，抓到後恢復錄音。沒有 `clipFor` 的德文頁也會重抓。
   2. 查字卡自己用 `useGermanSpeech`，提示放在 `<dialog>` 裡（`calm-hint`，`.listen-word-speech` 預留一行，字卡不會跳動）；寫作頁的「唸正確版」用 `speech-toast`。聽力頁只有查字卡會發音。
@@ -171,7 +180,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 - 沒驗證：真帳號、線上 LangLoop、iPhone 實機、接近 1200 字元要幾秒。
 - 測試腳本已搬到共用筆記夾 `~/Library/Application Support/Claude/side-session-notes/local_f071c66e-31ae-4165-a079-6de18d231512/voice-tests/`：先 `npm run build`、`npx astro preview --port 4330`，再到 `browser/` 跑 `BASE=http://localhost:4330 node voice.mjs`、`node voice2.mjs`。
 - 還留著的小事：斷線或 LangLoop 剛失敗的一分鐘內，沒聽過的文字要先查快取，iPhone 可能要點兩次（推論，沒在實機試）；320px 寬時「請再點一次」折成兩行，字卡會上移 24px；字卡唸「冠詞＋名詞」，所以「Bau」有錄音但「der Bau」仍會付費；`TAP_AGAIN` 不會自己消失且寫死 Safari；在寫作頁登出時音檔留到下次開首頁；超過 1200 字元仍是裝置語音；德文頁剛打開、清單沒載入就點喇叭會先用機械音（使用者沒選要做）。
-- 下一步：使用者決定 commit、推送、部署。**先 LangLoop（Vercel），再網站（主目錄建置）**。worktree `task-confirmation-055dc8` 有一行未提交的本檔改動，合併時留意。
+- worktree `task-confirmation-055dc8` 有一行未提交的本檔改動，合併時留意。
 
 ### 2026-12-27 沒有錄音的地方改用 LangLoop 的聲音（Claude Code；待修項目已修，見上一筆）
 - 使用者用選單決定：沒錄音的改用 LangLoop（英文複習卡、聽力與寫作的查字卡、「唸正確版」），德文預錄音不動；主對話實作、Opus 代理檢查、投入 high。
