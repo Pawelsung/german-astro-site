@@ -40,7 +40,7 @@
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
-- [ ] 英文區：E1、E2、E3 已在本機 commit，**還沒上線**；上線後接 E4（練習題，先補規格）。見 `docs/英文區規劃書.md`。
+- [ ] 英文區：E1、E2、E3 已於 2026-12-27 上線；接著等使用者用自己的帳號試用，再做 E4（練習題，先補規格）。見 `docs/英文區規劃書.md`。
 - [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
 - [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
 - [ ] 文法間隔複習：文法題現在答對一次就不再出現。
@@ -157,7 +157,16 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
-### 2026-12-27 英文區 E3：英文進度跟著帳號同步（Claude Code；已 commit，**未合併、未推送、未部署**，因 context 用完在此交接）
+### 2026-12-27（上線）英文區 E1～E3 上線（Claude Code；已推送、已部署）
+- 使用者用選單同意「直接上線」：合併並推送、更新資料庫規則、部署網站、到正式站確認。main 快轉到 `145b665` 並 push，GitHub 測試通過。
+- 主目錄 `npm test` 285 項全過、建置 203 頁、`check:deploy` 通過、`dist` 沒有範例資料。
+- 順序：00:48 部署 `firestore:rules`，等 10 分鐘，00:59 部署 `hosting`（都用 `npx -y firebase-tools@15.37.0 … --project german-astro-site --non-interactive`）。
+- 正式站（沒登入）：`/`、`/en/`、`/en/review/`、`/review/` 等 8 頁都回 200，前述 4 頁和建置檔逐字相同；看不到「德文｜英文」，`/en/` 顯示受邀說明，主控台無錯誤。
+- 主目錄原本未追蹤的 `docs/英文區規劃書.md`（最初版）移到共用筆記夾 `side-session-notes/local_d6d91647-…/英文區規劃書-主目錄最初版.md`，內容都已在正式版裡。
+- 沒驗證：使用者真帳號的英文收藏與兩台裝置同步、iPhone、Safari、英文語音。
+- 下一步：使用者登入試用 → E4 練習題（先補規格）。
+
+### 2026-12-27 英文區 E3：英文進度跟著帳號同步（Claude Code；已上線，見上一筆）
 - 位置：worktree `task-confirmation-055dc8`，分支 `claude/english-section-31c8a5`（E1、E2、E3 三個 commit，都在 main `6fc3cef` 之後，可以快轉）。
 - 做了：`PROGRESS_KEYS` 加 `englishReview`（`gw-en-review-v1`），`firestore.rules` 的 `progressDocs()` 一起加；格式和合併規則與德文 `review` 相同，兩份永不互相合併；換帳號沿用德文的先問再合併；別台裝置做過的卡同步回來後，做題中的排題會跟上；`sample-` 假卡不上傳。
 - 順便修的同步問題（德文也受益）：沒有紀錄時不再寫出空文件（會把雲端的 `lesson1Stats` 寫成 null）；兩台同時用時，一台上傳後不再蓋掉另一台的「有更新」通知。
@@ -165,7 +174,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 - 驗證：`npm test` 285 項、規則模擬器 10 項、worktree 建置通過；兩台模擬裝置加假的 Firestore 跑真正的同步程式，德文的雲端文件和本機紀錄逐字不變。腳本在共用筆記夾 `side-session-notes/local_829b16d4-…/英文區-瀏覽器檢查腳本/`。
 - 規則測試在這台電腦的跑法：設 `JAVA_HOME=/opt/homebrew/opt/openjdk`，用 `npx -y firebase-tools@15.37.0 emulators:exec …`；`node_modules` 缺 `@firebase/rules-unit-testing`，要另外裝。
 - **授權**：使用者 2026-12-26 被問「可以接著做 E3 嗎？…推送、改資料庫規則、部署，到時再一項一項問你」，回答「一次帮我做到完，不要再问我。」所以 E3 的合併、推送、規則、部署不用再問。E4 不在那個問題裡。
-- 下一步（照順序）：
+- 上線步驟（已全部完成，見上一筆）：
   1. 主目錄有一份未追蹤的 `docs/英文區規劃書.md`，會擋住合併。它是最初版，內容已全部包含在分支的版本裡。先移到別處留著，不要刪。
   2. 主目錄 `git merge --ff-only claude/english-section-31c8a5` → `npm test` → `npm run build` → `npm run check:deploy` → `git push`。
   3. **先部署規則**（`deploy --only firestore:rules`），等約 10 分鐘傳開，**再部署網頁**（`deploy --only hosting`）。順序反了，全部使用者的同步都會出錯。指令照下面 M3 上線那筆。
