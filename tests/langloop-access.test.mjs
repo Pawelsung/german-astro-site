@@ -54,6 +54,48 @@ test('a stale ID token is renewed once before a 401 counts as a refusal', async 
   await assert.rejects(listSavedWords(user('me')), { status: 401 });
 });
 
+test('a clip comes back as a file, a stale token is renewed once, and a refusal keeps its reason', async t => {
+  const { speakText } = await loadWithStubs('lib/langloopClient.js');
+  const asked = [];
+  const sent = [];
+  const answers = [new Response('{}', { status: 401 }), new Response('mp3', { headers: { 'Content-Type': 'audio/mpeg' } }),
+    new Response(JSON.stringify({ error: { message: '明天再來。', code: 'DAILY_LIMIT' } }), { status: 429 })];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url, options) => { sent.push([url, options.method, JSON.parse(options.body)]); return answers.shift(); };
+  t.after(() => { globalThis.fetch = real; });
+  const clip = await speakText(user('me', asked), 'figure out', 'en');
+  assert.deepEqual([clip.type, await clip.text()], ['audio/mpeg', 'mp3']);
+  assert.deepEqual(asked, [false, true]);
+  assert.match(sent[0][0], /\/api\/site\/speak$/);
+  assert.deepEqual(sent[1].slice(1), ['POST', { text: 'figure out', language: 'en' }]);
+  await assert.rejects(speakText(user('me'), 'figure out', 'en'), { code: 'DAILY_LIMIT', status: 429 });
+});
+
+test('a clip refused twice is asked for twice, not for ever', async t => {
+  const { speakText } = await loadWithStubs('lib/langloopClient.js');
+  const asked = [];
+  fakeFetch(t, [[401, {}], [401, {}], [200, {}]]);
+  await assert.rejects(speakText(user('me', asked), 'figure out', 'en'), { status: 401 });
+  assert.deepEqual(asked, [false, true]);
+});
+
+test('a long text gets a minute before the wait for its clip ends, since LangLoop pays for it either way', async t => {
+  const { speakText } = await loadWithStubs('lib/langloopClient.js');
+  const real = globalThis.fetch;
+  globalThis.fetch = (url, { signal }) => new Promise((resolve, reject) => { signal.addEventListener('abort', () => reject(signal.reason)); });
+  t.after(() => { globalThis.fetch = real; });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let ended = null;
+  const clip = speakText(user('me'), 'figure out', 'en').catch(error => { ended = error.code; });
+  await new Promise(resolve => setImmediate(resolve));
+  t.mock.timers.tick(59999);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(ended, null);
+  t.mock.timers.tick(1);
+  await clip;
+  assert.equal(ended, 'NETWORK');
+});
+
 test('an access answer that arrives after signing out is dropped', async t => {
   const { seen, stubs, signIn } = hookStubs();
   const { useLangLoopAccess } = await loadWithStubs('lib/langloopClient.js', stubs);

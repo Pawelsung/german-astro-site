@@ -48,8 +48,9 @@ function Session({ cards }) {
   const plan = useCallback(stored => planToday({ cards, kind, review: review.current, stored, today: dayNumber() }), [cards, kind]);
   const [state, setState] = useState(() => plan(readEnglishToday()));
   const [revealed, setRevealed] = useState(false);
-  const { speak, speechMessage } = useEnglishSpeech();
+  const { speak, stop, speechMessage } = useEnglishSpeech();
   const item = currentItem(state);
+  useEffect(() => stop, [item?.id, state.pos, stop]);
   // The queue is only saved with the first rating; until then the one on screen is today's.
   const replan = () => { const stored = readEnglishToday(); return plan(stored?.day === dayNumber() ? stored : state); };
 

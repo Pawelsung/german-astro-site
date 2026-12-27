@@ -10,10 +10,11 @@ export function PickerRow({ title, detail, value, max, selected, disabled, onCli
 }
 
 // A native <dialog> brings focus trapping and Esc for free; on phones it rises from the bottom.
-export function BottomSheet({ ref, title, onBack, children }) {
+// onClose runs however it is closed: the button, Esc, or a tap outside.
+export function BottomSheet({ ref, title, onBack, onClose, children }) {
   const dialog = useRef(null);
   useImperativeHandle(ref, () => ({ open: () => dialog.current?.showModal(), close: () => dialog.current?.close() }), []);
-  return <dialog ref={dialog} className="picker-sheet" aria-label={title} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
+  return <dialog ref={dialog} className="picker-sheet" aria-label={title} onClose={onClose} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
     <div className="picker-panel">
       <header className="picker-head">
         {onBack ? <button type="button" className="calm-icon" aria-label="返回" onClick={onBack}><ArrowLeft size={22}/></button> : <span/>}

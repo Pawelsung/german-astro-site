@@ -1,16 +1,19 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { BottomSheet } from './lesson/BottomSheet.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
+import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import { lookupWord, saveWord } from '../lib/langloopClient';
+import { germanClip } from '../lib/langloopVoice';
 import { addToReview, loadLevelDetails, loadWordMatcher } from '../lib/reviewBridge.js';
 
 // The word card for a tapped or suggested word, shared by the listening and writing pages.
 // A word in the site's word list is shown from it for free; any other word is looked up through
 // LangLoop (one small AI call, cached there) and can be saved to LangLoop's 生字本.
-export default function LangLoopWordSheet({ ref, user, speak }) {
+export default function LangLoopWordSheet({ ref, user }) {
   const sheet = useRef(null);
   const [target, setTarget] = useState(null);
   const [state, setState] = useState({ phase: 'idle' });
+  const { speak, stop, speechMessage } = useGermanSpeech({ clipFor: germanClip });
 
   useImperativeHandle(ref, () => ({
     open(word, sentence = '', projectId = null) {
@@ -18,6 +21,8 @@ export default function LangLoopWordSheet({ ref, user, speak }) {
       sheet.current?.open();
     }
   }), []);
+
+  useEffect(() => stop, [target, stop]);
 
   useEffect(() => {
     if (!target) return undefined;
@@ -70,7 +75,7 @@ export default function LangLoopWordSheet({ ref, user, speak }) {
     error: state.message || '儲存失敗，請再試一次。'
   }[state.saved];
 
-  return <BottomSheet ref={sheet} title={target?.word || '單字'}>
+  return <BottomSheet ref={sheet} title={target?.word || '單字'} onClose={stop}>
     <div className="listen-word-card" aria-live="polite">
       {(state.phase === 'loading' || state.phase === 'looking') && <p className="calm-loading">{state.phase === 'looking' ? '查詢中…' : '找字中…'}</p>}
 
@@ -108,6 +113,9 @@ export default function LangLoopWordSheet({ ref, user, speak }) {
         <p role="alert">{state.message}</p>
         <button type="button" className="calm-secondary" onClick={lookUp}>再試一次</button>
       </>}
+
+      {/* In here because the open dialog covers the page; always there so that the card does not jump when it speaks. */}
+      {(state.phase === 'lexicon' || state.phase === 'entry') && <p role="status" className="calm-hint listen-word-speech">{speechMessage}</p>}
     </div>
   </BottomSheet>;
 }

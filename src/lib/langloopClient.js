@@ -14,8 +14,9 @@ export class LangLoopError extends Error {
   }
 }
 
-// timeoutMs gives up on a server that never answers; freshToken asks Firebase for a new ID token first.
-async function call(user, path, { method = 'GET', json, form, timeoutMs, freshToken = false } = {}) {
+// timeoutMs gives up on a server that never answers; freshToken asks Firebase for a new ID token first; blob is for a
+// file instead of JSON (errors are JSON either way).
+async function call(user, path, { method = 'GET', json, form, timeoutMs, freshToken = false, blob = false } = {}) {
   // AbortController rather than AbortSignal.timeout, which older iOS Safari lacks. The timer also covers fetching the token.
   const controller = timeoutMs ? new AbortController() : null;
   let timer;
@@ -26,6 +27,7 @@ async function call(user, path, { method = 'GET', json, form, timeoutMs, freshTo
     const headers = { Authorization: `Bearer ${await Promise.race([user.getIdToken(freshToken), expired])}` };
     if (json !== undefined) headers['Content-Type'] = 'application/json';
     response = await fetch(`${LANGLOOP_URL}${path}`, { method, headers, body: json !== undefined ? JSON.stringify(json) : form, signal: controller?.signal });
+    if (blob && response.ok) return await response.blob();
   } catch {
     throw new LangLoopError('連不上 LangLoop，請確認網路後再試。', 'NETWORK', 0);
   } finally {
@@ -58,6 +60,17 @@ export async function listSavedWords(user, freshToken = false) {
     return words;
   } catch (error) {
     if (error?.status === 401 && !freshToken) return listSavedWords(user, true);
+    throw error;
+  }
+}
+// An mp3 of the text in the voice of LangLoop's word cards. LangLoop pays for each one, so callers keep it (voiceClips.mjs).
+// It pays even when nobody waits for the answer, and the next tap would pay again, so a long text gets plenty of time.
+const SPEAK_TIMEOUT_MS = 60000;
+export async function speakText(user, text, language, freshToken = false) {
+  try {
+    return await call(user, '/api/site/speak', { method: 'POST', json: { text, language }, timeoutMs: SPEAK_TIMEOUT_MS, freshToken, blob: true });
+  } catch (error) {
+    if (error?.status === 401 && !freshToken) return speakText(user, text, language, true);
     throw error;
   }
 }

@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Check, ListMusic, Pause, Play, Repeat2, SkipBack, SkipForward, X } from 'lucide-react';
 import LangLoopWordSheet from './LangLoopWordSheet.jsx';
 import { BottomSheet } from './lesson/BottomSheet.jsx';
-import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import LangLoopGate from './lesson/LangLoopGate.jsx';
 import { getProject, listChoices, listProjects, openLangLoop, setShowOnSite, useLangLoopAccess } from '../lib/langloopClient';
 import { ignorePracticeKey } from '../lib/answerFeedback';
@@ -191,7 +190,6 @@ export function Player({ user, projectId, onBack, fetchProject = getProject }) {
   const transcript = useRef(null);
   const wordSheet = useRef(null);
   const shortcut = useRef(() => {});
-  const { speak } = useGermanSpeech();
 
   const load = useCallback(() => fetchProject(user, projectId).then(setProject).catch(err => setError(err.message)), [user, projectId, fetchProject]);
   useEffect(() => { load(); }, [load]);
@@ -414,7 +412,7 @@ export function Player({ user, projectId, onBack, fetchProject = getProject }) {
       </ol>
     </dialog>
 
-    <LangLoopWordSheet ref={wordSheet} user={user} speak={speak}/>
+    <LangLoopWordSheet ref={wordSheet} user={user}/>
   </div>;
 }
 

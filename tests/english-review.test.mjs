@@ -9,6 +9,7 @@ import { EN_REVIEW_KEY, RATINGS, decodeReview, emptyReview, encodeReview, rateWo
 import { PROGRESS_KEYS } from '../src/lib/progressStorage.ts';
 import { ACTIVITY_KEY } from '../src/lib/dailyActivity.mjs';
 import { TODAY_KEY } from '../src/lib/reviewQueue.mjs';
+import { VOICE_STORE } from '../src/lib/voiceClips.mjs';
 
 const raw = (id, more = {}) => ({ id, language: 'en', lemma: `word ${id}`, sentence: 'A sentence.', entry: { lemma: `word ${id}`, meaning: '意思' }, ...more });
 const cardsOf = count => toSavedCards(Array.from({ length: count }, (_, i) => raw(`id-${i}`)), 'en');
@@ -192,6 +193,16 @@ function fakeBrowser(t) {
 
 const { englishReview, ...GERMAN_PROGRESS } = PROGRESS_KEYS;
 const germanKeys = [...Object.values(GERMAN_PROGRESS), ACTIVITY_KEY, TODAY_KEY, 'german-vocabulary-library-v1', 'gw-last-lesson-v1'];
+
+test('signing out takes the clips of the saved sentences off the device too', async t => {
+  const { copies } = fakeBrowser(t);
+  const { keepEnglishCards, forgetEnglishCards } = await import('../src/lib/englishCards.js');
+  await keepEnglishCards('me', [raw('a')]);
+  await (await caches.open(VOICE_STORE)).put('/voice/en/word%20a', new Response('clip'));
+  assert.equal(copies.size, 2);
+  await forgetEnglishCards();
+  assert.equal(copies.size, 0);
+});
 
 test('English practice leaves every German key byte for byte as it was', async t => {
   const { store } = fakeBrowser(t);

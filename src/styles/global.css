@@ -796,6 +796,7 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .listen-word-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .listen-word-card h3 { font-size: 24px; font-weight: 800; }
 .listen-word-card p { line-height: 1.6; }
+.listen-word-speech { min-height: 1.6em; }
 .write-prompt { padding: 14px 16px; border-radius: 16px; background: var(--calm-soft); line-height: 1.6; }
 .write-prompt strong { display: block; font-size: 13px; color: var(--calm-muted); }
 .write-section { display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid var(--calm-line); }

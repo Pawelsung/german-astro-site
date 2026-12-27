@@ -3,6 +3,7 @@ import { ArrowLeft, Mic, Square } from 'lucide-react';
 import LangLoopWordSheet from './LangLoopWordSheet.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
+import { germanClip } from '../lib/langloopVoice';
 import { useRecorder } from '../hooks/useRecorder';
 import { correctText, transcribe, useLangLoopAccess } from '../lib/langloopClient';
 import LangLoopGate from './lesson/LangLoopGate.jsx';
@@ -61,12 +62,14 @@ function Writer({ user }) {
   const [rewriteChecked, setRewriteChecked] = useState(false);
   const recorder = useRecorder();
   const wordSheet = useRef(null);
-  const { speak } = useGermanSpeech();
+  const { speak, stop, speechMessage } = useGermanSpeech({ clipFor: germanClip });
   const prompt = PROMPTS[promptIndex];
 
   useEffect(() => {
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ prompt: promptIndex, level, text, spoken })); } catch { /* the draft is a convenience only */ }
   }, [promptIndex, level, text, spoken]);
+
+  useEffect(() => stop, [result, stop]);
 
   // A finished recording is turned into text and added to the end of the draft.
   useEffect(() => {
@@ -113,7 +116,9 @@ function Writer({ user }) {
 
   const rewriteMatches = rewriteChecked && sameText(rewrite, result?.corrected);
 
-  return <div className="calm-session fx-enter">
+  return <>
+    {speechMessage && <p role="status" className="speech-toast">{speechMessage}</p>}
+    <div className="calm-session fx-enter">
     <div className="write-prompt">
       <strong>這週的題目</strong>
       {prompt}
@@ -131,7 +136,7 @@ function Writer({ user }) {
       <div className="write-row">
         {recorder.recording
           ? <button type="button" className="calm-secondary" onClick={recorder.stop}><Square size={18} aria-hidden="true"/>&nbsp;說完了</button>
-          : <button type="button" className="calm-secondary" disabled={checking || speech.phase === 'working'} onClick={recorder.start}><Mic size={18} aria-hidden="true"/>&nbsp;{speech.phase === 'working' ? '轉成文字中…' : '用說的'}</button>}
+          : <button type="button" className="calm-secondary" disabled={checking || speech.phase === 'working'} onClick={() => { stop(); recorder.start(); }}><Mic size={18} aria-hidden="true"/>&nbsp;{speech.phase === 'working' ? '轉成文字中…' : '用說的'}</button>}
         <button type="submit" className="calm-primary" disabled={checking || recorder.recording}>{checking ? '批改中…' : '批改'}</button>
       </div>
       {recorder.error && <p role="alert" className="calm-hint">{recorder.error}</p>}
@@ -178,7 +183,7 @@ function Writer({ user }) {
           {result.words.map(word => (
             <div key={word.word} className="write-word">
               <div><strong lang="de">{word.word}</strong> <span>{word.meaning}</span></div>
-              <button type="button" className="calm-link" onClick={() => wordSheet.current?.open(word.word, result.corrected)}>存起來</button>
+              <button type="button" className="calm-link" onClick={() => { stop(); wordSheet.current?.open(word.word, result.corrected); }}>存起來</button>
             </div>
           ))}
         </div>
@@ -190,8 +195,9 @@ function Writer({ user }) {
       </section>
     </>}
 
-    <LangLoopWordSheet ref={wordSheet} user={user} speak={speak}/>
-  </div>;
+    <LangLoopWordSheet ref={wordSheet} user={user}/>
+    </div>
+  </>;
 }
 
 export default function WritingApp() {

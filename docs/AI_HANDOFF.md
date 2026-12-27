@@ -157,6 +157,30 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-12-28 LangLoop 語音：上線前待修 7 項全部修好（Claude Code；已 commit，上線狀態見最上面一筆）
+- 接續下一筆，七項都在網站這邊改；LangLoop 程式沒有再動，只重測。
+  1. 錄音清單載入失敗（斷線、非 200、HTML、沒有 `files`）會 reject 且不快取；`recordingOrClip` 這時不問 LangLoop，改用裝置語音並重抓清單，抓到後恢復錄音。沒有 `clipFor` 的德文頁也會重抓。
+  2. 查字卡自己用 `useGermanSpeech`，提示放在 `<dialog>` 裡（`calm-hint`，`.listen-word-speech` 預留一行，字卡不會跳動）；寫作頁的「唸正確版」用 `speech-toast`。聽力頁只有查字卡會發音。
+  3. `useGermanSpeech` 回傳 `stop`；`BottomSheet` 多一個 `onClose`（按鈕、Esc、點外面都算）。關字卡、換字、開字卡、重新批改都會停。
+  4. `SPEAK_TIMEOUT_MS` 改 60 秒（LangLoop 在 Vercel 的函式上限是 300 秒）。
+  5. 保留 2000 段，約 100 MB。
+  6. 新增 `tests/mount.mjs`（不用瀏覽器就能跑一個 hook 或元件，`.jsx` 用 vite 內建工具轉換）和 `tests/voice-pages.test.mjs`；其餘補在 `voice-clips`、`langloop-access`。
+  7. 空的或不是 `audio/` 的回應當成失敗、不存；裝置上存到空檔會重抓取代。
+- Opus 代理獨立檢查（沒有必修），它抓到的兩個應修也修了：沒有內建語音的瀏覽器會一直停在「正在產生發音…」（`speakSynth` 改成先 `stop()`）；寫作頁按「用說的」會先停掉發音，免得被錄進去。它指出的測試缺口也補了。
+- 驗證：網站 `npm test` 315 項、建置 203 頁；LangLoop 36 項、lint、tsc、`route.mts`；把 21 處修正和接線逐一改壞，測試都會失敗。無頭 Chrome 的 `voice.mjs` 和新的 `voice2.mjs`（清單失敗、字卡、寫作頁、聽力頁、壞回應、深色、桌面）全過。
+- 沒驗證：真帳號、線上 LangLoop、iPhone 實機、接近 1200 字元要幾秒。
+- 測試腳本已搬到共用筆記夾 `~/Library/Application Support/Claude/side-session-notes/local_f071c66e-31ae-4165-a079-6de18d231512/voice-tests/`：先 `npm run build`、`npx astro preview --port 4330`，再到 `browser/` 跑 `BASE=http://localhost:4330 node voice.mjs`、`node voice2.mjs`。
+- 還留著的小事：斷線或 LangLoop 剛失敗的一分鐘內，沒聽過的文字要先查快取，iPhone 可能要點兩次（推論，沒在實機試）；320px 寬時「請再點一次」折成兩行，字卡會上移 24px；字卡唸「冠詞＋名詞」，所以「Bau」有錄音但「der Bau」仍會付費；`TAP_AGAIN` 不會自己消失且寫死 Safari；在寫作頁登出時音檔留到下次開首頁；超過 1200 字元仍是裝置語音；德文頁剛打開、清單沒載入就點喇叭會先用機械音（使用者沒選要做）。
+- 下一步：使用者決定 commit、推送、部署。**先 LangLoop（Vercel），再網站（主目錄建置）**。worktree `task-confirmation-055dc8` 有一行未提交的本檔改動，合併時留意。
+
+### 2026-12-27 沒有錄音的地方改用 LangLoop 的聲音（Claude Code；待修項目已修，見上一筆）
+- 使用者用選單決定：沒錄音的改用 LangLoop（英文複習卡、聽力與寫作的查字卡、「唸正確版」），德文預錄音不動；主對話實作、Opus 代理檢查、投入 high。
+- **費用例外（使用者同意）**：第一次點一段文字由 LangLoop 呼叫 OpenAI 產生，估計約 0.1 美分，之後存在裝置上重播不收費；只限受邀帳號。
+- 位置：網站在 worktree `adoring-kapitsa-9a2140`；LangLoop 在 `~/Codex/LangLoop/.claude/worktrees/site-speak`（分支 `claude/site-speak`，從 main `c1730f6` 開出）。
+- LangLoop：新 `POST /api/site/speak`、`lib/speakRequest.ts`、`createCardSpeech()`，和 `/api/words/speak` 同聲音、同上限，不用新 migration。
+- 網站：`voiceClips.mjs`（Cache Storage `gw-langloop-voice-v1`）、`langloopVoice.js`、`speakText()`；`resolveAudio` 可回 Promise，點擊當下先播 10ms 靜音解鎖 iPhone；登出清掉音檔。
+- 驗證：iOS 17 模擬器 Safari 等 12 秒仍能播（沒解鎖的對照組被拒）；LangLoop build 通過；產生時間實測 2.1 秒（句子）、3.7 秒（258 字元）。
+
 ### 2026-12-27（上線）英文區 E1～E3 上線（Claude Code；已推送、已部署）
 - 使用者用選單同意「直接上線」：合併並推送、更新資料庫規則、部署網站、到正式站確認。main 快轉到 `145b665` 並 push，GitHub 測試通過。
 - 主目錄 `npm test` 285 項全過、建置 203 頁、`check:deploy` 通過、`dist` 沒有範例資料。

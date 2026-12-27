@@ -3,6 +3,7 @@
 // localStorage: it grows with every video, and must never use up the room the German progress needs.
 import { toSavedCards } from './savedCards.mjs';
 import { setEnglishAccess } from './siteLanguage.mjs';
+import { VOICE_STORE } from './voiceClips.mjs';
 
 const STORE = 'gw-en-cards-v1';
 const PATH = '/en/saved-words.json';
@@ -28,10 +29,13 @@ export async function keepEnglishCards(uid, words) {
   } catch { /* reviewing still works, only not offline */ }
 }
 
-// Signed out, or not invited: the copy goes and the English side is hidden again.
+// Signed out, or not invited: the copy and the clips of its sentences go, and the English side is hidden again.
 export async function forgetEnglishCards() {
   setEnglishAccess(false);
-  try { if (await caches.delete(STORE)) announce(); } catch { /* nothing was kept */ }
+  try {
+    await caches.delete(VOICE_STORE);
+    if (await caches.delete(STORE)) announce();
+  } catch { /* nothing was kept */ }
 }
 
 // 'loading' → 'signed-out' | 'denied' | 'error' | 'ok'. stale: LangLoop did not answer, so the cards are older ones.
