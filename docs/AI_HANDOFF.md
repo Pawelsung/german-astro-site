@@ -40,6 +40,7 @@
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
+- [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0、M1 已於 2026-12-28 併回最新主線（原分支 `claude/serene-ardinghelli-fdfe0a`），未 push、未部署；接著做 M2，兩段一起上線（使用者 2026-12-28 決定）。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
 - [ ] 英文區：E1、E2、E3 已於 2026-12-27 上線；接著等使用者用自己的帳號試用，再做 E4（練習題，先補規格）。見 `docs/英文區規劃書.md`。
 - [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
 - [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
@@ -281,6 +282,28 @@ CSS class（`src/styles/global.css` 檔尾）：
 - 正式站現在是 5 個主題 46 張圖。一般 `npm run build` 建出來的就是正式內容，不用再排除草稿。
 - 沒驗證：真實手機、音檔實際出聲、登入後的同步、母語者複核。
 - 沒做：字庫 43 筆「可以更好」，使用者選擇先不改。
+
+### 2026-12-24 單字記憶提升：M0 拆檔、M1 排程規則（Claude Code；已 commit 在分支 `claude/serene-ardinghelli-fdfe0a`，未 push、未部署）
+
+依 `docs/vocab-memory-plan.md` 做完 M0 與 M1，實作結果、模擬數字、和規劃書不同的六處都寫在該檔的「M0、M1 實作結果」。
+
+- 做了什麼：
+  - M0：`ReviewApp.jsx` 拆出 `src/components/review/`（`ReviewParts.jsx`、`WordCard.jsx`、`ReviewSettings.jsx`），行為不變。
+  - M1（`reviewStore.mjs`、`reviewQueue.mjs`）：有點印象降一盒；常忘字間隔減半（`isHard`）與「忘過 N 次」標示（`isLeech`）；每日新字上限（設定頁可改，預設 5）；湊不滿目標的短日提早完成（`shortDayGoal`、`planToday`、`dayDone.goal`）；「再做 5 個」先清到期字；心智圖加入的字算新字（`isWaiting`）；低級回顧字從盒 3 起算（每週抽考仍是盒 5）；第 1 課聽寫與詞性題對錯都不動複習紀錄、用提示答對不升級、差一點的錯記有點印象、同一天重複答錯只算一次；字卡要先翻面才能記「記住了」。
+  - 新增只存本機的統計 `gw-review-stats-v1`（`src/lib/reviewStats.mjs`），不同步。
+  - 每字 8 欄的儲存格式沒有變，不需要遷移；`settings` 多了 `newPerDay` 和 `dayDone.goal`，舊版程式讀到會保留或忽略。
+- 驗證了什麼：`npm test` 270 個通過；`npx astro build` 41 頁；180 天模擬（`tests/review-simulation.test.mjs`，含每週抽考、三個時區）；四個面向的獨立審查加查證，22 項中成立的都已修正或寫進規劃書的已知限制；release-checker 上線檢查（沒有擋上線的問題，文件不符處已改）；ux-reviewer 介面檢查（手機 375 與桌面、深淺色，指定的 7 項都通過；回報的首頁字數多報、心智圖加字後沒有說明、設定改了當天不生效，已改文字並在瀏覽器確認）。
+- 還沒做：push 與併回主線；部署（要在主目錄用 `.env` 建置並跑 `npm run check:deploy`）；兩台裝置登入實測；「忘過 N 次」標示與同一天重複答錯只算一次，審查後的版本只有測試、沒有在瀏覽器看過；首頁到期數排除字池外 429 筆；常忘字門檻等使用者匯出備份後校正。介面檢查另外看到三個原本就有的小問題（複習頁 Enter／→ 沒作用、動詞卡多一個「-」標籤、手機選程度頁最後一行只剩「改。」），沒有處理。
+- 注意：併入 `claude/mindmap-shop-travel` 時 `ReviewApp.jsx` 會衝突兩處（那邊改了 genderKey → nounGender，這邊已拆檔）：兩處都保留這邊的版本，再到 `review/WordCard.jsx` 匯入 `nounGender`，把 `genderKey(article)` 改成 `nounGender({ article, word, plural })`；漏做不會報錯，但複數名詞的顏色修正會消失。改複習流程時，「開頁面要補幾個字、今天算不算完成」一律走 `planToday`，不要在元件裡另外算。
+- 下一步：問過使用者再 push、併回、部署；之後是 M2（先回想再驗證、全部四選一）。
+
+### 2026-12-24 單字記憶提升：規劃書草案（Claude Code；只有規劃，沒有改程式，未 commit）
+- 起因：使用者說很難記住德文字義（隔幾天就忘、看到字沒印象、相似字混淆、進句子就不懂，四種都有）。
+- 規劃書在 `docs/vocab-memory-plan.md`：原因與程式證據、M0–M6 里程碑、派工、風險、不做的事。做法是 4 個代理盤點、3 個代理提方案、1 個代理逐項挑錯，再由主工作階段整合。
+- 驗證了什麼：挑錯代理逐一對過各方案引用的行號與數字；主工作階段另外抽查了 `ReviewApp.jsx` 的 `WordCard`（例句在翻面前就顯示）、`reviewStore.mjs` 的 `rateWord`、`reviewQueue.mjs` 的佇列規則。沒有跑測試、建置或開瀏覽器。
+- 使用者已確認定案：範圍照規劃書全做；今日複習全部改四選一（不保留自評翻卡）；每日新字上限 5。
+- 還沒做：實作都還沒開始。M0 需要使用者從第 1 課匯出一份備份來校正門檻。下一步從 M0 拆 `ReviewApp.jsx`、M1 排程規則開始，開工前照慣例開選單確認派工（這兩個 lib 檔不受 `claude/mindmap-shop-travel` 影響）。
+- 提醒：語境借用的涵蓋率約 28%（B1 23%），不是早先估的 40% 以上；衍生資料一律用詞條 id 當鍵；新增進度文件會在第一次同步就上傳，規則要先部署。
 
 ### 2026-12-23 購物、交通旅行心智圖德文校對，圖、字庫、卡片都已修正（Claude Code；已上線，見上一筆）
 - 提交：心智圖 `d0e1ef8`（含 Codex 12-21 沒提交的搜尋、自測和兩個新主題）、字庫與字卡 `e681d8e`、文件 `a9529fb`。

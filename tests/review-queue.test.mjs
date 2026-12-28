@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  PLACEMENT_SIZE, advanceToday, lastSeenDay, buildDailyQueue, currentItem, getReviewSnapshot, newTodayState,
-  pickPlacement, pickWeeklyCheck, placementPassed, rateQueueItem, reconcileToday, weeklyCheckDue, withBaseline, withDayDone, withoutBaseline
+  DEFAULT_NEW_PER_DAY, PLACEMENT_SIZE, advanceToday, lastSeenDay, buildDailyQueue, currentItem, getReviewSnapshot, goalToday, newTodayState,
+  newWordsToday, pickPlacement, pickWeeklyCheck, placementPassed, planToday, rateQueueItem, reconcileToday, remainingToday, shortDayGoal, weeklyCheckDue, withBaseline,
+  withDayDone, withoutBaseline
 } from '../src/lib/reviewQueue.mjs';
-import { RATINGS, dayNumber, emptyRecord, emptyReview } from '../src/lib/reviewStore.mjs';
+import { RATINGS, dayNumber, emptyRecord, emptyReview, mergeReview, queueNewWords } from '../src/lib/reviewStore.mjs';
 
 const today = 20000;
 const DAY = 86400000;
@@ -93,7 +94,7 @@ test('reaching the goal counts each word once, and more can follow', () => {
 test('home snapshot needs no lexicon and resets with the day', () => {
   const review = reviewWith({ dailyGoal: 15 });
   due(review, 4);
-  assert.deepEqual(getReviewSnapshot({ day: today, done: 15 }, review, today), { goal: 15, done: 15, due: 4, reached: true, started: true });
+  assert.deepEqual(getReviewSnapshot({ day: today, done: 15 }, review, today), { goal: 15, done: 15, due: 4, reached: true, started: true, planned: true });
   assert.equal(getReviewSnapshot({ day: today - 1, done: 15 }, review, today).done, 0);
   assert.equal(getReviewSnapshot(null, review, today).reached, false);
 });
@@ -119,11 +120,20 @@ test('the home count and queue follow words rated on another device', () => {
   assert.equal(reconcileToday(next, review, today), next);
 });
 
-test('known-level words start high, so a correct answer keeps them learned and a miss sends them back', () => {
-  const item = { id: 'A1-1', kind: 'weekly' };
-  assert.equal(rateQueueItem(item, undefined, RATINGS.KNOW, { today, now: 1 }).b, 6);
-  assert.equal(rateQueueItem(item, undefined, RATINGS.DONT_KNOW, { today, now: 1 }).b, 1);
-  assert.equal(rateQueueItem({ id: 'x', kind: 'new' }, undefined, RATINGS.KNOW, { today, now: 1 }).b, 1);
+test('a lower-level word in the daily queue starts in the middle; the weekly check keeps its high start', () => {
+  const revisit = { id: 'A1-1', kind: 'revisit' };
+  const known = rateQueueItem(revisit, undefined, RATINGS.KNOW, { today, now: 1 });
+  assert.equal(known.b, 4);
+  assert.equal(known.d, today + 16);
+  assert.equal(rateQueueItem(revisit, undefined, RATINGS.UNSURE, { today, now: 1 }).b, 2);
+  assert.equal(rateQueueItem(revisit, undefined, RATINGS.DONT_KNOW, { today, now: 1 }).b, 1);
+  const weekly = { id: 'A1-1', kind: 'weekly' };
+  assert.equal(rateQueueItem(weekly, undefined, RATINGS.KNOW, { today, now: 1 }).b, 6);
+  assert.equal(rateQueueItem(weekly, undefined, RATINGS.UNSURE, { today, now: 1 }).b, 4);
+  assert.equal(rateQueueItem(weekly, undefined, RATINGS.DONT_KNOW, { today, now: 1 }).b, 1);
+  // A record that already exists is never reset to a starting box.
+  assert.equal(rateQueueItem(revisit, { ...emptyRecord(), b: 5, t: 1 }, RATINGS.KNOW, { today, now: 1 }).b, 6);
+  for (const kind of ['new', 'stretch', 'due']) assert.equal(rateQueueItem({ id: 'x', kind }, undefined, RATINGS.KNOW, { today, now: 1 }).b, 1);
 });
 
 test('weekly check comes once a week, only from lower levels and never from words still being learned', () => {
@@ -202,4 +212,200 @@ test('a revisit word rated this morning (before 08:00 in Taipei) still counts as
     const { items } = buildDailyQueue({ pool, review, today: day, goal: 400 });
     assert.ok(!items.some(item => item.id === 'A1-0'));
   });
+});
+
+test('the daily limit caps new words, and a day with little due is simply shorter', () => {
+  assert.equal(DEFAULT_NEW_PER_DAY, 5);
+  const none = buildDailyQueue({ pool, review: reviewWith(), today, goal: 15, newLimit: 5 });
+  assert.equal(none.items.length, 5);
+  assert.ok(none.items.every(it => it.kind !== 'due'));
+  const some = reviewWith();
+  due(some, 4);
+  assert.deepEqual(kinds(buildDailyQueue({ pool, review: some, today, goal: 15, newLimit: 5 }).items).due, 4);
+  assert.equal(buildDailyQueue({ pool, review: some, today, goal: 15, newLimit: 5 }).items.length, 9);
+  // Plenty due: three places stay open for new words, never more than the limit allows.
+  const many = reviewWith();
+  due(many, 20);
+  assert.deepEqual(kinds(buildDailyQueue({ pool, review: many, today, goal: 15, newLimit: 5 }).items), { due: 12, new: 2, stretch: 1 });
+  assert.deepEqual(kinds(buildDailyQueue({ pool, review: many, today, goal: 15, newLimit: 1 }).items), { due: 14, new: 1 });
+  assert.deepEqual(kinds(buildDailyQueue({ pool, review: many, today, goal: 15, newLimit: 0 }).items), { due: 15 });
+});
+
+test('the limit counts every word that is not due, across the whole day', () => {
+  const state = { ...newTodayState(today, 15), items: [
+    { id: 'a', kind: 'due' }, { id: 'b', kind: 'new' }, { id: 'b', kind: 'new', repeat: true }, { id: 'c', kind: 'stretch' },
+    { id: 'd', kind: 'revisit' }, { id: 'e', kind: 'weekly' }
+  ] };
+  assert.equal(newWordsToday(state), 3);
+});
+
+test('asking for more clears what is due first and only then moves on to new words', () => {
+  const review = reviewWith();
+  due(review, 8);
+  assert.deepEqual(kinds(buildDailyQueue({ pool, review, today, goal: 5, minNew: 0 }).items), { due: 5 });
+  const few = reviewWith();
+  due(few, 2);
+  const { items } = buildDailyQueue({ pool, review: few, today, goal: 5, minNew: 0 });
+  assert.equal(items.length, 5);
+  assert.deepEqual(items.slice(0, 2).map(it => it.kind), ['due', 'due']);
+});
+
+test('words waiting from a mind map take the new-word places first and never crowd out overdue words', () => {
+  const review = reviewWith();
+  due(review, 20);
+  const ids = Array.from({ length: 30 }, (_, i) => `B1-${100 + i}`);
+  const queued = queueNewWords(review, ids, new Set(pool.map(w => w.id)), { today }).review;
+  const { items } = buildDailyQueue({ pool, review: queued, today, goal: 15, newLimit: 5 });
+  // 50 records are "due today" by date, yet this is not a backlog: the 20 real ones keep their 12 places.
+  assert.deepEqual(kinds(items), { due: 12, new: 3 });
+  assert.ok(items.filter(it => it.kind === 'new').every(it => ids.includes(it.id)));
+  assert.ok(items.filter(it => it.kind === 'due').every(it => !ids.includes(it.id)));
+  // A lower-level word picked from a map is still a new word to learn, not a "known" revisit.
+  const low = queueNewWords(reviewWith(), ['A1-7'], new Set(pool.map(w => w.id)), { today }).review;
+  assert.deepEqual(buildDailyQueue({ pool, review: low, today, goal: 15, newLimit: 5 }).items[0], { id: 'A1-7', kind: 'new' });
+  assert.equal(getReviewSnapshot(null, queued, today).due, 20);
+});
+
+test('a short day is complete at what there was to do, here and on the other device', () => {
+  const state = { ...newTodayState(today, 15), items: [{ id: 'a', kind: 'due' }, { id: 'b', kind: 'new' }, { id: 'a', kind: 'due', repeat: true }, { id: 'w', kind: 'weekly' }], pos: 1, done: 1 };
+  assert.equal(shortDayGoal(state, 15), 2);
+  assert.equal(shortDayGoal(state, 2), 0);
+  assert.equal(shortDayGoal(newTodayState(today, 15), 15), 0);
+  const review = reviewWith({ dailyGoal: 15 });
+  const stored = { day: today, done: 1, goal: 2, short: true };
+  assert.deepEqual(getReviewSnapshot(stored, review, today), { goal: 2, done: 1, due: 0, reached: false, started: true, planned: true });
+  assert.equal(getReviewSnapshot({ ...stored, done: 2 }, review, today).reached, true);
+  // Yesterday's short day says nothing about today.
+  assert.equal(getReviewSnapshot({ ...stored, day: today - 1 }, review, today).goal, 15);
+  // The lower goal travels with the day's count, so the other device also sees the day as done.
+  const there = reviewWith({ dailyGoal: 15 });
+  review.settings = withDayDone(review.settings, today, 2, 50, 2);
+  const merged = mergeReview(there, review);
+  assert.equal(goalToday(merged.settings, today), 2);
+  assert.equal(getReviewSnapshot(null, merged, today).reached, true);
+  assert.equal(goalToday(merged.settings, today + 1), 15);
+  assert.deepEqual(withDayDone(there.settings, today, 3, 60).dayDone, { day: today, done: 3 });
+});
+
+test('words waiting from a map keep to the new-word limit, and keep a few places even in a backlog', () => {
+  const known = new Set(pool.map(w => w.id));
+  const ids = Array.from({ length: 40 }, (_, i) => `B1-${100 + i}`);
+  const waiting = queueNewWords(reviewWith(), ids, known, { today }).review;
+  assert.deepEqual(kinds(buildDailyQueue({ pool, review: waiting, today, goal: 15, newLimit: 5 }).items), { new: 5 });
+  // 31 due is a backlog at goal 15: no new words, except three the learner picked.
+  const behind = reviewWith();
+  due(behind, 31);
+  const picked = queueNewWords(behind, ids, known, { today }).review;
+  const { items } = buildDailyQueue({ pool, review: picked, today, goal: 15, newLimit: 5 });
+  assert.deepEqual(kinds(items), { due: 12, new: 3 });
+  assert.ok(items.filter(it => it.kind === 'new').every(it => ids.includes(it.id)));
+  assert.deepEqual(kinds(buildDailyQueue({ pool, review: picked, today, goal: 15, newLimit: 0 }).items), { due: 15 });
+  // Asking for more clears what is due first.
+  assert.deepEqual(kinds(buildDailyQueue({ pool, review: picked, today, goal: 5, minNew: 0 }).items), { due: 5 });
+  assert.deepEqual(kinds(buildDailyQueue({ pool, review: behind, today, goal: 15, newLimit: 5 }).items), { due: 15 });
+});
+
+// The steps ReviewApp takes when the page opens (startSession) and when a card is rated, with the pure functions.
+function openReview(stored, review, { perDay = 5, goalSet = 15 } = {}) {
+  let state = reconcileToday(stored || newTodayState(today, goalSet), review, today);
+  const plan = planToday(state, review.settings, today);
+  if (plan.needed > 0) {
+    const { items } = buildDailyQueue({
+      pool, review, today, goal: plan.needed, exclude: new Set(state.items.map(it => it.id)), newLimit: Math.max(0, perDay - newWordsToday(state))
+    });
+    state = { ...state, items: [...state.items, ...items] };
+  }
+  const short = plan.settled ? (plan.short ? plan.goal : 0) : shortDayGoal(state, goalSet);
+  return { ...state, goal: short || goalSet, short: !!short };
+}
+function rateNext(state, review, rating = RATINGS.KNOW) {
+  const item = currentItem(state);
+  const next = advanceToday(state, rating);
+  if (!item.repeat) {
+    review.words[item.id] = rateQueueItem(item, review.words[item.id], rating, { today, now: today * DAY });
+    if (next.done !== state.done) review.settings = withDayDone(review.settings, today, next.done, today * DAY + next.done, state.short ? state.goal : 0);
+  }
+  return next;
+}
+const more = (state, review) => ({ ...state, items: [...state.items, ...buildDailyQueue({ pool, review, today, goal: 5, exclude: new Set(state.items.map(it => it.id)), minNew: 0 }).items] });
+const copy = review => ({ words: { ...review.words }, stars: {}, settings: { ...review.settings } });
+
+test('a short day that was finished stays finished after more words and a reload', () => {
+  const review = reviewWith({ dailyGoal: 15 });
+  due(review, 2);
+  let state = openReview(null, review);
+  assert.equal(state.goal, 7);
+  assert.equal(state.short, true);
+  while (currentItem(state)) state = rateNext(state, review);
+  assert.deepEqual(review.settings.dayDone, { day: today, done: 7, goal: 7 });
+  state = more(state, review);
+  state = rateNext(rateNext(state, review), review);
+  // Reloading, or coming back from settings, plans the day again.
+  state = openReview(state, review);
+  assert.equal(state.goal, 7);
+  assert.equal(remainingToday(state), 3);
+  state = rateNext(state, review);
+  assert.deepEqual(review.settings.dayDone, { day: today, done: 10, goal: 7 });
+  assert.equal(getReviewSnapshot(state, review, today).reached, true);
+});
+
+test('words that come due after a finished short day wait for "more" instead of reopening the day', () => {
+  const review = reviewWith({ dailyGoal: 15 });
+  let state = openReview(null, review, { perDay: 3 });
+  while (currentItem(state)) state = rateNext(state, review);
+  assert.equal(review.settings.dayDone.goal, 3);
+  due(review, 10, 'B1', 1);
+  state = openReview(state, review, { perDay: 3 });
+  assert.equal(state.goal, 3);
+  assert.equal(currentItem(state), null);
+  assert.equal(getReviewSnapshot(state, review, today).reached, true);
+  assert.deepEqual(kinds(more(state, review).items.slice(state.pos)), { due: 5 });
+});
+
+test('a second device does not reopen a day finished elsewhere or hand out more new words', () => {
+  const review = reviewWith({ dailyGoal: 15 });
+  due(review, 2);
+  let state = openReview(null, review);
+  while (currentItem(state)) state = rateNext(state, review);
+  const other = openReview(null, mergeReview(reviewWith({ dailyGoal: 15 }), copy(review)));
+  assert.equal(currentItem(other), null);
+  assert.equal(other.goal, 7);
+  assert.equal(other.done, 7);
+  assert.equal(newWordsToday(other), 0);
+});
+
+test('an unfinished day still fills up when cards left the queue, second looks or not', () => {
+  const review = reviewWith({ dailyGoal: 15 });
+  due(review, 25);
+  let state = openReview(null, review);
+  assert.equal(state.short, false);
+  state = rateNext(rateNext(state, review, RATINGS.DONT_KNOW), review, RATINGS.DONT_KNOW);
+  for (let i = 0; i < 3; i++) state = rateNext(state, review);
+  // Two words still ahead were practised in lesson 1 and are no longer due.
+  for (const item of state.items.slice(state.pos).filter(it => it.kind === 'due' && !it.repeat).slice(0, 2)) review.words[item.id] = { ...review.words[item.id], d: today + 8 };
+  state = openReview(state, review);
+  assert.equal(state.done + remainingToday(state), 15);
+  assert.equal(state.short, false);
+  assert.equal(state.goal, 15);
+});
+
+test('planToday: nothing done is never settled, and a full goal met needs nothing more', () => {
+  const settings = { dailyGoal: 15 };
+  assert.deepEqual(planToday(newTodayState(today, 15), settings, today), { goal: 15, short: false, needed: 15, settled: false });
+  assert.deepEqual(planToday({ ...newTodayState(today, 15), done: 15 }, settings, today), { goal: 15, short: false, needed: 0, settled: true });
+  // Yesterday's short goal does not settle today.
+  const old = withDayDone(settings, today - 1, 4, 1, 4);
+  assert.equal(planToday({ ...newTodayState(today, 15), done: 4 }, old, today).settled, false);
+  assert.deepEqual(withDayDone(old, today, 1, 2).dayDone, { day: today, done: 1 });
+  assert.equal(planToday({ ...newTodayState(today, 15), done: 2 }, {}, today).needed, 13);
+});
+
+test('before today\'s queue exists the home page only knows an upper limit', () => {
+  const review = reviewWith({ dailyGoal: 15 });
+  assert.equal(getReviewSnapshot(null, review, today).planned, false);
+  assert.equal(getReviewSnapshot({ ...newTodayState(today - 1, 15), done: 3 }, review, today).planned, false);
+  assert.equal(getReviewSnapshot(newTodayState(today, 15), review, today).planned, true);
+  // Another device already started today.
+  review.settings = withDayDone(review.settings, today, 2, 1, 6);
+  assert.equal(getReviewSnapshot(null, review, today).planned, true);
 });

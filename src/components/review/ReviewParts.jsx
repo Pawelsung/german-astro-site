@@ -37,6 +37,18 @@ export function Notice({ title, body, children }) {
   );
 }
 
+export function ChoiceGrid({ value, options, onChange, format = String }) {
+  return (
+    <div className="calm-choices">
+      {options.map(option => (
+        <button key={option} type="button" className={option === value ? 'is-on' : ''} aria-pressed={option === value} onClick={() => onChange(option)}>
+          {format(option)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // The card is not a button, so its word is read out; revealing is a separate button covering the card
 // underneath its content (which lets taps through), with the speaker buttons as siblings, not nested inside.
 export function CardShell({ word, revealed, onReveal, speak, children }) {

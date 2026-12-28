@@ -83,8 +83,8 @@ test('flip and review cards have no button inside a button', () => {
   assert.match(read('src/hooks/useSwipe.js'), /hasAttribute\('data-swipe-surface'\)/);
   const parts = read('src/components/review/ReviewParts.jsx');
   assert.match(parts, /className="calm-card-hit"/);
-  for (const file of ['ReviewApp', 'review/ReviewParts', 'review/SavedCard']) assert.doesNotMatch(read(`src/components/${file}.jsx`), /role="button"/, file);
-  for (const file of ['ReviewApp', 'review/SavedCard']) assert.match(read(`src/components/${file}.jsx`), /<CardShell /, file);
+  for (const file of ['ReviewApp', 'review/ReviewParts', 'review/SavedCard', 'review/WordCard']) assert.doesNotMatch(read(`src/components/${file}.jsx`), /role="button"/, file);
+  for (const file of ['review/WordCard', 'review/SavedCard']) assert.match(read(`src/components/${file}.jsx`), /<CardShell /, file);
 });
 
 test('listening lines are replayed with real buttons', () => {
@@ -151,4 +151,26 @@ test('每個全域快捷鍵處理都經過 ignorePracticeKey', () => {
   }
   // Both daily reviews take their keys from the shared hook.
   for (const file of ['ReviewApp', 'EnglishReviewApp']) assert.match(read(`src/components/${file}.jsx`), /useRatingKeys\(/, file);
+});
+
+// The scheduling rules are pure functions with their own tests; these lines are where the pages hand them their inputs.
+test('the review and lesson 1 pages pass the scheduling rules what they need', () => {
+  const app = read('src/components/ReviewApp.jsx');
+  assert.match(app, /newLimit: Math\.max\(0, perDay - newWordsToday\(base\)\)/);
+  assert.match(app, /extra \? \{ minNew: 0 \}/);
+  assert.match(app, /settings\.newPerDay \?\? DEFAULT_NEW_PER_DAY/);
+  assert.match(app, /planToday\(current, review\.current\.settings, day\)/);
+  assert.match(app, /extendQueue\(current, plan\.needed\)/);
+  assert.match(app, /plan\.settled \? \(plan\.short \? plan\.goal : 0\) : shortDayGoal\(current, goal\)/);
+  assert.match(app, /withDayDone\(review\.current\.settings, day, next\.done, Date\.now\(\), state\.short \? state\.goal : 0\)/);
+  assert.match(app, /item\.kind === 'due' && before\) writeJSON\(STATS_KEY, tallyOutcome\(readJSON\(STATS_KEY, null\), before\.b, rating, day\)\)/);
+  assert.match(app, /extendQueue\(state, EXTRA_BATCH, \{ extra: true \}\)/);
+  assert.match(app, /misses=\{isLeech\(review\.current\.words\[item\.id\]\) \? review\.current\.words\[item\.id\]\.me : 0\}/);
+  assert.match(read('src/components/review/WordCard.jsx'), /\{misses > 0 && <span>忘過 \{misses\} 次<\/span>\}/);
+  assert.match(read('src/components/review/ReviewSettings.jsx'), /value=\{settings\.newPerDay \?\? DEFAULT_NEW_PER_DAY\}[^\n]*onSave\(\{ newPerDay \}\)/);
+  const lesson = read('src/components/VocabularyTrainer.jsx');
+  assert.match(lesson, /recordLessonPractice\(current, \{ mode: ui\.mode, correct, reason: check\?\.reason, hinted: hint \}\)/);
+  assert.match(lesson, /if \(known && !flipped\) \{ toggleFlip\(\); return; \}/);
+  assert.match(lesson, /if \(direction === 'right' && !flipped\) \{ setDx\(0\); onFlip\(\); return; \}/);
+  assert.match(read('src/lib/reviewBridge.js'), /applyLessonAnswer\(id, review\.words\[id\], outcome\)/);
 });

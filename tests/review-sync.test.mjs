@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { changedKeys, hashProgress, newerFormat, hashValue, readSyncState, mergeReviewValues, shouldDownload, stableStringify, writeSyncState } from '../src/lib/cloudSync.mjs';
-import { RATINGS, applyLessonAnswer, decodeReview, emptyRecord, emptyReview, encodeReview, mergeReview } from '../src/lib/reviewStore.mjs';
+import { RATINGS, applyLessonAnswer, dayNumber, decodeReview, emptyRecord, emptyReview, encodeReview, mergeReview } from '../src/lib/reviewStore.mjs';
 import { MERGED_LESSON_KEYS, PROGRESS_KEYS, collectLocalProgress, mergeRemoteProgress, readReviewValue } from '../src/lib/progressStorage.ts';
 
 const data = new Map();
@@ -97,6 +97,54 @@ test('a correct answer on a word not yet due does not advance it', () => {
   assert.equal(applyLessonAnswer('x', later, { mode: 'card', correct: true }, opts), later);
   const due = { ...emptyRecord(), b: 2, d: 100 };
   assert.equal(applyLessonAnswer('x', due, { mode: 'dictation', correct: true }, opts).b, 3);
+});
+
+test('dictation and hinted answers do not count as knowing the meaning', () => {
+  const due = { ...emptyRecord(), b: 2, d: 100 };
+  assert.equal(applyLessonAnswer('x', due, { mode: 'spell', correct: true }, opts), due);
+  assert.equal(applyLessonAnswer('x', due, { mode: 'spell', correct: false }, opts), due);
+  assert.equal(applyLessonAnswer('x', undefined, { mode: 'spell', correct: true }, opts), undefined);
+  assert.equal(applyLessonAnswer('x', due, { mode: 'cloze', correct: true, hinted: true }, opts), due);
+  assert.equal(applyLessonAnswer('x', undefined, { mode: 'produce', correct: true, hinted: true }, opts), undefined);
+  // A wrong answer still counts, hint or not.
+  assert.equal(applyLessonAnswer('x', due, { mode: 'cloze', correct: false, reason: 'wrong', hinted: true }, opts).b, 1);
+  assert.equal(applyLessonAnswer('x', due, { mode: 'cloze', correct: true, hinted: false }, opts).b, 3);
+});
+
+test('a capital or umlaut slip is half-remembered: no miss, and a word not yet due is left alone', () => {
+  for (const reason of ['capitalization', 'umlaut']) {
+    const due = { ...emptyRecord(), b: 4, d: 100 };
+    const slipped = applyLessonAnswer('x', due, { mode: 'produce', correct: false, reason }, opts);
+    assert.equal(slipped.b, 3);
+    assert.equal(slipped.me, 0);
+    assert.equal(slipped.d, 107);
+    // Not due for another 400 days: neither pushed down nor pushed further away.
+    const later = { ...emptyRecord(), b: 5, d: 500 };
+    assert.equal(applyLessonAnswer('x', later, { mode: 'produce', correct: false, reason }, opts), later);
+    const fresh = applyLessonAnswer('x', undefined, { mode: 'produce', correct: false, reason }, opts);
+    assert.equal(fresh.b, 0);
+    assert.equal(fresh.me, 0);
+    assert.equal(fresh.d, 101);
+  }
+  assert.equal(applyLessonAnswer('x', { ...emptyRecord(), b: 5, d: 500 }, { mode: 'produce', correct: false, reason: 'wrong' }, opts).b, 1);
+});
+
+test('missing the same word again in one sitting counts as forgotten once', () => {
+  const now = new Date(2026, 11, 24, 10).getTime();
+  const today = dayNumber(new Date(now));
+  const first = applyLessonAnswer('x', { ...emptyRecord(), b: 4, d: today + 9, t: 1 }, { mode: 'produce', correct: false, reason: 'wrong' }, { today, now });
+  assert.equal(first.me, 1);
+  assert.equal(first.b, 1);
+  for (const mode of ['produce', 'cloze', 'card']) {
+    assert.equal(applyLessonAnswer('x', first, { mode, correct: false, reason: 'wrong' }, { today, now: now + 60000 }), first);
+  }
+  // The next day it is a new miss.
+  const DAY = 86400000;
+  const again = applyLessonAnswer('x', first, { mode: 'produce', correct: false, reason: 'wrong' }, { today: today + 1, now: now + DAY });
+  assert.equal(again.me, 2);
+  // A word that reached box 1 by being known today has not been missed yet, so its miss counts.
+  const learned = applyLessonAnswer('y', undefined, { mode: 'card', correct: true }, { today, now });
+  assert.equal(applyLessonAnswer('y', learned, { mode: 'card', correct: false }, { today, now: now + 1 }).me, 1);
 });
 
 test('article mistakes never lower the box', () => {

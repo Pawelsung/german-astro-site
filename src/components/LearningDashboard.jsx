@@ -134,7 +134,7 @@ export default function LearningDashboard({ lessons = [] }) {
   const grammarReview = reviewLinks.reduce((sum, link) => sum + link.count, 0);
   const goal = today?.goal ?? 15;
   const done = today?.done ?? 0;
-  const headline = today?.reached ? '今天完成了' : `今日複習 ${goal} 個字`;
+  const headline = today?.reached ? '今天完成了' : today && !today.planned ? `今日複習，最多 ${goal} 個字` : `今日複習 ${goal} 個字`;
   const subline = today?.reached ? `已複習 ${done} 個字，想多做可以繼續。` : done ? `已完成 ${done} 個，還剩 ${goal - done} 個。` : '看字、想一下、翻開，一次一個就好。';
   const cta = today?.reached ? '再做幾個' : done ? '繼續複習' : '開始複習';
 

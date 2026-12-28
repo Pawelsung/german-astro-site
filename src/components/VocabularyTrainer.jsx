@@ -54,7 +54,7 @@ function posOptions(word) {
   return [answer, ...pool.slice(0, 3)].sort(() => next() - 0.5);
 }
 
-// Learn-mode card: tap or Space flips in 3D; swipe right = 記住了, left = 還不熟.
+// Learn-mode card: tap or Space flips in 3D; swipe left = 還不熟; swipe right = 記住了 once the answer is showing, before that it flips.
 function FlashCard({ word, flipped, onFlip, onRate, speak, isBack, star }) {
   const [dx, setDx] = useState(0);
   const [leaving, setLeaving] = useState(0);
@@ -63,13 +63,15 @@ function FlashCard({ word, flipped, onFlip, onRate, speak, isBack, star }) {
     threshold: SWIPE_THRESHOLD,
     onDrag: setDx,
     onSwipe: (direction) => {
+      // "記住了" needs the answer to have been seen: a right swipe on the front turns the card over instead.
+      if (direction === 'right' && !flipped) { setDx(0); onFlip(); return; }
       const dir = direction === 'right' ? 1 : -1;
       setLeaving(dir);
       setTimeout(() => { setLeaving(0); setDx(0); onRate(dir > 0); }, 200);
     }
   });
   const offset = leaving ? leaving * 600 : dx;
-  const hint = dx > 30 ? 'known' : dx < -30 ? 'unknown' : '';
+  const hint = dx > 30 ? (flipped ? 'known' : '') : dx < -30 ? 'unknown' : '';
   return <div className={`flip-wrap fx-question${isBack ? ' is-back' : ''}`}>
     <div
       className={`flip-card${dx && !leaving ? ' is-dragging' : ''}`}
@@ -85,7 +87,7 @@ function FlashCard({ word, flipped, onFlip, onRate, speak, isBack, star }) {
           <span className="vocab-pos">{POS_LABELS[word.pos] || word.pos}</span>
           <h3 lang="de">{word.article && <ArticleLabel word={word} className="vocab-article "/>}{word.word}</h3>
           <SpeakButton label="播放單字發音" onSpeak={() => speak(word.word)}/>
-          <span className="flip-tip">點一下翻面 · 左右滑動評分</span>
+          <span className="flip-tip">點一下翻面 · 看過答案再評分</span>
         </div>
         <div className="flip-face flip-back" aria-hidden={!flipped} inert={!flipped || undefined}>
           {star}
@@ -266,7 +268,7 @@ export default function VocabularyTrainer() {
     setFinishedRound(answerCue(correct, `${current.article ? `${current.article} ` : ''}${current.word}（${current.meaning}）`));
     setAnsweredWord(current); setFeedback({ correct, expected, accepted, given: value, reason: check?.reason, note: check?.note, base: cloze?.base });
     updateWord({ errors: correct ? 0 : (current.errors || 0) + 1, attempts: (current.attempts || 0) + 1, correct: (current.correct || 0) + Number(correct) });
-    recordLessonPractice(current, { mode: ui.mode, correct, reason: check?.reason });
+    recordLessonPractice(current, { mode: ui.mode, correct, reason: check?.reason, hinted: hint });
     setSession(s => ({ done: s.done + 1, correct: s.correct + Number(correct) }));
   }
   function move(delta) {
@@ -288,8 +290,10 @@ export default function VocabularyTrainer() {
     setFlipped(v => !v); if (!flipped) updateWord({ seen: (current.seen || 0) + 1 });
   }
   function rateCard(known) {
-    setIsBack(false);
     if (!current) return;
+    // "記住了" before seeing the answer proves nothing: the button, key 2 and a right swipe turn the card over instead.
+    if (known && !flipped) { toggleFlip(); return; }
+    setIsBack(false);
     const finished = answerCue(known, `${current.article ? `${current.article} ` : ''}${current.word}（${current.meaning}）`);
     updateWord({ errors: known ? 0 : (current.errors || 0) + 1, attempts: (current.attempts || 0) + 1, correct: (current.correct || 0) + Number(known) });
     recordLessonPractice(current, { mode: 'card', correct: known });

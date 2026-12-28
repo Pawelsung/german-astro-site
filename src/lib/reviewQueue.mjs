@@ -1,5 +1,5 @@
 // Picks what to study today. Pure functions; `pool` is [{ id, level }] from the lexicon index.
-import { RATINGS, dayNumber, emptyRecord, hashText, rateWord } from './reviewStore.mjs';
+import { DEFAULT_DAILY_GOAL, RATINGS, dayNumber, emptyRecord, hashText, isWaiting, rateWord } from './reviewStore.mjs';
 
 export const TODAY_KEY = 'gw-review-today-v1';
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -7,10 +7,12 @@ export const EXTRA_BATCH = 5;
 export const WEEKLY_CHECK_SIZE = 10;
 export const PLACEMENT_SIZE = 40;
 const MIN_NEW_SLOTS = 3;
+// Few new words a day leaves the effort for keeping the old ones; a day with little due simply ends early.
+export const DEFAULT_NEW_PER_DAY = 5;
 const RETURN_AFTER_DAYS = 30;
 // Ten places: seven at the learner's level, two one level up, one from the levels below.
 const SLOT_PATTERN = ['main', 'main', 'stretch', 'main', 'main', 'main', 'low', 'main', 'stretch', 'main'];
-const KIND_OF_SLOT = { main: 'new', stretch: 'stretch', low: 'revisit' };
+const KIND_OF_SLOT = { waiting: 'new', main: 'new', stretch: 'stretch', low: 'revisit' };
 
 const dailyOrder = (day, id) => hashText(`${day}:${id}`);
 // The local calendar day of the last rating, counted like `today` (dayNumber). Dividing the timestamp by a day
@@ -22,10 +24,12 @@ function candidates({ pool, review, today, exclude }) {
   const rank = LEVELS.indexOf(level);
   const next = LEVELS[rank + 1];
   const baseline = review.settings.baseline || {};
-  const groups = { due: [], main: [], stretch: [], low: [] };
+  const groups = { due: [], waiting: [], main: [], stretch: [], low: [] };
   for (const word of pool) {
     if (exclude.has(word.id)) continue;
     const record = review.words[word.id];
+    // Words added from a mind map wait as new words; counted as due they would push truly overdue words back.
+    if (isWaiting(record)) { groups.waiting.push(word.id); continue; }
     if (record && record.d <= today) { groups.due.push(word.id); continue; }
     const wordRank = LEVELS.indexOf(word.level);
     if (wordRank < rank) {
@@ -34,6 +38,7 @@ function candidates({ pool, review, today, exclude }) {
     else if (!record && word.level === next) groups.stretch.push(word.id);
   }
   const byDay = (a, b) => dailyOrder(today, a) - dailyOrder(today, b) || (a < b ? -1 : 1);
+  groups.waiting.sort(byDay);
   groups.main.sort(byDay);
   groups.stretch.sort(byDay);
   groups.low.sort(byDay);
@@ -46,31 +51,49 @@ function candidates({ pool, review, today, exclude }) {
   return groups;
 }
 
-export function buildDailyQueue({ pool, review, today, goal, exclude = new Set(), slot = 0 }) {
+// `newLimit` caps the words that are not due (new, one level up, lower-level revisits); words the learner picked
+// from a mind map take those places first. `minNew` is how many places stay open for them when plenty is due.
+export function buildDailyQueue({ pool, review, today, goal, exclude = new Set(), slot = 0, newLimit = Infinity, minNew = MIN_NEW_SLOTS }) {
   const groups = candidates({ pool, review, today, exclude });
   const backlog = groups.due.length > goal * 2;
-  const dueLimit = backlog ? goal : Math.max(1, goal - MIN_NEW_SLOTS);
+  const reserved = Math.max(0, Math.min(minNew, newLimit));
+  // A backlog pauses new words, except the ones the learner picked: those keep the reserved places, or a word
+  // added from a mind map would not show up until the backlog is gone.
+  const picked = backlog ? Math.min(groups.waiting.length, reserved, goal - 1) : 0;
+  const dueLimit = backlog ? goal - picked : Math.max(1, goal - reserved);
   const items = groups.due.splice(0, dueLimit).map(id => ({ id, kind: 'due' }));
+  for (let i = 0; i < picked; i++) items.push({ id: groups.waiting.shift(), kind: 'new' });
 
   let cursor = slot;
+  let added = 0;
   if (!backlog) {
-    while (items.length < goal) {
+    while (items.length < goal && added < newLimit) {
+      if (groups.waiting.length) { items.push({ id: groups.waiting.shift(), kind: 'new' }); added++; continue; }
       const wanted = SLOT_PATTERN[cursor % SLOT_PATTERN.length];
       // When a group runs out its place passes on, so the long-run mix stays as close as the words allow.
       const source = [wanted, 'main', 'stretch', 'low'].find(name => groups[name].length);
       if (!source) break;
       items.push({ id: groups[source].shift(), kind: KIND_OF_SLOT[source] });
       cursor++;
+      added++;
     }
   }
   while (items.length < goal && groups.due.length) items.push({ id: groups.due.shift(), kind: 'due' });
   return { items, slot: cursor % SLOT_PATTERN.length };
 }
 
-// Words that were never reviewed here but come back as known start high, so "會了" keeps them high.
+// How many of today's places for new words this queue has already used.
+export const newWordsToday = state => state.items.filter(item => item.kind !== 'due' && item.kind !== 'weekly' && !item.repeat).length;
+
+// Words that were never reviewed here but come back as known do not start at the bottom.
+// A lower-level word in the daily queue starts in the middle: one "會了" is not enough proof to put it away for two
+// months, so it reaches the top box only after being recalled at 16 and 35 days.
+// The weekly check keeps its high start: ten such words a week starting in the middle would take over half of the
+// places for due words (simulated 2026-12-24), and a miss there still sends the word back to box 1.
+const START_BOX = { revisit: 3, weekly: 5 };
 export function rateQueueItem(item, record, rating, options) {
-  const known = item.kind === 'revisit' || item.kind === 'weekly';
-  return rateWord(item.id, record || (known ? { ...emptyRecord(), b: 5 } : undefined), rating, options);
+  const start = START_BOX[item.kind];
+  return rateWord(item.id, record || (start ? { ...emptyRecord(), b: start } : undefined), rating, options);
 }
 
 export const newTodayState = (today, goal) => ({ day: today, goal, items: [], pos: 0, done: 0 });
@@ -88,7 +111,32 @@ export function advanceToday(state, rating) {
 
 // The queue itself belongs to one device; today's count travels with the review record.
 export const doneToday = (settings, today) => (settings.dayDone?.day === today ? settings.dayDone.done : 0);
-export const withDayDone = (settings, today, done, now) => ({ ...settings, dayDone: { day: today, done }, t: now });
+// `goal` is kept only on a day that ran out of words before the set goal (see shortDayGoal).
+export const withDayDone = (settings, today, done, now, goal) =>
+  ({ ...settings, dayDone: goal ? { day: today, done, goal } : { day: today, done }, t: now });
+// The goal that counts today: the set one, or a lower one when today had fewer words to give.
+export function goalToday(settings, today) {
+  const short = settings.dayDone?.day === today ? settings.dayDone.goal : 0;
+  return short > 0 ? Math.min(settings.dailyGoal, short) : settings.dailyGoal;
+}
+// With few words due and the new-word limit used up, the day is complete at what there was to do.
+// Returns that lower goal, or 0 when the queue fills the set goal (or holds nothing at all).
+export function shortDayGoal(state, goal) {
+  const available = state.done + remainingToday(state);
+  return available > 0 && available < goal ? available : 0;
+}
+// Cards still ahead that count towards the day: not second looks, not the weekly check.
+export const remainingToday = state => state.items.slice(state.pos).filter(item => !item.repeat && item.kind !== 'weekly').length;
+
+// What opening the review should do with today's queue: how many words to add and which goal applies.
+// Once the day's goal is met it stays met: words asked for afterwards, words that came due later in the day, and
+// a second device opening the review do not reopen a finished day or hand out another round of new words.
+export function planToday(state, settings, today) {
+  const goal = settings.dailyGoal || DEFAULT_DAILY_GOAL;
+  const met = Math.min(goal, goalToday({ ...settings, dailyGoal: goal }, today));
+  if (state.done > 0 && state.done >= met) return { goal: met, short: met < goal, needed: 0, settled: true };
+  return { goal, short: false, needed: Math.max(0, goal - state.done - remainingToday(state)), settled: false };
+}
 
 function ratedElsewhere(item, record, today) {
   if (!record || item.repeat || item.kind === 'weekly') return false;
@@ -106,10 +154,15 @@ export function reconcileToday(state, review, today) {
 }
 
 export function getReviewSnapshot(stored, review, today) {
-  const goal = review.settings.dailyGoal;
   const done = Math.max(stored?.day === today ? stored.done : 0, doneToday(review.settings, today));
-  const due = Object.values(review.words).filter(record => record.d <= today).length;
-  return { goal, done, due, reached: done >= goal, started: done > 0 };
+  const set = goalToday(review.settings, today);
+  // This device's queue may already know that today is a short day, before the first rating has recorded it.
+  const goal = stored?.day === today && stored.short && stored.goal > 0 ? Math.min(set, stored.goal) : set;
+  const due = Object.values(review.words).filter(record => record.d <= today && !isWaiting(record)).length;
+  // Until today's queue has been built somewhere the goal is only an upper limit: with little due and the new-word
+  // limit, the day may turn out shorter.
+  const planned = stored?.day === today || review.settings.dayDone?.day === today;
+  return { goal, done, due, reached: done >= goal, started: done > 0, planned };
 }
 
 export function weeklyCheckDue(settings, today) {

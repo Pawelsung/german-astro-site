@@ -123,7 +123,8 @@ export async function loadWordMatcher() {
 // A word saved from the listening or writing page joins the review now, like a LangLoop save.
 export const addToReview = ids => importFromLangLoop(ids.map(lexiconId => ({ lexiconId, updatedAt: new Date().toISOString() })));
 
-// A mind map's unseen words join the review, due today; returns how many were added, or -1 when saving failed.
+// A mind map's unseen words join the review as new words waiting their turn (first in line for the day's new-word
+// places); returns how many were added, or -1 when saving failed.
 export async function learnFromMap(ids) {
   const { pool } = await loadLexicon();
   const { review, added } = queueNewWords(decodeReview(readStoredReview()), ids, new Set(pool.map(word => word.id)));
