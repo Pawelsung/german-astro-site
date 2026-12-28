@@ -22,6 +22,15 @@ test('180 days at goal 15 and 80 percent right: low boxes on time, high boxes a 
   assert.ok(run.introduced >= 250, `${run.introduced} new words in 180 days`);
 });
 
+test('the cards actually gone through a day: questions, first looks at new words and second looks', t => {
+  const run = simulateReview();
+  t.diagnostic(`每天實際要點過的卡（考題＋認識卡＋重考）：平均 ${run.shownPerDay}，最多 ${run.maxShown}`);
+  assert.ok(run.shownPerDay > 15 && run.shownPerDay <= 15 * 1.4, `${run.shownPerDay} cards on average`);
+  assert.ok(run.maxShown <= 15 * 2, `${run.maxShown} cards on the longest day`);
+  // The very first day is five new words: each is shown once and asked once, plus whatever was missed.
+  assert.ok(simulateReview({ days: 1, known: 1, unsure: 0 }).shownPerDay === 10);
+});
+
 test('the first days hold to the new-word limit instead of fifteen new words at once', () => {
   assert.equal(simulateReview({ days: 1 }).maxCards <= 6, true);
   assert.equal(simulateReview({ days: 1 }).introduced, 5);

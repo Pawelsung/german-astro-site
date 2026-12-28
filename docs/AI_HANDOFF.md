@@ -40,7 +40,8 @@
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
-- [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0、M1 已於 2026-12-28 併回最新主線（原分支 `claude/serene-ardinghelli-fdfe0a`），未 push、未部署；接著做 M2，兩段一起上線（使用者 2026-12-28 決定）。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
+- [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0～M2 已完成並檢查過（使用者 2026-12-28 同意上線）。接著是 M3 構詞線索，開工前先開選單。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
+- [ ] 字庫釋義 15 筆漏掉常用意思或不準確（4 筆錯誤：damit、können、locker、Mädchen für alles），四選一上線後影響比較大，建議先改：`docs/reviews/2026-12-28-quiz-review.md` 第 1 節。
 - [ ] 英文區：E1、E2、E3 已於 2026-12-27 上線；接著等使用者用自己的帳號試用，再做 E4（練習題，先補規格）。見 `docs/英文區規劃書.md`。
 - [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
 - [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
@@ -158,6 +159,35 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-28 單字記憶提升 M2：檢查與修正（Claude Code；german-reviewer、ux-reviewer、release-checker 三個代理 opus／high 檢查與複查；使用者用選單同意提交、推送、部署，上線結果見上一筆）
+- 位置：worktree `blissful-galileo-4a8917`，分支 `claude/great-merkle-4020e2`。三個代理只回報，主對話查證後修正，再請同一批代理複查。
+- 必修（2 項）：跨午夜在說明畫面按「下一個」會變成白畫面，跨日改成先進載入畫面再重排當天的佇列。複查時又抓到修正帶進來的一個：在日期較早的裝置上，從心智圖加入、還沒學的字會讓「載入後重排」無限循環、整頁卡死；現在排隊中的字不會被當成「別台做過」，重排也最多一次。
+- 題目：第一輪 20,845 題中約 1.1% 有兩個說得通的答案，補了約 105 組近義詞；另拆開 12 組擋得太寬的（入口／出口、因為／所以這類正是要練的）。現在每題都湊滿四個、沒有用到有疑慮的配對。選項會拿掉文法註記（`optionText`），避免從註記猜出答案。
+- 操作：選答後 350 毫秒內不收鍵與點擊；重考時選項換位置、答對只有「下一個」；最後幾個新字也會隔 3 張才考（`meetInTime`）；頁首標明新字、再考一次、每週抽考進度；完成頁寫抽考結果；載入中若別台裝置有新進度會重排；每週抽考離線打不開時不算做過、隔天才按會先進入新的一天、不考當天剛評過的字；離線時離開設定頁會說明打不開。
+- 驗證：`npm test` 411 項、建置 203 頁；瀏覽器走完一輪德文複習、每週抽考與最長的字（320、375 寬與桌面，深淺色），主控台沒有錯誤；英文複習的佇列行為和改之前完全相同。
+- 沒驗證：真手機、聲音、登入後兩台裝置同步、英文今日複習的實際畫面（要受邀帳號）；`npm run test:rules` 沒跑（規則沒有改）。
+- 沒處理：15 筆字庫釋義問題（其中 4 筆是錯誤，例如 können 漏「會；可以」）和 10 項介面建議，見 `docs/reviews/2026-12-28-quiz-review.md`。M2 的結果和跟規劃不同的地方見 `docs/vocab-memory-plan.md`。
+- 上線後要告訴使用者：複習會變難，「會了」的比例會下降，剛開始到期的字可能變多，這是正常的。
+
+### 2026-12-28 單字記憶提升 M2：四選一、認識卡、同日重考（general-purpose 代理 opus／high 實作，Claude Code 驗收；檢查結果見上一筆）
+- 位置：worktree `blissful-galileo-4a8917`，分支 `claude/great-merkle-4020e2`，改動都還在工作區（約 29 個檔）。任務單 `m2-brief.md` 和校對抽樣 `quiz-sample.md`（100 題）在 `~/Library/Application Support/Claude/side-session-notes/local_e52c18fd-7080-40e8-a458-a557b7740ee7/`。
+- 今日複習（德文）：看德文選中文；例句、冠詞作答後才出現；選對要按「會了」（KNOW）或「其實是猜的」（UNSURE），選錯當下就寫入並並排對照。新字先看認識卡，隔 3 張再考；答錯隔 3 張重考、最多 2 次。程度檢測維持自評翻卡。英文今日複習不變（`advanceToday` 用選項參數，預設等於原行為）。
+- 新檔：`src/lib/confusables.mjs`（選項）、`meaningGroups.mjs`（約 480 組中文近義詞，只用來避免兩個選項都對）、`confusions.mjs`（`gw-confusions-v1`，只存本機）、`lessonRetry.mjs`（第 1 課順序）；`lesson/ChoiceOptions.jsx`（從 `ChoiceCard` 抽出，兩邊共用）、`review/QuizCard.jsx`、`review/IntroCard.jsx`。
+- 第 1 課：答錯隔 3 題重考、結算頁「重練這幾個字」、分級字庫組內打散（字典模式不變）、換模式留在同一字、打成別的字會指出。重考與重練不寫進 `gw-review-v1`，也不清待複習標記。
+- 認識卡不另占佇列位置：同一筆往後移並加 `met` 標記，所以一個新字在所有計數裡只算一個。`gw-review-v1` 的 8 欄格式沒變。
+- 驗證：主對話重跑 `npm test` 389 項、建置 203 頁，確認 `english-review`、`ui-fixes` 測試、`savedReview.mjs`、`progressStorage.ts`、`firestore.rules`、`src/data`、`public` 都沒有改動，舊測試沒有刪斷言。代理在瀏覽器看過今日複習（375 與桌面、深淺色）和第 1 課（375）。主對話**沒有**親自看過 M2 的畫面。模擬每天實際點過的卡平均 18、最多 23 張。
+- 沒驗證：英文今日複習的實際畫面（要受邀帳號）、真手機、聲音、兩台裝置同步、第 1 課桌面寬度。`meaningGroups.mjs` 是代理自己整理的，沒有人校對。
+- 已知限制：少數功能詞用相近詞性當選項（dieser 配 wieder）；89 句例句找不到目標字，不標示；`npm test` 變成約 9 秒。
+- 下一步：german-reviewer 看 100 題有沒有兩個選項都說得通（要加擋的補進 `meaningGroups.mjs`）、ux-reviewer 看畫面、release-checker 上線檢查，三個並行、只回報，用 opus／high（使用者已選）→ 修正 → 開選單問使用者要不要 commit、推送、部署（M0～M2 一起上線）。上線說明要提到複習會變難、「會了」的比例會下降。
+
+### 2026-12-28 單字記憶提升：M0、M1 併回主線，M2 實作中（Claude Code；合併已 commit 在分支 `claude/great-merkle-4020e2`，未 push、未部署）
+- 起因：使用者問「協助記憶的部分做了嗎」。M0、M1 在 12-24 做完，但只留在 `claude/serene-ardinghelli-fdfe0a`，主線的待辦沒有這一項，所以漏掉了。使用者用選單決定：接回後繼續做 M2，兩段一起上線。
+- 合併（`dc20baa`，主線 `8e9edcd` ＋ `774dbab`）：6 個檔案衝突。`ReviewApp.jsx` 用拆檔後的版本，接上主線的 `CardShell`、`RatingButtons`、`useRatingKeys`、`LanguageSwitch`；`review/WordCard.jsx` 用 `nounGender`，只有複數的名詞維持複數色。
+- 英文今日複習也受 M1 影響：間隔規則共用，所以「有點印象降一盒、常忘字間隔減半」一起生效；每日新字上限只有德文有。
+- 驗證：`npm test` 347 項、建置 203 頁；本機瀏覽器（375px、深色、假資料）走完一輪德文複習：「忘過 4 次」標示、`die Eltern` 複數色、常忘字按「會了」只隔 2 天、短日 8 個字就完成、統計有寫入、主控台沒有錯誤。
+- 沒驗證：英文今日複習的畫面（只跑了測試）、登入後的兩台裝置。
+- 分工（使用者選的）：合併由主對話做；M2 派一個 general-purpose 代理（opus、high）；之後 german-reviewer、ux-reviewer、release-checker 檢查。
 
 ### 2026-12-28（上線）LangLoop 語音上線（Claude Code；兩邊都已推送、已部署）
 - 使用者用選單同意「commit、推送並部署」。

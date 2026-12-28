@@ -33,9 +33,14 @@ function useEffect(run, deps) {
   if (!sameDeps(own.deps, deps)) page.effects.push(() => { own.cleanup?.(); own.cleanup = run(); });
   own.deps = deps;
 }
+function useMemo(make, deps) {
+  const own = slot(() => ({}));
+  if (!sameDeps(own.deps, deps)) Object.assign(own, { value: make(), deps });
+  return own.value;
+}
 const useImperativeHandle = (ref, make, deps) => useEffect(() => { ref.current = make(); }, deps);
 const React = { Fragment: 'fragment', createElement: (type, props, ...children) => ({ type, props: { ...props, children } }) };
-const REACT = { React, useState, useRef, useCallback, useEffect, useImperativeHandle };
+const REACT = { React, useState, useRef, useCallback, useMemo, useEffect, useImperativeHandle };
 
 let loads = 0;
 export async function load(file, stubs = {}) {

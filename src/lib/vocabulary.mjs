@@ -1,4 +1,5 @@
 import { findClozeTarget } from './vocabPractice.mjs';
+import { scatterHash } from './reviewStore.mjs';
 export const POS_LABELS = { noun: '名詞', verb: '動詞', adjective: '形容詞', adverb: '副詞', 'adverb/connector': '副詞／連接詞', connector: '連接詞', conjunction: '連接詞', preposition: '介系詞', phrase: '片語', pronoun: '代名詞', determiner: '冠詞類', particle: '語氣詞', numeral: '數詞', contraction: '縮合詞', other: '其他' };
 export const wordKey = word => [word.article || '', word.word || '', word.meaning || word.translationZh || ''].map(s => String(s).trim().normalize('NFC')).join('|');
 export function normalizeVocabulary(input) {
@@ -60,6 +61,15 @@ export function chaptersFor(words) {
 export function filterVocabulary(words, { chapter = 'all', filter = 'all', mode = 'learn', query = '' } = {}) {
   const q = query.trim().toLocaleLowerCase('de');
   return words.filter(w => (chapter === 'all' || String(w.lesson || w.category) === chapter) && (filter !== 'review' || w.errors > 0) && (filter !== 'starred' || w.starred) && (filter !== 'underlined' || w.underlined === true) && (mode !== 'article' || ['der','die','das'].includes(w.article)) && (mode !== 'cloze' || findClozeTarget(w)) && (!q || `${w.article} ${w.word} ${w.altArticle ? `${w.altArticle} ${w.word} ` : ''}${w.meaning}`.toLocaleLowerCase('de').includes(q)));
+}
+// The graded banks are listed by the alphabet, where words that look alike sit side by side and give each other away.
+// Practice takes each of their groups in a fixed mixed order; the groups, their names and the dictionary stay as they are.
+export function practiceOrder(words, { preset = '', mode = 'learn' } = {}) {
+  if (mode === 'list' || !String(preset).startsWith('level-')) return words;
+  const groups = new Map();
+  for (const word of words) if (!groups.has(word.category)) groups.set(word.category, groups.size);
+  return words.map(word => [word, groups.get(word.category), scatterHash(word.id || wordKey(word))])
+    .sort((a, b) => a[1] - b[1] || a[2] - b[2] || (wordKey(a[0]) < wordKey(b[0]) ? -1 : 1)).map(([word]) => word);
 }
 export function articleExplanation(word) {
   // Nominalized adjectives and participles (der/die Angestellte) follow the person, not a free choice.

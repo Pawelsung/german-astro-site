@@ -141,6 +141,24 @@ export function checkTyped(expected, typed, { sentenceStart = false } = {}) {
   return { correct: false, reason: 'wrong' };
 }
 
+// A wrong answer that is another word of the bank: the learner wrote a real word, only not this one.
+// `reason` is what checkTyped found; a slip in the asked word itself (capitals, article) is not another word.
+export function typedOtherWord(words, typed, current, reason = 'wrong') {
+  const got = tidy(typed);
+  const own = [...productionAnswers(current), squash(current.word)];
+  if (!got || reason === 'missing-article' || own.includes(got)) return null;
+  const others = words.filter((word) => word.word !== current.word || word.article !== current.article);
+  const named = (text) => (word) => productionAnswers(word).some((answer) => text(answer) === text(got));
+  const bare = got.replace(/^(der|die|das)\s+/i, '');
+  const plain = (text) => text;
+  const fold = (text) => text.toLocaleLowerCase('de');
+  const exact = others.find(named(plain)) || (bare === got && others.find((word) => squash(word.word) === got && word.word !== current.word));
+  if (exact) return exact;
+  if (reason !== 'wrong') return null;
+  // Written small, or with the wrong article: still that other word.
+  return others.find(named(fold)) || others.find((word) => fold(squash(word.word)) === fold(bare) && fold(word.word) !== fold(current.word)) || null;
+}
+
 // Said after a right answer that was written another accepted way.
 export function correctNote(note, word) {
   if (note === 'reflexive') return `完整形式是 ${word.word}，記得連 sich 一起記。`;

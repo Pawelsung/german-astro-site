@@ -608,6 +608,8 @@ body:has(.calm-page) .theme-switcher { display: none; }
 .calm-session { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }
 .calm-card { position: relative; flex: 1; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 56px 22px 24px; border-radius: 28px; background: var(--calm-surface); border: 1px solid var(--calm-line); text-align: center; cursor: pointer; }
 .calm-card.is-revealed { cursor: default; }
+/* A question's card holds only the word; the options below need the room on a small phone. */
+.calm-card.is-quiz { min-height: 200px; cursor: default; }
 .calm-card:focus-visible, .calm-icon:focus-visible, .calm-rate:focus-visible, .calm-primary:focus-visible, .calm-secondary:focus-visible, .calm-choices button:focus-visible, .today-cta:focus-visible { outline: 3px solid var(--calm-accent); outline-offset: 2px; }
 .calm-card-sound { position: absolute; top: 8px; right: 8px; }
 /* Review card before revealing: a full-card button underneath the content, which lets taps through except on its own buttons. */
@@ -641,7 +643,8 @@ body:has(.calm-page) .theme-switcher { display: none; }
 .calm-source { max-width: 100%; overflow-wrap: anywhere; text-align: left; line-height: 1.4; text-decoration: underline; text-decoration-color: var(--calm-line); text-underline-offset: 4px; }
 .calm-note { font-size: 13px; line-height: 1.5; color: var(--calm-muted); }
 .calm-answer-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-/* A saved card can be longer than the screen; the ratings stay in reach (as .lc-feedback's button does). */
+.calm-answer-actions > .calm-primary { gap: 8px; width: 100%; }
+/* A saved or a new card can be longer than the screen; its buttons stay in reach (as .lc-feedback's button does). */
 .calm-answer-actions.is-sticky { position: sticky; bottom: 0; z-index: 3; margin: 0 -16px; padding: 8px 16px max(12px, env(safe-area-inset-bottom)); background: var(--calm-bg); }
 .calm-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 .calm-actions-two { grid-template-columns: repeat(2, 1fr); }
@@ -854,6 +857,8 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .lc-sentence.is-center { text-align: center; font-size: clamp(28px, 9vw, 38px); font-weight: 800; }
 .lc-blank { display: inline-block; width: 4em; margin: 0 0.15em; border-bottom: 3px solid var(--calm-accent); }
 .lc-filled { margin: 0 0.1em; padding: 0 0.3em; border-radius: 8px; background: var(--calm-soft); color: var(--calm-accent); font-weight: 800; text-decoration: underline; text-decoration-color: var(--calm-accent); text-underline-offset: 0.15em; }
+/* In an example the marked word can stand before a comma or full stop, which must not drift away from it. */
+.calm-example .lc-filled { margin: 0; padding: 0 0.12em; border-radius: 6px; }
 .lc-fact { padding: 10px 14px; border-radius: 14px; background: var(--calm-bg); font-size: 15px; line-height: 1.5; }
 .lc-fact small { margin-right: 8px; font-size: 13px; font-weight: 800; color: var(--calm-muted); }
 .lc-sub { font-size: 15px; font-weight: 700; color: var(--calm-muted); }
@@ -881,6 +886,21 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 .lc-feedback .calm-primary { gap: 8px; margin-top: 6px; }
 /* The next button stays on screen even when a long explanation is taller than the viewport. */
 .lc-feedback > .calm-primary:last-child { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 1; }
+.lc-feedback > .calm-actions:last-child { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 1; margin-top: 6px; }
+/* The word cards' own parts inside the daily review's explanation: left-aligned, and moving in with the panel, not on their own. */
+.quiz-feedback .fx-enter { animation: none; }
+.quiz-feedback .calm-answer { align-items: flex-start; }
+.quiz-feedback .calm-tags { justify-content: flex-start; }
+.quiz-feedback :is(.calm-tags span, .calm-example) { background: var(--calm-surface); }
+.quiz-feedback .calm-link { align-self: flex-start; }
+.quiz-feedback .calm-article { font-size: inherit; }
+.quiz-word { font-size: 20px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; }
+/* In the narrow columns a word moves to the next line as a whole; only one wider than the column is broken. */
+.quiz-word > span:last-child { display: inline-block; max-width: 100%; }
+.quiz-contrast { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.quiz-contrast > div { min-width: 0; padding: 10px 12px; border-radius: 14px; background: var(--calm-surface); font-size: 15px; line-height: 1.5; color: var(--calm-muted); }
+.quiz-contrast .quiz-word { font-size: 18px; color: var(--calm-ink); }
+.quiz-contrast strong { font-weight: 700; color: var(--calm-ink); }
 .dark .calm-bar, .dark .picker-head { background: transparent !important; }
 .lc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .lc-actions { display: flex; gap: 6px; }

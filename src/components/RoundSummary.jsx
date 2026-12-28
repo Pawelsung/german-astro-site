@@ -24,10 +24,13 @@ export function RoundPill() {
 }
 
 // Same page as the result of lessons 2–9 (LessonApp); data-round-summary keeps the practice keys off while it is shown.
-export function RoundResult({ summary, onAgain }) {
+// `missed` is how many words of this round can be practised again right away.
+export function RoundResult({ summary, onAgain, missed = 0, onRetry }) {
   const [activity] = useState(() => getActivity());
   const [today] = useState(() => readTodayReview());
   const actionRef = useRevealOnShow(summary);
+  // A word missed twice in the round is listed once.
+  const mistakes = [...new Set(summary.mistakes)];
 
   return <section className="lf-start fx-enter" data-round-summary>
     <p className="lf-kicker">這一輪完成</p>
@@ -36,14 +39,15 @@ export function RoundResult({ summary, onAgain }) {
     {today && <p className="lf-today">今日複習 <strong>{today.done} / {today.goal}</strong> 個字{today.reached ? '，今天的目標完成了' : ''}</p>}
     {activity && <p className="lf-today-sub">今天共作答 {activity.todayAnswered} 題 · 連續 {activity.streak || 1} 天</p>}
     <button ref={actionRef} type="button" className="calm-primary" onClick={onAgain}>再來一輪</button>
+    {missed > 0 && <button type="button" className="calm-secondary" onClick={onRetry}>重練這幾個字</button>}
     <div className="lf-links">
       <button type="button" className="calm-link" onClick={openConcept}>看 1 分鐘重點</button>
       {today && !today.reached && <a className="calm-link" href="/review/">去完成今日複習</a>}
       <a className="calm-link" href="/">回首頁</a>
     </div>
-    {summary.mistakes.length > 0 && <div className="lf-mistakes">
+    {mistakes.length > 0 && <div className="lf-mistakes">
       <p>這幾題再看一次：</p>
-      <ul>{summary.mistakes.map((label, index) => <li key={`${label}-${index}`} lang="de">{label}</li>)}</ul>
+      <ul>{mistakes.map(label => <li key={label} lang="de">{label}</li>)}</ul>
     </div>}
   </section>;
 }

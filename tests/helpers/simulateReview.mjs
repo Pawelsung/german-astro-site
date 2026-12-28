@@ -1,7 +1,7 @@
 // Plays the daily review for many days with the real queue and rating rules, to see what a rule change does to
 // the daily load. Deterministic: the same options always give the same numbers, in any time zone.
 import { RATINGS, emptyReview, queueNewWords } from '../../src/lib/reviewStore.mjs';
-import { buildDailyQueue, newTodayState, newWordsToday, pickWeeklyCheck, rateQueueItem, withBaseline } from '../../src/lib/reviewQueue.mjs';
+import { RETRIES, buildDailyQueue, needsIntro, newTodayState, newWordsToday, pickWeeklyCheck, rateQueueItem, withBaseline } from '../../src/lib/reviewQueue.mjs';
 
 // Roughly the real pool: words that can be reviewed, per level.
 const SIZES = { A1: 780, A2: 1190, B1: 1750, B2: 170 };
@@ -18,6 +18,7 @@ export function simulateReview({ days = 180, goal = 15, newPerDay = 5, known = 0
   const pool = simulatedPool();
   const ids = new Set(pool.map(word => word.id));
   const next = random(seed);
+  const again = random(seed + 77); // its own numbers, so counting second looks changes none of the results above
   const start = 20000;
   let review = emptyReview();
   review.settings = { ...review.settings, level, dailyGoal: goal };
@@ -25,6 +26,7 @@ export function simulateReview({ days = 180, goal = 15, newPerDay = 5, known = 0
   let slot = 0;
   const late = {};
   const perDay = [];
+  const shownPerDay = [];
   const introduced = new Set();
   const levels = {};
   let studied = 0;
@@ -37,6 +39,7 @@ export function simulateReview({ days = 180, goal = 15, newPerDay = 5, known = 0
     const built = buildDailyQueue({ pool, review, today, goal, slot, newLimit: Math.max(0, newPerDay - newWordsToday(state)) });
     slot = built.slot;
     let cards = 0;
+    let shown = 0;
     const checked = weekly && n % 7 === 6 ? pickWeeklyCheck({ pool, review, today, exclude: new Set(built.items.map(it => it.id)) }) : [];
     for (const item of [...built.items, ...checked]) {
       const record = review.words[item.id];
@@ -49,9 +52,13 @@ export function simulateReview({ days = 180, goal = 15, newPerDay = 5, known = 0
       if (rating === RATINGS.DONT_KNOW) { cards++; if (record && record.b >= 4) missesAfterBox4++; }
       review.words[item.id] = rateQueueItem(item, record, rating, { today, now: new Date(1970, 0, 1 + today, 12).getTime() });
       cards++;
+      // What the learner goes through on screen: the first look at a new word, the question, and the second looks.
+      shown += needsIntro(item) ? 2 : 1;
+      if (rating === RATINGS.DONT_KNOW) for (let look = 1; look <= RETRIES.looks; look++) { shown++; if (again() < known + unsure) break; }
     }
     studied++;
     perDay.push(cards);
+    shownPerDay.push(shown);
   }
   const end = start + days;
   const records = Object.values(review.words);
@@ -65,6 +72,8 @@ export function simulateReview({ days = 180, goal = 15, newPerDay = 5, known = 0
     introducedByLevel: levels,
     cardsPerDay: +(active.reduce((a, b) => a + b, 0) / Math.max(active.length, 1)).toFixed(1),
     maxCards: Math.max(0, ...active),
+    shownPerDay: +(shownPerDay.reduce((a, b) => a + b, 0) / Math.max(studied, 1)).toFixed(1),
+    maxShown: Math.max(0, ...shownPerDay),
     lateness,
     lateBoxes1to5: lowBoxes.count ? +(lowBoxes.total / lowBoxes.count).toFixed(1) : 0,
     boxes,

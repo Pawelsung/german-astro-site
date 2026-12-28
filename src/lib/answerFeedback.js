@@ -122,6 +122,9 @@ export function ignorePracticeKey(event) {
   return !!document.querySelector('[data-round-summary], dialog[open]');
 }
 
+// Right after a new card or answer appears, keys meant for the one before it are not taken for it.
+export const KEY_PAUSE = 350;
+
 // 1–9 picks an option while unanswered; Enter / → goes to the next question once answered.
 export function useAnswerShortcuts({ options = [], answered, onSelect, onNext, enabled = true }) {
   const latest = useRef({});

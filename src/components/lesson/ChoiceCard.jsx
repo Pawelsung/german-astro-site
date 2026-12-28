@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { CheckCircle, XCircle } from 'lucide-react';
+import ChoiceOptions from './ChoiceOptions.jsx';
 import SpeakButton from './SpeakButton.jsx';
 import { useAnswerShortcuts, useRevealOnShow } from '../../lib/answerFeedback';
 import { shuffle } from '../../lib/lessonRound.mjs';
@@ -36,18 +37,7 @@ export default function ChoiceCard({ tag, level, hint, prompt, options, answer, 
       {hint && <p className="lc-hint" style={{ visibility: picked ? 'hidden' : undefined }} aria-hidden={!!picked}>{hint}</p>}
       <div className="lc-body">{prompt(picked)}</div>
     </div>
-    <div className={`lc-options${wide ? ' is-wide' : ''}`}>
-      {order.map((option, index) => {
-        const state = !picked ? 'open' : option === answer ? 'right' : option === picked ? 'wrong' : 'muted';
-        return <button key={option} type="button" data-answer-option data-state={state} disabled={!!picked} lang={optionLang} onClick={() => choose(option)}
-          className={`lc-option${state === 'right' ? ' fx-correct' : state === 'wrong' ? ' fx-wrong' : ''}`}>
-          {index < 9 && <span className="kbd-hint" style={{ visibility: picked ? 'hidden' : undefined }} aria-hidden="true">{index + 1}</span>}
-          {state === 'right' && <CheckCircle size={20} className="lc-option-mark" aria-hidden="true"/>}
-          {state === 'wrong' && <XCircle size={20} className="lc-option-mark" aria-hidden="true"/>}
-          <span>{formatOption(option)}</span>
-        </button>;
-      })}
-    </div>
+    <ChoiceOptions options={order} picked={picked} answer={answer} wide={wide} lang={optionLang} formatOption={formatOption} onChoose={choose}/>
     {picked ? <div ref={feedbackRef} role="status" className="lc-feedback fx-enter" data-correct={correct}>
       <p className="lc-verdict">{correct ? <CheckCircle size={20}/> : <XCircle size={20}/>}{correct ? '答對了' : wrongTitle}</p>
       {solved && <p className="lc-solved" lang={solvedLang}>

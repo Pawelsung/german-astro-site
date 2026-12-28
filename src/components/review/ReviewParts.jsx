@@ -12,6 +12,12 @@ export const RATING_BUTTONS = [
   { rating: RATINGS.KNOW, label: '會了', tone: 'know' }
 ];
 
+// After the right meaning was picked in the German review: knowing it and guessing it are told apart by the learner.
+export const CONFIRM_BUTTONS = [
+  { rating: RATINGS.UNSURE, label: '其實是猜的', tone: 'unsure' },
+  { rating: RATINGS.KNOW, label: '會了', tone: 'know' }
+];
+
 export function PageFrame({ left, center, right, children }) {
   return (
     <div className="calm-page">
@@ -61,10 +67,10 @@ export function CardShell({ word, revealed, onReveal, speak, children }) {
   );
 }
 
-export function RatingButtons({ onRate }) {
+export function RatingButtons({ onRate, buttons = RATING_BUTTONS }) {
   return (
-    <div className="calm-actions">
-      {RATING_BUTTONS.map((button, index) => (
+    <div className={`calm-actions${buttons.length === 2 ? ' calm-actions-two' : ''}`}>
+      {buttons.map((button, index) => (
         <button key={button.rating} type="button" className="calm-rate" data-tone={button.tone} onClick={() => onRate(button.rating)}>
           {button.label}<kbd className="kbd-hint">{index + 1}</kbd>
         </button>
@@ -73,18 +79,18 @@ export function RatingButtons({ onRate }) {
   );
 }
 
-// Space reveals, 1–3 rate.
-export function useRatingKeys({ enabled, revealed, onReveal, onRate }) {
+// Space reveals, 1–3 rate. `ready` says whether a rating key counts yet (KEY_PAUSE after a new card or answer).
+export function useRatingKeys({ enabled, revealed, onReveal, onRate, buttons = RATING_BUTTONS, ready = () => true }) {
   const latest = useRef({});
-  latest.current = { revealed, onReveal, onRate };
+  latest.current = { revealed, onReveal, onRate, buttons, ready };
   useEffect(() => {
     if (!enabled) return undefined;
     const onKey = event => {
       if (ignorePracticeKey(event)) return;
       const now = latest.current;
       if (!now.revealed && event.key === ' ') { event.preventDefault(); now.onReveal(); return; }
-      const button = RATING_BUTTONS[Number(event.key) - 1];
-      if (now.revealed && button) now.onRate(button.rating);
+      const button = now.buttons[Number(event.key) - 1];
+      if (now.revealed && button && now.ready()) now.onRate(button.rating);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

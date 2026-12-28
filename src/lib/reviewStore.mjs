@@ -29,6 +29,14 @@ export function hashText(text) {
   for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
   return hash;
 }
+// hashText of two texts that differ only at the end lands close together, so sorting by it keeps them side by side.
+// Mixed once more, neighbours scatter: use this one to put things in a fixed but shuffled order.
+export function scatterHash(text) {
+  let hash = hashText(text);
+  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
+  hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35);
+  return (hash ^ (hash >>> 16)) >>> 0;
+}
 export const topBoxInterval = id => 60 + (hashText(id) % 31);
 export const intervalFor = (box, id) => (box >= TOP_BOX ? topBoxInterval(id) : INTERVALS[Math.max(0, box)]);
 

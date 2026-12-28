@@ -91,6 +91,9 @@ export const newWordsToday = state => state.items.filter(item => item.kind !== '
 // The weekly check keeps its high start: ten such words a week starting in the middle would take over half of the
 // places for due words (simulated 2026-12-24), and a miss there still sends the word back to box 1.
 const START_BOX = { revisit: 3, weekly: 5 };
+// The box a word counts as for its question: the one it had before it was answered today (kept in `item.box` for the
+// second looks, because a miss has already put the record back to box 1).
+export const boxOf = (item, record) => item.box ?? record?.b ?? START_BOX[item.kind] ?? 0;
 export function rateQueueItem(item, record, rating, options) {
   const start = START_BOX[item.kind];
   return rateWord(item.id, record || (start ? { ...emptyRecord(), b: start } : undefined), rating, options);
@@ -99,14 +102,45 @@ export function rateQueueItem(item, record, rating, options) {
 export const newTodayState = (today, goal) => ({ day: today, goal, items: [], pos: 0, done: 0 });
 export const currentItem = state => state.items[state.pos] || null;
 
-export function advanceToday(state, rating) {
+// How the German review brings words back within the same sitting: three other cards in between, at most two more looks.
+export const RETRY_GAP = 3;
+export const RETRIES = { gap: RETRY_GAP, looks: 2 };
+
+// A missed word comes back in the same sitting; those further looks change no record and do not count.
+// By default once, at the end of the queue (the English review); `gap` cards later and up to `looks` times when given.
+// `item.repeat` is the number of the look; `true`, as stored by earlier versions, is the first.
+export function advanceToday(state, rating, { gap = Infinity, looks = 1, box } = {}) {
   const item = currentItem(state);
   if (!item) return state;
   const items = [...state.items];
-  // A missed word comes back once in the same sitting; that second look changes no record.
-  if (rating === RATINGS.DONT_KNOW && !item.repeat) items.push({ ...item, repeat: true });
+  const seen = Number(item.repeat || 0);
+  if (rating === RATINGS.DONT_KNOW && seen < looks) {
+    const again = { ...item, repeat: looks === 1 ? true : seen + 1, ...(box === undefined ? {} : { box }) };
+    items.splice(Math.min(state.pos + 1 + gap, items.length), 0, again);
+  }
   const counts = !item.repeat && item.kind !== 'weekly';
-  return { ...state, items, pos: state.pos + 1, done: state.done + (counts ? 1 : 0) };
+  const next = { ...state, items, pos: state.pos + 1, done: state.done + (counts ? 1 : 0) };
+  return Number.isFinite(gap) ? meetInTime(next) : next;
+}
+
+// A word never learned here is shown with its meaning before it is asked. Being shown is not a card of its own in the
+// queue: the word's one entry moves back and is marked as met, so every count sees each new word exactly once.
+// Queues stored before this existed have no marks, and their new words are simply shown first as well.
+export const needsIntro = item => !!item && (item.kind === 'new' || item.kind === 'stretch') && !item.met && !item.repeat;
+export function introduceToday(state) {
+  const item = currentItem(state);
+  if (!needsIntro(item)) return state;
+  const items = state.items.filter((_, index) => index !== state.pos);
+  items.splice(Math.min(state.pos + RETRY_GAP, items.length), 0, { ...item, met: true });
+  return meetInTime({ ...state, items });
+}
+// The last new word of the queue would be asked right after its first look, when copying it down proves nothing.
+// So once only RETRY_GAP other cards are left, the words not met yet are shown first, ahead of those cards.
+export function meetInTime(state) {
+  const ahead = state.items.slice(state.pos);
+  const at = ahead.findIndex(needsIntro);
+  if (at < 1 || ahead.length - 1 > RETRY_GAP) return state;
+  return { ...state, items: [...state.items.slice(0, state.pos), ahead[at], ...ahead.filter((_, index) => index !== at)] };
 }
 
 // The queue itself belongs to one device; today's count travels with the review record.
@@ -139,7 +173,9 @@ export function planToday(state, settings, today) {
 }
 
 function ratedElsewhere(item, record, today) {
-  if (!record || item.repeat || item.kind === 'weekly') return false;
+  // A word waiting from a mind map was never rated, whatever its day: added in Taipei in the morning, it is from
+  // tomorrow for a device in Germany.
+  if (!record || isWaiting(record) || item.repeat || item.kind === 'weekly') return false;
   // A revisit word is scheduled far ahead before it is shown, so only a recent rating counts.
   return item.kind === 'revisit' ? today - lastSeenDay(record) < RETURN_AFTER_DAYS : record.d > today;
 }
@@ -174,10 +210,19 @@ export function pickWeeklyCheck({ pool, review, today, exclude = new Set(), size
   const rank = LEVELS.indexOf(review.settings.level || 'B1');
   return pool
     .filter(word => LEVELS.indexOf(word.level) < rank && !exclude.has(word.id))
-    .filter(word => { const r = review.words[word.id]; return !r || (r.b >= 4 && r.d > today); })
+    .filter(word => { const r = review.words[word.id]; return !r || (r.b >= 4 && r.d > today && lastSeenDay(r) !== today); })
     .sort((a, b) => dailyOrder(today, a.id) - dailyOrder(today, b.id) || (a.id < b.id ? -1 : 1))
     .slice(0, size)
     .map(word => ({ id: word.id, kind: 'weekly' }));
+}
+
+// How today's weekly check went so far: a word missed in it has a second look in the queue. Null when there was none.
+export function weeklyResult(state) {
+  const weekly = (state?.items || []).filter(item => item.kind === 'weekly');
+  const total = weekly.filter(item => !item.repeat).length;
+  if (!total) return null;
+  const answered = state.items.slice(0, state.pos).filter(item => item.kind === 'weekly' && !item.repeat).length;
+  return { total, answered, right: answered - weekly.filter(item => Number(item.repeat) === 1).length };
 }
 
 // Stable for a given seed, so reloading mid-check shows the same words.
