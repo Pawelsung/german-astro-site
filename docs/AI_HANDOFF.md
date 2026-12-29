@@ -40,7 +40,7 @@
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
-- [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0～M2 已完成並檢查過（使用者 2026-12-28 同意上線）。接著是 M3 構詞線索，開工前先開選單。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
+- [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0～M2 已於 2026-12-28 上線。接著是 M3 構詞線索，開工前先開選單。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
 - [ ] 字庫釋義 15 筆漏掉常用意思或不準確（4 筆錯誤：damit、können、locker、Mädchen für alles），四選一上線後影響比較大，建議先改：`docs/reviews/2026-12-28-quiz-review.md` 第 1 節。
 - [ ] 英文區：E1、E2、E3 已於 2026-12-27 上線；接著等使用者用自己的帳號試用，再做 E4（練習題，先補規格）。見 `docs/英文區規劃書.md`。
 - [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
@@ -159,6 +159,12 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-28（上線）單字記憶提升 M0～M2 上線（Claude Code；已推送、已部署）
+- 使用者用選單同意「提交、推送並部署」。main 快轉到 `95e26ff` 並推送，GitHub 自動測試通過；主目錄 `npm test` 411 項、建置 203 頁、`check:deploy` 通過、沒有要補的音檔後，用 `npx -y firebase-tools@15.37.0 deploy --only hosting --project german-astro-site --non-interactive` 部署。
+- 驗證：正式站 `/`、`/review/`、`/lesson1-wort/`、`/mindmap/` 和本機建置逐位元相同；未登入在正式站走過選程度→認識卡→四選一→選錯對照，主控台沒有錯誤，測完已還原。
+- 沒驗證：登入後的同步、真手機、聲音。
+- 下一步：先改 4 筆釋義錯誤（damit、können、locker、Mädchen für alles，見 `docs/reviews/2026-12-28-quiz-review.md` 第 1 節），再開選單決定 M3。
 
 ### 2026-12-28 單字記憶提升 M2：檢查與修正（Claude Code；german-reviewer、ux-reviewer、release-checker 三個代理 opus／high 檢查與複查；使用者用選單同意提交、推送、部署，上線結果見上一筆）
 - 位置：worktree `blissful-galileo-4a8917`，分支 `claude/great-merkle-4020e2`。三個代理只回報，主對話查證後修正，再請同一批代理複查。
