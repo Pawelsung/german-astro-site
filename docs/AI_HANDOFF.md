@@ -9,7 +9,7 @@
 - 指令：`npm run dev`（本機 4321）、`npm run build`、`npm test`（node test，2026-12-05 時 186 個測試；push 到 GitHub 時 Actions 也會跑）、`npm run check:deploy`（部署前確認建置含 Firebase 設定）、`npm run audio`（Google TTS 補音檔，金鑰在主目錄 `.env`）
 - 頁面：`src/pages/lesson1-wort.astro`～`lesson9-tenses.astro`，另有 `review.astro`（今日複習）、`listening.astro`、`writing.astro`、`mindmap/`（主題心智圖）；共用外框 `src/components/LessonFrame.astro`
 - 練習元件（第 2–9 課共用 `src/components/lesson/LessonApp.jsx` 的開始、作答、結算畫面和 `ChoiceCard.jsx` 選擇題）：
-  - 第 1 課 `VocabularyTrainer.jsx`（字卡／中→德／填空／冠詞／聽寫／詞性／字典）
+  - 第 1 課 `VocabularyTrainer.jsx`（四選一／中→德／填空／冠詞／聽寫／詞性／字典）
   - 第 2 課 `VerbWithPreposition.jsx`、第 3 課 `IrregularVerbTrainer.jsx`、第 4 課 `KasusQuestTrainer.jsx`、第 5 課 `ConnectorTrainer.jsx`
   - 第 6 課 `AdjectiveDeclensionTrainer.jsx`、第 7 課 `KonjunktivTrainer.jsx`、第 8 課 `PassivTrainer.jsx`、第 9 課 `TensesTrainer.jsx`
   - 複習頁 `ReviewApp.jsx`；聽力、寫作 `ListeningApp.jsx`、`WritingApp.jsx`（受邀功能，入口與權限由 `lesson/LangLoopGate.jsx` 處理）
@@ -41,7 +41,7 @@
 
 ### 5. 之後的功能（依序）
 - [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0～M2 已於 2026-12-28 上線。接著是 M3 構詞線索，開工前先開選單。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
-- [ ] 字庫釋義還有 11 筆漏掉常用意思或不準確（15 筆裡的 4 筆錯誤已在 2026-12-30 修正），四選一上線後影響比較大，建議先改：`docs/reviews/2026-12-28-quiz-review.md` 第 1 節。
+- [ ] 字庫釋義還有 11 筆漏掉常用意思或不準確（15 筆裡的 4 筆錯誤已在 2026-12-30 修正），四選一上線後影響比較大，**使用者 2026-12-30 選為下一步**：`docs/reviews/2026-12-28-quiz-review.md` 第 1 節，和第 1 課校對留下的建議（`docs/reviews/2026-12-30-lesson1-quiz-review.md`）一起做。
 - [ ] 英文區：E1、E2、E3 已於 2026-12-27 上線；接著等使用者用自己的帳號試用，再做 E4（練習題，先補規格）。見 `docs/英文區規劃書.md`。
 - [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
 - [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
@@ -159,6 +159,35 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-30（完成）第 1 課四選一：套用釋義、修複查問題、修兩個分頁互相覆蓋（Claude Code；使用者用選單同意；已推送、已部署）
+- 位置：worktree `quizzical-leakey-7eb5f1`，分支 `claude/quizzical-leakey-7eb5f1`，從 `e0359ad`（＝main）開始。下一筆在 `blissful-galileo-4a8917` 的全部改動已整份複製過來，**以這裡為準**；那邊是舊的未提交副本。
+- 釋義：使用者同意的修改（9 筆錯誤、5 筆露出答案、20 筆建議、8 處說明）已套用，舊進度鍵留在 `legacyKeys`。沒有參與撰寫的 german-reviewer（opus／high）看過 55 筆釋義和全部說明，回報 1 項必修（主字庫的 extravagant 沒跟著改）。照它的意見，把使用者已同意的寫法同步到另一個字庫（extravagant、sich entscheiden für/gegen、Uhr、kein），並加 3 行近義詞分組。這 4 筆同步沒有再請人校對；其餘建議沒改，見 `docs/reviews/2026-12-30-lesson1-quiz-review.md`。
+- 複查報告：介面 4 項、上線檢查 5 項，全部查證並修好：
+  - 一直按「跳過」不再困在同 4 個新字；先放到後面一次，再跳過就放行，下次輪到時重新認識。
+  - 「上一個」從畫面上那個字的位置往回數，不會往前跳；答錯→上一個→跳過，之後仍會重考。
+  - 點已選取的「全部」、在待複習換模式再回「全部」，都留在原位置；字庫載好後不會再多退一步。
+  - 重考和重練的錯誤計數、待複習清單，以作答之後的結果為準。
+- **兩個分頁互相覆蓋（main 上就有的問題，已修）**：兩個分頁開不同字庫，或一邊是舊版網頁，會互相把整份單字清單寫回去，停不下來，可能蓋掉剛做的進度。現在收到別的分頁的清單只更新畫面，不寫回去（`useStoredProgress` 多一個 `show`）；進度先併進 `german-vocabulary-library-v1`，下一次作答才存清單。其他課沒有用到 `show`，行為不變。
+- 驗證（最後的程式）：`npm test` 473 項全過；`npx astro build` 203 頁；`check-tags.mjs`、`check-maps.mjs` 通過；音檔要補 0 個。把 15 處關鍵判斷逐一改壞，測試都抓得到。隨機操作模擬 2,000 輪、約 13 萬步，沒有發現問題。今日複習比對 33,336 題，套用前後 64 題不同（10 個字），同步 4 筆前後 9 題不同，每題仍有四個選項。
+- 瀏覽器：375 深色走過跳過、上一個、重考、換篩選；兩個分頁分別開 Schritte 和 A1，進度、錯題、收藏都在；舊版分頁開著時，閒置不再寫入；320 和 1280 淺色沒有橫向捲動；今日複習走過程度檢測、認識卡、答對、答錯對照。主控台沒有錯誤，測試資料已清掉。
+- 已知限制：在待複習時重新整理會丟掉「全部」的位置（要改儲存格式）；字庫被別的分頁換掉時，標題可能短暫顯示另一個字庫的名稱；選完答案還沒按「會了」就換模式，那一次不記；重練時又答錯的字，換模式後不再重考。部署後還開著的舊分頁要重新整理，才會停止互相覆蓋。
+- 沒驗證：真手機、聲音、登入後兩台裝置同步；`npm run test:rules` 沒跑（規則沒改）。
+- 上線：拆成 3 個 commit（釋義、四選一、兩個分頁），各自跑過測試；main 快轉到 `c95bfa6` 並推送，GitHub 自動測試通過；主目錄 `npm test` 473 項、建置 203 頁、`check:deploy` 通過後部署 Hosting。正式站 4 個頁面、4 個字庫檔、5 個程度檔和主要程式檔與本機建置逐位元相同；未登入走過認識卡、答對、答錯對照，上線前存的舊字庫載入後，改過釋義的字（quer、extravagant）進度、錯題、收藏都還在，主控台沒有錯誤，測完已還原。
+- 下一步（使用者已選）：補校對留下的釋義建議，約 20 筆（`docs/reviews/2026-12-28-quiz-review.md` 第 1 節的 11 筆，加上 `docs/reviews/2026-12-30-lesson1-quiz-review.md`），開工前先開選單確認派工。
+
+### 2026-12-30 第 1 課單字學習：四選一取代字卡（Claude Code；使用者選的；複查與後續見上一筆）
+- 位置：worktree `blissful-galileo-4a8917`，分支 `claude/great-merkle-4020e2`，HEAD `e0359ad`（＝main）。全部改動都還沒提交，包含新檔 `src/hooks/useLessonQuiz.js`、`src/lib/lessonQuiz.mjs`、`tests/lesson-page.mjs`、`tests/lesson1-quiz.test.mjs`。
+- 使用者用選單決定：四選一取代字卡（左右滑拿掉）；一個代理實作、主對話驗收、三個代理檢查；opus／high。
+- 做法：沿用今日複習的 `QuizCard`、`IntroCard`。模式的內部 id 仍是 `learn`；儲存格式沒有改。題目用課本字庫自己的釋義和例句，干擾選項用主字庫，載不到就用本字庫的字。沒練過的字先看認識卡，隔 3 張再考；「其實是猜的」留在待複習並隔 3 題再考；重考不改複習紀錄。重新打開頁面會接續上次的位置。
+- 三份報告在 `~/Library/Application Support/Claude/side-session-notes/local_e52c18fd-7080-40e8-a458-a557b7740ee7/`（`lesson1-report-german.md`、`-ux.md`、`-release.md`），主對話已逐項查證。
+- 依報告修好的（都有測試）：
+  - 選項：`meaningGroups.mjs` 加 19 組近義詞（statt／anstatt、Meldung／Kurzmeldung、gegen／dagegen、Hinflug／Abflug 等）；第 1 課的選項拿掉只有課本才寫的文法註記和句尾標點。
+  - 介面：手機的提示訊息改到畫面上方、不擋點擊（原本蓋住選項 4 秒，必修）；看「待複習」或搜尋後回「全部」會回到原位置；待複習清空不再跳重練的訊息；「上一個」回到剛看過的那張；新字第一次考按跳過會晚點再考；換模式再回來，答錯的字仍會重考；認識卡顯示「新字 · 5 / 742」；濾掉給編輯看的說明、空白樣板和重複的意思；「查看現在式變化」有三角形。再按一次目前的篩選不再從頭開始。
+  - 程式：載入字庫中不能用數字鍵評分；題目被別台裝置換掉時重新計防誤觸；跨午夜不換畫面上的選項。
+- 驗證：`npm test` 458 項全過，`npx astro build` 成功（203 頁）；加義項組前後比對 95,872 題，今日複習只有 76 題不同，都是點名的字或遞補，每題仍有四個選項（這次比對之後 `confusables.mjs` 沒有再改）。瀏覽器走過 375×664 淺色的完整流程（認識卡、會了、猜的、答錯對照、上一個、跳過、結算、重練、待複習清空、重新整理）。
+- 查證後決定不改：同一天評分後重新整理，選項可能不同（盒子變了，要改儲存格式才能固定）；小螢幕第一題要捲動才看得到全部選項；星號在左上角、星號的讀屏名稱（全站同一寫法）；片語題的干擾選項太好猜；存檔位置是負數或文字時顯示空清單（正常操作不會發生）。
+- 沒驗證：真手機、聲音、登入後兩台裝置同步。
 
 ### 2026-12-30 修 4 筆釋義錯誤（Claude Code；使用者選的；已校對、已推送、已部署）
 - 新釋義：damit「為了讓；以便；用它；藉此」、können「能夠；會；可以」、locker「放鬆的；鬆動的；寬鬆的」、Mädchen für alles「什麼雜事都做的人；打雜的」。
