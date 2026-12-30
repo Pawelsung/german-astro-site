@@ -160,15 +160,15 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
-### 2026-12-30 修 4 筆釋義錯誤（Claude Code；使用者選的；已校對、測試與建置通過；提交與上線狀態見本筆最後一行）
+### 2026-12-30 修 4 筆釋義錯誤（Claude Code；使用者選的；已校對、已推送、已部署）
 - 新釋義：damit「為了讓；以便；用它；藉此」、können「能夠；會；可以」、locker「放鬆的；鬆動的；寬鬆的」、Mädchen für alles「什麼雜事都做的人；打雜的」。
 - 改法：`tools/lexicon/corrections.json`、`schritte-overrides.json`（locker、Mädchen für alles）、`public/vocab/course-notes.json`（können，舊鍵留在 `legacyKeys`），再跑 `apply-tags.mjs`、`build-site-data.mjs` 產生 `lexicon.graded.json`、`site/` 4 個程度檔、`schritte-b1-1-merged.json`。只有這 4 個字變了。
 - 校對：一個沒有參與撰寫的 german-reviewer（opus／high）看過，4 筆都通過。四選一的同場選項沒有兩個都說得通的；另有 6 對近義詞目前沒擋（模擬中沒同場過），在 `src/lib/meaningGroups.mjs` 加 3 行預防：`鬆動 鬆散 未固定`、`藉此 藉由 藉助`、`打雜 臨時工 幫手`。比對過加之前與之後，剛好只多擋那 6 對。
 - 舊進度：`tests/vocabulary.test.mjs` 的 reworded 清單補了 3 筆舊鍵（können、locker、Mädchen für alles）。damit 只在分級字庫，進度用 id 對，不受釋義影響。
 - 驗證：在只含這次改動的暫時 worktree 跑 `npm test` 411 項、建置 203 頁、`npm run audio -- --dry-run` 要補 0 個、`check-tags.mjs` 通過；20,845 題都湊滿四個選項、沒有說得通兩個的；重跑產生器得到相同檔案。
-- 沒做：沒有在瀏覽器裡看這 4 張卡。校對留下的小建議（locker 補「隨和的」、damit 的詞性標示、graded 檔裡一個不顯示的舊字串）和其餘 11 筆釋義記在 `docs/reviews/2026-12-28-quiz-review.md` 第 1 節。
+- 沒做：沒有在今日複習裡實際抽到這 4 張卡。校對留下的小建議（locker 補「隨和的」、damit 的詞性標示、graded 檔裡一個不顯示的舊字串）和其餘 11 筆釋義記在 `docs/reviews/2026-12-28-quiz-review.md` 第 1 節。
 - 同一個 worktree 裡第 1 課四選一還在做（上層對話），那些檔案不屬於這一筆。
-- 狀態：使用者用選單同意提交、推送並部署；部署結果補在下一個 commit。
+- 上線：使用者用選單同意提交、推送並部署。main 快轉到 `cab686d` 並推送，GitHub 自動測試通過；主目錄 `npm test` 411 項、建置 203 頁、`check:deploy` 通過後部署 Hosting。正式站 `/`、`/review/`、`/lesson1-wort/` 和兩個字庫檔與本機建置逐位元相同，4 個程度檔都有新釋義；第 1 課字典查 locker、Mädchen für alles 顯示正確，主控台沒有錯誤。
 
 ### 2026-12-28（上線）單字記憶提升 M0～M2 上線（Claude Code；已推送、已部署）
 - 使用者用選單同意「提交、推送並部署」。main 快轉到 `95e26ff` 並推送，GitHub 自動測試通過；主目錄 `npm test` 411 項、建置 203 頁、`check:deploy` 通過、沒有要補的音檔後，用 `npx -y firebase-tools@15.37.0 deploy --only hosting --project german-astro-site --non-interactive` 部署。
