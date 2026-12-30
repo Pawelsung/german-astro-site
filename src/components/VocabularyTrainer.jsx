@@ -96,7 +96,7 @@ function resumeUI(words, ui) {
 }
 
 export default function VocabularyTrainer() {
-  const [words, setWords] = useStoredProgress(PROGRESS_KEYS.lesson1Words, readWords);
+  const [words, setWords, showWords] = useStoredProgress(PROGRESS_KEYS.lesson1Words, readWords);
   // Where 全部 stopped while a filter or a search is on, so that looking at 待複習 does not lose the place in the bank.
   const [opened] = useState(() => stoppedAt(words, { ...emptyUI, ...migrateVocabularyUI(readJSON(UI_KEY, {})) }));
   const allPlace = useRef(opened);
@@ -286,11 +286,13 @@ export default function VocabularyTrainer() {
   }
   useEffect(() => {
     if (ui.preset !== DEFAULT_PRESET || !mergedBank.current || loading) return;
-    const merged = mergeVocabularyProgress(mergedBank.current, words);
-    if (JSON.stringify(merged) === JSON.stringify(words)) return;
-    writeJSON(CACHE_KEY, archiveProgress(readJSON(CACHE_KEY, {}), words));
-    setWords(merged);
-  }, [words, ui.preset, loading, setWords]);
+    if (JSON.stringify(mergeVocabularyProgress(mergedBank.current, words)) === JSON.stringify(words)) return;
+    // Another tab put its own bank in the place of this one, or an older edition of it. The progress of the words it
+    // lacks is in the archive only. The list is stored again with the next answer, not now: the other tab would do the same.
+    const archive = archiveProgress(readJSON(CACHE_KEY, {}), words);
+    writeJSON(CACHE_KEY, archive);
+    showWords(mergeVocabularyProgress(mergedBank.current, Object.values(archive)));
+  }, [words, ui.preset, loading, showWords]);
 
   function refreshLevels() {
     loadLevelPresets().then(levels => setPresets(prev => [...levels, ...prev.filter(p => !p.level)])).catch(() => {});

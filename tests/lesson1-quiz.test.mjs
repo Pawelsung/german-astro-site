@@ -118,6 +118,47 @@ test('the textbook bank, read from its file at every visit, goes on where the la
   assert.equal(page.ui().index, 0);
 });
 
+test('another tab that opens a different bank does not cost the textbook words their progress', async t => {
+  const bank = bankOf(LETTERS, {});
+  const files = { '/vocab/index.json': [{ id: 'schritte-b1-1', label: 'Schritte', path: '/bank.json' }], '/bank.json': bank };
+  const page = await lesson(t, { bank, ui: { preset: 'schritte-b1-1' }, files });
+  page.rate(); // a+
+  page.rate(); // b+
+  page.synced(w => (w.id === 'id-d' ? { ...w, starred: true, attempts: 4, correct: 3, errors: 1, updatedAt: '2026-12-01T00:00:00.000Z' } : w));
+  const kept = [...'abd'].map(letter => ({ ...page.word(letter) }));
+  assert.deepEqual([kept[0].seen, kept[2].attempts], [1, 4]);
+  // The other bank shares one word, practised there a moment later.
+  const later = new Date(Date.now() + 1000).toISOString();
+  page.replaced([word('other', 'Zug', '火車', { article: 'der' }), { ...page.word('b'), attempts: 9, updatedAt: later }]);
+  await settle();
+  assert.deepEqual([page.word('a').seen, page.word('b').attempts], [1, 9]);
+  const { starred, attempts, correct, errors } = page.word('d');
+  assert.deepEqual([starred, attempts, correct, errors], [true, 4, 3, 1]);
+  // And once more, now that the archive was written from here; the next answer stores the whole list again.
+  page.replaced([word('other', 'Zug', '火車', { article: 'der' })]);
+  await settle();
+  assert.deepEqual([page.word('a').seen, page.word('b').attempts, page.word('d').attempts], [1, 9, 4]);
+  page.rate();
+  const list = page.stored.at(-1);
+  assert.deepEqual([list.length, list.find(w => w.id === 'id-d').attempts], [LETTERS.length, 4]);
+});
+
+test('a tab with an older edition of the bank is not written over, or the two would never stop', async t => {
+  const bank = bankOf(LETTERS);
+  const files = { '/vocab/index.json': [{ id: 'schritte-b1-1', label: 'Schritte', path: '/bank.json' }], '/bank.json': bank };
+  const page = await lesson(t, { bank, ui: { preset: 'schritte-b1-1' }, files });
+  page.play(2);
+  const writes = page.stored.length;
+  // The other tab takes the answers over, stores its own wording, and does so after every list it gets.
+  const older = list => list.map(w => (w.id === 'id-c' ? { ...w, note: 'alt', meaning: '舊的意思' } : w));
+  page.replaced(older(page.stored.at(-1)));
+  await settle();
+  assert.equal(page.stored.length, writes);
+  assert.deepEqual([page.word('c').meaning, page.word('c').note, page.word('a').attempts], ['意思c', undefined, 2]);
+  assert.equal(page.play(2), 'c d');
+  assert.equal(page.stored.at(-1).find(w => w.id === 'id-c').attempts, 2);
+});
+
 test('another range forgets the cards shown before, the words waiting in 四選一 and the place in the last range', async t => {
   const bank = bankOf(LETTERS).map((w, i) => ({ ...w, category: i < 8 ? '一' : '二', errors: w.id === 'id-a' ? 1 : 0 }));
   let page = await lesson(t, { bank, ui: { index: 5 } });

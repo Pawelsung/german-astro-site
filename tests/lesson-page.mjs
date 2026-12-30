@@ -60,7 +60,7 @@ export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, 
     KEY_PAUSE: 350, CONFIRM_BUTTONS: [], useRatingKeys: options => { ratingKeys = options; },
     PROGRESS_KEYS: { lesson1Words: 'words', lesson1Stats: 'stats' }, isReviewRequested: () => reviewRequested,
     useGermanSpeech: () => ({ voices: [], speak() {}, speechMessage: '' }),
-    useStoredProgress: () => [words, next => { words = typeof next === 'function' ? next(words) : next; stored.push(words); mounted?.render(); }],
+    useStoredProgress: () => [words, next => { words = typeof next === 'function' ? next(words) : next; stored.push(words); mounted?.render(); }, next => { words = next; mounted?.render(); }],
     archiveProgress, alignSavedWords: async list => list, secondArticles: async () => w => w, loadLevelPresets: async () => [], loadLevelWords: async () => [],
     migrateLessonProgress: async () => {}, mergeImportedReview() {}, readStoredReview: () => null,
     recordLessonPractice: (w, outcome) => {
@@ -81,6 +81,8 @@ export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, 
     page, stored, recorded, outcomes, cues, fetched, records, box, clock, word: id => words.find(w => w.id === `id-${id}`), ui: () => box.get(UI_KEY),
     // The words as another device left them.
     synced(change) { words = words.map(change); page.render(); },
+    // The words as a tab with another bank open leaves them: it keeps the progress of these in the archive first.
+    replaced(bank) { box.set(ARCHIVE_KEY, archiveProgress(box.get(ARCHIVE_KEY) || {}, words)); words = bank; page.render(); },
     pick: preset => one('VocabPicker').onPickPreset(preset),
     chapter: key => one('VocabPicker').onPickChapter(key),
     cardKey: () => all(page.out, ofClass('vocab-quiz'))[0].props.key,

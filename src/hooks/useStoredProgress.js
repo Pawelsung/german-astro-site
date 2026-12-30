@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { writeJSON } from '../lib/progressStorage';
 
-// Writes happen at the user action, before navigation. Incoming sync only reads.
+// Writes happen at the user action, before navigation. Incoming sync only reads: what a page makes of it goes on screen
+// with `show`, which stores nothing. Two tabs that both wrote back what they made of the other's list never stopped.
 export function useStoredProgress(key, load) {
   const [value, setValue] = useState(load);
   const current = useRef(value);
@@ -11,6 +12,7 @@ export function useStoredProgress(key, load) {
     setValue(resolved);
     writeJSON(key, resolved);
   }, [key]);
+  const show = useCallback(next => { current.current = next; setValue(next); }, []);
   useEffect(() => {
     const refresh = () => {
       const next = load();
@@ -26,5 +28,5 @@ export function useStoredProgress(key, load) {
       window.removeEventListener('learning-progress-updated', refresh);
     };
   }, [key, load]);
-  return [value, update];
+  return [value, update, show];
 }
