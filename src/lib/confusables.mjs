@@ -104,20 +104,24 @@ function likeness(a, b) {
   return Math.max(edits, shared ? 0.45 + 0.5 * (shared / longest) : 0);
 }
 
+// One word as the rules below see it, from a row of the lexicon index and its entry in a level file. `also` is
+// another wording of the same word's meaning: its senses count too, but it is never shown.
+export function quizWord([id, article, word, level, topic, pos, , , altArticle], [plural, meaning], also = '') {
+  const parts = also ? [...new Set([...meaningParts(meaning), ...meaningParts(also)])] : meaningParts(meaning);
+  return {
+    id, article, altArticle, word, plural, meaning, pos, topic, level, parts, cores: parts.map(core),
+    key: spellingKey(word), fold: fold(word), tokens: plain(word).split(/\s+/), stem: pos === 'verb' ? verbStem(word) : ''
+  };
+}
+
 // Every word of the given level's range that can be asked or offered. `rows` is the lexicon index, `details` the
 // level files merged into one object; both levels of the range must be in it (see quizLevels).
 export function buildQuizPool(rows, details, level) {
   const levels = new Set(quizLevels(level));
-  const words = [];
-  for (const [id, article, word, wordLevel, topic, pos, push, , altArticle] of rows) {
-    if (!push || !levels.has(wordLevel) || !details[id]?.[1]) continue;
-    const [plural, meaning] = details[id];
-    const parts = meaningParts(meaning);
-    words.push({
-      id, article, altArticle, word, plural, meaning, pos, topic, level: wordLevel, parts, cores: parts.map(core),
-      key: spellingKey(word), fold: fold(word), tokens: plain(word).split(/\s+/), stem: pos === 'verb' ? verbStem(word) : ''
-    });
-  }
+  return quizPoolOf(rows.filter(row => row[6] && levels.has(row[3]) && details[row[0]]?.[1]).map(row => quizWord(row, details[row[0]])));
+}
+
+export function quizPoolOf(words) {
   // Meanings one word lists side by side (開心；快樂) are close enough that another word's 快樂 could pass for 開心.
   const related = new Map();
   for (const group of [...words.map(word => word.cores), ...MEANING_GROUPS]) {
@@ -140,9 +144,9 @@ function overlap(a, b, related) {
 
 // The four options for one word, in the order they are shown; the right one is the entry with the asked id.
 // `box` is the word's box before today, `confused` the ids it was mixed up with before today (confusions.mjs).
-// Returns null when the word is not in the pool.
-export function quizOptions(pool, id, { day, box = 0, confused = [] }) {
-  const target = pool.byId.get(id);
+// `target` (a quizWord) is asked in place of the pool's own entry, for words the pool lacks or words differently.
+// Returns null when the word is not in the pool either; fewer than four options only when the pool is too small.
+export function quizOptions(pool, id, { day, box = 0, confused = [], target = pool.byId.get(id) }) {
   if (!target) return null;
   const close = box >= CLOSE_BOX;
   const seed = close ? id : `${day}:${id}`;

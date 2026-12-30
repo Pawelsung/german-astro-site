@@ -1,40 +1,47 @@
 import { useGermanSpeech } from '../hooks/useGermanSpeech';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, CheckCircle, Download, MoreHorizontal, RotateCcw, Search, Settings2, Star, Upload, Volume2, X, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CheckCircle, Download, MoreHorizontal, Search, Settings2, Star, Upload, Volume2, X, XCircle } from 'lucide-react';
 import { PROGRESS_KEYS, readJSON, writeJSON, isReviewRequested } from '../lib/progressStorage';
 import { useStoredProgress } from '../hooks/useStoredProgress';
-import { useSwipe } from '../hooks/useSwipe';
+import { useLessonQuiz } from '../hooks/useLessonQuiz';
 import UmlautKeys from './lesson/UmlautKeys.jsx';
 import { archiveProgress } from '../lib/lesson1Sync.mjs';
 import { POS_LABELS, wordKey, normalizeVocabulary, mergeVocabularyProgress, chaptersFor, filterVocabulary, practiceOrder, articleExplanation, migrateVocabularyUI } from '../lib/vocabulary.mjs';
-import { answerCue, ignorePracticeKey, playAnswerSound, useAnswerShortcuts, useRevealOnShow } from '../lib/answerFeedback';
+import { KEY_PAUSE, answerCue, ignorePracticeKey, playAnswerSound, useAnswerShortcuts, useRevealOnShow } from '../lib/answerFeedback';
+import { turnOptions } from '../lib/confusables.mjs';
+import { CONFUSIONS_KEY, noteConfusion } from '../lib/confusions.mjs';
+import { lessonOption, wordExtras } from '../lib/lessonQuiz.mjs';
+import { RATINGS, isLeech } from '../lib/reviewStore.mjs';
 import { alignSavedWords, secondArticles, loadLevelPresets, loadLevelWords, migrateLessonProgress, mergeImportedReview, readStoredReview, recordLessonPractice } from '../lib/reviewBridge.js';
 import VocabPicker from './VocabPicker.jsx';
 import SpeakButton from './lesson/SpeakButton.jsx';
+import IntroCard from './review/IntroCard.jsx';
+import QuizCard from './review/QuizCard.jsx';
+import { CONFIRM_BUTTONS, useRatingKeys } from './review/ReviewParts.jsx';
 import { RoundPill, RoundResult } from './RoundSummary.jsx';
 import { LessonMenu } from './lesson/LessonMenu.jsx';
 import { articlesOf, nounGender } from '../lib/grammarColors.mjs';
 import { MISS_REASONS, checkProduction, checkTyped, correctNote, findClozeTarget, productionAnswer, productionAnswers, typedOtherWord } from '../lib/vocabPractice.mjs';
-import { addRetry, dropRetry, indexOfWord, nextQuestion, previousQuestion } from '../lib/lessonRetry.mjs';
+import { addRetry, backTo, dropRetry, indexOfWord, nextQuestion, previousQuestion, resumeIndex } from '../lib/lessonRetry.mjs';
 
 const UI_KEY = 'german-vocabulary-workspace-v1';
 const CACHE_KEY = 'german-vocabulary-library-v1';
 const DEFAULT_PRESET = 'schritte-b1-1';
-const modes = [['learn', '字卡'], ['produce', '中→德'], ['cloze', '填空'], ['article', '冠詞'], ['spell', '聽寫'], ['pos', '詞性'], ['list', '字典']];
+const modes = [['learn', '四選一'], ['produce', '中→德'], ['cloze', '填空'], ['article', '冠詞'], ['spell', '聽寫'], ['pos', '詞性'], ['list', '字典']];
 const TYPED_MODES = ['produce', 'cloze'];
 
 // das／der Virus: each article in its own gender colour, the usual one first. The space before the
 // word stays inside the last span, so a one-article noun renders exactly as before.
-function ArticleLabel({ word, className = '' }) {
+function ArticleLabel({ word }) {
   const articles = articlesOf(word);
-  return articles.map((article, i) => <React.Fragment key={article}>{i > 0 && '／'}<span className={`${className}g-${nounGender({ ...word, article })}`}>{article}{i === articles.length - 1 ? ' ' : ''}</span></React.Fragment>);
+  return articles.map((article, i) => <React.Fragment key={article}>{i > 0 && '／'}<span className={`g-${nounGender({ ...word, article })}`}>{article}{i === articles.length - 1 ? ' ' : ''}</span></React.Fragment>);
 }
 const readWords = () => { try { return normalizeVocabulary(readJSON(PROGRESS_KEYS.lesson1Words, [])); } catch { return []; } };
 const button = 'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-bold transition-colors hover:border-sky-solid hover:bg-sky-soft/60 disabled:opacity-40';
 const field = 'min-h-11 w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm';
+// Shown (its introduction was read) but never answered.
+const isUnasked = word => word.seen > 0 && !word.attempts && !word.errors;
 const emptyUI = { preset: DEFAULT_PRESET, chapter: 'all', mode: 'learn', index: 0, filter: 'all' };
-
-const SWIPE_THRESHOLD = 90;
 
 // "der Erlebnis" → "E _ _ _ _ _ _ _ _": first letter and length only, so the hint never gives away the article.
 function hintFor(answer) {
@@ -55,86 +62,50 @@ function posOptions(word) {
   return [answer, ...pool.slice(0, 3)].sort(() => next() - 0.5);
 }
 
-// Learn-mode card: tap or Space flips in 3D; swipe left = 還不熟; swipe right = 記住了 once the answer is showing, before that it flips.
-function FlashCard({ word, flipped, onFlip, onRate, speak, isBack, star }) {
-  const [dx, setDx] = useState(0);
-  const [leaving, setLeaving] = useState(0);
-  // Touch-safe swipe (iOS ignores touch-action: pan-y); taps flip through the normal click event.
-  const swipe = useSwipe({
-    threshold: SWIPE_THRESHOLD,
-    onDrag: setDx,
-    onSwipe: (direction) => {
-      // "記住了" needs the answer to have been seen: a right swipe on the front turns the card over instead.
-      if (direction === 'right' && !flipped) { setDx(0); onFlip(); return; }
-      const dir = direction === 'right' ? 1 : -1;
-      setLeaving(dir);
-      setTimeout(() => { setLeaving(0); setDx(0); onRate(dir > 0); }, 200);
-    }
-  });
-  const offset = leaving ? leaving * 600 : dx;
-  const hint = dx > 30 ? (flipped ? 'known' : '') : dx < -30 ? 'unknown' : '';
-  return <div className={`flip-wrap fx-question${isBack ? ' is-back' : ''}`}>
-    <div
-      className={`flip-card${dx && !leaving ? ' is-dragging' : ''}`}
-      style={{ transform: `translateX(${offset}px) rotate(${offset / 18}deg)`, opacity: leaving ? 0 : 1 }}
-      ref={swipe.ref} onClickCapture={swipe.onClickCapture}
-    >
-      {/* The whole card flips through one button underneath the faces, so the buttons on the faces are not nested in it. */}
-      <button type="button" className="flip-hit" data-swipe-surface aria-pressed={flipped} aria-label={flipped ? '翻回單字' : '翻面看解釋'} onClick={() => onFlip()}/>
-      {hint && <span className={`flip-stamp ${hint}`} style={{ opacity: Math.min(Math.abs(dx) / SWIPE_THRESHOLD, 1) }}>{hint === 'known' ? '記住了' : '還不熟'}</span>}
-      <div className={`flip-inner${flipped ? ' is-flipped' : ''}`}>
-        <div className="flip-face flip-front" aria-hidden={flipped} inert={flipped || undefined} data-gender={nounGender(word) || undefined}>
-          {star}
-          <span className="vocab-pos">{POS_LABELS[word.pos] || word.pos}</span>
-          <h3 lang="de">{word.article && <ArticleLabel word={word} className="vocab-article "/>}{word.word}</h3>
-          <SpeakButton label="播放單字發音" onSpeak={() => speak(word.word)}/>
-          <span className="flip-tip">點一下翻面 · 看過答案再評分</span>
-        </div>
-        <div className="flip-face flip-back" aria-hidden={!flipped} inert={!flipped || undefined}>
-          {star}
-          <strong className="flip-meaning">{word.meaning}</strong>
-          {word.plural && word.plural !== '-' && <p>複數：{word.plural}</p>}
-          {word.note && <p>補充：{word.note}</p>}
-          <PracticeDetails practice={word.practice}/>
-          {word.example && <p lang="de" className="flip-example">{word.example} <SpeakButton small label="播放例句" onSpeak={() => speak(word.example)}/></p>}
-          {word.exampleZh && <p>{word.exampleZh}</p>}
-        </div>
-      </div>
-    </div>
-    <div className="flip-rate">
-      <button className="flip-rate-unknown" onClick={() => onRate(false)}><span className="kbd-hint" aria-hidden="true">1</span><XCircle size={18} aria-hidden="true"/>還不熟</button>
-      <button className="flip-rate-known" onClick={() => onRate(true)}><span className="kbd-hint" aria-hidden="true">2</span><CheckCircle size={18} aria-hidden="true"/>記住了</button>
-    </div>
+// What the bank adds about a word, on the introduction and after answering.
+function WordExtras({ word }) {
+  const rows = wordExtras(word);
+  const forms = word.practice?.present;
+  const present = forms && typeof forms === 'object' ? Object.entries(forms).filter(([, value]) => typeof value === 'string' && value) : [];
+  if (!rows.length && !present.length) return null;
+  return <div className="vocab-extras">
+    {rows.map(([label, value]) => <p key={label + value}>{label && <strong>{label}：</strong>}{value}</p>)}
+    {/* Enter opens the list here instead of going on to the next card. */}
+    {present.length > 0 && <details onKeyDown={event => { if (event.key === 'Enter') event.stopPropagation(); }}><summary>查看現在式變化</summary>{present.map(([person, value]) => <p lang="de" key={person}>{value}</p>)}</details>}
   </div>;
 }
 
-function PracticeDetails({ practice }) {
-  if (!practice || typeof practice !== 'object') return null;
-  const rows = [
-    ['用法', practice.pattern || practice.examplePattern],
-    ['現在式', practice.present ? '' : practice.praesens_3sg],
-    ['過去式', practice.praeteritum_3sg],
-    ['完成式', practice.perfekt_3sg],
-    ['格位', practice.case || practice.reflexiveCase],
-    ['位置', practice.sentencePosition],
-  ].filter(([, value]) => typeof value === 'string' && value);
-  return <div>
-    {rows.map(([label, value]) => <p key={label}><strong>{label}：</strong>{value}</p>)}
-    {practice.present && typeof practice.present === 'object' && <details><summary>查看現在式變化</summary>{Object.entries(practice.present).filter(([, value]) => typeof value === 'string').map(([person, value]) => <p lang="de" key={person}>{value}</p>)}</details>}
-    {typeof practice.usageNoteZh === 'string' && <p>{practice.usageNoteZh}</p>}
-    {typeof practice.practicePromptZh === 'string' && <p>{practice.practicePromptZh}</p>}
-  </div>;
+// Focus left on a mode tab or other control would make the next Enter press it and reset the question.
+function dropButtonFocus() {
+  const focused = document.activeElement;
+  if (focused instanceof HTMLElement && focused.tagName === 'BUTTON' && !focused.hasAttribute('data-answer-option')) focused.blur();
+}
+// The same for a control that was clicked; reached with the keyboard it keeps the focus.
+const dropPointerFocus = event => { if (event.detail > 0) dropButtonFocus(); };
+
+// The word a workspace has stopped at while all words are shown; null under another filter.
+const stoppedAt = (words, ui) => {
+  const range = ui.filter === 'all' ? filterVocabulary(practiceOrder(words, ui), ui) : [];
+  return range.length ? wordKey(range[ui.index % range.length] || range[0]) : null;
+};
+
+// The place saved with the workspace, or a few words earlier when words introduced there were never asked.
+function resumeUI(words, ui) {
+  if (ui.mode !== 'learn') return ui;
+  return { ...ui, index: resumeIndex(filterVocabulary(practiceOrder(words, ui), ui), ui.index, isUnasked) };
 }
 
 export default function VocabularyTrainer() {
   const [words, setWords] = useStoredProgress(PROGRESS_KEYS.lesson1Words, readWords);
-  const [ui, setUI] = useState(() => ({ ...emptyUI, ...(words.length && !readJSON(UI_KEY, null) ? { preset: words.some(w => w.lesson) ? DEFAULT_PRESET : 'custom' } : {}), ...migrateVocabularyUI(readJSON(UI_KEY, {})), ...(isReviewRequested() ? { chapter: 'all', filter: 'review', mode: 'learn', index: 0 } : {}) }));
+  // Where 全部 stopped while a filter or a search is on, so that looking at 待複習 does not lose the place in the bank.
+  const [opened] = useState(() => stoppedAt(words, { ...emptyUI, ...migrateVocabularyUI(readJSON(UI_KEY, {})) }));
+  const allPlace = useRef(opened);
+  const [ui, setUI] = useState(() => resumeUI(words, { ...emptyUI, ...(words.length && !readJSON(UI_KEY, null) ? { preset: words.some(w => w.lesson) ? DEFAULT_PRESET : 'custom' } : {}), ...migrateVocabularyUI(readJSON(UI_KEY, {})), ...(isReviewRequested() ? { chapter: 'all', filter: 'review', mode: 'learn', index: 0 } : {}) }));
   const [presets, setPresets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [query, setQuery] = useState('');
-  const [flipped, setFlipped] = useState(false);
   const [answer, setAnswer] = useState('');
   const [hint, setHint] = useState(false);
   const answerInput = useRef(null);
@@ -156,11 +127,24 @@ export default function VocabularyTrainer() {
   // Freeze current question after answering so a resolved review item stays visible.
   const [isBack, setIsBack] = useState(false);
   const [answeredWord, setAnsweredWord] = useState(null);
+  // The multiple choice once an option was picked: { question, options, option, correct, again, place, saved, articleNoted,
+  // at }. A right answer is saved only when the learner has said whether it was known; `pickedNow` keeps a double tap
+  // from counting twice.
+  const [picked, setPickedState] = useState(null);
+  const pickedNow = useRef(null);
+  const setPicked = next => { pickedNow.current = next; setPickedState(next); };
+  const looks = useRef(new Map()); // how often each word was answered since the page opened
+  // Counts the cards shown, so the same word coming up twice in a row is a new card.
+  const [turn, setTurn] = useState(0);
+  const shownAt = useRef(0);
   // Words to ask again, and the one shown over the normal order (lessonRetry.mjs). `drill` is "重練這幾個字": its own
-  // short list, while ui.index keeps the place to return to.
+  // short list, while ui.index keeps the place to return to and `kept` the words that were waiting then.
   const [retries, setRetries] = useState([]);
   const [overlay, setOverlay] = useState(null);
+  const under = useRef(null); // the word in the order beneath the overlay: answering may move it to another place
   const [drill, setDrill] = useState(null);
+  const parked = useRef([]); // multiple choice's waiting words while another mode is open
+  const trail = useRef([]); // the words shown before this one, for 上一個
   const missed = useRef([]);
   const chapters = useMemo(() => chaptersFor(words), [words]);
   const ordered = useMemo(() => practiceOrder(words, ui), [words, ui.preset, ui.mode === 'list']);
@@ -169,17 +153,57 @@ export default function VocabularyTrainer() {
   const index = drill ? drill.index : ui.index % Math.max(filtered.length, 1);
   const current = answeredWord || (overlay && words.find(w => wordKey(w) === overlay)) || filtered[index];
   // A second look on the same day: the answer is practice only and neither clears nor adds to what is stored for review.
-  const isAgain = !!current && (!!drill || retries.some(retry => retry.key === wordKey(current)));
+  const waiting = current && retries.find(retry => retry.key === wordKey(current));
+  const isAgain = !!current && (!!drill || !!(waiting && !waiting.first));
+  // Multiple choice: a new word is introduced first; going back to it before its question is due shows that card again.
+  const asking = ui.mode === 'learn' && !loading && !result && !!current;
+  const quiz = useLessonQuiz({ word: asking ? current : null, words, turn });
+  const isNew = asking && !picked && !drill && quiz.ready && quiz.isNew && (!waiting || (isBack && waiting.wait > 0));
+  const question = picked ? picked.question : asking && quiz.ready && !isNew ? quiz.question() : undefined;
+  const isIntro = isNew || question === null; // null: too few words to choose between
+  const options = picked ? picked.options : question ? turnOptions(question.options, isAgain ? Math.max(1, looks.current.get(wordKey(current)) || 0) : 0) : [];
+  const at = overlay && current ? filtered.findIndex(w => wordKey(w) === wordKey(current)) : index;
+  const position = at < 0 ? '上一個' : `${Math.min(at + 1, Math.max(filtered.length, 1))} / ${Math.max(filtered.length, answeredWord ? 1 : 0)}`;
+  const place = picked ? picked.place : isNew ? `新字 · ${position}` : (feedback ? feedback.again : isAgain) && !drill ? '再考一次' : waiting?.first ? '新字，第一次考'
+    : overlay && (waiting || drill) ? '再考一次' : position;
   const selectedPreset = presets.find(p => p.id === ui.preset);
 
   function change(patch, index = 0) {
     setIsBack(false);
     setUI(prev => ({ ...prev, ...patch, index }));
-    setRetries([]); setOverlay(null); setDrill(null);
-    setFeedback(null); setAnsweredWord(null); setFlipped(false); setAnswer(''); setHint(false); submitting.current = false; setFinishedRound(null);
+    setRetries([]); setOverlay(null); setDrill(null); parked.current = []; trail.current = [];
+    clearAnswer(); setFinishedRound(null);
   }
-  // Stays with the word on screen, or goes to the next one the new mode can ask.
+  // Narrows the range, or opens it again at the place 全部 was left.
+  function changeRange(patch, text = query) {
+    if (ui.filter === 'all' && !query) allPlace.current = stoppedAt(words, ui);
+    const next = { ...ui, ...patch };
+    const order = practiceOrder(words, next);
+    const range = next.filter === 'all' && !text && allPlace.current ? filterVocabulary(order, next) : [];
+    setQuery(text);
+    // The mode may have changed meanwhile to one that cannot ask that word: then the next one it can.
+    change(patch, range.length ? resumeUI(words, { ...next, index: indexOfWord(range.map(wordKey), filterVocabulary(order, { chapter: next.chapter }).map(wordKey), allPlace.current) }).index : 0);
+  }
+  // The range that is on already keeps its place; during 重練這幾個字 it leads back to it.
+  function changeChapter(chapter) {
+    if (chapter === ui.chapter) { if (drill) changeRange({}); return; }
+    allPlace.current = null;
+    change({ chapter });
+  }
+  function clearAnswer() {
+    setFeedback(null); setPicked(null); setAnsweredWord(null); setAnswer(''); setHint(false); submitting.current = false;
+    setTurn(count => count + 1); shownAt.current = Date.now();
+  }
+  // Stays with the word on screen, or goes to the next one the new mode can ask. The words multiple choice still has to
+  // ask, for the first time or again, wait until it is open again.
   function changeMode(mode) {
+    if (mode === ui.mode) return;
+    const unasked = ui.mode === 'learn' ? (drill ? drill.kept : retries) : parked.current;
+    moveToMode(mode);
+    if (mode === 'learn') setRetries(unasked);
+    else parked.current = unasked;
+  }
+  function moveToMode(mode) {
     if (!current) { change({ mode }); return; }
     const order = practiceOrder(words, { preset: ui.preset, mode });
     const keys = filterVocabulary(order, { ...ui, mode, query }).map(wordKey);
@@ -248,7 +272,13 @@ export default function VocabularyTrainer() {
       if (id !== request.current) return 0;
       const merged = mergeVocabularyProgress(incoming, saved);
       setWords(merged);
-      setQuery(''); change(initial ? { ...ui, preset: preset.id } : { preset: preset.id, chapter: 'all', filter: 'all' });
+      setQuery('');
+      // Opening the page goes on where the last visit stopped; picking a bank starts it from the top.
+      const start = !initial ? { preset: preset.id, chapter: 'all', filter: 'all', index: 0 }
+        // With words on this device the place was looked up when the page opened; once more would go back further.
+        : ui.preset !== preset.id ? { ...ui, preset: preset.id, index: 0 } : words.length ? ui : resumeUI(merged, ui);
+      if (!initial) allPlace.current = null;
+      change(start, start.index);
       if (!initial) setMessage(`已載入 ${preset.label}，既有錯題與收藏已保留。`);
       return chaptersFor(merged).length;
     } catch (e) { if (id === request.current) setError(e.message); return 0; }
@@ -265,29 +295,35 @@ export default function VocabularyTrainer() {
   function refreshLevels() {
     loadLevelPresets().then(levels => setPresets(prev => [...levels, ...prev.filter(p => !p.level)])).catch(() => {});
   }
+  // `patch` may be a function of the word as it is stored now.
   function updateWord(patch) {
     if (!current) return;
     const key = wordKey(current);
-    setWords(previous => previous.map(w => wordKey(w) === key ? { ...w, ...patch, updatedAt: new Date().toISOString() } : w));
+    setWords(previous => previous.map(w => wordKey(w) === key ? { ...w, ...(typeof patch === 'function' ? patch(w) : patch), updatedAt: new Date().toISOString() } : w));
   }
-  // What every answer does, in all modes. Returns the summary when it fills a round, with the words missed in it.
-  function recordAnswer(correct) {
+  // What every answer does, in all modes: the sound, the day's and the round's count. Returns the summary when it fills
+  // a round, with the words missed in it.
+  function countAnswer(correct) {
     const key = wordKey(current);
     if (!correct && !missed.current.includes(key)) missed.current.push(key);
     const summary = answerCue(correct, `${current.article ? `${current.article} ` : ''}${current.word}（${current.meaning}）`);
-    updateWord({ errors: !correct ? (current.errors || 0) + 1 : isAgain ? current.errors || 0 : 0, attempts: (current.attempts || 0) + 1, correct: (current.correct || 0) + Number(correct) });
-    setRetries(list => (correct ? dropRetry(list, key) : addRetry(list, key)));
+    setSession(s => ({ done: s.done + 1, correct: s.correct + Number(correct) }));
     if (!summary) return null;
     const keys = missed.current;
     missed.current = [];
     return { ...summary, missed: keys };
   }
+  // What an answer means for the word: its counts and review mark, and whether it is asked again. A guess stays marked.
+  const errorsAfter = (w, correct, guessed) => (!correct ? (w.errors || 0) + 1 : isAgain ? w.errors || 0 : guessed ? Math.max(1, w.errors || 0) : 0);
+  function saveAnswer(correct, guessed = false) {
+    const key = wordKey(current);
+    updateWord(w => ({ errors: errorsAfter(w, correct, guessed), attempts: (w.attempts || 0) + 1, correct: (w.correct || 0) + Number(correct) }));
+    setRetries(list => (correct && !guessed ? dropRetry(list, key) : addRetry(list, key)));
+  }
   function submit(value) {
     if (!current || feedback || submitting.current || !String(value).trim()) return;
     submitting.current = true;
-    // Focus left on a mode tab or other control would make the next Enter press it and reset the question.
-    const focused = document.activeElement;
-    if (focused instanceof HTMLElement && focused.tagName === 'BUTTON' && !focused.hasAttribute('data-answer-option')) focused.blur();
+    dropButtonFocus();
     const cloze = ui.mode === 'cloze' ? findClozeTarget(current) : null;
     const expected = ui.mode === 'article' ? current.article : ui.mode === 'pos' ? current.pos : ui.mode === 'produce' ? productionAnswer(current) : cloze ? cloze.answer : current.word;
     // A noun with two articles (das/der Virus) accepts either one.
@@ -299,77 +335,131 @@ export default function VocabularyTrainer() {
     const correct = check ? check.correct : accepted.some(a => String(value).trim().normalize('NFC') === String(a).trim().normalize('NFC'));
     const other = check && !correct ? typedOtherWord(words, value, current, check.reason) : null;
     setAnsweredWord(current); setFeedback({ correct, expected, accepted, given: value, reason: check?.reason, note: check?.note, base: cloze?.base, other, again: isAgain, cleared: correct && !isAgain && current.errors > 0 });
-    setFinishedRound(recordAnswer(correct));
+    setFinishedRound(countAnswer(correct));
+    saveAnswer(correct);
     if (!isAgain) recordLessonPractice(current, { mode: ui.mode, correct, reason: check?.reason, hinted: hint });
-    setSession(s => ({ done: s.done + 1, correct: s.correct + Number(correct) }));
   }
-  // Shows what lessonRetry.mjs picked. A finished "重練這幾個字" goes back to the range it interrupted.
-  function show(next) {
+  // The place in the order, in `keys`: the list may have got shorter or longer by the word just answered.
+  function placeIn(keys) {
+    const at = overlay ? keys.indexOf(under.current) : -1;
+    return at < 0 ? index : at;
+  }
+  // Shows what lessonRetry.mjs picked from `keys`. A finished "重練這幾個字" goes back to the range it interrupted.
+  function show(next, keys, { back = false } = {}) {
+    under.current = next.overlay ? keys[next.index] : null;
+    if (!back && current) trail.current.push(wordKey(current));
     if (next.finished) {
-      setDrill(null); setOverlay(null); setRetries([]); setMessage('這幾個字練完了，回到原本的範圍。');
+      // Outside a run of missed words this means that the list is empty, and the page says so.
+      setDrill(null); setOverlay(null); setRetries(drill?.kept || []); trail.current = [];
+      if (drill) setMessage('這幾個字練完了，回到原本的範圍。');
     } else {
       setOverlay(next.overlay); setRetries(next.retries);
       if (drill) setDrill(prev => ({ ...prev, index: next.index }));
       else setUI(prev => ({ ...prev, index: next.index }));
     }
-    setFeedback(null); setAnsweredWord(null); setFlipped(false); setAnswer(''); setHint(false); submitting.current = false;
+    clearAnswer();
   }
   function move(delta) {
     setIsBack(delta < 0);
-    const place = { keys: filtered.map(wordKey), index, overlay, retries, loop: !drill };
-    show(delta < 0 ? previousQuestion(place) : nextQuestion({ ...place, shown: wordKey(current || {}), answered: !!answeredWord }));
+    const keys = filtered.map(wordKey);
+    const from = { keys, index: placeIn(keys), overlay, retries, shown: wordKey(current || {}), answered: !!answeredWord, loop: !drill };
+    if (delta > 0) show(nextQuestion({ ...from, back: isBack }), keys);
+    else {
+      const last = trail.current.pop();
+      show(last && words.some(w => wordKey(w) === last) ? backTo(last, from) : previousQuestion(from), keys, { back: true });
+    }
     if (finishedRound) showResult(finishedRound);
   }
   // The words missed in the round just shown that this mode can ask.
   const missedWords = result ? filterVocabulary((result.missed || []).map(key => words.find(w => wordKey(w) === key)).filter(Boolean), { mode: ui.mode }) : [];
   function startDrill() {
-    setIsBack(false); setRetries([]); setOverlay(null); setDrill({ keys: missedWords.map(wordKey), index: 0 }); setResult(null);
+    const keys = missedWords.map(wordKey);
+    // Multiple choice also has words waiting that were not missed: introduced or guessed ones. They come afterwards.
+    const kept = ui.mode === 'learn' ? retries.filter(retry => !keys.includes(retry.key)) : [];
+    trail.current = [];
+    setIsBack(false); setRetries([]); setOverlay(null); setDrill({ keys, index: 0, kept }); setResult(null);
   }
   function showResult(summary) {
     setFinishedRound(null); setResult(summary);
     if (summary.correct / summary.total < 0.8) return;
-    // Starts after the sound of the answer itself: a rated flashcard opens the result at once.
+    // Starts after the sound of the answer itself: rating the last word opens the result at once.
     setTimeout(() => playAnswerSound(true), 300);
     setTimeout(() => playAnswerSound(true), 460);
   }
-  function toggleFlip() {
-    setFlipped(v => !v); if (!flipped) updateWord({ seen: (current.seen || 0) + 1 });
-  }
-  function rateCard(known) {
-    if (!current) return;
-    // "記住了" before seeing the answer proves nothing: the button, key 2 and a right swipe turn the card over instead.
-    if (known && !flipped) { toggleFlip(); return; }
+  // Past the introduction: the word is asked three cards later. Without enough words to choose between it only moves on.
+  function meetWord() {
+    updateWord(w => ({ seen: (w.seen || 0) + 1 }));
     setIsBack(false);
-    const finished = recordAnswer(known);
-    if (!isAgain) recordLessonPractice(current, { mode: 'card', correct: known });
-    setSession(s => ({ done: s.done + 1, correct: s.correct + Number(known) }));
-    // A known word leaves the review deck, so the next word slides into the same index.
     const key = wordKey(current);
-    const keys = filtered.map(wordKey).filter(k => k !== key || !(known && !isAgain && ui.filter === 'review'));
-    show(nextQuestion({ keys, index, overlay, retries: known ? dropRetry(retries, key) : addRetry(retries, key), shown: key, answered: true, loop: !drill }));
-    if (finished) showResult(finished);
+    const keys = filtered.map(wordKey);
+    show(nextQuestion({ keys, index: placeIn(keys), overlay, retries: isNew ? addRetry(retries, key, { first: true }) : retries, shown: key, answered: isNew, loop: !drill }), keys);
+  }
+  function choose(option) {
+    if (!question || pickedNow.current) return;
+    dropButtonFocus();
+    const correct = option === question.id;
+    setPicked({ question, options, option, correct, again: isAgain, place, saved: isAgain || !correct, articleNoted: false, at: Date.now() });
+    setAnsweredWord(current);
+    const key = wordKey(current);
+    looks.current.set(key, (looks.current.get(key) || 0) + 1);
+    setFinishedRound(countAnswer(correct));
+    if (!correct && question.known.has(question.id) && question.known.has(option)) writeJSON(CONFUSIONS_KEY, noteConfusion(readJSON(CONFUSIONS_KEY, null), question.id, option));
+    // A right answer is saved by rateAnswer; at a second look there is nothing to rate.
+    if (correct && !isAgain) return;
+    saveAnswer(correct);
+    if (!isAgain) recordLessonPractice(current, { mode: 'card', correct });
+  }
+  // 會了 or 其實是猜的, after a right answer.
+  function rateAnswer(rating) {
+    const open = pickedNow.current;
+    if (!open?.correct || open.saved) return;
+    pickedNow.current = { ...open, saved: true };
+    const guessed = rating === RATINGS.UNSURE;
+    saveAnswer(true, guessed);
+    recordLessonPractice(current, { mode: 'card', correct: true, guessed });
+    if (open.articleNoted) recordLessonPractice(current, { mode: 'article', correct: false });
+    setIsBack(false);
+    // 待複習 as it is after this answer: a known word has left it, a guessed one may be back.
+    const key = wordKey(current);
+    const keys = (drill ? filtered : filterVocabulary(ordered.map(w => (wordKey(w) === key ? { ...w, errors: errorsAfter(w, true, guessed) } : w)), { ...ui, query })).map(wordKey);
+    show(nextQuestion({ keys, index: placeIn(keys), overlay, retries: guessed ? addRetry(retries, key) : dropRetry(retries, key), shown: key, answered: true, loop: !drill }), keys);
+    if (finishedRound) showResult(finishedRound);
+  }
+  // Before the rating a wrong article is only remembered: a record made now would hide that the word is new.
+  function noteArticle() {
+    const open = pickedNow.current;
+    if (!open || open.articleNoted) return;
+    if (open.saved) recordLessonPractice(current, { mode: 'article', correct: false });
+    setPicked({ ...open, articleNoted: true });
   }
   const answerOptions = !current ? [] : ui.mode === 'article' ? ['der', 'die', 'das'] : ui.mode === 'pos' ? posOptions(current) : [];
   useAnswerShortcuts({ options: answerOptions, answered: !!feedback, onSelect: submit, onNext: () => move(1), enabled: !loading && !result && ui.mode !== 'learn' && ui.mode !== 'list' });
+  useRatingKeys({
+    enabled: !!picked?.correct && !picked.again && !result && !loading, revealed: true, onRate: rateAnswer, buttons: CONFIRM_BUTTONS,
+    ready: () => Date.now() - (pickedNow.current?.at ?? 0) >= KEY_PAUSE
+  });
+  // The explanation had scrolled the page down; the next card starts at its top.
+  const cardRef = useRef(null);
+  useEffect(() => { if (cardRef.current?.getBoundingClientRect().top < 0) cardRef.current.scrollIntoView({ block: 'start' }); }, [turn]);
   const feedbackRef = useRevealOnShow(feedback);
   // Focus the answer box for typed questions on devices with a real keyboard (no pop-up keyboard jump on phones).
   useEffect(() => {
     if (!TYPED_MODES.includes(ui.mode) || feedback || !window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
     answerInput.current?.focus({ preventScroll: true });
   }, [ui.mode, wordKey(current || {}), feedback, result]);
-  // Flashcard keys: Space flips, 1/2 rate, ←/→ move between words.
+  // Before an answer ← goes back and → skips. After it, and on an introduction, → belongs to useAnswerShortcuts.
   const cardKeys = useRef({});
-  cardKeys.current = { mode: ui.mode, hasCurrent: !loading && !result && !!current, answered: !!feedback, toggleFlip, move, rateCard };
+  cardKeys.current = { active: !loading && !result && !!current && ui.mode !== 'list' && !feedback && !picked, isIntro, quizzing: asking, move };
   useEffect(() => {
     const handler = (e) => {
-      const { mode, hasCurrent, answered, toggleFlip: flip, move: go, rateCard: rateIt } = cardKeys.current;
-      if (!hasCurrent || mode === 'list' || ignorePracticeKey(e)) return;
-      if (mode === 'learn' && e.key === ' ') { e.preventDefault(); flip(); }
-      else if (mode === 'learn' && e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-      else if (mode === 'learn' && (e.key === '1' || e.key === '2')) { e.preventDefault(); rateIt(e.key === '2'); }
-      else if (e.key === 'ArrowLeft' && (mode === 'learn' || !answered)) { e.preventDefault(); go(-1); }
-      // After an answer, → belongs to useAnswerShortcuts (next question); before it, → skips.
-      else if (e.key === 'ArrowRight' && mode !== 'learn' && !answered) { e.preventDefault(); go(1); }
+      const { active, isIntro: introducing, quizzing, move: go } = cardKeys.current;
+      if (!active || ignorePracticeKey(e)) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key === 'ArrowRight' && !introducing) {
+        e.preventDefault();
+        // The second press of a double → that closed the explanation must not skip the next question unread.
+        if (!quizzing || Date.now() - shownAt.current >= KEY_PAUSE) go(1);
+      }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
@@ -415,27 +505,43 @@ export default function VocabularyTrainer() {
     </header>
     <main className="calm-main">
     {result ? <RoundResult summary={result} onAgain={() => setResult(null)} missed={missedWords.length} onRetry={startDrill}/> : <div className="vocab-workspace">
-    <VocabPicker presets={presets} presetId={ui.preset} chapterKey={ui.chapter} chapters={chapters} words={words} loading={loading} error={error} onOpen={refreshLevels} onPickPreset={loadPreset} onPickChapter={key => change({ chapter: key })}/>
+    <VocabPicker presets={presets} presetId={ui.preset} chapterKey={ui.chapter} chapters={chapters} words={words} loading={loading} error={error} onOpen={refreshLevels} onPickPreset={loadPreset} onPickChapter={changeChapter}/>
     <section className="vocab-study" aria-label="單字練習">
-      <div className="vocab-toolbar"><div ref={modeTabs} role="group" aria-label="練習模式" className="vocab-tabs">{modes.map(([id,label]) => <button key={id} aria-pressed={ui.mode === id} onClick={() => changeMode(id)}>{label}</button>)}</div><button className={button} aria-label="語音與資料設定" aria-expanded={tools} onClick={() => setTools(v => !v)}><Settings2 size={18}/></button></div>
-      <div className="vocab-filter-row"><div role="group" aria-label="單字篩選" className="vocab-filters">{[['all','全部'],['review','待複習'],['starred','收藏'], ...(words.some(w => w.underlined) ? [['underlined','我劃線的']] : [])].map(([id,label]) => <button key={id} aria-pressed={ui.filter === id} onClick={() => change({filter:id})}>{label}</button>)}</div>{(ui.mode === 'list' || query) && <label className="vocab-search"><Search size={16}/><input aria-label="搜尋單字或中文" placeholder="搜尋單字或中文" value={query} onChange={e => { setQuery(e.target.value); change({}); }}/></label>}</div>
+      <div className="vocab-toolbar" onClick={dropPointerFocus}><div ref={modeTabs} role="group" aria-label="練習模式" className="vocab-tabs">{modes.map(([id,label]) => <button key={id} aria-pressed={ui.mode === id} onClick={() => changeMode(id)}>{label}</button>)}</div><button className={button} aria-label="語音與資料設定" aria-expanded={tools} onClick={() => setTools(v => !v)}><Settings2 size={18}/></button></div>
+      <div className="vocab-filter-row" onClick={dropPointerFocus}><div role="group" aria-label="單字篩選" className="vocab-filters">{[['all','全部'],['review','待複習'],['starred','收藏'], ...(words.some(w => w.underlined) ? [['underlined','我劃線的']] : [])].map(([id,label]) => <button key={id} aria-pressed={ui.filter === id} onClick={() => { if (ui.filter !== id || drill) changeRange({ filter: id }); }}>{label}</button>)}</div>{(ui.mode === 'list' || query) && <label className="vocab-search"><Search size={16}/><input aria-label="搜尋單字或中文" placeholder="搜尋單字或中文" value={query} onChange={e => changeRange({}, e.target.value)}/></label>}</div>
       {tools && <div className="vocab-tools"><label>德語人聲<select className={field} value={voice} onChange={e => { setVoice(e.target.value); saveAudio({selectedURI:e.target.value}); }}><option value="">自然人聲（預設）</option>{voices.map(v => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}</select></label><label>語速<select className={field} value={rate} onChange={e => { setRate(Number(e.target.value)); saveAudio({rate:Number(e.target.value)}); }}>{[0.6,0.8,0.9,1,1.2].map(r => <option key={r} value={r}>{r}×</option>)}</select></label><button className={button} onClick={exportBackup}><Download size={16}/>匯出備份</button><button className={button} onClick={() => fileInput.current?.click()}><Upload size={16}/>匯入 JSON</button><input type="file" accept=".json,application/json" ref={fileInput} hidden onChange={importBackup}/></div>}
       {speechMessage && <p role="status" className="speech-toast">{speechMessage}</p>}
       {error && <p role="alert" className="vocab-error">{error} <button onClick={() => loadPreset(selectedPreset || presets.find(p => p.id === DEFAULT_PRESET))}>重新載入字庫</button></p>}
       {message && <div className="speech-toast is-dismissible" role="status">{message}<button aria-label="關閉訊息" onClick={() => setMessage('')}>×</button></div>}
-      {loading ? <p role="status" className="vocab-empty">正在載入字庫…</p> : !current ? <div className="vocab-empty"><Check size={28}/><h3>{ui.filter === 'review' ? '這個範圍沒有待複習單字' : '沒有符合條件的單字'}</h3><p>可以切換課次、模式或清除篩選繼續學習。</p><button className={button} onClick={() => { setQuery(''); change({ filter:'all', chapter:'all', mode:'learn' }); }}>查看全部單字</button></div> : ui.mode === 'list' ? <div className="vocab-dictionary">{filtered.map(w => <article key={wordKey(w)}><div><h3 lang="de">{w.article && <ArticleLabel word={w}/>}{w.word}</h3><p>{w.meaning}</p><small>{POS_LABELS[w.pos] || w.pos} · {w.category}</small>{w.example && <p lang="de">{w.example} <SpeakButton small label="播放例句" onSpeak={() => speak(w.example)}/></p>}{w.exampleZh && <p>{w.exampleZh}</p>}{w.note && <small>補充：{w.note}</small>}</div><SpeakButton label={`播放 ${w.word}`} onSpeak={() => speak(w.word)}/></article>)}</div> : <>
-        <div className="vocab-card-meta"><span>{drill ? '重練這幾個字' : chapters.find(c => c.key === ui.chapter)?.label || '全部課次'} · {(feedback ? feedback.again && !drill : isAgain && !drill) || overlay ? '再考一次' : `${Math.min(index + 1, Math.max(filtered.length,1))} / ${Math.max(filtered.length,answeredWord ? 1 : 0)}`}</span></div>
-        {ui.mode === 'learn' ? <FlashCard key={wordKey(current)} word={current} flipped={flipped} onFlip={toggleFlip} onRate={rateCard} speak={speak} isBack={isBack} star={star}/> : <div className={`vocab-card fx-question${isBack ? ' is-back' : ''}`} key={`${wordKey(current)}-${ui.mode}`}>
+      {loading ? <p role="status" className="vocab-empty">正在載入字庫…</p> : !current ? <div className="vocab-empty"><Check size={28}/><h3>{ui.filter === 'review' ? '這個範圍沒有待複習單字' : '沒有符合條件的單字'}</h3><p>可以切換課次、模式或清除篩選繼續學習。</p><button className={button} onClick={() => changeRange({ filter:'all', chapter:'all', mode:'learn' }, '')}>查看全部單字</button></div> : ui.mode === 'list' ? <div className="vocab-dictionary">{filtered.map(w => <article key={wordKey(w)}><div><h3 lang="de">{w.article && <ArticleLabel word={w}/>}{w.word}</h3><p>{w.meaning}</p><small>{POS_LABELS[w.pos] || w.pos} · {w.category}</small>{w.example && <p lang="de">{w.example} <SpeakButton small label="播放例句" onSpeak={() => speak(w.example)}/></p>}{w.exampleZh && <p>{w.exampleZh}</p>}{w.note && <small>補充：{w.note}</small>}</div><SpeakButton label={`播放 ${w.word}`} onSpeak={() => speak(w.word)}/></article>)}</div> : <>
+        <div className="vocab-card-meta"><span>{drill ? '重練這幾個字' : chapters.find(c => c.key === ui.chapter)?.label || '全部課次'} · {place}</span></div>
+        {ui.mode === 'learn' ? <div key={`${turn}-${wordKey(current)}`} ref={cardRef} className={`vocab-quiz fx-question${isBack ? ' is-back' : ''}`}>
+          {isIntro ? <IntroCard row={quiz.card.row} detail={quiz.card.detail} speak={speak} onNext={meetWord} star={star} extra={<WordExtras word={current}/>} hint={isNew ? undefined : '這裡的字太少，湊不出選項，先看一遍。'}/>
+            : question ? <QuizCard
+              id={question.id} options={options} picked={picked?.option || null} rows={question.rows} details={question.details} speak={speak} again={picked ? picked.again : isAgain}
+              misses={isLeech(quiz.record) ? quiz.record.me : 0} articleNoted={!!picked?.articleNoted} formatMeaning={lessonOption} nextLabel={finishedRound ? '看結果' : undefined}
+              onChoose={choose} onRate={rateAnswer} onNext={() => move(1)} onNoteArticle={question.known.has(question.id) ? noteArticle : undefined} star={star}
+              extra={<><WordExtras word={current}/>{picked && !picked.correct ? <p className="calm-note">已加入待複習清單，等一下會再考一次。</p> : picked?.again && current.errors > 0 ? <p className="calm-note">這次答對了，先留在待複習清單。</p> : null}</>}
+            /> : <p role="status" className="vocab-empty">正在準備題目…</p>}
+        </div> : <div className={`vocab-card fx-question${isBack ? ' is-back' : ''}`} key={`${wordKey(current)}-${ui.mode}`}>
           {star}
           <span className="vocab-pos">{ui.mode === 'pos' && !feedback ? '判斷詞性' : POS_LABELS[current.pos] || current.pos}</span>
-          {ui.mode === 'produce' ? <><h3>{current.meaning}</h3><p className="vocab-task">{current.article ? '用德文寫出來，名詞要連冠詞（例如 der Tisch）' : '用德文寫出這個字'}</p></> : ui.mode === 'cloze' ? (() => { const cloze = findClozeTarget(current); return <><p className="vocab-cloze" lang="de">{cloze.before}<span className={`vocab-blank${feedback ? ' is-filled' : ''}`}>{feedback ? cloze.answer : '\u00a0'.repeat(Math.max(6, cloze.answer.length))}</span>{cloze.after}</p><p className="vocab-task">提示：{current.meaning}{cloze.inflected ? '・要寫成句中的正確形式' : ''}</p>{current.exampleZh && <p className="vocab-task">{current.exampleZh}</p>}</>; })() : ui.mode === 'spell' ? <><h3>{current.meaning}</h3><button className={button} onClick={() => speak(current.word)}><Volume2 size={19}/>播放單字</button></> : <><h3 lang="de">{ui.mode === 'learn' && current.article && <span className="vocab-article">{current.article} </span>}{current.word}</h3><SpeakButton label="播放單字發音" onSpeak={() => speak(current.word)}/>{ui.mode !== 'learn' && <p>{current.meaning}</p>}</>}
+          {ui.mode === 'produce' ? <><h3>{current.meaning}</h3><p className="vocab-task">{current.article ? '用德文寫出來，名詞要連冠詞（例如 der Tisch）' : '用德文寫出這個字'}</p></> : ui.mode === 'cloze' ? (() => { const cloze = findClozeTarget(current); return <><p className="vocab-cloze" lang="de">{cloze.before}<span className={`vocab-blank${feedback ? ' is-filled' : ''}`}>{feedback ? cloze.answer : '\u00a0'.repeat(Math.max(6, cloze.answer.length))}</span>{cloze.after}</p><p className="vocab-task">提示：{current.meaning}{cloze.inflected ? '・要寫成句中的正確形式' : ''}</p>{current.exampleZh && <p className="vocab-task">{current.exampleZh}</p>}</>; })() : ui.mode === 'spell' ? <><h3>{current.meaning}</h3><button className={button} onClick={() => speak(current.word)}><Volume2 size={19}/>播放單字</button></> : <><h3 lang="de">{current.word}</h3><SpeakButton label="播放單字發音" onSpeak={() => speak(current.word)}/><p>{current.meaning}</p></>}
           {ui.mode === 'article' && <div className="vocab-answers">{answerOptions.map((a, i) => <button key={a} data-answer-option data-g={a} className={`g-btn ${optionState(a)}`} disabled={!!feedback} onClick={() => submit(a)}>{!feedback && <span className="kbd-hint" aria-hidden="true">{i + 1}</span>}{feedback && feedback.accepted.includes(a) && <Check size={18} aria-hidden="true"/>}{feedback && a === feedback.given && !feedback.accepted.includes(a) && <X size={18} aria-hidden="true"/>}{a}{feedback && feedback.accepted.includes(a) && <small>正解</small>}{feedback && a === feedback.given && !feedback.accepted.includes(a) && <small>你選的</small>}</button>)}</div>}
           {ui.mode === 'article' && <p className="gender-legend" aria-hidden="true"><span><i className="g-dot g-der"/>der 陽性</span><span><i className="g-dot g-die"/>die 陰性</span><span><i className="g-dot g-das"/>das 中性</span></p>}
           {ui.mode === 'pos' && <div className="vocab-answers is-pos">{answerOptions.map((p, i) => <button key={p} data-answer-option className={optionState(p)} disabled={!!feedback} onClick={() => submit(p)}>{!feedback && <span className="kbd-hint" aria-hidden="true">{i + 1}</span>}{feedback && p === feedback.expected && <Check size={18} className="vocab-option-mark" aria-hidden="true"/>}{feedback && p === feedback.given && p !== feedback.expected && <X size={18} className="vocab-option-mark" aria-hidden="true"/>}{POS_LABELS[p] || p}</button>)}</div>}
           {(ui.mode === 'spell' || TYPED_MODES.includes(ui.mode)) && <form className="vocab-spelling" onSubmit={e => {e.preventDefault();submit(answer);}}><label htmlFor="vocab-answer">{ui.mode === 'spell' ? '輸入聽到的單字（注意名詞大寫）' : ui.mode === 'cloze' ? '輸入空格中的字' : '輸入德文'}</label><input id="vocab-answer" ref={answerInput} className={field} autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={!!feedback} value={answer} onChange={e => setAnswer(e.target.value)}/><UmlautKeys disabled={!!feedback} field={() => answerInput.current} onChange={setAnswer}/>{TYPED_MODES.includes(ui.mode) && !feedback && (hint ? <p className="vocab-hint" lang="de">開頭：{hintFor(ui.mode === 'cloze' ? findClozeTarget(current).answer : productionAnswer(current))}</p> : <button type="button" className="vocab-hint-button" onClick={() => setHint(true)}>給我一點提示</button>)}<button className={button} disabled={!!feedback || !answer.trim()}>檢查答案</button></form>}
         </div>}
         {feedback && <div ref={feedbackRef} role="status" className={`vocab-feedback fx-enter ${feedback.correct ? 'correct' : 'incorrect'}`}><strong className="vocab-verdict">{feedback.correct ? <CheckCircle size={20} aria-hidden="true"/> : <XCircle size={20} aria-hidden="true"/>}{feedback.correct ? '答對了！' : ui.mode === 'pos' ? `正確答案：${POS_LABELS[feedback.expected] || feedback.expected}` : <>正確答案：<span lang="de">{feedback.accepted.join('／')}</span></>}</strong><p>{ui.mode === 'article' ? articleExplanation(current) : ui.mode === 'spell' ? `正確拼寫：${current.word}。留意大小寫與變音字母。` : TYPED_MODES.includes(ui.mode) ? [feedback.correct ? correctNote(feedback.note, current) : (MISS_REASONS[feedback.reason] || ''), ui.mode === 'cloze' && feedback.expected !== current.word ? `原形：${current.word}` : ''].filter(Boolean).join(' ') : `${current.word} 是${POS_LABELS[current.pos] || current.pos}。`}</p>{feedback.other && <p>你打的是 <span lang="de">{productionAnswers(feedback.other).join('／')}</span>，意思是「{feedback.other.meaning}」。</p>}{current.example && <p lang="de">{current.example} <SpeakButton small label="播放例句" onSpeak={() => speak(current.example)}/></p>}{current.exampleZh && <p>{current.exampleZh}</p>}{current.note && <p className="vocab-task">補充：{current.note}</p>}<small>{!feedback.correct ? '已加入待複習清單，等一下會再考一次。' : feedback.cleared ? '已從待複習清單移除。' : feedback.again && current.errors > 0 ? '這次答對了，先留在待複習清單。' : ''}讀完後再繼續下一題。</small></div>}
-        <div className="vocab-navigation"><button className={button} onClick={() => move(-1)}><ArrowLeft size={17}/>{ui.mode === 'learn' ? '上一個' : '上一題'}</button><span>本次作答 {session.done} · 答對 {session.correct}</span><button className={`vocab-primary${feedback ? ' is-ready' : ''}`} onClick={() => move(1)}>{ui.mode === 'learn' ? '下一個' : feedback && finishedRound ? '看結果' : '下一題'}<ArrowRight size={17}/>{(feedback || ui.mode === 'learn') && <span className="kbd-hint" aria-hidden="true">{feedback ? 'Enter' : '→'}</span>}</button></div>
+        <div className="vocab-navigation">
+          {/* A right answer waits for its rating: going back now would lose it. */}
+          <button className={button} disabled={!!picked && !picked.saved} onClick={() => move(-1)}><ArrowLeft size={17}/>{ui.mode === 'learn' ? '上一個' : '上一題'}</button>
+          <span>本次作答 {session.done} · 答對 {session.correct}</span>
+          {/* The introduction and the explanation have their own button to go on. */}
+          {!isIntro && !picked && (ui.mode === 'learn'
+            ? <button className={button} onClick={() => move(1)}>跳過<ArrowRight size={17}/><span className="kbd-hint" aria-hidden="true">→</span></button>
+            : <button className={`vocab-primary${feedback ? ' is-ready' : ''}`} onClick={() => move(1)}>{feedback && finishedRound ? '看結果' : '下一題'}<ArrowRight size={17}/>{feedback && <span className="kbd-hint" aria-hidden="true">Enter</span>}</button>)}
+        </div>
       </>}
     </section>
     </div>}

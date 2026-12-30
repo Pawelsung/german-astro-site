@@ -43,6 +43,14 @@ export async function loadLexicon() {
   };
 }
 
+// What a lesson 1 question needs: every row by id, and which of them a word of any bank is (null for none).
+let lessonLexicon = null;
+export async function loadLessonLexicon() {
+  const rows = await loadIndex();
+  lessonLexicon ||= { rows: new Map(rows.map(row => [row[0], row])), resolve: resolver };
+  return lessonLexicon;
+}
+
 export async function loadLevelDetails(levels) {
   await Promise.all(levels.filter(level => !details.has(level)).map(async level => { details.set(level, await fetchJson(DETAIL_URLS[level])); }));
   return Object.assign({}, ...levels.map(level => details.get(level)));
@@ -71,6 +79,8 @@ export async function secondArticles() {
 export const alignSavedWords = saved => loadResolver().then(resolve => alignWithResolver(saved, resolve));
 
 export const readStoredReview = () => readJSON(PROGRESS_KEYS.review, null);
+
+export const readReviewRecord = id => decodeReview(readStoredReview()).words[id];
 
 // writeJSON reports failure by event only, so a save is confirmed by reading it back.
 export function saveReview(review) {

@@ -275,7 +275,6 @@ button:disabled { cursor: default; }
 .vocab-card { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; min-height:300px; max-width:780px; margin:auto; padding:32px 24px; border:1px solid var(--border); border-radius:18px; background:var(--surface-soft); text-align:center; }
 .vocab-card h3 { font-size:clamp(26px,4vw,46px); font-weight:800; line-height:1.3; overflow-wrap:anywhere; }
 .vocab-pos { font-size:12px; font-weight:700; padding:5px 10px; border-radius:6px; background:var(--surface); color:var(--text-muted); }
-.vocab-article { color:var(--accent-ink); }
 .vocab-explanation { width:100%; border-top:1px solid var(--border); padding-top:20px; line-height:1.8; }
 .vocab-explanation strong { font-size:21px; }.vocab-explanation p { margin-top:8px; font-size:14px; color:var(--text-muted); }.vocab-explanation button { display:inline-flex; vertical-align:middle; padding:10px; }
 .vocab-answers { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; }
@@ -357,42 +356,16 @@ button:disabled { cursor: default; }
 /* Only invited accounts see it: the page head sets data-english before anything is drawn (siteLanguage.mjs). */
 :root:not([data-english]) :is(.lang-switch, .lang-row) { display: none; }
 
-/* Lesson 1: 3D flashcard with swipe rating */
-.flip-wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
-.flip-card { position: relative; perspective: 1400px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; transition: transform var(--motion-200) var(--ease-out), opacity var(--motion-200) var(--ease-out); border-radius: 22px; }
-.flip-card.is-dragging { transition: none; }
-.flip-hit { position: absolute; inset: 0; z-index: 0; width: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
-.flip-hit:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
-/* Faces sit above the flip button and let taps through to it, except their own controls. */
-.flip-card > .flip-inner { position: relative; z-index: 1; pointer-events: none; }
-.flip-card > .flip-inner :is(button, a, summary, details) { pointer-events: auto; }
-.flip-inner { display: grid; transform-style: preserve-3d; transition: transform var(--motion-300) var(--ease-out); }
-.flip-inner.is-flipped { transform: rotateY(180deg); }
-.flip-face { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 300px; padding: 32px 24px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface-soft); text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 10px 30px color-mix(in srgb, var(--shadow) 8%, transparent); }
-.flip-front h3 { font-size: clamp(30px, 6vw, 52px); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
-/* Star in the card's top right corner, on both faces so it turns with the card. */
+/* Lesson 1 */
 .vocab-star { position: absolute; top: 10px; right: 10px; z-index: 1; }
-.flip-face.flip-back { padding-top: 64px; }
-.flip-back { transform: rotateY(180deg); background: linear-gradient(160deg, var(--surface) 0%, var(--surface-soft) 100%); line-height: 1.75; }
-.flip-back p { font-size: 14px; color: var(--text-muted); }
-.flip-meaning { font-size: 24px; font-weight: 800; color: var(--text); }
-.flip-tip { font-size: 12px; font-weight: 700; color: var(--text-faint); }
-.flip-stamp { position: absolute; top: 18px; z-index: 2; padding: 6px 14px; border: 3px solid; border-radius: 12px; font-size: 18px; font-weight: 900; transform: rotate(-8deg); pointer-events: none; }
-.flip-stamp.known { left: 18px; color: var(--good-strong); border-color: var(--good-strong); background: color-mix(in srgb, var(--good-soft) 92%, transparent); }
-.flip-stamp.unknown { right: 18px; color: var(--bad-strong); border-color: var(--bad-strong); background: color-mix(in srgb, var(--bad-soft) 92%, transparent); transform: rotate(8deg); }
-.flip-rate { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.flip-rate button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 14px; border: 2px solid; font-size: 15px; font-weight: 800; transition: transform var(--motion-100) var(--ease-out), background-color var(--motion-150) ease; }
-.flip-rate button:active { transform: scale(0.98); }
-.flip-rate button { border-color: var(--calm-line); background: var(--calm-surface); color: var(--calm-ink); }
-.flip-rate-unknown svg { color: var(--bad-strong); }
-.flip-rate-known svg { color: var(--good-strong); }
-.dark .flip-face { box-shadow: 0 10px 30px color-mix(in srgb, var(--shadow) 35%, transparent); }
-@media (max-width: 640px) {
-  .flip-face { min-height: 260px; padding: 24px 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner { transition: none; }
-}
+/* Multiple choice uses the daily review's cards, whose right corner belongs to the speaker. */
+.calm-card > .vocab-star { top: 8px; right: auto; left: 8px; }
+.vocab-quiz { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 12px; }
+.vocab-quiz .calm-card:not(.is-quiz) { min-height: 300px; }
+.vocab-extras { display: grid; gap: 4px; width: 100%; font-size: 15px; line-height: 1.6; color: var(--calm-muted); overflow-wrap: anywhere; }
+.vocab-extras strong { color: var(--calm-ink); }
+.vocab-extras summary { width: fit-content; margin-inline: -8px auto; padding: 10px 8px; font-weight: 700; cursor: pointer; }
+.calm-card .vocab-extras summary { margin-inline: auto; }
 
 /* Lesson nav: hide scrollbar, keep swipeable */
 
@@ -426,9 +399,6 @@ button:disabled { cursor: default; }
 .case-tone-gen { background: var(--case-gen-bg) !important; color: var(--case-gen) !important; border-color: var(--case-gen) !important; }
 
 /* Lesson 1: gender colors on cards and article buttons */
-.flip-front[data-gender] { border-top: 5px solid var(--gender-color, var(--border)); }
-.flip-front[data-gender="der"] { --gender-color: var(--g-der); } .flip-front[data-gender="die"] { --gender-color: var(--g-die); }
-.flip-front[data-gender="das"] { --gender-color: var(--g-das); } .flip-front[data-gender="pl"] { --gender-color: var(--g-pl); }
 .vocab-answers button.g-btn:not(:disabled) { border-width: 2px; border-color: color-mix(in srgb, var(--btn-g) 45%, var(--border)); color: var(--btn-g); }
 .vocab-answers button.g-btn:hover:not(:disabled) { border-color: var(--btn-g); color: var(--btn-g); background: color-mix(in srgb, var(--btn-g) 8%, var(--surface)); }
 /* Once answered, the article colour goes: right and wrong are told apart by icon, label and border style, not hue. */
@@ -482,8 +452,10 @@ button:disabled { cursor: default; }
 /* Speech problems float above the page instead of shifting the card layout. */
 .speech-toast { position: fixed; left: 0; right: 0; margin-inline: auto; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 80; width: max-content; max-width: min(92vw, 30rem); padding: 10px 16px; border-radius: 14px; background: var(--toast-bg); color: var(--toast-ink); font-size: 13px; font-weight: 700; line-height: 1.5; box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow) 28%, transparent); animation: fx-enter var(--motion-200) var(--ease-out) both; pointer-events: none; }
 @media (max-width: 640px) { .speech-toast { bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); } }
-.speech-toast.is-dismissible { display: flex; align-items: center; gap: 12px; pointer-events: auto; }
-.speech-toast.is-dismissible button { min-width: 24px; font-size: 16px; opacity: 0.7; }
+.speech-toast.is-dismissible { display: flex; align-items: center; gap: 12px; }
+.speech-toast.is-dismissible button { min-width: 44px; min-height: 44px; margin: -10px -14px -10px 0; font-size: 16px; opacity: 0.7; pointer-events: auto; }
+/* On a phone the options and buttons are at the bottom, so a message lesson 1 shows between two questions goes on top. */
+@media (max-width: 640px) { .speech-toast.is-dismissible { top: calc(8px + env(safe-area-inset-top, 0px)); bottom: auto; } }
 /* Asked once when this device's progress belongs to another account (UserAccount.jsx). */
 .sync-conflict { position: fixed; left: 0; right: 0; margin-inline: auto; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 81; width: min(92vw, 26rem); display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--toast-bg); color: var(--toast-ink); font-size: 14px; font-weight: 700; line-height: 1.6; box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow) 28%, transparent); animation: fx-enter var(--motion-200) var(--ease-out) both; }
 @media (max-width: 640px) { .sync-conflict { bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); } }

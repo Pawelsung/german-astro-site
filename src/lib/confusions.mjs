@@ -1,4 +1,4 @@
-// Which words the learner took for which other ones in the daily review, so the same pairs can be asked against each
+// Which words the learner took for which other ones in the daily review and in lesson 1, so the same pairs can be asked against each
 // other again. Kept on this device only and never synced, like the review statistics (reviewStats.mjs): it helps to
 // pick options and holds no progress. Pure functions.
 import { dayNumber } from './reviewStore.mjs';

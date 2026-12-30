@@ -4,9 +4,7 @@ import { addRetry, indexOfWord, nextQuestion, previousQuestion } from '../src/li
 import * as retry from '../src/lib/lessonRetry.mjs';
 import * as practice from '../src/lib/vocabPractice.mjs';
 import * as vocabulary from '../src/lib/vocabulary.mjs';
-import * as colors from '../src/lib/grammarColors.mjs';
-import { createRoundTracker } from '../src/lib/roundTracker.mjs';
-import { all, load, mount, ofClass, ofType, settle } from './mount.mjs';
+import { LETTERS, lesson, word } from './lesson-page.mjs';
 
 /* ---------- The rules ---------- */
 
@@ -43,12 +41,42 @@ test('a run that ends asks what is still open before it finishes', () => {
   assert.equal(play(['a', 'b', 'c'], [], { loop: false }), 'a b c');
 });
 
-test('skipping drops a second look, going back only puts it off', () => {
-  const due = { keys: list, index: 4, overlay: 'a', retries: [{ key: 'a', wait: 0 }] };
-  assert.deepEqual(nextQuestion({ ...due, shown: 'a', answered: false }), { index: 4, overlay: null, retries: [] });
-  const back = previousQuestion(due);
-  assert.deepEqual([back.index, back.overlay], [3, null]);
-  assert.equal(nextQuestion({ keys: list, ...back, shown: 'd', answered: true }).overlay, 'a');
+test('skipping drops a second look, unless the word came up with 上一個', () => {
+  const due = { keys: list, index: 4, overlay: 'a', retries: [{ key: 'a', wait: 0 }], shown: 'a', answered: false };
+  assert.deepEqual(nextQuestion(due), { index: 4, overlay: null, retries: [] });
+  assert.deepEqual(nextQuestion({ ...due, back: true }), { index: 4, overlay: null, retries: [{ key: 'a', wait: 2 }] });
+});
+
+test('skipping a word that was only introduced puts its first question off once', () => {
+  const skip = { keys: list, index: 4, overlay: 'a', retries: [{ key: 'a', wait: 0, first: true }], shown: 'a', answered: false };
+  const next = nextQuestion(skip);
+  assert.deepEqual(next, { index: 4, overlay: null, retries: [{ key: 'a', wait: 2, first: true, skipped: true }] });
+  assert.deepEqual(nextQuestion({ ...skip, retries: next.retries }).retries, []);
+});
+
+test('going back with nothing shown before takes the word that stands before the one on screen', () => {
+  const back = state => { const { index, overlay } = previousQuestion({ keys: list, retries: [], ...state }); return [index, overlay]; };
+  assert.deepEqual(back({ index: 4 }), [3, null]);
+  assert.deepEqual(back({ index: 0 }), [7, null], 'round the start');
+  assert.deepEqual(back({ index: 6, overlay: 'c' }), [1, null]);
+  assert.deepEqual(back({ index: 6, overlay: 'gone' }), [5, null], 'a word that left the range');
+  assert.deepEqual([back({ index: 0, loop: false }), back({ index: 3, overlay: 'a', loop: false })], [[0, null], [3, 'a']], 'a run stays at its first card');
+  // The second look left behind is due again on the way forward.
+  const left = previousQuestion({ keys: list, index: 6, overlay: 'c', retries: [{ key: 'c', wait: 2 }] });
+  assert.deepEqual(left.retries, [{ key: 'c', wait: 0 }]);
+});
+
+test('going back shows the word seen last, and the order goes on where it was', () => {
+  const at = { keys: list, index: 4, retries: [], shown: 'e', answered: false };
+  const back = retry.backTo('a', at);
+  assert.deepEqual(back, { index: 4, overlay: 'a', retries: [] });
+  assert.deepEqual(nextQuestion({ keys: list, ...back, shown: 'a', answered: true }), { index: 4, overlay: null, retries: [] });
+  assert.equal(retry.backTo('d', { ...at, answered: true }).index, 5, 'an answered word is not asked again on the way forward');
+  assert.equal(retry.backTo('h', { ...at, index: 7, shown: 'h', answered: true }).index, 0, 'round the end');
+  assert.deepEqual(retry.backTo('b', { keys: ['a', 'b'], index: 1, retries: [], shown: 'b', answered: true, loop: false }), { index: 2, overlay: 'b', retries: [] });
+  // The second look left behind is still due; one that was answered wrong just now waits its three cards.
+  const over = { ...at, overlay: 'a', retries: [{ key: 'a', wait: 3 }], shown: 'a' };
+  assert.deepEqual([false, true].map(answered => retry.backTo('d', { ...over, answered }).retries[0].wait), [0, 3]);
 });
 
 test('another mode stays with the word, or takes the next one it can ask', () => {
@@ -58,8 +86,6 @@ test('another mode stays with the word, or takes the next one it can ask', () =>
   assert.equal(indexOfWord([], list, 'g'), 0);
   assert.equal(indexOfWord(['a'], list, 'unknown'), 0);
 });
-
-const word = (id, w, meaning, more = {}) => ({ id, article: '', word: w, meaning, pos: more.article ? 'noun' : 'verb', category: 'Gruppe 1', groupOrder: 0, errors: 0, ...more });
 
 test('graded banks are practised in a fixed mixed order inside unchanged groups; the dictionary keeps the alphabet', () => {
   const bank = [...'abcdefghijkl'].map((letter, i) => word(`id-${letter}`, letter, letter, { category: i < 6 ? '居家 1' : '飲食', groupOrder: i < 6 ? 0 : 1 }));
@@ -93,54 +119,7 @@ test('a wrong answer that is another word of the bank is named', () => {
 
 /* ---------- The page ---------- */
 
-const UI_KEY = 'german-vocabulary-workspace-v1';
-const LETTERS = [...'abcdefghijklmnop'];
-const bankOf = letters => letters.map((letter, i) => word(`id-${letter}`, `${letter}wort`, `意思${letter}`, i % 2 ? { article: 'der' } : {}));
-
-async function lesson(t, { bank = bankOf(LETTERS), ui = {} } = {}) {
-  const box = new Map([[UI_KEY, { preset: 'custom', chapter: 'all', mode: 'learn', index: 0, filter: 'all', ...ui }]]);
-  const recorded = [];
-  const rounds = createRoundTracker();
-  globalThis.window = { addEventListener() {}, removeEventListener() {} };
-  globalThis.HTMLElement ??= class {};
-  globalThis.document = { activeElement: null };
-  const realFetch = globalThis.fetch;
-  globalThis.fetch = async () => ({ ok: true, json: async () => [] });
-  t.after(() => { delete globalThis.window; delete globalThis.document; globalThis.fetch = realFetch; });
-  const names = ['ArrowLeft', 'ArrowRight', 'Check', 'CheckCircle', 'Download', 'MoreHorizontal', 'RotateCcw', 'Search', 'Settings2', 'Star', 'Upload', 'Volume2', 'X', 'XCircle', 'UmlautKeys', 'VocabPicker', 'SpeakButton', 'RoundPill', 'RoundResult', 'LessonMenu'];
-  let words = bank;
-  const { default: VocabularyTrainer } = await load('components/VocabularyTrainer.jsx', {
-    ...Object.fromEntries(names.map(name => [name, name])), ...retry, ...practice, ...vocabulary, ...colors,
-    PROGRESS_KEYS: { lesson1Words: 'words', lesson1Stats: 'stats' }, isReviewRequested: () => false,
-    readJSON: (key, fallback) => box.get(key) ?? fallback, writeJSON: (key, value) => box.set(key, value),
-    useGermanSpeech: () => ({ voices: [], speak() {}, speechMessage: '' }), useSwipe: () => ({}),
-    useStoredProgress: () => [words, next => { words = typeof next === 'function' ? next(words) : next; }],
-    archiveProgress: () => ({}), alignSavedWords: async list => list, secondArticles: async () => w => w, loadLevelPresets: async () => [], loadLevelWords: async () => [],
-    migrateLessonProgress: async () => {}, mergeImportedReview() {}, readStoredReview: () => null,
-    recordLessonPractice: (w, outcome) => recorded.push([w.id, outcome.correct]),
-    answerCue: (correct, label) => rounds.record(correct, label), ignorePracticeKey: () => false, playAnswerSound() {}, useAnswerShortcuts() {}, useRevealOnShow: () => ({ current: null })
-  });
-  const page = mount(() => VocabularyTrainer());
-  await settle(); await settle();
-  const card = () => all(page.out, element => element.type?.name === 'FlashCard')[0]?.props;
-  const text = tree => (Array.isArray(tree) ? tree.map(text).join('') : tree?.props ? text(tree.props.children) : tree === null || tree === undefined || typeof tree === 'boolean' ? '' : String(tree));
-  const own = {
-    page, recorded, word: id => words.find(w => w.id === `id-${id}`), ui: () => box.get(UI_KEY),
-    card, letter: () => card()?.word.id.slice(3),
-    rate(known) { if (known && !card().flipped) card().onFlip(); card().onRate(known); },
-    mode(label) { all(page.out, ofType('button')).find(b => text(b) === label).props.onClick(); },
-    filter(label) { own.mode(label); },
-    result: () => all(page.out, ofType('RoundResult'))[0]?.props,
-    meta: () => text(all(page.out, ofClass('vocab-card-meta'))[0]),
-    title: () => text(all(page.out, ofType('h3'))[0]),
-    type(value) { all(page.out, ofType('input')).find(i => i.props.id === 'vocab-answer').props.onChange({ target: { value } }); all(page.out, ofType('form'))[0].props.onSubmit({ preventDefault() {} }); },
-    feedback: () => text(all(page.out, ofClass('vocab-feedback'))[0]),
-    next() { all(page.out, ofClass('vocab-primary'))[0].props.onClick(); }
-  };
-  return own;
-}
-
-test('page: 還不熟 brings the card back after three others, and knowing it then keeps the review mark', async t => {
+test('page: a wrong choice brings the word back after three others, and knowing it then keeps the review mark', async t => {
   const page = await lesson(t);
   const seen = [];
   for (const known of [false, true, true, true]) { seen.push(page.letter()); page.rate(known); }
@@ -156,9 +135,10 @@ test('page: 還不熟 brings the card back after three others, and knowing it th
 test('page: another filter forgets the words waiting for a second look', async t => {
   const page = await lesson(t);
   page.rate(false);
+  page.filter('待複習');
+  assert.equal(page.letter(), 'a');
   page.filter('全部');
-  for (let i = 0; i < 6; i++) page.rate(true);
-  assert.equal(page.letter(), 'g');
+  assert.equal(page.play(6), 'b c d e f g');
 });
 
 test('page: the text under a second look says what really happens to the mark', async t => {
@@ -205,12 +185,12 @@ test('page: changing the mode keeps the word, or goes to the next one the mode c
   assert.equal(page.letter(), 'd');
   page.mode('中→德');
   assert.equal(page.title(), '意思d');
-  page.mode('字卡');
+  page.mode('四選一');
   page.rate(true);
   assert.equal(page.letter(), 'e'); // no article
   page.mode('冠詞');
   assert.equal(page.title(), 'fwort');
-  page.mode('字卡');
+  page.mode('四選一');
   assert.equal(page.letter(), 'f');
 });
 

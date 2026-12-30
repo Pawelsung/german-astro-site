@@ -25,8 +25,12 @@ function Contrast({ row, detail, before, after }) {
 
 // German word → Chinese meaning, four options. `options` are ids in the order shown; `rows` and `details` know them all.
 // `picked` is the id chosen, or null; `again` marks a second look, whose answer changes no record. Mount with a new
-// key per question.
-export default function QuizCard({ id, options, picked, again, rows, details, speak, misses, articleNoted, onChoose, onRate, onNext, onNoteArticle }) {
+// key per question. Lesson 1 also passes `star` (a control for the card's corner), `extra` (what its banks say beyond
+// the lexicon), its own option wording and next label, and no onNoteArticle for a word without a review record.
+export default function QuizCard({
+  id, options, picked, again, rows, details, speak, misses, articleNoted, onChoose, onRate, onNext, onNoteArticle,
+  star, extra, formatMeaning = optionText, nextLabel = '下一個'
+}) {
   const row = rows.get(id);
   const detail = details[id];
   const word = row[2];
@@ -51,7 +55,7 @@ export default function QuizCard({ id, options, picked, again, rows, details, sp
   const asksHow = correct && !again;
   useAnswerShortcuts({ options, answered: !!picked, onSelect: choose, onNext: asksHow ? undefined : next });
   const feedbackRef = useRevealOnShow(picked);
-  const texts = Object.fromEntries(options.map(option => [option, optionText(details[option][1])]));
+  const texts = Object.fromEntries(options.map(option => [option, formatMeaning(details[option][1])]));
   const wide = options.some(option => texts[option].length > SHORT_MEANING);
   // Words that only exist in the plural have no article to know.
   const hasArticle = ['der', 'die', 'das'].includes(nounGender({ article: row[1], word, plural: detail[0] }));
@@ -60,6 +64,7 @@ export default function QuizCard({ id, options, picked, again, rows, details, sp
     <>
       <div ref={cardRef} className="calm-card is-quiz" style={cardHeight ? { flex: 'none', height: cardHeight } : undefined}>
         <SpeakButton className="calm-card-sound" label={`播放 ${word}`} onSpeak={() => speak(word)}/>
+        {star}
         <div className="calm-word-block">
           <h1 className="calm-word" data-size={wordSize(word)} lang="de">{word}</h1>
         </div>
@@ -77,13 +82,14 @@ export default function QuizCard({ id, options, picked, again, rows, details, sp
               </div>}
           <WordFacts row={row} detail={detail} misses={misses} showMeaning={correct}/>
           <WordExample row={row} detail={detail} speak={speak}/>
-          {hasArticle && (
+          {extra}
+          {hasArticle && onNoteArticle && (
             <button type="button" className="calm-link" disabled={articleNoted} onClick={onNoteArticle}>{articleNoted ? '已記下冠詞' : '冠詞沒想對'}</button>
           )}
           {asksHow && <p className="calm-hint">真的記得，還是猜的？猜的字會多考幾次。</p>}
           {asksHow
             ? <RatingButtons onRate={settled(onRate)} buttons={CONFIRM_BUTTONS}/>
-            : <button type="button" className="calm-primary" onClick={next}>下一個<span className="kbd-hint" aria-hidden="true">Enter</span></button>}
+            : <button type="button" className="calm-primary" onClick={next}>{nextLabel}<span className="kbd-hint" aria-hidden="true">Enter</span></button>}
         </div>
       )}
     </>

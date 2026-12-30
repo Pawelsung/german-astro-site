@@ -57,11 +57,12 @@ export function ChoiceGrid({ value, options, onChange, format = String }) {
 
 // The card is not a button, so its word is read out; revealing is a separate button covering the card
 // underneath its content (which lets taps through), with the speaker buttons as siblings, not nested inside.
-export function CardShell({ word, revealed, onReveal, speak, children }) {
+export function CardShell({ word, revealed, onReveal, speak, star, children }) {
   return (
     <div className={`calm-card ${revealed ? 'is-revealed' : 'has-hit'}`}>
       {!revealed && <button type="button" className="calm-card-hit" aria-label="點一下看意思" onClick={onReveal}/>}
       <SpeakButton className="calm-card-sound" label={`播放 ${word}`} onSpeak={() => speak(word)}/>
+      {star}
       {children}
     </div>
   );

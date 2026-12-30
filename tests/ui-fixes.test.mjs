@@ -170,7 +170,14 @@ test('the review and lesson 1 pages pass the scheduling rules what they need', (
   assert.match(read('src/components/review/ReviewSettings.jsx'), /value=\{settings\.newPerDay \?\? DEFAULT_NEW_PER_DAY\}[^\n]*onSave\(\{ newPerDay \}\)/);
   const lesson = read('src/components/VocabularyTrainer.jsx');
   assert.match(lesson, /recordLessonPractice\(current, \{ mode: ui\.mode, correct, reason: check\?\.reason, hinted: hint \}\)/);
-  assert.match(lesson, /if \(known && !flipped\) \{ toggleFlip\(\); return; \}/);
-  assert.match(lesson, /if \(direction === 'right' && !flipped\) \{ setDx\(0\); onFlip\(\); return; \}/);
+  // Nothing is saved as known before the learner has shown it: no rating without a right choice, and only once.
+  assert.match(lesson, /if \(!open\?\.correct \|\| open\.saved\) return;/);
+  assert.match(lesson, /enabled: !!picked\?\.correct && !picked\.again && !result/);
   assert.match(read('src/lib/reviewBridge.js'), /applyLessonAnswer\(id, review\.words\[id\], outcome\)/);
+});
+
+test('lesson 1 on a phone: messages stay off the options, and Enter opens the verb forms', () => {
+  assert.match(read('src/styles/global.css'), /@media \(max-width: 640px\) \{ \.speech-toast\.is-dismissible \{ top: [^;]+; bottom: auto; \} \}/);
+  assert.match(read('src/styles/global.css'), /\.speech-toast \{[^}]*pointer-events: none/);
+  assert.match(read('src/components/VocabularyTrainer.jsx'), /<details onKeyDown=\{event => \{ if \(event\.key === 'Enter'\) event\.stopPropagation\(\); \}\}><summary>查看現在式變化/);
 });

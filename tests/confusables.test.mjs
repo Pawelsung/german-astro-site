@@ -91,7 +91,8 @@ test('two right answers are kept apart, and what is worth telling apart is not',
     ['bearbeiten', 'überarbeiten'], ['zusammenarbeiten', 'mitarbeiten'], ['weggehen', 'gehen'], ['Urlaub haben', 'Urlaub machen'],
     ['zum Glück', 'Glück haben'], ['bis bald', 'bis gleich'], ['Frühjahr', 'Frühling'], ['Planung', 'Plan'], ['Traumberuf', 'Traumjob'],
     ['Verkäufer', 'Verkäuferin'], ['Begräbnis', 'Bestattung'], ['ein Paar', 'Ehepaar'], ['warm', 'heiß'],
-    ['gerade', 'erst'], ['zusammenziehen', 'zusammenleben']
+    ['gerade', 'erst'], ['zusammenziehen', 'zusammenleben'],
+    ['Meldung', 'Kurzmeldung'], ['Hinflug', 'Abflug'] // 2026-12-30, with lesson 1
   ]) assert.ok(together(a, b).every(seen => !seen), `${a} / ${b}`);
   // Related, but only one is right: these are the pairs learners mix up.
   for (const [a, b] of [

@@ -28,7 +28,7 @@ export function WordFacts({ row, detail, misses = 0, showMeaning = true }) {
     <div className="calm-answer fx-enter">
       {showMeaning && <p className="calm-meaning">{meaning}</p>}
       <p className="calm-tags">
-        <span>{POS_LABELS[pos] || pos}</span><span>{level}</span>
+        <span>{POS_LABELS[pos] || pos}</span>{level && <span>{level}</span>}
         {plural && <span lang="de">{plural}</span>}
         {misses > 0 && <span>忘過 {misses} 次</span>}
       </p>
@@ -54,16 +54,17 @@ export function WordExample({ row, detail, speak }) {
 }
 
 // The whole word on one card: turned over in the placement check, open from the start for a word being introduced.
-export default function WordCard({ row, detail, revealed, onReveal, speak }) {
+export default function WordCard({ row, detail, revealed, onReveal, speak, star, extra }) {
   const word = row[2];
   return (
-    <CardShell word={word} revealed={revealed} onReveal={onReveal} speak={speak}>
+    <CardShell word={word} revealed={revealed} onReveal={onReveal} speak={speak} star={star}>
       <div className="calm-word-block">
         {revealed && <WordArticle row={row} detail={detail} className=" fx-enter"/>}
         <h1 className="calm-word" data-size={wordSize(word)} lang="de">{word}</h1>
       </div>
       {revealed ? <WordFacts row={row} detail={detail}/> : <p className="calm-hint">點一下看意思</p>}
       {revealed && <WordExample row={row} detail={detail} speak={speak}/>}
+      {revealed && extra}
     </CardShell>
   );
 }

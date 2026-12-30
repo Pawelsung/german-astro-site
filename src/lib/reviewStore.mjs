@@ -193,7 +193,7 @@ export const isWaiting = record => !!record && record.r === 0 && record.b === 0;
 const NEAR_MISSES = ['capitalization', 'umlaut'];
 
 // How lesson 1 practice feeds the record. Returns the record unchanged when the answer should not count.
-export function applyLessonAnswer(id, record, { mode, correct, reason, hinted }, { today = dayNumber(), now = Date.now() } = {}) {
+export function applyLessonAnswer(id, record, { mode, correct, reason, hinted, guessed }, { today = dayNumber(), now = Date.now() } = {}) {
   // Dictation shows the meaning and asks for the spelling, so it says nothing about knowing the meaning.
   if (mode === 'pos' || mode === 'spell') return record;
   const articleSlip = reason === 'wrong-article' || reason === 'missing-article';
@@ -213,5 +213,7 @@ export function applyLessonAnswer(id, record, { mode, correct, reason, hinted },
   }
   // An answer given with the hint shown is not recall.
   if (hinted) return record;
+  // The right meaning, but picked by guessing: half-remembered.
+  if (guessed) return open ? rateWord(id, record, RATINGS.UNSURE, { today, now }) : record;
   return open ? rateWord(id, record, RATINGS.KNOW, { today, now }) : record;
 }
