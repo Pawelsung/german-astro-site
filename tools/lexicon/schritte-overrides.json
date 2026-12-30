@@ -173,5 +173,15 @@
   "b1_1_l05_w016": {
     "translationZh": "僱用；調整；停止",
     "meaning": "僱用；調整；停止"
+  },
+  "b1_1_l01_hidden_007": {
+    "translationZh": "改變；調整（習慣）；換位置",
+    "meaning": "改變；調整（習慣）；換位置",
+    "practice": {
+      "type": "verb",
+      "pattern": "v.",
+      "usageNoteZh": "改變；調整（習慣）；換位置",
+      "practicePromptZh": "練習：用來源句判斷動詞搭配與語氣。"
+    }
   }
 }

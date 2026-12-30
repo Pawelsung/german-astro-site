@@ -3057,7 +3057,10 @@
         {
           "id": "personal_notes_0201",
           "word": "hören",
-          "translationZh": "聽見",
+          "translationZh": "聽；聽見",
+          "legacyKeys": [
+            "|hören|聽見"
+          ],
           "exampleDe": "Ich höre gern Musik.",
           "exampleZh": "我喜歡聽音樂。",
           "pos": "verb",
@@ -7598,7 +7601,10 @@
         {
           "id": "personal_notes_0492",
           "word": "mieten",
-          "translationZh": "租入",
+          "translationZh": "租用；承租",
+          "legacyKeys": [
+            "|mieten|租入"
+          ],
           "exampleDe": "Wir möchten eine kleine Wohnung mieten.",
           "exampleZh": "我們想租一間小公寓。",
           "pos": "verb",
@@ -18921,7 +18927,10 @@
         {
           "id": "personal_notes_1343",
           "word": "sich anhören",
-          "translationZh": "聽起來",
+          "translationZh": "聽（節目、演講）；聽起來",
+          "legacyKeys": [
+            "|sich anhören|聽起來"
+          ],
           "exampleDe": "Ich höre mir gern Podcasts an.",
           "exampleZh": "我喜歡聽 Podcast。",
           "pos": "verb",
@@ -18935,7 +18944,8 @@
             "perfekt_3sg": "hat sich angehört",
             "praeteritum_3sg": "hörte sich an",
             "present": null
-          }
+          },
+          "note": "「聽」的 sich 用第三格：Ich höre mir den Podcast an. 「聽起來」：Das hört sich gut an."
         },
         {
           "id": "personal_notes_1344",
@@ -20101,7 +20111,10 @@
         {
           "id": "personal_notes_1418",
           "word": "überarbeiten",
-          "translationZh": "修改；修訂；使過勞",
+          "translationZh": "修改；修訂",
+          "legacyKeys": [
+            "|überarbeiten|修改；修訂；使過勞"
+          ],
           "exampleDe": "Ich muss meinen Text noch überarbeiten.",
           "exampleZh": "我還需要修改文章。",
           "pos": "verb",
@@ -20115,7 +20128,8 @@
             "perfekt_3sg": "hat überarbeitet",
             "praeteritum_3sg": "überarbeitete",
             "present": null
-          }
+          },
+          "note": "「過勞」是反身的 sich überarbeiten：Er hat sich überarbeitet."
         },
         {
           "id": "personal_notes_1419",
@@ -20270,9 +20284,12 @@
         {
           "id": "personal_notes_1429",
           "word": "verbrennen",
-          "meaning": "燒傷；燃燒",
+          "meaning": "燙傷；燒傷；燒掉",
+          "legacyKeys": [
+            "|verbrennen|燒傷；燃燒"
+          ],
           "exampleDe": "Das Papier verbrennt schnell.",
-          "exampleZh": "紙張很快就燃燒了。",
+          "exampleZh": "紙張很快就會燒掉。",
           "pos": "verb",
           "practice": {
             "type": "verb",
@@ -20281,7 +20298,7 @@
             "separable": false,
             "auxiliary": "haben／sein",
             "participleII": "verbrannt",
-            "perfekt_3sg": "hat verbrannt（燒掉某物）／ist verbrannt（被燒毀）",
+            "perfekt_3sg": "hat verbrannt（燒掉某物；燙傷）／ist verbrannt（燒毀；燒焦）",
             "praeteritum_3sg": "verbrannte",
             "present": null,
             "specialVerbConstruction": "燒掉某物：hat verbrannt；某物燒毀：ist verbrannt。"

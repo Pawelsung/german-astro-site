@@ -59,7 +59,6 @@
     "handeln": "行動",
     "herrschen": "統治",
     "hindern": "妨礙",
-    "hören": "聽；聽見",
     "laden": "裝載；載入；充電",
     "lassen": "讓；留下",
     "laufen": "跑；走",
@@ -67,7 +66,6 @@
     "leiten": "引導；帶領",
     "melden": "通報；報到",
     "merken": "察覺",
-    "mieten": "租來用",
     "nehmen": "拿",
     "raten": "建議；猜",
     "reichen": "搆得到；足夠",
@@ -91,7 +89,7 @@
     "ändern": { "veraendern": ["ver", "變成"], "sich-veraendern": ["ver", "變成"] },
     "antworten": { "beantworten": ["be", "針對某人或某事"] },
     "arbeiten": {
-      "bearbeiten": ["be", "針對某人或某事"], "mitarbeiten": ["mit", "一起"], "ueberarbeiten": ["über", "從頭再過一遍", "修改；修訂"],
+      "bearbeiten": ["be", "針對某人或某事"], "mitarbeiten": ["mit", "一起"], "ueberarbeiten": ["über", "從頭再過一遍"],
       "vorarbeiten": ["vor", "事先"], "zusammenarbeiten": ["zusammen", "一起、合起來"]
     },
     "bauen": { "abbauen": ["ab", "去掉、取消"], "aufbauen": ["auf", "往上、起來"], "einbauen": ["ein", "進去、進來"] },
@@ -133,7 +131,7 @@
       "mitgeben": ["mit", "帶著"], "zurueckgeben": ["zurück", "回來、回去"]
     },
     "gehen": {
-      "eingehen": ["ein", "進去、進來", "到達"], "fortgehen": ["fort", "離開"], "heimgehen": ["heim", "回家"], "kaputtgehen": ["kaputt", "壞掉"],
+      "eingehen": ["ein", "進去、進來", "寄達、入帳"], "fortgehen": ["fort", "離開"], "heimgehen": ["heim", "回家"], "kaputtgehen": ["kaputt", "壞掉"],
       "mitgehen": ["mit", "一起"], "schiefgehen": ["schief", "歪"], "weggehen": ["weg", "離開、丟掉"], "weitergehen": ["weiter", "繼續"],
       "zurueckgehen": ["zurück", "回來、回去"]
     },
