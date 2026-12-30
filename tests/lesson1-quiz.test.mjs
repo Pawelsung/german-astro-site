@@ -136,6 +136,50 @@ test('the textbook bank, read from its file at every visit, goes on where the la
   assert.equal(page.ui().index, 0);
 });
 
+test('every bank with a file is read again at each visit: corrected meanings arrive, progress and place stay', async t => {
+  const practised = { attempts: 5, correct: 3, errors: 2, starred: true, updatedAt: '2026-12-01T00:00:00.000Z' };
+  const saved = bankOf(LETTERS).map(w => (w.id === 'id-c' ? { ...w, meaning: '舊的意思', ...practised } : w));
+  const corrected = bankOf(LETTERS, {}).map(w => (w.id === 'id-c' ? { ...w, legacyKeys: ['|cwort|舊的意思'] } : w));
+  const list = [{ id: 'schritte-b1-1', label: 'Schritte', path: '/other.json' }, { id: 'course-notes', label: '課程筆記', path: '/notes.json' }];
+  const open = (more, bank = saved) => lesson(t, { bank, ui: { preset: 'course-notes', index: 5 }, ...more });
+  const arrived = page => {
+    const { meaning, attempts, correct, errors, starred } = page.word('c');
+    assert.deepEqual({ meaning, attempts, correct, errors, starred }, { meaning: '意思c', attempts: 5, correct: 3, errors: 2, starred: true });
+    assert.deepEqual([page.stored.at(-1).length, page.word('a').attempts, page.letter(), page.ui().index, page.message()], [LETTERS.length, 1, 'f', 5, '']);
+  };
+  arrived(await open({ files: { '/vocab/index.json': list, '/notes.json': corrected } }));
+  // A1-B1 Part 1 has no ids: there the old wording is all there is to go by.
+  const bare = words => words.map(({ id, ...w }) => w);
+  const page = await open({ files: { '/vocab/index.json': list, '/notes.json': bare(corrected) } }, bare(saved));
+  const c = page.stored.at(-1).find(w => w.word === 'cwort');
+  assert.deepEqual([c.meaning, c.attempts, c.errors, c.starred], ['意思c', 5, 2, true]);
+  // The graded banks come from the lexicon.
+  const level = await open({ ui: { preset: 'level-A1', index: 0 }, levels: { A1: corrected } });
+  assert.deepEqual([level.word('c').meaning, level.word('c').errors, level.ui().preset], ['意思c', 2, 'level-A1']);
+});
+
+test('words without a bank file, and a bank that cannot be fetched, stay as they are on this device', async t => {
+  const index = { '/vocab/index.json': [{ id: 'schritte-b1-1', label: 'Schritte', path: '/bank.json' }, { id: 'course-notes', label: '課程筆記', path: '/notes.json' }], '/bank.json': bankOf([...'xyz']) };
+  for (const preset of ['custom', 'level-A1']) {
+    const page = await lesson(t, { ui: { preset, index: 0 }, files: index });
+    assert.deepEqual([page.stored.length, page.error(), page.ui().preset, page.word('c').meaning], [0, '', preset, '意思c']);
+  }
+  const page = await lesson(t, { ui: { preset: 'course-notes', index: 5 }, files: index });
+  assert.match(page.error(), /字庫/);
+  assert.deepEqual([page.stored.length, page.letter()], [0, 'f']);
+  assert.equal(page.play(2), 'f g');
+});
+
+test('what is chosen while the bank is on its way stays chosen', async t => {
+  let arrive;
+  const files = { '/vocab/index.json': [{ id: 'course-notes', label: '課程筆記', path: '/notes.json' }], '/notes.json': new Promise(resolve => { arrive = resolve; }) };
+  const page = await lesson(t, { bank: bankOf(LETTERS).map(w => (w.id === 'id-d' ? { ...w, errors: 1 } : w)), ui: { preset: 'course-notes', index: 5 }, files });
+  page.filter('待複習');
+  arrive(bankOf(LETTERS, {}));
+  await settle(); await settle();
+  assert.deepEqual([page.ui().filter, page.letter(), page.ui().preset], ['review', 'd', 'course-notes']);
+});
+
 test('another tab that opens a different bank does not cost the textbook words their progress', async t => {
   const bank = bankOf(LETTERS, {});
   const files = { '/vocab/index.json': [{ id: 'schritte-b1-1', label: 'Schritte', path: '/bank.json' }], '/bank.json': bank };

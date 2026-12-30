@@ -25,8 +25,9 @@ const text = tree => (Array.isArray(tree) ? tree.map(text).join('') : tree?.prop
 
 // `review` is the daily review's record per lexicon id; `network` runs before the word files arrive and may throw.
 // `files` are the bank files by path; without any, the page keeps the words of `bank`. `kin` gives the verb families
-// known when the lexicon is asked for: { families, familyOf }.
-export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, network = async () => {}, index = async () => {}, reviewRequested = false, files = {}, kin = () => ({}) } = {}) {
+// known when the lexicon is asked for: { families, familyOf }. `levels` are the graded banks: { A1: words }.
+export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, network = async () => {}, index = async () => {}, reviewRequested = false, files = {}, kin = () => ({}), levels = {} } = {}) {
+  let words = bank;
   const box = new Map([[UI_KEY, { preset: 'custom', chapter: 'all', mode: 'learn', index: 0, filter: 'all', ...ui }]]);
   const recorded = [], outcomes = [], cues = [], fetched = [];
   const records = { ...review };
@@ -41,7 +42,7 @@ export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, 
   t.after(() => { delete globalThis.window; delete globalThis.document; globalThis.fetch = realFetch; });
   const resolve = w => LEXICON.find(row => row[2] === w.word)?.[0] || null;
   const data = {
-    readJSON: (key, fallback) => box.get(key) ?? fallback, writeJSON: (key, value) => box.set(key, value),
+    readJSON: (key, fallback) => (key === 'words' ? words : box.get(key)) ?? fallback, writeJSON: (key, value) => box.set(key, value),
     dayNumber: date => (date ? store.dayNumber(date) : clock.day)
   };
   let lexicon; // the same object until something new has arrived, as in reviewBridge
@@ -58,7 +59,6 @@ export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, 
   });
   const names = ['ArrowLeft', 'ArrowRight', 'Check', 'CheckCircle', 'Download', 'MoreHorizontal', 'Search', 'Settings2', 'Star', 'Upload', 'Volume2', 'X', 'XCircle',
     'UmlautKeys', 'VocabPicker', 'SpeakButton', 'RoundPill', 'RoundResult', 'LessonMenu', 'IntroCard', 'QuizCard'];
-  let words = bank;
   let ratingKeys;
   const stored = []; // every list the page has written
   let mounted; // as in the browser, a change of the words shows at once
@@ -68,7 +68,7 @@ export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, 
     PROGRESS_KEYS: { lesson1Words: 'words', lesson1Stats: 'stats' }, isReviewRequested: () => reviewRequested,
     useGermanSpeech: () => ({ voices: [], speak() {}, speechMessage: '' }),
     useStoredProgress: () => [words, next => { words = typeof next === 'function' ? next(words) : next; stored.push(words); mounted?.render(); }, next => { words = next; mounted?.render(); }],
-    archiveProgress, alignSavedWords: async list => list, secondArticles: async () => w => w, loadLevelPresets: async () => [], loadLevelWords: async () => [],
+    archiveProgress, alignSavedWords: async list => list, secondArticles: async () => w => w, loadLevelPresets: async () => Object.keys(levels).map(level => ({ id: `level-${level}`, level, label: level })), loadLevelWords: async level => levels[level],
     migrateLessonProgress: async () => {}, mergeImportedReview() {}, readStoredReview: () => null,
     recordLessonPractice: (w, outcome) => {
       recorded.push([w.id, outcome.correct]); outcomes.push(outcome);
@@ -115,7 +115,7 @@ export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, 
     key(key) { const event = { key, preventDefault() { event.prevented = true; } }; listeners.get('keydown').at(-1)(event); return !!event.prevented; },
     result: () => all(page.out, ofType('RoundResult'))[0]?.props,
     meta: () => text(all(page.out, ofClass('vocab-card-meta'))[0]),
-    empty: () => text(all(page.out, ofClass('vocab-empty'))[0]), message: () => text(all(page.out, ofClass('speech-toast'))[0]),
+    error: () => text(all(page.out, ofClass('vocab-error'))[0]), empty: () => text(all(page.out, ofClass('vocab-empty'))[0]), message: () => text(all(page.out, ofClass('speech-toast'))[0]),
     search(value) { all(page.out, ofType('input')).find(i => i.props['aria-label'] === '搜尋單字或中文').props.onChange({ target: { value } }); },
     title: () => text(all(page.out, ofType('h3'))[0]),
     type(value) { all(page.out, ofType('input')).find(i => i.props.id === 'vocab-answer').props.onChange({ target: { value } }); all(page.out, ofType('form'))[0].props.onSubmit({ preventDefault() {} }); },

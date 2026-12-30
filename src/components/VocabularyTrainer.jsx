@@ -235,7 +235,10 @@ export default function VocabularyTrainer() {
       // Older banks must keep working even if the graded lexicon cannot be fetched.
       const all = [...await loadLevelPresets().catch(() => []), ...list];
       setPresets(all);
-      if (!words.length || ui.preset === DEFAULT_PRESET) await loadPreset(all.find(p => p.id === ui.preset) || all.find(p => p.id === DEFAULT_PRESET), true);
+      // The bank is read from its file at every visit, or words already on this device would keep the meanings they were
+      // saved with. Imported words have no file, and neither has a level while the lexicon cannot be fetched.
+      const bank = all.find(p => p.id === ui.preset);
+      if (bank || !words.length) await loadPreset(bank || all.find(p => p.id === DEFAULT_PRESET), true);
       else {
         if (!readJSON(UI_KEY, null)) change({ preset: words.some(w => w.lesson) ? DEFAULT_PRESET : 'custom' });
         // A bank saved before its nouns had a second article picks it up here.
@@ -272,13 +275,14 @@ export default function VocabularyTrainer() {
       if (id !== request.current) return 0;
       const merged = mergeVocabularyProgress(incoming, saved);
       setWords(merged);
-      setQuery('');
       // Opening the page goes on where the last visit stopped; picking a bank starts it from the top.
       const start = !initial ? { preset: preset.id, chapter: 'all', filter: 'all', index: 0 }
-        // With words on this device the place was looked up when the page opened; once more would go back further.
-        : ui.preset !== preset.id ? { ...ui, preset: preset.id, index: 0 } : words.length ? ui : resumeUI(merged, ui);
-      if (!initial) allPlace.current = null;
-      change(start, start.index);
+        : ui.preset !== preset.id ? { ...ui, preset: preset.id, index: 0 } : words.length ? null : resumeUI(merged, ui);
+      if (!initial) { setQuery(''); allPlace.current = null; }
+      if (start) change(start, start.index);
+      // With words on this device the place was looked up when the page opened; once more would go back further, and
+      // undo a mode or filter chosen while the file was on its way.
+      else clearAnswer();
       if (!initial) setMessage(`已載入 ${preset.label}，既有錯題與收藏已保留。`);
       return chaptersFor(merged).length;
     } catch (e) { if (id === request.current) setError(e.message); return 0; }
