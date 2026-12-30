@@ -160,7 +160,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
-### 2026-12-30（完成）M3 構詞線索第一批：前綴動詞群（Claude Code；已校對、使用者已抽查）
+### 2026-12-30（完成）M3 構詞線索第一批：前綴動詞群（Claude Code；已校對、使用者已抽查、已推送、已部署）
 - 位置：worktree `festive-herschel-634819`，分支 `claude/festive-herschel-634819`，從 `1249e6a`（＝main）開始。由兩個對話接力做完。
 - 畫面：今日複習和第 1 課的認識卡、作答後說明多一塊預設收合的「字的組成」（例如 auf- ＋ machen，auf- 在這裡：打開，再列同家族的字）。原形動詞的標題是「同家族的字」；程度檢測不顯示。同家族的字優先當四選一的干擾選項。儲存格式沒有改。
 - 資料：`tools/lexicon/morph/verbs.json`（前綴的常見意思、每個動詞的判斷、排除名單和理由、原形的短釋義）→ `tools/lexicon/build-families.mjs`（`build-site-data.mjs` 最後也會呼叫）→ `src/data/lexicon/site/families.json`（用 id 當鍵，30 KB，壓縮後約 10 KB）。345 個有前綴的動詞全部判斷過：接受 258、排除 87，共 127 個原形。**字庫新增有前綴的動詞時**，腳本會提醒、`npm test` 會失敗，要在 `verbs.json` 補判斷；判斷寫錯會讓腳本停下。
@@ -172,6 +172,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 - 上線檢查：release-checker（opus／high）結論是可以上線、沒有必修，自己重算過上面的數字。4 項建議都改了：家族檔卡住時不再擋住今日複習；第 1 課在家族資料晚到後會重建選項；補上接線的測試（把 12 處逐一改壞，每處都有測試抓到）；「固定要記得的」加上動詞釋義的提醒。沒改的小事：今日複習先等進度轉移才抓家族檔（多一次往返）。
 - 共用筆記（不在 repo）：`~/Library/Application Support/Claude/side-session-notes/local_762fcc47-1364-4d30-b45b-97d2a4aee571/` 有複查報告、介面報告和 `compare.mjs`（比對 main、交接前、現在的題目，約 4 分鐘，放背景跑）。
 - 使用者抽查（2026-12-30 選單）：45 個前綴、76 個意思照用；抽查 20 個動詞，拿掉 erwarten（推不到「期待」），改完重跑測試和題目比對，數字沒有變。
+- 上線：使用者用選單同意。main 快轉到 `7b043d3` 並推送，GitHub 自動測試通過；主目錄 `npm test` 488 項、建置 203 頁、`check:deploy` 通過後部署 Hosting。正式站 17 個檔案和本機建置一致；在正式站（沒登入）看過今日複習的答錯說明、erwarten 不顯示、第 1 課認識卡，沒有主控台錯誤，測試資料已還原。沒驗證：Safari／iPhone 實機、報讀軟體、登入後的同步（這次沒有改到）。
 - 下一步：先修下面 7 筆字庫釋義（使用者選的），再問 M3 第二批，也就是兩個成分都在字庫裡的複合名詞（約 531 個）。
 - 字庫釋義問題（這一批沒有改字庫）：sich anhören（釋義「聽起來」和例句「聽 Podcast」對不上）、eingehen（「到達」應是信件、款項寄達）、hören（漏了「聽」）、überarbeiten（「使過勞」應是反身的「過勞」）、課程筆記的 verbrennen（「燃燒」應是「燒掉」；卡片下面寫「在『燒掉』這個意思裡」，會和釋義對不上，建議優先改）、umstellen（半形斜線和括號）、mieten（「租入」生硬）；ausstellen 沒列「關掉」；字庫沒有獨立的 halten；abmachen、annehmen、anstellen、ausstellen、bezeichnen 等 6 個字的例句和線索不是同一個意思。
 
