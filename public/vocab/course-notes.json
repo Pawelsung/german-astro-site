@@ -557,7 +557,10 @@
           "article": "die",
           "word": "Uhr",
           "plural": "die Uhren",
-          "translationZh": "鐘；點鐘",
+          "translationZh": "鐘；手錶；點鐘",
+          "legacyKeys": [
+            "die|Uhr|鐘；點鐘"
+          ],
           "exampleDe": "Die Uhr an der Wand ist kaputt.",
           "exampleZh": "牆上的時鐘壞了。",
           "pos": "noun",
@@ -601,7 +604,10 @@
         {
           "id": "personal_notes_0048",
           "word": "kein",
-          "translationZh": "沒有；否定不定冠詞或無冠詞名詞",
+          "translationZh": "沒有；不是（任何一個）",
+          "legacyKeys": [
+            "|kein|沒有；否定不定冠詞或無冠詞名詞"
+          ],
           "exampleDe": "Ich habe heute keine Zeit.",
           "exampleZh": "我今天沒有時間。",
           "pos": "determiner",
@@ -1099,7 +1105,10 @@
         {
           "id": "personal_notes_0079",
           "word": "sorgen",
-          "translationZh": "照顧；使擔憂（依搭配）",
+          "translationZh": "照顧、帶來（搭配 für）；擔心（搭配 sich）",
+          "legacyKeys": [
+            "|sorgen|照顧；使擔憂（依搭配）"
+          ],
           "exampleDe": "Die Nachricht sorgt für große Freude.",
           "exampleZh": "這則消息帶來很大的喜悅。",
           "pos": "verb",
@@ -2272,7 +2281,10 @@
         {
           "id": "personal_notes_0152",
           "word": "gegen",
-          "translationZh": "大約（時間）；對抗",
+          "translationZh": "反對；對抗；大約（時間）",
+          "legacyKeys": [
+            "|gegen|大約（時間）；對抗"
+          ],
           "exampleDe": "Wir kommen gegen neun Uhr an.",
           "exampleZh": "我們大約九點到。",
           "pos": "preposition",
@@ -2296,7 +2308,10 @@
         {
           "id": "personal_notes_0154",
           "word": "in der Woche",
-          "translationZh": "在一週中；每週",
+          "translationZh": "平日；每週",
+          "legacyKeys": [
+            "|in der Woche|在一週中；每週"
+          ],
           "exampleDe": "In der Woche habe ich wenig Freizeit.",
           "exampleZh": "平日我沒有太多空閒時間。",
           "pos": "phrase",
@@ -3312,7 +3327,7 @@
             "type": "noun",
             "article": "die",
             "plural": "die Fluchten",
-            "usageNoteZh": "不是「難民」"
+            "usageNoteZh": "難民是 der Flüchtling"
           }
         },
         {
@@ -4189,7 +4204,10 @@
           "article": "der",
           "word": "Nebensatz",
           "plural": "die Nebensätze",
-          "translationZh": "從句",
+          "translationZh": "從屬子句；從句",
+          "legacyKeys": [
+            "der|Nebensatz|從句"
+          ],
           "exampleDe": "Im Nebensatz steht das Verb am Ende.",
           "exampleZh": "從句中動詞放在句尾。",
           "pos": "noun",
@@ -4314,7 +4332,10 @@
           "article": "der",
           "word": "Student",
           "plural": "die Studenten",
-          "translationZh": "男學生／大學生；男大學生",
+          "translationZh": "大學生（男）",
+          "legacyKeys": [
+            "der|Student|男學生／大學生；男大學生"
+          ],
           "exampleDe": "Der Student wohnt in einem Wohnheim.",
           "exampleZh": "那位男大學生住在宿舍。",
           "pos": "noun",
@@ -5073,7 +5094,10 @@
         {
           "id": "personal_notes_0330",
           "word": "Holland",
-          "translationZh": "荷蘭的慣稱",
+          "translationZh": "荷蘭（慣稱）",
+          "legacyKeys": [
+            "|Holland|荷蘭的慣稱"
+          ],
           "exampleDe": "Viele Leute sagen „Holland“, meinen aber die Niederlande.",
           "exampleZh": "很多人說「Holland」，其實指的是荷蘭全國。",
           "pos": "noun",
@@ -5086,7 +5110,10 @@
         {
           "id": "personal_notes_0331",
           "word": "im Jahr",
-          "translationZh": "在某年",
+          "translationZh": "每年；在……年",
+          "legacyKeys": [
+            "|im Jahr|在某年"
+          ],
           "exampleDe": "Einmal im Jahr fahren wir ans Meer.",
           "exampleZh": "我們一年去海邊一次。",
           "pos": "phrase",
@@ -5553,7 +5580,10 @@
         {
           "id": "personal_notes_0360",
           "word": "sich entscheiden für / gegen",
-          "translationZh": "決定支持／反對；選擇／不選；決定選擇／不選",
+          "translationZh": "決定選擇；決定不選",
+          "legacyKeys": [
+            "|sich entscheiden für / gegen|決定支持／反對；選擇／不選；決定選擇／不選"
+          ],
           "exampleDe": "Wir haben uns für den Zug und gegen das Auto entschieden.",
           "exampleZh": "我們選擇搭火車，不開車。",
           "pos": "verb",
@@ -5904,7 +5934,10 @@
         {
           "id": "personal_notes_0381",
           "word": "viel zu tun haben",
-          "translationZh": "有很多事情要做；有很多事要做",
+          "translationZh": "有很多事要做",
+          "legacyKeys": [
+            "|viel zu tun haben|有很多事情要做；有很多事要做"
+          ],
           "exampleDe": "Heute habe ich viel zu tun.",
           "exampleZh": "我今天很多事要做。",
           "pos": "phrase",
@@ -5915,7 +5948,10 @@
         {
           "id": "personal_notes_0382",
           "word": "viele Arbeiten",
-          "translationZh": "很多項作業／作品；多項工作／作業",
+          "translationZh": "很多份作業；很多件作品",
+          "legacyKeys": [
+            "|viele Arbeiten|很多項作業／作品；多項工作／作業"
+          ],
           "exampleDe": "Die Lehrerin muss heute viele Arbeiten korrigieren.",
           "exampleZh": "老師今天得批改很多份作業。",
           "pos": "phrase",
@@ -5964,7 +6000,10 @@
         {
           "id": "personal_notes_0385",
           "word": "weg sein",
-          "translationZh": "不見了；離開了；離開；不見",
+          "translationZh": "不見了；離開了",
+          "legacyKeys": [
+            "|weg sein|不見了；離開了；離開；不見"
+          ],
           "exampleDe": "Mein Schlüssel ist plötzlich weg.",
           "exampleZh": "我的鑰匙突然不見了。",
           "pos": "phrase",
@@ -6161,7 +6200,10 @@
         {
           "id": "personal_notes_0398",
           "word": "abwechseln",
-          "translationZh": "交替；更換",
+          "translationZh": "輪流；交替",
+          "legacyKeys": [
+            "|abwechseln|交替；更換"
+          ],
           "exampleDe": "Wir wechseln uns beim Kochen ab.",
           "exampleZh": "我們輪流煮飯。",
           "pos": "verb",
@@ -6526,7 +6568,10 @@
           "article": "der",
           "word": "Aufgang",
           "plural": "die Aufgänge",
-          "translationZh": "上升；樓梯入口",
+          "translationZh": "通往樓上的樓梯；升起（日、月）",
+          "legacyKeys": [
+            "der|Aufgang|上升；樓梯入口"
+          ],
           "exampleDe": "Der Aufgang zur Wohnung ist im Hinterhof.",
           "exampleZh": "通往公寓的樓梯入口在後院。",
           "pos": "noun",
@@ -9859,7 +9904,10 @@
           "id": "personal_notes_0647",
           "article": "das",
           "word": "Erleben",
-          "translationZh": "體驗這件事",
+          "translationZh": "體驗；經歷",
+          "legacyKeys": [
+            "das|Erleben|體驗這件事"
+          ],
           "exampleDe": "Das Erleben neuer Dinge macht das Reisen spannend.",
           "exampleZh": "體驗新事物讓旅行更有趣。",
           "pos": "noun",
@@ -10145,7 +10193,10 @@
           "article": "das",
           "word": "iPad",
           "plural": "die iPads",
-          "translationZh": "iPad 平板電腦",
+          "translationZh": "蘋果公司的平板電腦",
+          "legacyKeys": [
+            "das|iPad|iPad 平板電腦"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -10721,8 +10772,7 @@
           "practice": {
             "type": "noun",
             "article": "das",
-            "plural": "die Spiegeleier",
-            "usageNoteZh": "未必半熟"
+            "plural": "die Spiegeleier"
           }
         },
         {
@@ -11081,7 +11131,10 @@
           "article": "der",
           "word": "Abflug",
           "plural": "die Abflüge",
-          "translationZh": "起飛；出發航班",
+          "translationZh": "起飛；出發（飛機）",
+          "legacyKeys": [
+            "der|Abflug|起飛；出發航班"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -11443,7 +11496,10 @@
           "article": "der",
           "word": "Brokkoli-Auflauf",
           "plural": "die Brokkoli-Aufläufe",
-          "translationZh": "花椰菜焗烤",
+          "translationZh": "綠花椰菜焗烤",
+          "legacyKeys": [
+            "der|Brokkoli-Auflauf|花椰菜焗烤"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -11649,7 +11705,10 @@
           "article": "der",
           "word": "Esser",
           "plural": "die Esser",
-          "translationZh": "食量／飲食習慣方面的「食客」",
+          "translationZh": "吃東西的人（食量大、吃得慢等）",
+          "legacyKeys": [
+            "der|Esser|食量／飲食習慣方面的「食客」"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -11662,7 +11721,10 @@
           "article": "der",
           "word": "Fachlehrer",
           "plural": "die Fachlehrer",
-          "translationZh": "任課老師",
+          "translationZh": "科任老師",
+          "legacyKeys": [
+            "der|Fachlehrer|任課老師"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -12726,7 +12788,10 @@
           "article": "der",
           "word": "Unterrichtsplan",
           "plural": "die Unterrichtspläne",
-          "translationZh": "課程表",
+          "translationZh": "教學計畫；教案",
+          "legacyKeys": [
+            "der|Unterrichtsplan|課程表"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -12791,7 +12856,10 @@
           "article": "der",
           "word": "Verein",
           "plural": "die Vereine",
-          "translationZh": "協會",
+          "translationZh": "協會；社團；俱樂部",
+          "legacyKeys": [
+            "der|Verein|協會"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -13191,8 +13259,7 @@
           "practice": {
             "type": "noun",
             "article": "die",
-            "plural": "die Bestattungen",
-            "usageNoteZh": "並非「禮儀社」本身"
+            "plural": "die Bestattungen"
           }
         },
         {
@@ -14607,7 +14674,10 @@
           "id": "personal_notes_1016",
           "article": "die",
           "word": "Naturkunde",
-          "translationZh": "自然知識",
+          "translationZh": "博物學；自然課（舊式科目名）",
+          "legacyKeys": [
+            "die|Naturkunde|自然知識"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -14671,7 +14741,10 @@
           "article": "die",
           "word": "Oberstufe",
           "plural": "die Oberstufen",
-          "translationZh": "高級",
+          "translationZh": "高級（課程）；中學高年級（高中階段）",
+          "legacyKeys": [
+            "die|Oberstufe|高級"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -15062,7 +15135,10 @@
           "article": "die",
           "plural": "die Sonderkräfte",
           "word": "Sonderkräfte",
-          "translationZh": "特種部隊；（虛構作品）特殊能力",
+          "translationZh": "特種部隊；特勤人員",
+          "legacyKeys": [
+            "die|Sonderkräfte|特種部隊；（虛構作品）特殊能力"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -15167,7 +15243,10 @@
           "article": "die",
           "word": "Strömung",
           "plural": "die Strömungen",
-          "translationZh": "潮流；流派",
+          "translationZh": "水流；潮流；流派",
+          "legacyKeys": [
+            "die|Strömung|潮流；流派"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -16645,14 +16724,18 @@
         {
           "id": "personal_notes_1170",
           "word": "fürs",
-          "translationZh": "für das 的縮合",
+          "translationZh": "為了；給",
+          "legacyKeys": [
+            "|fürs|für das 的縮合"
+          ],
           "exampleDe": "Danke fürs Mithelfen!",
           "exampleZh": "謝謝你的幫忙！",
           "pos": "contraction",
           "practice": {
             "type": "function-word",
             "subtype": "contraction"
-          }
+          },
+          "note": "für das 的縮合"
         },
         {
           "id": "personal_notes_1171",
@@ -18082,7 +18165,10 @@
           "article": "der",
           "word": "N20-Motor",
           "plural": "die N20-Motoren",
-          "translationZh": "N20 微型馬達",
+          "translationZh": "微型馬達",
+          "legacyKeys": [
+            "der|N20-Motor|N20 微型馬達"
+          ],
           "exampleDe": "Der N20-Motor wird häufig in kleinen Robotern verwendet.",
           "exampleZh": "N20 馬達經常用於小型機器人。",
           "pos": "noun",
@@ -18204,7 +18290,10 @@
         {
           "id": "personal_notes_1293",
           "word": "nicht A, sondern B",
-          "translationZh": "不是 A，而是 B",
+          "translationZh": "不是……而是……",
+          "legacyKeys": [
+            "|nicht A, sondern B|不是 A，而是 B"
+          ],
           "exampleDe": "Das ist nicht mein Buch, sondern dein Buch.",
           "exampleZh": "這不是我的書，而是你的書。",
           "pos": "phrase",
@@ -18271,12 +18360,16 @@
           "article": "die",
           "word": "Mutter",
           "plural": "die Muttern",
-          "translationZh": "螺帽（機械零件；拼法與「母親」相同）",
+          "translationZh": "螺帽（機械零件）",
+          "legacyKeys": [
+            "die|Mutter|螺帽（機械零件；拼法與「母親」相同）"
+          ],
           "pos": "noun",
           "practice": {
             "type": "noun",
             "article": "die"
-          }
+          },
+          "note": "複數是 die Muttern；拼法和「母親」相同"
         },
         {
           "id": "personal_notes_1300",
@@ -19773,8 +19866,7 @@
             "participleII": "getraut",
             "perfekt_3sg": "hat getraut",
             "praeteritum_3sg": "traute",
-            "present": null,
-            "usageNoteZh": "不是「不信任」"
+            "present": null
           }
         },
         {
@@ -19850,7 +19942,11 @@
         {
           "id": "personal_notes_1410",
           "word": "unternehmen",
-          "translationZh": "從事；採取行動",
+          "translationZh": "做（活動）；從事；採取行動",
+          "legacyKeys": [
+            "|unternehmen|從事；採取行動（不可分）",
+            "|unternehmen|從事；採取行動"
+          ],
           "exampleDe": "Was wollen wir am Wochenende unternehmen?",
           "exampleZh": "我們週末要做什麼活動？",
           "pos": "verb",
@@ -19865,9 +19961,6 @@
             "praeteritum_3sg": "unternahm",
             "present": null
           },
-          "legacyKeys": [
-            "|unternehmen|從事；採取行動（不可分）"
-          ],
           "note": "不可分動詞"
         },
         {
@@ -20841,7 +20934,10 @@
         {
           "id": "personal_notes_1474",
           "word": "wetterbedingt",
-          "translationZh": "受天氣影響的",
+          "translationZh": "因天氣造成的",
+          "legacyKeys": [
+            "|wetterbedingt|受天氣影響的"
+          ],
           "pos": "adjective",
           "practice": {
             "type": "adjective"

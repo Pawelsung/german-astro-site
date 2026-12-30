@@ -91,10 +91,10 @@
     "die-teigtasche": "包餡的麵食（類似餃子）",
     "die-anmeldung": "報名；註冊；登記",
     "der-student": "大學生（男）",
-    "extravagant": "奢華的；古怪的",
+    "extravagant": "標新立異的；花俏的；奢華的",
     "die-praxis": "診所；實踐",
     "der-strom": "電；電流；大河",
-    "sich-entscheiden-fuer-gegen": "決定支持；決定反對",
+    "sich-entscheiden-fuer-gegen": "決定選擇；決定不選",
     "die-kohlensaeure": "碳酸；（飲料的）氣泡",
     "das-handwerk": "手藝行業；手工業",
     "der-lohn": "工資",
@@ -156,7 +156,28 @@
     "damit": "為了讓；以便；用它；藉此",
     "koennen": "能夠；會；可以",
     "locker": "放鬆的；鬆動的；寬鬆的",
-    "maedchen-fuer-alles": "什麼雜事都做的人；打雜的"
+    "maedchen-fuer-alles": "什麼雜事都做的人；打雜的",
+    "im-jahr": "每年；在……年",
+    "sorgen": "照顧、帶來（搭配 für）；擔心（搭配 sich）",
+    "gegen": "反對；對抗；大約（時間）",
+    "nicht-a-sondern-b": "不是……而是……",
+    "der-n20-motor": "微型馬達",
+    "in-der-woche": "平日；每週",
+    "der-aufgang": "通往樓上的樓梯；升起（日、月）",
+    "unternehmen": "做（活動）；從事；採取行動",
+    "die-uhr": "鐘；手錶；點鐘",
+    "kein": "沒有；不是（任何一個）",
+    "der-verein": "協會；社團；俱樂部",
+    "der-abflug": "起飛；出發（飛機）",
+    "wetterbedingt": "因天氣造成的",
+    "quer": "橫向地；橫越；粗略地（閱讀）",
+    "die-naturkunde": "博物學；自然課（舊式科目名）",
+    "der-fachlehrer": "科任老師",
+    "der-nebensatz": "從屬子句；從句",
+    "holland": "荷蘭（慣稱）",
+    "viel-zu-tun-haben": "有很多事要做",
+    "viele-arbeiten": "很多份作業；很多件作品",
+    "der-esser": "吃東西的人（食量大、吃得慢等）"
   },
   "example": {
     "ersparen": {
@@ -2103,7 +2124,9 @@
     "der-zug"
   ],
   "preserveFlags": [
-    "der-brokkoli-auflauf"
+    "der-brokkoli-auflauf",
+    "sorgen",
+    "unternehmen"
   ],
   "word": {
     "der-jugendlicher": "Jugendliche"

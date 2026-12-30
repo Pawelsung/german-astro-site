@@ -45,6 +45,10 @@
     "exampleZh": "新學校的興建要花兩年。",
     "example": "Der Bau der neuen Schule dauert zwei Jahre."
   },
+  "b1_1_l05_w042": {
+    "translationZh": "橫向地；橫越；粗略地（閱讀）",
+    "meaning": "橫向地；橫越；粗略地（閱讀）"
+  },
   "b1_1_l05_w045": {
     "practice": {
       "type": "verb",
@@ -77,6 +81,10 @@
       "usageNoteZh": "什麼雜事都做的人；打雜的",
       "practicePromptZh": "練習：理解整個短語在來源句中的語氣與用法。"
     }
+  },
+  "b1_1_l06_hidden_003": {
+    "translationZh": "標新立異的；花俏的；奢華的",
+    "meaning": "標新立異的；花俏的；奢華的"
   },
   "b1_1_l06_supp_009": {
     "translationZh": "配送；交貨；送來的貨",
@@ -125,6 +133,34 @@
       },
       "pattern": "",
       "usageNoteZh": "動詞練習建議同時練：現在式六人稱、Perfekt、常見介系詞/格位。"
+    }
+  },
+  "b1_1_l01_supp_014": {
+    "practice": {
+      "type": "function-word",
+      "subtype": "conjunctive_adverb",
+      "sentencePosition": "句首或句中",
+      "usageNoteZh": "常放句首，動詞緊接在後（第二位）；也可以放句中。"
+    }
+  },
+  "b1_1_l04_w001": {
+    "practice": {
+      "type": "function-word",
+      "subtype": "question/pronominal_adverb",
+      "sentencePosition": "問句開頭或關係副詞",
+      "pattern": "Worüber sprichst du?",
+      "usageNoteZh": "用於事物；問人要用 über wen。",
+      "practicePromptZh": "請用這個詞造一個 B1 程度句子，並檢查動詞位置。"
+    }
+  },
+  "b1_1_l02_w060": {
+    "practice": {
+      "type": "function-word",
+      "subtype": "adjective/adverb",
+      "sentencePosition": "修飾名詞或動詞/形容詞",
+      "pattern": "Die Zeit ist knapp.",
+      "usageNoteZh": "可表示不足、緊迫、差一點。",
+      "practicePromptZh": "請用這個詞造一個 B1 程度句子，並檢查動詞位置。"
     }
   }
 }

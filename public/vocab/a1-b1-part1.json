@@ -853,7 +853,10 @@
     "article": "die",
     "word": "Uhr",
     "plural": "die Uhren",
-    "meaning": "手錶",
+    "meaning": "鐘；手錶；點鐘",
+    "legacyKeys": [
+      "die|Uhr|手錶"
+    ],
     "example": "Wie viel Uhr ist es?",
     "category": "👕 日常與衣物",
     "errors": 0,
@@ -1136,14 +1139,15 @@
     "article": "der",
     "word": "Verein",
     "plural": "die Vereine",
-    "meaning": "俱樂部",
+    "meaning": "協會；社團；俱樂部",
+    "legacyKeys": [
+      "der|Verein|協會/俱樂部",
+      "der|Verein|俱樂部"
+    ],
     "example": "Ich bin in einem Verein.",
     "category": "⚽ 興趣與休閒",
     "errors": 0,
-    "starred": false,
-    "legacyKeys": [
-      "der|Verein|協會/俱樂部"
-    ]
+    "starred": false
   },
   {
     "article": "der",

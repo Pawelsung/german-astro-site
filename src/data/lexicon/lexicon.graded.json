@@ -594,7 +594,7 @@
    "kind": "word",
    "plural": "die Abflüge",
    "meanings": [
-    "起飛；出發航班"
+    "起飛；出發（飛機）"
    ],
    "examples": [
     {
@@ -10377,7 +10377,7 @@
    "kind": "word",
    "plural": "die Aufgänge",
    "meanings": [
-    "上升；樓梯入口"
+    "通往樓上的樓梯；升起（日、月）"
    ],
    "examples": [
     {
@@ -10402,7 +10402,7 @@
    "level": "B2",
    "topic": "home",
    "push": false,
-   "flag": "釋義待確認"
+   "flag": ""
   },
   {
    "id": "aufgeben",
@@ -43685,7 +43685,7 @@
    "kind": "word",
    "plural": "die Esser",
    "meanings": [
-    "食量／飲食習慣方面的「食客」"
+    "吃東西的人（食量大、吃得慢等）"
    ],
    "examples": [
     {
@@ -43710,7 +43710,7 @@
    "level": "B2",
    "topic": "food",
    "push": false,
-   "flag": "少見；釋義待確認"
+   "flag": ""
   },
   {
    "id": "die-essgewohnheit",
@@ -44387,7 +44387,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "奢華的；古怪的"
+    "標新立異的；花俏的；奢華的"
    ],
    "examples": [
     {
@@ -44643,7 +44643,7 @@
    "kind": "word",
    "plural": "die Fachlehrer",
    "meanings": [
-    "任課老師"
+    "科任老師"
    ],
    "examples": [
     {
@@ -53880,7 +53880,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "大約（時間）；對抗"
+    "反對；對抗；大約（時間）"
    ],
    "examples": [
     {
@@ -66291,7 +66291,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "荷蘭的慣稱"
+    "荷蘭（慣稱）"
    ],
    "examples": [
     {
@@ -67554,7 +67554,7 @@
    "kind": "phrase",
    "plural": "",
    "meanings": [
-    "在某年"
+    "每年；在……年"
    ],
    "examples": [
     {
@@ -68388,7 +68388,7 @@
    "kind": "phrase",
    "plural": "",
    "meanings": [
-    "在一週中；每週"
+    "平日；每週"
    ],
    "examples": [
     {
@@ -73895,7 +73895,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "沒有；否定不定冠詞或無冠詞名詞"
+    "沒有；不是（任何一個）"
    ],
    "examples": [
     {
@@ -93953,7 +93953,7 @@
    "kind": "word",
    "plural": "die N20-Motoren",
    "meanings": [
-    "N20 微型馬達"
+    "微型馬達"
    ],
    "examples": [
     {
@@ -95423,7 +95423,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "自然知識"
+    "博物學；自然課（舊式科目名）"
    ],
    "examples": [
     {
@@ -95754,7 +95754,7 @@
    "kind": "term",
    "plural": "die Nebensätze",
    "meanings": [
-    "從句"
+    "從屬子句；從句"
    ],
    "examples": [
     {
@@ -96630,7 +96630,7 @@
    "kind": "phrase",
    "plural": "",
    "meanings": [
-    "不是 A，而是 B"
+    "不是……而是……"
    ],
    "examples": [
     {
@@ -105636,7 +105636,7 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "橫向；跨越"
+    "橫向地；橫越；粗略地（閱讀）"
    ],
    "examples": [
     {
@@ -120402,7 +120402,7 @@
    "kind": "phrase",
    "plural": "",
    "meanings": [
-    "決定支持；決定反對"
+    "決定選擇；決定不選"
    ],
    "examples": [
     {
@@ -124866,7 +124866,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "照顧；使擔憂（依搭配）"
+    "照顧、帶來（搭配 für）；擔心（搭配 sich）"
    ],
    "examples": [
     {
@@ -139345,8 +139345,7 @@
    "kind": "word",
    "plural": "die Uhren",
    "meanings": [
-    "鐘；點鐘",
-    "手錶"
+    "鐘；手錶；點鐘"
    ],
    "examples": [
     {
@@ -141968,7 +141967,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "從事；採取行動"
+    "做（活動）；從事；採取行動"
    ],
    "examples": [
     {
@@ -144720,9 +144719,7 @@
    "kind": "word",
    "plural": "die Vereine",
    "meanings": [
-    "協會",
-    "俱樂部",
-    "協會/俱樂部"
+    "協會；社團；俱樂部"
    ],
    "examples": [
     {
@@ -148770,7 +148767,7 @@
    "kind": "phrase",
    "plural": "",
    "meanings": [
-    "有很多事情要做；有很多事要做"
+    "有很多事要做"
    ],
    "examples": [
     {
@@ -148802,7 +148799,7 @@
    "kind": "chunk",
    "plural": "",
    "meanings": [
-    "很多項作業／作品；多項工作／作業"
+    "很多份作業；很多件作品"
    ],
    "examples": [
     {
@@ -155920,7 +155917,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "受天氣影響的"
+    "因天氣造成的"
    ],
    "examples": [
     {

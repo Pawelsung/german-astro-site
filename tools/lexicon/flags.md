@@ -1,14 +1,12 @@
 # 待處理標註
 
-共 18 筆。
+共 16 筆。
 
 | id | 詞條 | 程度 | 標註 |
 | --- | --- | --- | --- |
 | abhaengen | abhängen | B1 | 應併入 abhängen von（單獨的 abhängen 另有「甩掉、掛下」義） |
 | achten | achten | B1 | 應併入 achten auf |
-| der-aufgang | der Aufgang | B2 | 釋義待確認 |
 | der-brokkoli-auflauf | der Brokkoli-Auflauf | B1 | 複合菜名 |
-| der-esser | der Esser | B2 | 少見；釋義待確認 |
 | etwas | etwas | A1 | 詞性多義（代名詞「某物」為主） |
 | kriminal | Kriminal- | B1 | 詞綴形式（Kriminal-），非獨立形容詞 |
 | das-literaturmuseum | das Literaturmuseum | B2 | 專有機構名 |
