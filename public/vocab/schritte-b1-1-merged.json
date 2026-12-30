@@ -2819,7 +2819,6 @@
     "practice": {
       "type": "function-word",
       "subtype": "conjunctive_adverb",
-      "sentencePosition": "句首或句中",
       "usageNoteZh": "常放句首，動詞緊接在後（第二位）；也可以放句中。"
     },
     "id": "b1_1_l01_supp_014",
@@ -4821,7 +4820,7 @@
     "article": "",
     "word": "handeln",
     "plural": "",
-    "translationZh": "講述；行動；交易",
+    "translationZh": "行動；交易；講述（搭配 von）",
     "exampleDe": "Der Film handelt von einer Familie.",
     "lessonTag": "Lektion 2｜Unterhaltung",
     "pos": "verb",
@@ -4853,7 +4852,7 @@
     "category": "Lektion 2｜Unterhaltung",
     "source": "Schritte International Neu 5 B1.1 complete curated vocabulary",
     "groupOrder": 1,
-    "meaning": "講述；行動；交易",
+    "meaning": "行動；交易；講述（搭配 von）",
     "example": "Der Film handelt von einer Familie.",
     "errors": 0,
     "starred": false,
@@ -6283,17 +6282,14 @@
     "article": "",
     "word": "knapp",
     "plural": "",
-    "translationZh": "差一點；簡短地；不足",
+    "translationZh": "不足的；將近、不到（某數量）；簡短的；差距很小的",
     "exampleDe": "Die Antwort war knapp.",
     "lessonTag": "Lektion 2｜Unterhaltung",
-    "pos": "adverb/connector",
+    "pos": "adjective",
     "practice": {
-      "type": "function-word",
-      "subtype": "adjective/adverb",
-      "sentencePosition": "修飾名詞或動詞/形容詞",
+      "type": "adjective",
       "pattern": "Die Zeit ist knapp.",
-      "usageNoteZh": "可表示不足、緊迫、差一點。",
-      "practicePromptZh": "請用這個詞造一個 B1 程度句子，並檢查動詞位置。"
+      "usageNoteZh": "也可以當副詞：knapp zehn Minuten 是「不到十分鐘」。"
     },
     "exampleZh": "這個回答很簡短。",
     "isSupplement": false,
@@ -6302,7 +6298,7 @@
     "category": "Lektion 2｜Unterhaltung",
     "source": "Schritte International Neu 5 B1.1 complete curated vocabulary",
     "groupOrder": 1,
-    "meaning": "差一點；簡短地；不足",
+    "meaning": "不足的；將近、不到（某數量）；簡短的；差距很小的",
     "example": "Die Antwort war knapp.",
     "errors": 0,
     "starred": false,
@@ -9658,7 +9654,7 @@
     "article": "",
     "word": "stressig",
     "plural": "",
-    "translationZh": "有壓力的",
+    "translationZh": "令人有壓力的",
     "exampleDe": "Mein Alltag ist sehr stressig.",
     "lessonTag": "Lektion 3｜Gesund bleiben",
     "pos": "adjective",
@@ -9674,7 +9670,7 @@
     "category": "Lektion 3｜Gesund bleiben",
     "source": "Schritte International Neu 5 B1.1 complete curated vocabulary",
     "groupOrder": 2,
-    "meaning": "有壓力的",
+    "meaning": "令人有壓力的",
     "example": "Mein Alltag ist sehr stressig.",
     "errors": 0,
     "starred": false,
@@ -9683,7 +9679,8 @@
       "stressig"
     ],
     "legacyKeys": [
-      "|stressig|有壓力的"
+      "|stressig|有壓力的",
+      "|stressig|令人有壓力的"
     ]
   },
   {
@@ -16990,7 +16987,7 @@
     "article": "",
     "word": "einstellen",
     "plural": "",
-    "translationZh": "雇用；調整",
+    "translationZh": "僱用；調整；停止",
     "exampleDe": "Die Firma hat drei neue Mitarbeiter eingestellt.",
     "lessonTag": "Lektion 5｜Eine Arbeit finden",
     "pos": "verb",
@@ -17022,7 +17019,7 @@
     "category": "Lektion 5｜Eine Arbeit finden",
     "source": "Schritte International Neu 5 B1.1 complete curated vocabulary",
     "groupOrder": 4,
-    "meaning": "雇用；調整",
+    "meaning": "僱用；調整；停止",
     "example": "Die Firma hat drei neue Mitarbeiter eingestellt.",
     "errors": 0,
     "starred": false,

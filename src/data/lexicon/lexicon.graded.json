@@ -1576,7 +1576,7 @@
    },
    "noArticle": false,
    "meanings": [
-    "鎖上（門）"
+    "鎖上（門）；完成；簽訂（合約）"
    ],
    "examples": [
     {
@@ -12189,7 +12189,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "取消；停開"
+    "取消；停開；脫落（頭髮、牙齒）"
    ],
    "examples": [
     {
@@ -12876,7 +12876,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "關掉"
+    "關掉；約定"
    ],
    "examples": [
     {
@@ -14732,12 +14732,12 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "汽車駕駛"
+    "汽車駕駛人"
    ],
    "examples": [
     {
      "de": "Der Autofahrer hält am Zebrastreifen.",
-     "zh": "汽車駕駛在斑馬線前停車。"
+     "zh": "汽車駕駛人在斑馬線前停車。"
     }
    ],
    "sourceLevel": null,
@@ -37705,7 +37705,7 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "雇用；調整"
+    "僱用；調整；停止"
    ],
    "examples": [
     {
@@ -44648,7 +44648,7 @@
    "examples": [
     {
      "de": "Bei Fragen zur Prüfung wenden sich die Eltern direkt an den Fachlehrer.",
-     "zh": "家長對考試有疑問時，會直接找任課老師。"
+     "zh": "家長對考試有疑問時，會直接找科任老師。"
     }
    ],
    "sourceLevel": null,
@@ -55825,7 +55825,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "正在；剛好"
+    "正在；剛剛；剛好；直的"
    ],
    "examples": [
     {
@@ -60561,7 +60561,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "晚安"
+    "晚安（睡前說）"
    ],
    "examples": [
     {
@@ -60593,7 +60593,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "晚上好"
+    "晚上好（見面時說）"
    ],
    "examples": [
     {
@@ -61528,7 +61528,7 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "講述；行動；交易"
+    "行動；交易；講述（搭配 von）"
    ],
    "examples": [
     {
@@ -74345,7 +74345,7 @@
    "verb": null,
    "noArticle": false,
    "meanings": [
-    "知悉；了解"
+    "知悉；了解；知識"
    ],
    "examples": [
     {
@@ -76311,12 +76311,11 @@
   {
    "article": "",
    "word": "knapp",
-   "pos": "adverb/connector",
+   "pos": "adjective",
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "差一點；簡短地；不足",
-    "不足的；緊迫的"
+    "不足的；將近、不到（某數量）；簡短的；差距很小的"
    ],
    "examples": [
     {
@@ -95428,7 +95427,7 @@
    "examples": [
     {
      "de": "Das alte Buch über Naturkunde erklärt, wie Pflanzen und Tiere in einem Teich zusammenleben.",
-     "zh": "那本介紹自然知識的舊書說明，池塘裡的動植物如何共同生活。"
+     "zh": "那本講博物學的舊書說明了池塘裡的動植物如何共同生活。"
     }
    ],
    "sourceLevel": null,
@@ -95759,7 +95758,7 @@
    "examples": [
     {
      "de": "Im Nebensatz steht das Verb am Ende.",
-     "zh": "從句中動詞放在句尾。"
+     "zh": "從屬子句的動詞放在句尾。"
     }
    ],
    "sourceLevel": null,
@@ -124866,7 +124865,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "照顧、帶來（搭配 für）；擔心（搭配 sich）"
+    "照顧、帶來、確保（搭配 für）；擔心（搭配 sich）"
    ],
    "examples": [
     {
@@ -124912,7 +124911,7 @@
    "kind": "phrase",
    "plural": "",
    "meanings": [
-    "照顧；確保"
+    "照顧；帶來；確保"
    ],
    "examples": [
     {
@@ -130614,7 +130613,7 @@
    "kind": "word",
    "plural": "-",
    "meanings": [
-    "有壓力的"
+    "令人有壓力的"
    ],
    "examples": [
     {
@@ -130688,7 +130687,7 @@
    "kind": "word",
    "plural": "die Strömungen",
    "meanings": [
-    "水流；氣流；潮流"
+    "水流；氣流；潮流；流派"
    ],
    "examples": [
     {
@@ -136326,7 +136325,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "信任；敢"
+    "信任；敢（搭配 sich）"
    ],
    "examples": [
     {
@@ -139454,7 +139453,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "在……點；圍繞"
+    "在……點；圍繞；為了（做某事）"
    ],
    "examples": [
     {
@@ -155917,7 +155916,7 @@
    "kind": "word",
    "plural": "",
    "meanings": [
-    "因天氣造成的"
+    "因天氣造成的；因天氣因素"
    ],
    "examples": [
     {

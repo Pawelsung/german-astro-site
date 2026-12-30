@@ -69,22 +69,28 @@ test('progress saved under an older wording of a meaning still finds its word', 
   }
   const reworded = {
     'course-notes': { 'der|Mantel|外套': '大衣', '|inklusiv|包括在內的': '包容的；融合的', 'das|Angebot|提供；優惠': '優惠；報價；提議', 'die|Regensachen|雨具': '防雨衣物（雨衣、雨褲等）', '|können|能夠': '能夠；會；可以',
-      '|sorgen|照顧；使擔憂（依搭配）': '照顧、帶來（搭配 für）；擔心（搭配 sich）', '|gegen|大約（時間）；對抗': '反對；對抗；大約（時間）', '|in der Woche|在一週中；每週': '平日；每週',
+      '|sorgen|照顧；使擔憂（依搭配）': '照顧、帶來、確保（搭配 für）；擔心（搭配 sich）', '|gegen|大約（時間）；對抗': '反對；對抗；大約（時間）', '|in der Woche|在一週中；每週': '平日；每週',
       'der|Nebensatz|從句': '從屬子句；從句', 'der|Student|男學生／大學生；男大學生': '大學生（男）', '|Holland|荷蘭的慣稱': '荷蘭（慣稱）',
       '|im Jahr|在某年': '每年；在……年', '|sich entscheiden für / gegen|決定支持／反對；選擇／不選；決定選擇／不選': '決定選擇；決定不選', '|viel zu tun haben|有很多事情要做；有很多事要做': '有很多事要做',
       '|viele Arbeiten|很多項作業／作品；多項工作／作業': '很多份作業；很多件作品', '|weg sein|不見了；離開了；離開；不見': '不見了；離開了', '|abwechseln|交替；更換': '輪流；交替',
-      'der|Aufgang|上升；樓梯入口': '通往樓上的樓梯；升起（日、月）', 'das|Erleben|體驗這件事': '體驗；經歷', 'das|iPad|iPad 平板電腦': '蘋果公司的平板電腦',
+      'der|Aufgang|上升；樓梯入口': '通往樓上的樓梯；升起（日、月）', 'das|Erleben|體驗這件事': '體驗（過程）', 'das|Erleben|體驗；經歷': '體驗（過程）', 'das|iPad|iPad 平板電腦': '蘋果公司的平板電腦',
       'der|Abflug|起飛；出發航班': '起飛；出發（飛機）', 'der|Brokkoli-Auflauf|花椰菜焗烤': '綠花椰菜焗烤', 'der|Esser|食量／飲食習慣方面的「食客」': '吃東西的人（食量大、吃得慢等）',
       'der|Fachlehrer|任課老師': '科任老師', 'der|Unterrichtsplan|課程表': '教學計畫；教案', 'der|Verein|協會': '協會；社團；俱樂部',
-      'die|Naturkunde|自然知識': '博物學；自然課（舊式科目名）', 'die|Oberstufe|高級': '高級（課程）；中學高年級（高中階段）', 'die|Sonderkräfte|特種部隊；（虛構作品）特殊能力': '特種部隊；特勤人員',
-      'die|Strömung|潮流；流派': '水流；潮流；流派', '|fürs|für das 的縮合': '為了；給', 'der|N20-Motor|N20 微型馬達': '微型馬達',
+      'die|Naturkunde|自然知識': '博物學；自然課（舊式科目名）', 'die|Oberstufe|高級': '中學高年級（高中階段）；高級（課程）', 'die|Sonderkräfte|特種部隊；（虛構作品）特殊能力': '特種部隊；特勤人員',
+      'die|Strömung|潮流；流派': '水流；氣流；潮流；流派', '|fürs|für das 的縮合': '為了；給（搭配中性定冠詞）', 'der|N20-Motor|N20 微型馬達': '微型馬達',
       '|nicht A, sondern B|不是 A，而是 B': '不是……而是……', 'die|Mutter|螺帽（機械零件；拼法與「母親」相同）': '螺帽（機械零件）', '|unternehmen|從事；採取行動': '做（活動）；從事；採取行動',
-      '|wetterbedingt|受天氣影響的': '因天氣造成的', '|kein|沒有；否定不定冠詞或無冠詞名詞': '沒有；不是（任何一個）', 'die|Uhr|鐘；點鐘': '鐘；手錶；點鐘' },
+      '|wetterbedingt|受天氣影響的': '因天氣造成的；因天氣因素', '|kein|沒有；否定不定冠詞或無冠詞名詞': '沒有；不是（任何一個）', 'die|Uhr|鐘；點鐘': '鐘；手錶；點鐘',
+      // The second time around: these had gone live with a first new wording, whose key counts as well.
+      '|sorgen|照顧、帶來（搭配 für）；擔心（搭配 sich）': '照顧、帶來、確保（搭配 für）；擔心（搭配 sich）', 'die|Oberstufe|高級（課程）；中學高年級（高中階段）': '中學高年級（高中階段）；高級（課程）',
+      'die|Strömung|水流；潮流；流派': '水流；氣流；潮流；流派', '|fürs|為了；給': '為了；給（搭配中性定冠詞）', '|wetterbedingt|因天氣造成的': '因天氣造成的；因天氣因素',
+      '|um|在……點；圍繞': '在……點；圍繞；為了（做某事）', '|ausfallen|取消；停開': '取消；停開；脫落（頭髮、牙齒）', '|ausmachen|關掉': '關掉；約定', '|trauen|信任；敢': '信任；敢（搭配 sich）',
+      '|knapp|不足的；緊迫的': '不足的；將近、不到（某數量）；簡短的；差距很小的', '|sorgen für|照顧；確保': '照顧；帶來；確保' },
     'a1-b1-part1': { 'das|Angebot|特價/提供': '優惠；報價；提議', 'der|Kassenbon|收據': '收銀機收據；購物明細',
       'die|Uhr|手錶': '鐘；手錶；點鐘', 'der|Verein|俱樂部': '協會；社團；俱樂部' },
     'schritte-b1-1': { '|einsteigen|上車；進入': '上車；上（船、飛機）', 'die|Lieferung|配送；交貨': '配送；交貨；送來的貨',
       '|locker|放鬆的': '放鬆的；鬆動的；寬鬆的', '|Mädchen für alles|雜務工/萬事通': '什麼雜事都做的人；打雜的',
-      '|quer|橫向；跨越': '橫向地；橫越；粗略地（閱讀）', '|extravagant|古怪的/奢侈放縱的': '標新立異的；花俏的；奢華的' }
+      '|quer|橫向；跨越': '橫向地；橫越；粗略地（閱讀）', '|extravagant|古怪的/奢侈放縱的': '標新立異的；花俏的；奢華的',
+      '|handeln|講述；行動；交易': '行動；交易；講述（搭配 von）', '|stressig|有壓力的': '令人有壓力的', '|einstellen|雇用；調整': '僱用；調整；停止', '|knapp|差一點；簡短地；不足': '不足的；將近、不到（某數量）；簡短的；差距很小的' }
   };
   for (const [bank, keys] of Object.entries(reworded)) {
     for (const [key, meaning] of Object.entries(keys)) assert.deepEqual(hydrate(bank, key).map(w => w.meaning), [meaning], `${bank}: ${key}`);

@@ -2,7 +2,7 @@
 
 M2 上線前由 german-reviewer、ux-reviewer、release-checker 三個代理檢查（opus／high，只回報），主對話逐項查證。成立而且屬於 M2 的問題已經修正（見 `docs/AI_HANDOFF.md` 2026-12-28 的紀錄）。這裡只列**沒有動**的部分：字庫原有的釋義問題，以及這次決定不做的介面建議。
 
-## 1. 字庫釋義：漏掉或不準確（15 筆；4 筆錯誤已在 2026-12-30 修正，其餘 11 筆未改）
+## 1. 字庫釋義：漏掉或不準確（15 筆；2026-12-30 分兩次全部改完）
 
 四選一只看中文釋義，漏掉的意思會讓使用者以為自己記錯。這些是字庫原有的內容，M2 沒有改字庫。
 
@@ -25,21 +25,23 @@ M2 上線前由 german-reviewer、ux-reviewer、release-checker 三個代理檢�
 - damit 的詞性只標連接詞，卡片上也顯示「連接詞」，但「用它；藉此」是副詞用法。釋義沒錯，之後要不要改詞性標示再決定。
 - `lexicon.graded.json` 裡 Mädchen für alles 的 `practice.usageNoteZh` 還是舊字串「雜務工/萬事通」。它來自原始字庫，網站不會顯示；第 1 課用的 `schritte-b1-1-merged.json` 已更新。
 
-### 未改（11 筆）
+### 已修正（2026-12-30，11 筆建議）
 
-| 程度 | 詞條 id | 現在的釋義 | 建議 |
-| --- | --- | --- | --- |
-| 建議 | ausmachen | 關掉 | 補「約定」 |
-| 建議 | die-kenntnis | 知悉；了解 | 補「知識」 |
-| 建議 | abschliessen | 鎖上（門） | 補「完成；簽訂」 |
-| 建議 | ausfallen | 取消；停開 | 補「掉落（頭髮）」 |
-| 建議 | einstellen | 雇用；調整 | 補「停止」 |
-| 建議 | gerade | 正在；剛好 | 補「直的」 |
-| 建議 | um | 在……點；圍繞 | 補「為了（um … zu）」 |
-| 不自然 | handeln | 講述；行動；交易 | 「講述」（handeln von）不該排第一 |
-| 不自然 | der-autofahrer | 汽車駕駛 | 可以讀成「開車這件事」；改「汽車駕駛人」 |
-| 不自然 | stressig | 有壓力的 | 改「令人有壓力的」，和 gestresst 分開 |
-| 沒把握 | guten-abend | 晚上好 | 台灣較常說「晚安」，但會和 Gute Nacht 混淆 |
+另一個沒有參與撰寫的 german-reviewer（opus／high）校對過，照意見再調整。
+
+| 詞條 id | 原本 | 現在 |
+| --- | --- | --- |
+| ausmachen | 關掉 | 關掉；約定 |
+| die-kenntnis | 知悉；了解 | 知悉；了解；知識 |
+| abschliessen | 鎖上（門） | 鎖上（門）；完成；簽訂（合約） |
+| ausfallen | 取消；停開 | 取消；停開；脫落（頭髮、牙齒） |
+| einstellen | 雇用；調整 | 僱用；調整；停止 |
+| gerade | 正在；剛好 | 正在；剛剛；剛好；直的 |
+| um | 在……點；圍繞 | 在……點；圍繞；為了（做某事） |
+| handeln | 講述；行動；交易 | 行動；交易；講述（搭配 von） |
+| der-autofahrer | 汽車駕駛 | 汽車駕駛人 |
+| stressig | 有壓力的 | 令人有壓力的 |
+| guten-abend | 晚上好 | 晚上好（見面時說）；同時把 gute-nacht 改成「晚安（睡前說）」 |
 
 另外：釋義的分隔符號不一致，多數用「；」，少數用「/」（例如 das-gespraech「對話/談話」、auf-die-schnelle「趕快地/倉促地」）。
 

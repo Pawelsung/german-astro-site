@@ -139,7 +139,6 @@
     "practice": {
       "type": "function-word",
       "subtype": "conjunctive_adverb",
-      "sentencePosition": "句首或句中",
       "usageNoteZh": "常放句首，動詞緊接在後（第二位）；也可以放句中。"
     }
   },
@@ -154,13 +153,25 @@
     }
   },
   "b1_1_l02_w060": {
+    "translationZh": "不足的；將近、不到（某數量）；簡短的；差距很小的",
+    "meaning": "不足的；將近、不到（某數量）；簡短的；差距很小的",
+    "pos": "adjective",
     "practice": {
-      "type": "function-word",
-      "subtype": "adjective/adverb",
-      "sentencePosition": "修飾名詞或動詞/形容詞",
+      "type": "adjective",
       "pattern": "Die Zeit ist knapp.",
-      "usageNoteZh": "可表示不足、緊迫、差一點。",
-      "practicePromptZh": "請用這個詞造一個 B1 程度句子，並檢查動詞位置。"
+      "usageNoteZh": "也可以當副詞：knapp zehn Minuten 是「不到十分鐘」。"
     }
+  },
+  "b1_1_l02_w020": {
+    "translationZh": "行動；交易；講述（搭配 von）",
+    "meaning": "行動；交易；講述（搭配 von）"
+  },
+  "b1_1_l03_w044": {
+    "translationZh": "令人有壓力的",
+    "meaning": "令人有壓力的"
+  },
+  "b1_1_l05_w016": {
+    "translationZh": "僱用；調整；停止",
+    "meaning": "僱用；調整；停止"
   }
 }

@@ -93,14 +93,18 @@
         {
           "id": "personal_notes_0015",
           "word": "um",
-          "translationZh": "在……點；圍繞",
+          "translationZh": "在……點；圍繞；為了（做某事）",
+          "legacyKeys": [
+            "|um|在……點；圍繞"
+          ],
           "exampleDe": "Wir treffen uns um acht Uhr.",
           "exampleZh": "我們八點見。",
           "pos": "preposition",
           "practice": {
             "type": "preposition",
             "case": "Akkusativ"
-          }
+          },
+          "note": "「為了」是 um … zu＋動詞原形；第四格只用在前兩個意思"
         },
         {
           "id": "personal_notes_0016",
@@ -1105,9 +1109,10 @@
         {
           "id": "personal_notes_0079",
           "word": "sorgen",
-          "translationZh": "照顧、帶來（搭配 für）；擔心（搭配 sich）",
+          "translationZh": "照顧、帶來、確保（搭配 für）；擔心（搭配 sich）",
           "legacyKeys": [
-            "|sorgen|照顧；使擔憂（依搭配）"
+            "|sorgen|照顧；使擔憂（依搭配）",
+            "|sorgen|照顧、帶來（搭配 für）；擔心（搭配 sich）"
           ],
           "exampleDe": "Die Nachricht sorgt für große Freude.",
           "exampleZh": "這則消息帶來很大的喜悅。",
@@ -2708,7 +2713,10 @@
         {
           "id": "personal_notes_0178",
           "word": "ausfallen",
-          "meaning": "取消；停開",
+          "meaning": "取消；停開；脫落（頭髮、牙齒）",
+          "legacyKeys": [
+            "|ausfallen|取消；停開"
+          ],
           "exampleDe": "Der Unterricht fällt heute aus.",
           "exampleZh": "今天停課。",
           "pos": "verb",
@@ -4209,7 +4217,7 @@
             "der|Nebensatz|從句"
           ],
           "exampleDe": "Im Nebensatz steht das Verb am Ende.",
-          "exampleZh": "從句中動詞放在句尾。",
+          "exampleZh": "從屬子句的動詞放在句尾。",
           "pos": "noun",
           "practice": {
             "type": "noun",
@@ -6217,7 +6225,8 @@
             "perfekt_3sg": "hat abgewechselt",
             "praeteritum_3sg": "wechselte ab",
             "present": null
-          }
+          },
+          "note": "表示「輪流」時常用 sich abwechseln"
         },
         {
           "id": "personal_notes_0399",
@@ -7505,7 +7514,10 @@
         {
           "id": "personal_notes_0486",
           "word": "knapp",
-          "translationZh": "不足的；緊迫的",
+          "translationZh": "不足的；將近、不到（某數量）；簡短的；差距很小的",
+          "legacyKeys": [
+            "|knapp|不足的；緊迫的"
+          ],
           "exampleDe": "Wir haben nur noch knapp zehn Minuten.",
           "exampleZh": "我們只剩下不到十分鐘。",
           "pos": "adjective",
@@ -8812,7 +8824,10 @@
         {
           "id": "personal_notes_0575",
           "word": "ausmachen",
-          "translationZh": "關掉",
+          "translationZh": "關掉；約定",
+          "legacyKeys": [
+            "|ausmachen|關掉"
+          ],
           "exampleDe": "Mach bitte das Licht aus.",
           "exampleZh": "請把燈關掉。",
           "pos": "verb",
@@ -9904,9 +9919,10 @@
           "id": "personal_notes_0647",
           "article": "das",
           "word": "Erleben",
-          "translationZh": "體驗；經歷",
+          "translationZh": "體驗（過程）",
           "legacyKeys": [
-            "das|Erleben|體驗這件事"
+            "das|Erleben|體驗這件事",
+            "das|Erleben|體驗；經歷"
           ],
           "exampleDe": "Das Erleben neuer Dinge macht das Reisen spannend.",
           "exampleZh": "體驗新事物讓旅行更有趣。",
@@ -9915,7 +9931,8 @@
             "type": "noun",
             "article": "das",
             "plural": null
-          }
+          },
+          "note": "erleben 的名詞化，沒有複數；一次具體的經歷用 das Erlebnis"
         },
         {
           "id": "personal_notes_0648",
@@ -14741,9 +14758,10 @@
           "article": "die",
           "word": "Oberstufe",
           "plural": "die Oberstufen",
-          "translationZh": "高級（課程）；中學高年級（高中階段）",
+          "translationZh": "中學高年級（高中階段）；高級（課程）",
           "legacyKeys": [
-            "die|Oberstufe|高級"
+            "die|Oberstufe|高級",
+            "die|Oberstufe|高級（課程）；中學高年級（高中階段）"
           ],
           "pos": "noun",
           "practice": {
@@ -15243,9 +15261,10 @@
           "article": "die",
           "word": "Strömung",
           "plural": "die Strömungen",
-          "translationZh": "水流；潮流；流派",
+          "translationZh": "水流；氣流；潮流；流派",
           "legacyKeys": [
-            "die|Strömung|潮流；流派"
+            "die|Strömung|潮流；流派",
+            "die|Strömung|水流；潮流；流派"
           ],
           "pos": "noun",
           "practice": {
@@ -16724,9 +16743,10 @@
         {
           "id": "personal_notes_1170",
           "word": "fürs",
-          "translationZh": "為了；給",
+          "translationZh": "為了；給（搭配中性定冠詞）",
           "legacyKeys": [
-            "|fürs|für das 的縮合"
+            "|fürs|für das 的縮合",
+            "|fürs|為了；給"
           ],
           "exampleDe": "Danke fürs Mithelfen!",
           "exampleZh": "謝謝你的幫忙！",
@@ -19434,7 +19454,10 @@
         {
           "id": "personal_notes_1371",
           "word": "sorgen für",
-          "translationZh": "照顧；確保",
+          "translationZh": "照顧；帶來；確保",
+          "legacyKeys": [
+            "|sorgen für|照顧；確保"
+          ],
           "exampleDe": "Das neue Fenster sorgt für mehr Licht.",
           "exampleZh": "新的窗戶讓室內更明亮。",
           "pos": "phrase",
@@ -19853,7 +19876,10 @@
         {
           "id": "personal_notes_1402",
           "word": "trauen",
-          "meaning": "信任；敢",
+          "meaning": "信任；敢（搭配 sich）",
+          "legacyKeys": [
+            "|trauen|信任；敢"
+          ],
           "exampleDe": "Ich traue dir.",
           "exampleZh": "我信任你。",
           "pos": "verb",
@@ -19867,7 +19893,8 @@
             "perfekt_3sg": "hat getraut",
             "praeteritum_3sg": "traute",
             "present": null
-          }
+          },
+          "note": "「信任」接第三格；「敢」是 sich trauen"
         },
         {
           "id": "personal_notes_1403",
@@ -20934,9 +20961,10 @@
         {
           "id": "personal_notes_1474",
           "word": "wetterbedingt",
-          "translationZh": "因天氣造成的",
+          "translationZh": "因天氣造成的；因天氣因素",
           "legacyKeys": [
-            "|wetterbedingt|受天氣影響的"
+            "|wetterbedingt|受天氣影響的",
+            "|wetterbedingt|因天氣造成的"
           ],
           "pos": "adjective",
           "practice": {

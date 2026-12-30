@@ -78,7 +78,7 @@
     "die-abkuerzung": "縮寫；捷徑",
     "die-oberstufe": "中學高年級（高中階段）",
     "die-stunde": "小時；一堂課",
-    "die-stroemung": "水流；氣流；潮流",
+    "die-stroemung": "水流；氣流；潮流；流派",
     "circa": "大約",
     "ertragen": "忍受；承受",
     "ersparen": "省去；免除",
@@ -158,7 +158,7 @@
     "locker": "放鬆的；鬆動的；寬鬆的",
     "maedchen-fuer-alles": "什麼雜事都做的人；打雜的",
     "im-jahr": "每年；在……年",
-    "sorgen": "照顧、帶來（搭配 für）；擔心（搭配 sich）",
+    "sorgen": "照顧、帶來、確保（搭配 für）；擔心（搭配 sich）",
     "gegen": "反對；對抗；大約（時間）",
     "nicht-a-sondern-b": "不是……而是……",
     "der-n20-motor": "微型馬達",
@@ -169,7 +169,7 @@
     "kein": "沒有；不是（任何一個）",
     "der-verein": "協會；社團；俱樂部",
     "der-abflug": "起飛；出發（飛機）",
-    "wetterbedingt": "因天氣造成的",
+    "wetterbedingt": "因天氣造成的；因天氣因素",
     "quer": "橫向地；橫越；粗略地（閱讀）",
     "die-naturkunde": "博物學；自然課（舊式科目名）",
     "der-fachlehrer": "科任老師",
@@ -177,7 +177,21 @@
     "holland": "荷蘭（慣稱）",
     "viel-zu-tun-haben": "有很多事要做",
     "viele-arbeiten": "很多份作業；很多件作品",
-    "der-esser": "吃東西的人（食量大、吃得慢等）"
+    "der-esser": "吃東西的人（食量大、吃得慢等）",
+    "ausmachen": "關掉；約定",
+    "die-kenntnis": "知悉；了解；知識",
+    "abschliessen": "鎖上（門）；完成；簽訂（合約）",
+    "ausfallen": "取消；停開；脫落（頭髮、牙齒）",
+    "einstellen": "僱用；調整；停止",
+    "gerade": "正在；剛剛；剛好；直的",
+    "um": "在……點；圍繞；為了（做某事）",
+    "handeln": "行動；交易；講述（搭配 von）",
+    "stressig": "令人有壓力的",
+    "trauen": "信任；敢（搭配 sich）",
+    "guten-abend": "晚上好（見面時說）",
+    "gute-nacht": "晚安（睡前說）",
+    "knapp": "不足的；將近、不到（某數量）；簡短的；差距很小的",
+    "sorgen-fuer": "照顧；帶來；確保"
   },
   "example": {
     "ersparen": {
@@ -2023,6 +2037,10 @@
     "sozial": {
       "de": "Hohe Mieten sind in vielen Städten ein soziales Problem.",
       "zh": "在許多城市，高房租是一個社會問題。"
+    },
+    "der-nebensatz": {
+      "de": "Im Nebensatz steht das Verb am Ende.",
+      "zh": "從屬子句的動詞放在句尾。"
     }
   },
   "pos": {
@@ -2039,7 +2057,8 @@
     "fit-halten": "phrase",
     "weg-sein": "phrase",
     "ruecksicht-nehmen": "phrase",
-    "sich-sorgen-machen-um": "phrase"
+    "sich-sorgen-machen-um": "phrase",
+    "knapp": "adjective"
   },
   "kind": {
     "fit-halten": "phrase",
