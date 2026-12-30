@@ -627,4 +627,44 @@ export const MEANING_GROUPS = `
 買東西給自己 購物 逛街購物
 買東西給自己 購買
 有很多事要做 多工作
+填報 提供
+`.trim().split('\n').map(line => line.split(' '));
+
+// Two German words of which one can also mean what the other one says, though its entry does not list it: ausstellen is
+// 關掉 as well, einen Brief in den Kasten werfen is 投進. By word, not by meaning, so no other question changes.
+// Found by the reviewers of the verb families (2026-12-30). Without sich.
+export const WORD_PAIRS = `
+beherrschen herrschen
+hinterlassen lassen
+ausstellen abstellen
+zurückzahlen abbezahlen
+verschieben schieben
+erstellen zusammenstellen
+werfen einwerfen
+geben mitgeben
+geben abgeben
+greifen aufgreifen
+fassen umfassen
+ausbilden weiterbilden
+aufstellen zusammenstellen
+ausstellen erstellen
+ausstellen vorstellen
+sprechen besprechen
+reichen erreichen
+abgeben anbieten
+abnehmen übernehmen
+`.trim().split('\n').map(line => line.split(' '));
+
+// The other way round: verbs of one family that only sound alike in Chinese (上車／下車, 發明／發現) and are the very ones
+// to tell apart, so they may stand together whatever the rules for wording say.
+export const TELL_APART = `
+einsteigen aussteigen
+einsteigen umsteigen
+aussteigen umsteigen
+zunehmen abnehmen
+anmelden abmelden
+erfinden herausfinden
+reden überreden
+aufessen mitessen
+vorkommen vorbeikommen
 `.trim().split('\n').map(line => line.split(' '));

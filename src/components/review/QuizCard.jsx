@@ -9,6 +9,7 @@ import { POS_LABELS } from '../../lib/vocabulary.mjs';
 import { wordSize } from '../../lib/wordSize.mjs';
 import { CONFIRM_BUTTONS, RatingButtons } from './ReviewParts.jsx';
 import { WordArticle, WordExample, WordFacts } from './WordCard.jsx';
+import WordParts from './WordParts.jsx';
 
 // Meanings longer than this wrap badly in two columns on a phone.
 const SHORT_MEANING = 7;
@@ -24,11 +25,12 @@ function Contrast({ row, detail, before, after }) {
 }
 
 // German word → Chinese meaning, four options. `options` are ids in the order shown; `rows` and `details` know them all.
-// `picked` is the id chosen, or null; `again` marks a second look, whose answer changes no record. Mount with a new
-// key per question. Lesson 1 also passes `star` (a control for the card's corner), `extra` (what its banks say beyond
-// the lexicon), its own option wording and next label, and no onNoteArticle for a word without a review record.
+// `picked` is the id chosen, or null; `again` marks a second look, whose answer changes no record. `families` is what
+// 「字的組成」 is read from (WordParts). Mount with a new key per question. Lesson 1 also passes `star` (a control for the
+// card's corner), `extra` (what its banks say beyond the lexicon), its own option wording and next label, and no
+// onNoteArticle for a word without a review record.
 export default function QuizCard({
-  id, options, picked, again, rows, details, speak, misses, articleNoted, onChoose, onRate, onNext, onNoteArticle,
+  id, options, picked, again, rows, details, families, speak, misses, articleNoted, onChoose, onRate, onNext, onNoteArticle,
   star, extra, formatMeaning = optionText, nextLabel = '下一個'
 }) {
   const row = rows.get(id);
@@ -82,14 +84,17 @@ export default function QuizCard({
               </div>}
           <WordFacts row={row} detail={detail} misses={misses} showMeaning={correct}/>
           <WordExample row={row} detail={detail} speak={speak}/>
+          <WordParts data={families} id={id}/>
           {extra}
           {hasArticle && onNoteArticle && (
             <button type="button" className="calm-link" disabled={articleNoted} onClick={onNoteArticle}>{articleNoted ? '已記下冠詞' : '冠詞沒想對'}</button>
           )}
           {asksHow && <p className="calm-hint">真的記得，還是猜的？猜的字會多考幾次。</p>}
-          {asksHow
-            ? <RatingButtons onRate={settled(onRate)} buttons={CONFIRM_BUTTONS}/>
-            : <button type="button" className="calm-primary" onClick={next}>{nextLabel}<span className="kbd-hint" aria-hidden="true">Enter</span></button>}
+          <div className="quiz-next">
+            {asksHow
+              ? <RatingButtons onRate={settled(onRate)} buttons={CONFIRM_BUTTONS}/>
+              : <button type="button" className="calm-primary" onClick={next}>{nextLabel}<span className="kbd-hint" aria-hidden="true">Enter</span></button>}
+          </div>
         </div>
       )}
     </>

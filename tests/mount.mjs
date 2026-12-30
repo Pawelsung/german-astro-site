@@ -48,10 +48,10 @@ export async function load(file, stubs = {}) {
   const { code } = await transformWithOxc(readFileSync(path, 'utf8'), path.pathname, { jsx: { runtime: 'classic' }, sourcemap: false });
   const names = [];
   const body = code.replace(/^import\s+([\s\S]*?)\s+from\s+["'][^"']+["'];?$/gm, (_, list) => {
-    names.push(...list.replace(/[{}]/g, ',').split(',').map(name => name.trim()).filter(Boolean));
+    names.push(...list.replace(/[{}]/g, ',').split(',').map(name => name.trim().replace(/^(\w+) as /, '$1: ')).filter(Boolean));
     return '';
   });
-  const missing = names.filter(name => !(name in REACT) && !(name in stubs));
+  const missing = names.map(name => name.split(':')[0]).filter(name => !(name in REACT) && !(name in stubs));
   if (missing.length) throw new Error(`${file} needs stubs for ${missing.join(', ')}`);
   globalThis.testStubs = { ...REACT, ...stubs };
   return import(`data:text/javascript,${encodeURIComponent(`const { ${[...new Set(names)]} } = globalThis.testStubs; // ${++loads}\n${body}`)}`);

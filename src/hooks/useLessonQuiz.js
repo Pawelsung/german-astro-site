@@ -17,7 +17,8 @@ export function useLessonQuiz({ word, words, turn }) {
   const [loaded, setLoaded] = useState({ levels: [], details: {} });
   // Once the files failed, questions no longer wait for them; every new word tries again in the background.
   const [gaveUp, setGaveUp] = useState(false);
-  const pools = useRef(new Map());
+  // Anew with every lexicon: the verb families, which decide what comes first, may arrive after the first questions.
+  const pools = useMemo(() => new Map(), [lexicon]);
   const questions = useRef(new Map());
   const key = word ? wordKey(word) : '';
 
@@ -55,15 +56,15 @@ export function useLessonQuiz({ word, words, turn }) {
     const level = lexiconLevel(word, lexicon);
     const ready = !!lexicon && quizLevels(level).every(one => loaded.levels.includes(one));
     if (!ready && !gaveUp) return undefined;
-    if (ready && !pools.current.has(level)) pools.current.set(level, lexiconPool(lexicon, loaded.details, level));
+    if (ready && !pools.has(level)) pools.set(level, lexiconPool(lexicon, loaded.details, level));
     const id = lexiconId(word, lexicon);
     const made = lessonQuestion({
-      word, lexicon, details: loaded.details, pool: ready ? pools.current.get(level) : bankPool(words, lexicon), day, record,
+      word, lexicon, details: loaded.details, pool: ready ? pools.get(level) : bankPool(words, lexicon), day, record,
       confused: id ? confusedWith(readJSON(CONFUSIONS_KEY, null), id, day) : []
     });
     if (made) questions.current.set(name, made);
     return made;
   }
 
-  return { ready: !!lexicon || gaveUp, card: word && wordCard(word, lexicon), isNew: !!word && isNewWord(word, record), record, question };
+  return { ready: !!lexicon || gaveUp, families: lexicon?.families, card: word && wordCard(word, lexicon), isNew: !!word && isNewWord(word, record), record, question };
 }

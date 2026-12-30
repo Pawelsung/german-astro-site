@@ -7,7 +7,7 @@ import { wordSize } from '../src/lib/wordSize.mjs';
 import { all, load, mount, ofClass, ofType } from './mount.mjs';
 
 const PAUSE = 350;
-const parts = Object.fromEntries(['CheckCircle', 'XCircle', 'ChoiceOptions', 'SpeakButton', 'RatingButtons', 'WordArticle', 'WordExample', 'WordFacts'].map(name => [name, name]));
+const parts = Object.fromEntries(['CheckCircle', 'XCircle', 'ChoiceOptions', 'SpeakButton', 'RatingButtons', 'WordArticle', 'WordExample', 'WordFacts', 'WordParts'].map(name => [name, name]));
 // [id, article, word, level, topic, pos]
 const rows = new Map([
   ['tisch', 'der', 'Tisch', 'noun'], ['leute', 'die', 'Leute', 'noun'], ['weil', '', 'weil', 'conjunction'], ['gehen', '', 'gehen', 'verb']
@@ -25,14 +25,14 @@ async function card(t, id, again = false) {
   });
   let picked = null;
   const render = () => QuizCard({
-    id, options: [...rows.keys()], picked, again, rows, details, speak() {}, misses: 0, articleNoted: false,
+    id, options: [...rows.keys()], picked, again, rows, details, families: 'families', speak() {}, misses: 0, articleNoted: false,
     onChoose: option => { calls.push(['choose', option]); picked = option; page.render(); },
     onRate: rating => calls.push(['rate', rating]), onNext: () => calls.push(['next']), onNoteArticle() {}
   });
   const page = mount(render);
   const text = type => all(page.out, ofClass(type)).map(node => JSON.stringify(node.props.children)).join();
   return {
-    clock, calls, keys: () => keys, text, choices: () => all(page.out, ofType('ChoiceOptions'))[0].props,
+    clock, calls, keys: () => keys, text, parts: () => all(page.out, ofType('WordParts')).map(node => [node.props.data, node.props.id]), choices: () => all(page.out, ofType('ChoiceOptions'))[0].props,
     rating: () => all(page.out, ofType('RatingButtons'))[0]?.props, next: () => all(page.out, ofClass('calm-primary'))[0]?.props,
     article: () => all(page.out, ofClass('calm-link'))[0]
   };
@@ -62,6 +62,14 @@ test('the second half of a double tap or key press leaves the explanation open',
     close(page);
     assert.equal(page.calls.length, 2);
   }
+});
+
+test('what the word is made of comes with the explanation, not with the question', async t => {
+  const page = await card(t, 'gehen');
+  assert.deepEqual(page.parts(), []);
+  page.clock.now += PAUSE;
+  page.choices().onChoose('tisch');
+  assert.deepEqual(page.parts(), [['families', 'gehen']]);
 });
 
 test('a right answer asks whether it was known, a second look simply goes on', async t => {

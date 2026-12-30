@@ -40,7 +40,7 @@
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
-- [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0～M2 已於 2026-12-28 上線。接著是 M3 構詞線索，開工前先開選單。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
+- [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0～M2 已於 2026-12-28 上線。M3 第一批（前綴動詞）2026-12-30 做完；第二批（複合名詞）開工前先開選單。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
 - [ ] 英文區：E1、E2、E3 已於 2026-12-27 上線；接著等使用者用自己的帳號試用，再做 E4（練習題，先補規格）。見 `docs/英文區規劃書.md`。
 - [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
 - [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
@@ -58,6 +58,7 @@
 ### 固定要記得的
 - 心智圖只引用字庫 id、只唸字庫已有的純單字和例句；改完圖的資料跑 `node tools/mindmap/check-maps.mjs`。
 - 新增或修改任何會被 `speak()` 唸出的文字後，在主目錄執行 `npm run audio`（先用 `-- --dry-run` 看數量）。新增會唸出聲的欄位時，把它加進 `tools/audioTexts.mjs` 的 `collectTexts()`。
+- 改到有前綴的動詞（新增、改釋義、刪除）：看 `tools/lexicon/morph/verbs.json` 有沒有這個 id，再跑 `node tools/lexicon/build-families.mjs`，不然 `npm test` 會失敗。`verbs.json` 引用的那個意思如果被改掉，腳本會停下並指出是哪個字；`build-site-data.mjs` 最後才呼叫它，停下時其他檔案已經寫好。
 - 新增進度文件時，`PROGRESS_KEYS` 和 `firestore.rules` 的 `progressDocs()` 要一起改。
 - 部署 Hosting：在主目錄 `npm test` → `npm run build` → `npm run check:deploy` → 部署。
 - 部署 LangLoop：推送不會自動上線，要在 `~/Codex/LangLoop` 主目錄跑 `npx vercel deploy --prod`。兩邊都有改時先部署 LangLoop。
@@ -158,6 +159,21 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-30（完成）M3 構詞線索第一批：前綴動詞群（Claude Code；已校對、使用者已抽查）
+- 位置：worktree `festive-herschel-634819`，分支 `claude/festive-herschel-634819`，從 `1249e6a`（＝main）開始。由兩個對話接力做完。
+- 畫面：今日複習和第 1 課的認識卡、作答後說明多一塊預設收合的「字的組成」（例如 auf- ＋ machen，auf- 在這裡：打開，再列同家族的字）。原形動詞的標題是「同家族的字」；程度檢測不顯示。同家族的字優先當四選一的干擾選項。儲存格式沒有改。
+- 資料：`tools/lexicon/morph/verbs.json`（前綴的常見意思、每個動詞的判斷、排除名單和理由、原形的短釋義）→ `tools/lexicon/build-families.mjs`（`build-site-data.mjs` 最後也會呼叫）→ `src/data/lexicon/site/families.json`（用 id 當鍵，30 KB，壓縮後約 10 KB）。345 個有前綴的動詞全部判斷過：接受 258、排除 87，共 127 個原形。**字庫新增有前綴的動詞時**，腳本會提醒、`npm test` 會失敗，要在 `verbs.json` 補判斷；判斷寫錯會讓腳本停下。
+- 程式：`src/lib/wordParts.mjs`、`review/WordParts.jsx`、`reviewBridge.js`（家族檔跟索引一起載入；載不到照常出題，連線卡住最多等 3 秒，晚到的下一題起會用到）、`confusables.mjs`（同家族排在其他相似字之前）。
+- 同場規則：`meaningGroups.mjs` 新增兩份以**德文字**為單位的清單，不影響其他題目。`WORD_PAIRS` 19 組不能同場（ausstellen／abstellen 這類，兩個答案都說得通）；`TELL_APART` 9 組可以同場（上車／下車、發明／發現這類，原本只因為中文共用一個字就被擋）。`tests/confusables.test.mjs` 逐組檢查兩個方向。
+- 校對：2 個沒參與撰寫的 german-reviewer（opus／high）各看一半，逐項查過後套用；另一個複查改過的 207 筆，6 項意見全部採用。沒照字面採用的：ab-「照著抄」寫成「照著原樣」、über-「再修過一遍」寫成「從頭再過一遍」（原建議會先講出答案）；weiter- 保留「繼續」，另加「再往下傳給別人」；los-「鬆開」沒加（沒有字用到）；verlegen 解釋「改期」（和例句一致）。
+- 介面檢查：ux-reviewer（opus／high）沒有必修，4 項建議都改了：四選一說明的固定按鈕加底色（新的 `.quiz-next`，只在這張卡，不動其他課的共用樣式）、展開後焦點框不再壓到第一行、前綴動詞的家族清單不重複列原形（70 個動詞因此沒有清單）、同一個原形不再出現兩種中文。沒改的小事：認識卡的標題置中而內容靠左、320 寬時中文從詞中間換行、「也常表示」最多列 6 個、報讀軟體沒有實測。
+- 驗證：`npm test` 488 項、`npx astro build` 203 頁、`check-tags.mjs`、`check-maps.mjs`、`git diff --check` 通過，音檔要補 0 個。今日複習比對 33,352 題，每題都有四個選項；和 main 相比 648 題不同（107 個字），67 組新配對逐一看過，沒有兩個都說得通的答案。瀏覽器看過今日複習（320 淺深、1280 淺深）和第 1 課（320 淺深、1280 淺深），含 gehen、kommen、stellen、nehmen 家族、sich erfüllen、sich vorbereiten auf、清單為空的字和鍵盤操作：沒有橫向捲動，主控台沒有錯誤，測試資料已清掉。
+- 上線檢查：release-checker（opus／high）結論是可以上線、沒有必修，自己重算過上面的數字。4 項建議都改了：家族檔卡住時不再擋住今日複習；第 1 課在家族資料晚到後會重建選項；補上接線的測試（把 12 處逐一改壞，每處都有測試抓到）；「固定要記得的」加上動詞釋義的提醒。沒改的小事：今日複習先等進度轉移才抓家族檔（多一次往返）。
+- 共用筆記（不在 repo）：`~/Library/Application Support/Claude/side-session-notes/local_762fcc47-1364-4d30-b45b-97d2a4aee571/` 有複查報告、介面報告和 `compare.mjs`（比對 main、交接前、現在的題目，約 4 分鐘，放背景跑）。
+- 使用者抽查（2026-12-30 選單）：45 個前綴、76 個意思照用；抽查 20 個動詞，拿掉 erwarten（推不到「期待」），改完重跑測試和題目比對，數字沒有變。
+- 下一步：先修下面 7 筆字庫釋義（使用者選的），再問 M3 第二批，也就是兩個成分都在字庫裡的複合名詞（約 531 個）。
+- 字庫釋義問題（這一批沒有改字庫）：sich anhören（釋義「聽起來」和例句「聽 Podcast」對不上）、eingehen（「到達」應是信件、款項寄達）、hören（漏了「聽」）、überarbeiten（「使過勞」應是反身的「過勞」）、課程筆記的 verbrennen（「燃燒」應是「燒掉」；卡片下面寫「在『燒掉』這個意思裡」，會和釋義對不上，建議優先改）、umstellen（半形斜線和括號）、mieten（「租入」生硬）；ausstellen 沒列「關掉」；字庫沒有獨立的 halten；abmachen、annehmen、anstellen、ausstellen、bezeichnen 等 6 個字的例句和線索不是同一個意思。
 
 ### 2026-12-30（再續）補校對留下的釋義建議（Claude Code；使用者選的；已校對、已推送、已部署）
 - 位置：worktree `quizzical-leakey-7eb5f1`，從 `ec440e4`（＝main）開始。

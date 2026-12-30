@@ -5,6 +5,8 @@
 //              variants is 0 when a row has only an altArticle (das Virus also takes der).
 // <level>.json { id: [plural, meaning, exampleDe, exampleZh, verb] }, verb = [present3, past, perfect] or 0
 // lists.json   word ids replaced by their row number in index.json
+// families.json verb families, see build-families.mjs
+import { writeFamilies } from './build-families.mjs';
 import { mergeSchritte } from './merge-schritte.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -121,3 +123,5 @@ const preset = { id: 'schritte-b1-1', label: 'Schritte B1.1',
 writeFileSync(new URL('index.json', vocab), JSON.stringify([preset,
   ...['course-notes', 'a1-b1-part1'].map(id => manifest.find(p => p.id === id))], null, 2) + '\n');
 console.log(`merged Schritte: ${merged.length}, underlined: ${merged.filter(w => w.underlined).length}, filled from lexicon: ${filled}`);
+
+writeFamilies();

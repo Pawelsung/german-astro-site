@@ -6,11 +6,13 @@ import a2Url from '../data/lexicon/site/A2.json?url';
 import b1Url from '../data/lexicon/site/B1.json?url';
 import b2Url from '../data/lexicon/site/B2.json?url';
 import c1Url from '../data/lexicon/site/C1.json?url';
+import familiesUrl from '../data/lexicon/site/families.json?url';
 import { PROGRESS_KEYS, readJSON, writeJSON } from './progressStorage';
 import { applyLessonAnswer, decodeReview, encodeReview, mergeReview, queueNewWords } from './reviewStore.mjs';
 import { buildResolver, migrateLegacyWords } from './reviewMigrate.mjs';
 import { importLangLoopWords } from './langloopWords.mjs';
 import { alignSavedWords as alignWithResolver, levelPresets, levelWords } from './vocabLevels.mjs';
+import { familyIndex } from './wordParts.mjs';
 
 const ARCHIVE_KEY = 'german-vocabulary-library-v1';
 const DETAIL_URLS = { A1: a1Url, A2: a2Url, B1: b1Url, B2: b2Url, C1: c1Url };
@@ -35,19 +37,36 @@ function loadIndex() {
 
 const loadResolver = () => loadIndex().then(() => resolver);
 
+// The verb families (wordParts.mjs) come with it. They only add to a question, so without them it still opens, and a
+// connection that hangs holds it up once, for less than lesson 1's PATIENCE: `families` is then null and `familyOf`
+// empty. The next question of lesson 1 looks again.
+const FAMILIES_WAIT = 3000;
+let families = null;
+let familiesLoading = null;
+let familiesWait = FAMILIES_WAIT;
+async function loadFamilies() {
+  if (!families) {
+    familiesLoading ||= fetchJson(familiesUrl).then(data => { families = data; }).catch(e => console.error(e)).finally(() => { familiesLoading = null; });
+    let timer;
+    const late = new Promise(resolve => { timer = setTimeout(() => { familiesWait = 0; resolve(); }, familiesWait); });
+    await Promise.race([familiesLoading, late]);
+    clearTimeout(timer);
+  }
+  return { families, familyOf: familyIndex(families) };
+}
+
+const poolOf = rows => rows.filter(row => row[6]).map(row => ({ id: row[0], level: row[3] }));
+
 export async function loadLexicon() {
-  const rows = await loadIndex();
-  return {
-    rows: new Map(rows.map(row => [row[0], row])),
-    pool: rows.filter(row => row[6]).map(row => ({ id: row[0], level: row[3] }))
-  };
+  const [rows, kin] = await Promise.all([loadIndex(), loadFamilies()]);
+  return { rows: new Map(rows.map(row => [row[0], row])), pool: poolOf(rows), ...kin };
 }
 
 // What a lesson 1 question needs: every row by id, and which of them a word of any bank is (null for none).
 let lessonLexicon = null;
 export async function loadLessonLexicon() {
-  const rows = await loadIndex();
-  lessonLexicon ||= { rows: new Map(rows.map(row => [row[0], row])), resolve: resolver };
+  const [rows, kin] = await Promise.all([loadIndex(), loadFamilies()]);
+  if (!lessonLexicon || (kin.families && !lessonLexicon.families)) lessonLexicon = { rows: new Map(rows.map(row => [row[0], row])), resolve: resolver, ...kin };
   return lessonLexicon;
 }
 
@@ -118,7 +137,7 @@ export function mergeImportedReview(stored) {
 
 // Words saved in LangLoop's word list join the review here; returns how many were added.
 export async function importFromLangLoop(words) {
-  const { pool } = await loadLexicon();
+  const pool = poolOf(await loadIndex());
   const { review, added } = importLangLoopWords(decodeReview(readStoredReview()), words, new Set(pool.map(word => word.id)));
   if (added.length) saveReview(review);
   return added.length;
@@ -136,7 +155,7 @@ export const addToReview = ids => importFromLangLoop(ids.map(lexiconId => ({ lex
 // A mind map's unseen words join the review as new words waiting their turn (first in line for the day's new-word
 // places); returns how many were added, or -1 when saving failed.
 export async function learnFromMap(ids) {
-  const { pool } = await loadLexicon();
+  const pool = poolOf(await loadIndex());
   const { review, added } = queueNewWords(decodeReview(readStoredReview()), ids, new Set(pool.map(word => word.id)));
   if (added.length && !saveReview(review)) return -1;
   return added.length;

@@ -366,6 +366,15 @@ button:disabled { cursor: default; }
 .vocab-extras strong { color: var(--calm-ink); }
 .vocab-extras summary { width: fit-content; margin-inline: -8px auto; padding: 10px 8px; font-weight: 700; cursor: pointer; }
 .calm-card .vocab-extras summary { margin-inline: auto; }
+/* What a verb is made of, on the introduction and in the explanation: read from the left on both. */
+.word-parts details[open] { padding-bottom: 6px; }
+/* Room for the focus ring, which would touch the first line. */
+.word-parts details[open] > summary { margin-bottom: 6px; }
+.word-parts :is(p, dl) { text-align: left; }
+.word-parts-sum { font-size: 17px; color: var(--calm-ink); }
+.word-parts-label { margin-top: 10px; font-size: 13px; font-weight: 800; }
+.word-parts dl { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 4px 14px; margin-top: 4px; }
+.word-parts dt { font-weight: 700; color: var(--calm-ink); }
 
 /* Lesson nav: hide scrollbar, keep swipeable */
 
@@ -859,6 +868,9 @@ body:has(.picker-sheet[open]) { overflow: hidden; }
 /* The next button stays on screen even when a long explanation is taller than the viewport. */
 .lc-feedback > .calm-primary:last-child { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 1; }
 .lc-feedback > .calm-actions:last-child { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 1; margin-top: 6px; }
+/* The word quiz's explanation can hold a long list, which must not show through between and under its buttons. */
+.quiz-next { position: sticky; bottom: 0; z-index: 1; margin: 0 -18px -18px; padding: 8px 18px max(12px, env(safe-area-inset-bottom)); border-radius: 0 0 13px 13px; background: var(--surface-soft); }
+.quiz-next > .calm-primary { width: 100%; margin-top: 0; }
 /* The word cards' own parts inside the daily review's explanation: left-aligned, and moving in with the panel, not on their own. */
 .quiz-feedback .fx-enter { animation: none; }
 .quiz-feedback .calm-answer { align-items: flex-start; }

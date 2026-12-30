@@ -191,9 +191,9 @@ export default function ReviewApp() {
   const optionsFor = asked => {
     const key = `${state.day}:${asked.id}`;
     if (!questions.current.has(key)) {
-      const { rows } = lexicon.current;
+      const { rows, familyOf } = lexicon.current;
       const level = rows.get(asked.id)[3];
-      if (!pools.current.has(level)) pools.current.set(level, buildQuizPool([...rows.values()], details, level));
+      if (!pools.current.has(level)) pools.current.set(level, buildQuizPool([...rows.values()], details, level, familyOf));
       questions.current.set(key, quizOptions(pools.current.get(level), asked.id, {
         day: state.day, box: boxOf(asked, review.current.words[asked.id]), confused: confusedWith(readJSON(CONFUSIONS_KEY, null), asked.id, state.day)
       }).map(option => option.id));
@@ -434,11 +434,11 @@ export default function ReviewApp() {
       <div className="calm-progress" aria-hidden="true"><span style={{ transform: `scaleX(${place.part})` }} /></div>
       <div className="calm-session">
         {!answer && needsIntro(item) ? (
-          <IntroCard key={`${item.id}-${state.pos}`} row={row} detail={details[item.id]} speak={speak} onNext={meetWord} />
+          <IntroCard key={`${item.id}-${state.pos}`} row={row} detail={details[item.id]} speak={speak} families={lexicon.current.families} onNext={meetWord} />
         ) : (
           <QuizCard
             key={`${item.id}-${Number(item.repeat || 0)}`} id={item.id} options={answer?.options || optionsFor(item)} picked={answer?.picked || null}
-            rows={lexicon.current.rows} details={details} speak={speak} articleNoted={!!answer?.articleNoted}
+            rows={lexicon.current.rows} details={details} families={lexicon.current.families} speak={speak} articleNoted={!!answer?.articleNoted}
             misses={isLeech(review.current.words[item.id]) ? review.current.words[item.id].me : 0}
             again={!!item.repeat} onChoose={choose} onRate={rate} onNext={() => (answer?.correct ? rate(RATINGS.KNOW) : goOn(state))} onNoteArticle={noteArticle}
           />

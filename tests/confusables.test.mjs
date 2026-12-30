@@ -2,13 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildQuizPool, meaningParts, optionText, quizLevels, quizOptions, spellingKey, turnOptions } from '../src/lib/confusables.mjs';
+import { TELL_APART, WORD_PAIRS } from '../src/lib/meaningGroups.mjs';
+import { familyIndex } from '../src/lib/wordParts.mjs';
 import { MAX_PAIRS, confusedWith, noteConfusion } from '../src/lib/confusions.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL(`../src/data/lexicon/site/${name}.json`, import.meta.url), 'utf8'));
 const rows = read('index');
 const details = Object.assign({}, ...['A1', 'A2', 'B1', 'B2', 'C1'].map(read));
 const askable = rows.filter(row => row[6]);
-const pools = Object.fromEntries(['A1', 'A2', 'B1', 'B2', 'C1'].map(level => [level, buildQuizPool(rows, details, level)]));
+const familyOf = familyIndex(read('families'));
+const pools = Object.fromEntries(['A1', 'A2', 'B1', 'B2', 'C1'].map(level => [level, buildQuizPool(rows, details, level, familyOf)]));
 const idOf = (word, level) => askable.find(row => row[2] === word && (!level || row[3] === level))[0];
 const words = (id, options) => quizOptions(pools[askable.find(row => row[0] === id)[3]], id, options).map(word => word.word);
 
@@ -40,7 +43,7 @@ test('every word that can come up has four options with one right answer', () =>
 test('a question looks the same all day, whatever was loaded or in which order', () => {
   for (const level of ['A1', 'A2', 'B1', 'B2']) {
     const only = Object.fromEntries(rows.filter(row => quizLevels(level).includes(row[3])).map(row => [row[0], details[row[0]]]));
-    const others = [buildQuizPool(rows, only, level), buildQuizPool([...rows].reverse(), details, level)];
+    const others = [buildQuizPool(rows, only, level, familyOf), buildQuizPool([...rows].reverse(), details, level, familyOf)];
     for (const [id] of askable.filter(row => row[3] === level).filter((_, i) => i % 60 === 0)) {
       const ask = pool => quizOptions(pool, id, { day: 20000 }).map(word => word.id);
       for (const pool of others) assert.deepEqual(ask(pool), ask(pools[level]));
@@ -82,6 +85,21 @@ function together(a, b) {
   return found;
 }
 
+test('the same verb with another prefix comes before any other wrong answer, except one that could be right too', () => {
+  const kin = (word, options) => { const id = idOf(word); return quizOptions(pools[askable.find(row => row[0] === id)[3]], id, options).filter(option => option.id !== id && familyOf.get(option.id) === familyOf.get(id)).length; };
+  for (const box of [0, 4]) {
+    for (const day of [1, 2, 3, 4]) {
+      assert.equal(kin('aufmachen', { day, box }), 3);
+      assert.ok(kin('mitkommen', { day, box }) >= 2, 'some of the family mean 回來 as well');
+      assert.ok(!words(idOf('einschalten'), { day, box }).includes('anschalten'), 'both are 開啟');
+      assert.ok(!words(idOf('bezahlen'), { day, box }).includes('zahlen'), 'both are 付款');
+    }
+  }
+  assert.ok(words(idOf('aufmachen'), { day: 9, confused: [idOf('Lampe')] }).includes('Lampe'), 'a word it was mixed up with still comes first');
+  const alone = buildQuizPool(rows, details, 'A1');
+  assert.equal(quizOptions(alone, idOf('aufmachen'), { day: 1 }).length, 4, 'also without the families');
+});
+
 test('two right answers are kept apart, and what is worth telling apart is not', () => {
   // Found by the reviewer (2026-12-28): either meaning could be defended.
   for (const [a, b] of [
@@ -92,13 +110,31 @@ test('two right answers are kept apart, and what is worth telling apart is not',
     ['zum Glück', 'Glück haben'], ['bis bald', 'bis gleich'], ['Frühjahr', 'Frühling'], ['Planung', 'Plan'], ['Traumberuf', 'Traumjob'],
     ['Verkäufer', 'Verkäuferin'], ['Begräbnis', 'Bestattung'], ['ein Paar', 'Ehepaar'], ['warm', 'heiß'],
     ['gerade', 'erst'], ['zusammenziehen', 'zusammenleben'],
-    ['Meldung', 'Kurzmeldung'], ['Hinflug', 'Abflug'] // 2026-12-30, with lesson 1
+    ['Meldung', 'Kurzmeldung'], ['Hinflug', 'Abflug'], // 2026-12-30, with lesson 1
+    ['angeben', 'anbieten'] // seine Nummer angeben is 提供電話號碼
   ]) assert.ok(together(a, b).every(seen => !seen), `${a} / ${b}`);
   // Related, but only one is right: these are the pairs learners mix up.
   for (const [a, b] of [
     ['Eingang', 'Ausgang'], ['weil', 'deshalb'], ['obwohl', 'trotzdem'], ['suchen', 'finden'], ['aufstehen', 'aufwachen'],
     ['müssen', 'sollen'], ['hier', 'dort'], ['Junge', 'Mädchen'], ['Januar', 'Februar'], ['U-Bahn', 'Straßenbahn'],
     ['Bahnhof', 'Haltestelle'], ['lernen', 'studieren']
+  ]) assert.ok(together(a, b).every(Boolean), `${a} / ${b}`);
+});
+
+test('verbs of one family stand together unless one can mean what the other says', () => {
+  const wordOf = new Map(askable.map(row => [spellingKey(row[2]), row[2]]));
+  for (const pair of WORD_PAIRS) {
+    assert.equal(pair.length, 2, pair.join(' '));
+    for (const key of pair) assert.ok(wordOf.has(key), `${key} is no word of the lexicon, or not written as it is compared`);
+    assert.ok(together(...pair.map(key => wordOf.get(key))).every(seen => !seen), pair.join(' / '));
+  }
+  // The rest of those families still does: these are the ones to tell apart.
+  for (const pair of TELL_APART) assert.ok(together(...pair.map(key => wordOf.get(key))).every(Boolean), pair.join(' / '));
+  for (const [a, b] of [
+    ['aufmachen', 'zumachen'], ['anziehen', 'ausziehen'], ['mieten', 'vermieten'], ['kaufen', 'verkaufen'],
+    ['abgeben', 'ausgeben'], ['geben', 'ausgeben'], ['begreifen', 'greifen'], ['anfassen', 'umfassen'], ['erreichen', 'ausreichen'],
+    ['ausstellen', 'aufstellen'], ['ausstellen', 'einstellen'], ['vorstellen', 'abstellen'], ['wegwerfen', 'einwerfen'],
+    ['öffnen', 'eröffnen'], ['stören', 'zerstören'], ['verlassen', 'lassen']
   ]) assert.ok(together(a, b).every(Boolean), `${a} / ${b}`);
 });
 

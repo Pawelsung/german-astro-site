@@ -24,8 +24,9 @@ const DETAILS = Object.fromEntries(LETTERS.map(letter => [`lex-${letter}`, ['', 
 const text = tree => (Array.isArray(tree) ? tree.map(text).join('') : tree?.props ? text(tree.props.children) : tree === null || tree === undefined || typeof tree === 'boolean' ? '' : String(tree));
 
 // `review` is the daily review's record per lexicon id; `network` runs before the word files arrive and may throw.
-// `files` are the bank files by path; without any, the page keeps the words of `bank`.
-export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, network = async () => {}, index = async () => {}, reviewRequested = false, files = {} } = {}) {
+// `files` are the bank files by path; without any, the page keeps the words of `bank`. `kin` gives the verb families
+// known when the lexicon is asked for: { families, familyOf }.
+export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, network = async () => {}, index = async () => {}, reviewRequested = false, files = {}, kin = () => ({}) } = {}) {
   const box = new Map([[UI_KEY, { preset: 'custom', chapter: 'all', mode: 'learn', index: 0, filter: 'all', ...ui }]]);
   const recorded = [], outcomes = [], cues = [], fetched = [];
   const records = { ...review };
@@ -43,9 +44,15 @@ export async function lesson(t, { bank = bankOf(LETTERS), ui = {}, review = {}, 
     readJSON: (key, fallback) => box.get(key) ?? fallback, writeJSON: (key, value) => box.set(key, value),
     dayNumber: date => (date ? store.dayNumber(date) : clock.day)
   };
+  let lexicon; // the same object until something new has arrived, as in reviewBridge
   const { useLessonQuiz } = await load('hooks/useLessonQuiz.js', {
     ...confusables, ...confusions, ...lessonQuiz, ...vocabulary, ...data,
-    loadLessonLexicon: async () => { await index(); return { rows: new Map(LEXICON.map(row => [row[0], row])), resolve }; },
+    loadLessonLexicon: async () => {
+      await index();
+      const found = kin();
+      if (!lexicon || found.families !== lexicon.families) lexicon = { rows: new Map(LEXICON.map(row => [row[0], row])), resolve, ...found };
+      return lexicon;
+    },
     loadLevelDetails: async levels => { fetched.push(levels.join()); await network(); return DETAILS; },
     readReviewRecord: id => records[id]
   });

@@ -7,12 +7,14 @@ import * as confusables from '../src/lib/confusables.mjs';
 import * as queue from '../src/lib/reviewQueue.mjs';
 import * as stats from '../src/lib/reviewStats.mjs';
 import * as store from '../src/lib/reviewStore.mjs';
+import { familyIndex } from '../src/lib/wordParts.mjs';
 import { all, load, mount, ofClass, ofType, settle } from './mount.mjs';
 
 const { RATINGS, decodeReview, emptyRecord, emptyReview, encodeReview } = store;
 const read = name => JSON.parse(readFileSync(new URL(`../src/data/lexicon/site/${name}.json`, import.meta.url), 'utf8'));
 const rows = read('index');
 const details = Object.assign({}, ...['A1', 'A2', 'B1', 'B2'].map(read));
+const families = read('families');
 const B1 = rows.filter(row => row[3] === 'B1' && row[6]).map(row => row[0]);
 
 // One device: its storage outlives the pages opened on it. `clock.day` is the date; every page reads it afresh.
@@ -46,7 +48,7 @@ function device(t, { review, today: stored } = {}) {
         readStoredReview: () => copy(box.get('review')),
         saveReview: value => box.set('review', structuredClone(encodeReview(value))),
         migrateLessonProgress: async () => {},
-        loadLexicon: async () => ({ rows: new Map(rows.map(row => [row[0], row])), pool: rows.filter(row => row[6]).map(row => ({ id: row[0], level: row[3] })) }),
+        loadLexicon: async () => ({ rows: new Map(rows.map(row => [row[0], row])), pool: rows.filter(row => row[6]).map(row => ({ id: row[0], level: row[3] })), families, familyOf: familyIndex(families) }),
         loadLevelDetails: async levels => { await own.network(); return Object.fromEntries(rows.filter(row => levels.includes(row[3])).map(row => [row[0], details[row[0]]])); }
       });
       const page = mount(() => ReviewApp());
@@ -92,6 +94,18 @@ test('right, then 會了: nothing is written before the learner says so, and it 
   assert.deepEqual(phone.cues, [[true, false]]);
   assert.equal(phone.get(feedback.CONFUSIONS_KEY), null);
   assert.equal(phone.review().settings.dayDone.done, 1);
+});
+
+test('the cards get the verb families, and the options prefer them', async t => {
+  const review = learner({ due: 0 });
+  review.words.schiefgehen = { ...emptyRecord(), b: 2, d: 19990, r: 3, t: 1 };
+  const page = await device(t, { review }).open();
+  assert.deepEqual([page.word(), page.quiz().families], ['schiefgehen', families]);
+  // By spelling alone none of them would be offered.
+  const kin = page.quiz().options.filter(id => familyIndex(families).get(id) === 'gehen');
+  assert.ok(kin.length > 2, kin.join());
+  const start = await device(t, { review: learner({ due: 0, newPerDay: 1 }) }).open();
+  assert.equal(start.intro().families, families);
 });
 
 test('right but guessed: the word does not move up', async t => {

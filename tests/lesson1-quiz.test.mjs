@@ -26,6 +26,24 @@ test('new words are introduced first and asked three cards later', async t => {
   assert.ok(page.button('本次作答') === undefined && page.recorded.length === 4);
 });
 
+test('the verb families reach the cards, and the options once they have arrived', async t => {
+  const families = { verbs: {}, families: {}, prefixes: {} };
+  const familyOf = new Map(['a', 'c', 'g', 'k', 'o'].map(letter => [`lex-${letter}`, 'wort']));
+  let here = false;
+  const page = await lesson(t, { kin: () => (here ? { families, familyOf } : { families: null, familyOf: new Map() }) });
+  const kin = () => page.quiz().options.filter(id => familyOf.has(id)).length;
+  assert.deepEqual([page.letter(), page.quiz().families], ['a', null]);
+  assert.ok(kin() < 4, 'by chance they would prove nothing');
+  here = true;
+  page.rate(true);
+  await settle();
+  page.rate(true);
+  await settle();
+  assert.deepEqual([page.letter(), page.quiz().families, kin()], ['c', families, 4]);
+  const introduced = await lesson(t, { bank: fresh('ab'), kin: () => ({ families, familyOf }) });
+  assert.equal(introduced.intro().families, families);
+});
+
 test('the first question after an introduction is a real one', async t => {
   const page = await lesson(t, { bank: fresh(LETTERS) });
   page.play(4);

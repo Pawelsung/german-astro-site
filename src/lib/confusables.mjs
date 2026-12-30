@@ -1,7 +1,7 @@
 // The three wrong answers for "German word → Chinese meaning", picked from words that are easy to mix up with it.
 // Pure functions. The same word on the same day always gets the same options in the same order, whatever happened
 // in between: a reload, another level's words having been loaded. Only a second look moves them on (turnOptions).
-import { MEANING_GROUPS } from './meaningGroups.mjs';
+import { MEANING_GROUPS, TELL_APART, WORD_PAIRS } from './meaningGroups.mjs';
 import { scatterHash } from './reviewStore.mjs';
 
 // Which levels the wrong answers come from. Fixed per level, never "whatever is loaded".
@@ -115,25 +115,32 @@ export function quizWord([id, article, word, level, topic, pos, , , altArticle],
 }
 
 // Every word of the given level's range that can be asked or offered. `rows` is the lexicon index, `details` the
-// level files merged into one object; both levels of the range must be in it (see quizLevels).
-export function buildQuizPool(rows, details, level) {
+// level files merged into one object; both levels of the range must be in it (see quizLevels). `families` says which
+// verb family a word belongs to (familyIndex in wordParts.mjs).
+export function buildQuizPool(rows, details, level, families) {
   const levels = new Set(quizLevels(level));
-  return quizPoolOf(rows.filter(row => row[6] && levels.has(row[3]) && details[row[0]]?.[1]).map(row => quizWord(row, details[row[0]])));
+  return quizPoolOf(rows.filter(row => row[6] && levels.has(row[3]) && details[row[0]]?.[1]).map(row => quizWord(row, details[row[0]])), families);
 }
 
-export function quizPoolOf(words) {
+export function quizPoolOf(words, families = new Map()) {
   // Meanings one word lists side by side (開心；快樂) are close enough that another word's 快樂 could pass for 開心.
   const related = new Map();
   for (const group of [...words.map(word => word.cores), ...MEANING_GROUPS]) {
     for (const a of group) for (const b of group) if (a !== b) related.set(a, (related.get(a) || new Set()).add(b));
   }
-  return { words, byId: new Map(words.map(word => [word.id, word])), related };
+  return { words, byId: new Map(words.map(word => [word.id, word])), related, families };
 }
 
+const eitherWay = pairs => new Set(pairs.flatMap(([a, b]) => [`${a} ${b}`, `${b} ${a}`]));
+const PAIRED = eitherWay(WORD_PAIRS);
+const APART = eitherWay(TELL_APART);
+
 // How far two words are from both being right for one question:
-// 3 share a meaning or read the same, 2 are worded alike, 1 are possibly synonyms, 0 are safe together.
+// 3 share a meaning or read the same, 2 are worded alike or listed as a pair, 1 are possibly synonyms, 0 are safe together.
 function overlap(a, b, related) {
   if (a.key === b.key || a.meaning === b.meaning || a.parts.some(part => b.parts.includes(part))) return 3;
+  if (PAIRED.has(`${a.key} ${b.key}`)) return 2;
+  if (APART.has(`${a.key} ${b.key}`)) return 0;
   if (a.cores.some(x => b.cores.some(y => sameSense(x, y)))) return 2;
   // achten 尊重 and achten auf 注意: the longer entry contains the word on the card.
   if (a.tokens.length !== b.tokens.length && (a.tokens.length === 1 ? b.tokens.includes(a.key) : b.tokens.length === 1 && a.tokens.includes(b.key))) return 2;
@@ -149,18 +156,21 @@ function overlap(a, b, related) {
 export function quizOptions(pool, id, { day, box = 0, confused = [], target = pool.byId.get(id) }) {
   if (!target) return null;
   const close = box >= CLOSE_BOX;
+  const family = pool.families.get(id);
   const seed = close ? id : `${day}:${id}`;
   const ranked = [];
   for (const word of pool.words) {
     if (word.id === id) continue;
     const mixed = confused.indexOf(word.id);
+    // aufmachen, zumachen, ausmachen: the same verb with another prefix comes before any other lookalike.
+    const kin = !!family && pool.families.get(word.id) === family;
     const far = posDistance(target.pos, word.pos);
     const like = far < 2 || mixed >= 0 ? likeness(target, word) : 0;
     const sameTopic = target.topic === word.topic;
-    const tier = mixed >= 0 ? 0 : far < 2 && like >= LOOKALIKE ? 1 : far === 0 ? (sameTopic ? 2 : 3) : far === 1 ? 4 : 5;
+    const tier = mixed >= 0 ? 0 : kin || (far < 2 && like >= LOOKALIKE) ? 1 : far === 0 ? (sameTopic ? 2 : 3) : far === 1 ? 4 : 5;
     const longer = Math.abs(target.meaning.length - word.meaning.length);
     ranked.push({
-      word, tier, first: tier === 0 ? mixed : tier === 1 ? far : 0,
+      word, tier, first: tier === 0 ? mixed : kin ? -1 : tier === 1 ? far : 0,
       // Early on any of the similar words will do, so they change from day to day; later only the most similar.
       like: tier === 0 ? 0 : Math.floor(like * (close ? 10 : 4)), topic: tier === 1 && sameTopic ? 0 : 1,
       longer: close ? longer : Math.floor(longer / 3), order: scatterHash(`${seed}:${word.id}`)
