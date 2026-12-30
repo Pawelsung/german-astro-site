@@ -41,7 +41,7 @@
 
 ### 5. 之後的功能（依序）
 - [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0～M2 已於 2026-12-28 上線。接著是 M3 構詞線索，開工前先開選單。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
-- [ ] 字庫釋義 15 筆漏掉常用意思或不準確（4 筆錯誤：damit、können、locker、Mädchen für alles），四選一上線後影響比較大，建議先改：`docs/reviews/2026-12-28-quiz-review.md` 第 1 節。
+- [ ] 字庫釋義還有 11 筆漏掉常用意思或不準確（15 筆裡的 4 筆錯誤已在 2026-12-30 修正），四選一上線後影響比較大，建議先改：`docs/reviews/2026-12-28-quiz-review.md` 第 1 節。
 - [ ] 英文區：E1、E2、E3 已於 2026-12-27 上線；接著等使用者用自己的帳號試用，再做 E4（練習題，先補規格）。見 `docs/英文區規劃書.md`。
 - [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
 - [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
@@ -160,11 +160,21 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
+### 2026-12-30 修 4 筆釋義錯誤（Claude Code；使用者選的；已校對、測試與建置通過；提交與上線狀態見本筆最後一行）
+- 新釋義：damit「為了讓；以便；用它；藉此」、können「能夠；會；可以」、locker「放鬆的；鬆動的；寬鬆的」、Mädchen für alles「什麼雜事都做的人；打雜的」。
+- 改法：`tools/lexicon/corrections.json`、`schritte-overrides.json`（locker、Mädchen für alles）、`public/vocab/course-notes.json`（können，舊鍵留在 `legacyKeys`），再跑 `apply-tags.mjs`、`build-site-data.mjs` 產生 `lexicon.graded.json`、`site/` 4 個程度檔、`schritte-b1-1-merged.json`。只有這 4 個字變了。
+- 校對：一個沒有參與撰寫的 german-reviewer（opus／high）看過，4 筆都通過。四選一的同場選項沒有兩個都說得通的；另有 6 對近義詞目前沒擋（模擬中沒同場過），在 `src/lib/meaningGroups.mjs` 加 3 行預防：`鬆動 鬆散 未固定`、`藉此 藉由 藉助`、`打雜 臨時工 幫手`。比對過加之前與之後，剛好只多擋那 6 對。
+- 舊進度：`tests/vocabulary.test.mjs` 的 reworded 清單補了 3 筆舊鍵（können、locker、Mädchen für alles）。damit 只在分級字庫，進度用 id 對，不受釋義影響。
+- 驗證：在只含這次改動的暫時 worktree 跑 `npm test` 411 項、建置 203 頁、`npm run audio -- --dry-run` 要補 0 個、`check-tags.mjs` 通過；20,845 題都湊滿四個選項、沒有說得通兩個的；重跑產生器得到相同檔案。
+- 沒做：沒有在瀏覽器裡看這 4 張卡。校對留下的小建議（locker 補「隨和的」、damit 的詞性標示、graded 檔裡一個不顯示的舊字串）和其餘 11 筆釋義記在 `docs/reviews/2026-12-28-quiz-review.md` 第 1 節。
+- 同一個 worktree 裡第 1 課四選一還在做（上層對話），那些檔案不屬於這一筆。
+- 狀態：使用者用選單同意提交、推送並部署；部署結果補在下一個 commit。
+
 ### 2026-12-28（上線）單字記憶提升 M0～M2 上線（Claude Code；已推送、已部署）
 - 使用者用選單同意「提交、推送並部署」。main 快轉到 `95e26ff` 並推送，GitHub 自動測試通過；主目錄 `npm test` 411 項、建置 203 頁、`check:deploy` 通過、沒有要補的音檔後，用 `npx -y firebase-tools@15.37.0 deploy --only hosting --project german-astro-site --non-interactive` 部署。
 - 驗證：正式站 `/`、`/review/`、`/lesson1-wort/`、`/mindmap/` 和本機建置逐位元相同；未登入在正式站走過選程度→認識卡→四選一→選錯對照，主控台沒有錯誤，測完已還原。
 - 沒驗證：登入後的同步、真手機、聲音。
-- 下一步：先改 4 筆釋義錯誤（damit、können、locker、Mädchen für alles，見 `docs/reviews/2026-12-28-quiz-review.md` 第 1 節），再開選單決定 M3。
+- 下一步：4 筆釋義錯誤已改（見上一筆），再開選單決定 M3。
 
 ### 2026-12-28 單字記憶提升 M2：檢查與修正（Claude Code；german-reviewer、ux-reviewer、release-checker 三個代理 opus／high 檢查與複查；使用者用選單同意提交、推送、部署，上線結果見上一筆）
 - 位置：worktree `blissful-galileo-4a8917`，分支 `claude/great-merkle-4020e2`。三個代理只回報，主對話查證後修正，再請同一批代理複查。

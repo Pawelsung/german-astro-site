@@ -596,4 +596,7 @@ export const MEANING_GROUPS = `
 總結 摘要 彙整
 溫暖 熱
 搬到一起住 一起生活
+鬆動 鬆散 未固定
+藉此 藉由 藉助
+打雜 臨時工 幫手
 `.trim().split('\n').map(line => line.split(' '));

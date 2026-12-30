@@ -17571,7 +17571,10 @@
         {
           "id": "personal_notes_1248",
           "word": "können",
-          "meaning": "能夠",
+          "meaning": "能夠；會；可以",
+          "legacyKeys": [
+            "|können|能夠"
+          ],
           "exampleDe": "Kannst du mir bitte helfen?",
           "exampleZh": "你可以幫我嗎？",
           "pos": "verb",

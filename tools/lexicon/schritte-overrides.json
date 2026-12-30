@@ -13,6 +13,10 @@
     "translationZh": "播出；（人的）魅力、感染力",
     "meaning": "播出；（人的）魅力、感染力"
   },
+  "b1_1_l03_hidden_009": {
+    "translationZh": "放鬆的；鬆動的；寬鬆的",
+    "meaning": "放鬆的；鬆動的；寬鬆的"
+  },
   "b1_1_l03_w034": {
     "translationZh": "在右邊；向右",
     "pos": "adverb",
@@ -62,6 +66,16 @@
       },
       "pattern": "",
       "usageNoteZh": "動詞練習建議同時練：現在式六人稱、Perfekt、常見介系詞/格位。"
+    }
+  },
+  "b1_1_l06_hidden_001": {
+    "translationZh": "什麼雜事都做的人；打雜的",
+    "meaning": "什麼雜事都做的人；打雜的",
+    "practice": {
+      "type": "phrase",
+      "pattern": "idiom",
+      "usageNoteZh": "什麼雜事都做的人；打雜的",
+      "practicePromptZh": "練習：理解整個短語在來源句中的語氣與用法。"
     }
   },
   "b1_1_l06_supp_009": {
