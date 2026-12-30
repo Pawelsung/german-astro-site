@@ -160,7 +160,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
-### 2026-12-31 7 筆字庫釋義（Claude Code；使用者選的；已校對、使用者用選單同意上線）
+### 2026-12-31 7 筆字庫釋義（Claude Code；使用者選的；已校對、已推送、已部署）
 - 位置：worktree `festive-herschel-634819`，從 `3df7e33`（＝main）開始。由兩個對話接力做完。
 - 改了：hören「聽；聽見」、mieten「租用；承租」、sich anhören「聽（節目、演講）；聽起來」、überarbeiten「修改；修訂」、umstellen「改變；調整（習慣）；換位置」、eingehen「回應；寄達、入帳；枯死」、課程筆記的 verbrennen「燙傷；燒傷；燒掉」（例句譯文和完成式說明也和主字庫一致）。課程筆記的 sich anhören、überarbeiten 加了一句補充（sich 的格位、「過勞」是 sich überarbeiten）。
 - 跟著改的：`verbs.json`（eingehen 的對應意思；überarbeiten 拿掉第三個值；hören、mieten 不再需要另寫短釋義）、`meaningGroups.mjs`（寄達；租用、承租）。
@@ -168,7 +168,9 @@ CSS class（`src/styles/global.css` 檔尾）：
 - 舊進度：已上線的寫法都留在 `legacyKeys`。把上線版三個課本字庫的 2,679 個舊鍵逐一配對，沒有一筆找不到原來的字。
 - 驗證：`npm test` 488 項、`npx astro build` 203 頁、`check-tags.mjs`、`check-maps.mjs`、`git diff --check` 通過，音檔要補 0 個。今日複習比對 33,352 題，每題都有四個選項；和 main 相比 54 題不同（21 個字），新配對和這 7 個字的所有配對逐一看過，沒有兩個都說得通的答案；第 1 課三個字庫也沒有缺選項的題目。瀏覽器 320 深色看過第 1 課字典的 5 個字，以及 verbrennen、überarbeiten 的認識卡：沒有橫向捲動，主控台沒有錯誤，測試資料已還原。
 - 沒驗證：umstellen、eingehen 沒有看畫面（只檢查資料和選項）；淺色和寬螢幕沒有看。
-- 下一步：提交、推送、部署，再開選單問要不要做 M3 第二批（複合名詞）。
+- 上線：使用者用選單同意。main 快轉到 `2864c48` 並推送，GitHub 自動測試通過；主目錄 `npm test` 488 項、建置 203 頁、`check:deploy` 通過後部署 Hosting。正式站 23 個檔案和本機建置逐位元相同。在正式站（沒登入）模擬課程筆記 5 個字的舊進度：錯題、收藏、次數都接得上新釋義，主控台沒有錯誤，測試資料已還原。
+- 核對時發現（原本就有，不是這次造成的）：第 1 課開頁時只有預設的 Schritte 字庫會換成新內容；停在課程筆記、A1-B1 Part 1 或程度字庫的人仍看到存在瀏覽器裡的舊釋義，重選同一個字庫也不會更新，要先換到別的字庫再換回來。今日複習沒有這個問題。使用者選了馬上修，在同一個 worktree 做。
+- 下一步：修上面這個問題；M3 第二批（複合名詞，約 531 個）使用者選了開新對話做，開工前先開選單選派工。
 
 ### 2026-12-30（完成）M3 構詞線索第一批：前綴動詞群（Claude Code；已校對、使用者已抽查、已推送、已部署）
 - 位置：worktree `festive-herschel-634819`，分支 `claude/festive-herschel-634819`，從 `1249e6a`（＝main）開始。由兩個對話接力做完。
