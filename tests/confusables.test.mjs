@@ -85,8 +85,8 @@ function together(a, b) {
   return found;
 }
 
-test('the same verb with another prefix comes before any other wrong answer, except one that could be right too', () => {
-  const kin = (word, options) => { const id = idOf(word); return quizOptions(pools[askable.find(row => row[0] === id)[3]], id, options).filter(option => option.id !== id && familyOf.get(option.id) === familyOf.get(id)).length; };
+test('words made with the same part come before any other wrong answer, except one that could be right too', () => {
+  const kin = (word, options) => { const id = idOf(word); return quizOptions(pools[askable.find(row => row[0] === id)[3]], id, options).filter(option => option.id !== id && familyOf.get(option.id)?.some(key => familyOf.get(id).includes(key))).length; };
   for (const box of [0, 4]) {
     for (const day of [1, 2, 3, 4]) {
       assert.equal(kin('aufmachen', { day, box }), 3);
@@ -95,6 +95,9 @@ test('the same verb with another prefix comes before any other wrong answer, exc
       assert.ok(!words(idOf('bezahlen'), { day, box }).includes('zahlen'), 'both are 付款');
     }
   }
+  // Geburtstag: Feiertag, Muttertag; the noun and the verbs of fahren stay apart, for the part of speech gives them away.
+  for (const word of ['Geburtstag', 'Fahrkarte', 'Zahnarzt', 'Wohnzimmer', 'Arbeitsplatz']) for (const box of [0, 4]) assert.equal(kin(word, { day: 1, box }), 3, word);
+  assert.ok(quizOptions(pools.A1, idOf('Fahrkarte'), { day: 1 }).every(option => option.pos === 'noun'));
   assert.ok(words(idOf('aufmachen'), { day: 9, confused: [idOf('Lampe')] }).includes('Lampe'), 'a word it was mixed up with still comes first');
   const alone = buildQuizPool(rows, details, 'A1');
   assert.equal(quizOptions(alone, idOf('aufmachen'), { day: 1 }).length, 4, 'also without the families');

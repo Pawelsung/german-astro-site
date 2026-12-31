@@ -1,4 +1,5 @@
 // Verb families for 「字的組成」 and for the wrong answers of a question: machen → aufmachen, zumachen, ausmachen.
+// Compound nouns, which go into the same file, are built in compounds.mjs from morph/nouns.json.
 // Usage: node tools/lexicon/build-families.mjs   (build-site-data.mjs also runs it, so it follows every rebuild)
 //
 // Reads  src/data/lexicon/lexicon.graded.json and morph/verbs.json, where every prefixed verb is judged by hand:
@@ -11,19 +12,19 @@
 //        verbs     { id: [prefix, index of the sense, base, part or 0, family?] }  family where it is not the base's
 //                  own: abbezahlen comes from bezahlen, which is one of the family of zahlen
 //        families  { base: [meaning, [[id, word, meaning]]] }
+//        parts, nouns, unlisted  see compounds.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { LEVELS, bareVerb, buildCompounds } from './compounds.mjs';
 
 const DATA = new URL('../../src/data/lexicon/', import.meta.url);
 const readJson = url => JSON.parse(readFileSync(url, 'utf8'));
 export const readMorph = () => readJson(new URL('morph/verbs.json', import.meta.url));
+export const readNouns = () => readJson(new URL('morph/nouns.json', import.meta.url));
 export const FAMILIES = new URL('site/families.json', DATA);
 
-const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 // First parts that only excluded verbs have; the rest are the prefixes of verbs.json.
 const OPAQUE = ['auseinander', 'bei', 'dar', 'emp', 'ge', 'statt'];
-// sich vorbereiten auf → vorbereiten
-export const bareVerb = word => word.replace(/^sich /, '').split(' ')[0];
 
 // Every verb that is a prefix plus another verb of the lexicon, or plus one that a second prefixed verb shares.
 export function prefixedVerbs(entries, morph) {
@@ -93,11 +94,17 @@ export function buildFamilies(entries, morph) {
 }
 
 export function writeFamilies() {
-  const morph = readMorph();
-  const { site, unjudged } = buildFamilies(readJson(new URL('lexicon.graded.json', DATA)).entries, morph);
-  writeFileSync(FAMILIES, JSON.stringify(site));
-  console.log(`verb families: ${Object.keys(site.verbs).length} prefixed verbs of ${Object.keys(site.families).length} bases, ${Object.values(morph.excluded).flat().length} excluded`);
-  if (unjudged.length) console.log(`not judged yet, so not shown (add them to morph/verbs.json): ${unjudged.join(', ')}`);
+  const { entries } = readJson(new URL('lexicon.graded.json', DATA));
+  const [morph, nouns] = [readMorph(), readNouns()];
+  const verbs = buildFamilies(entries, morph);
+  const compounds = buildCompounds(entries, nouns);
+  writeFileSync(FAMILIES, JSON.stringify({ ...verbs.site, ...compounds.site }));
+  const count = excluded => Object.values(excluded).flat().length;
+  console.log(`verb families: ${Object.keys(verbs.site.verbs).length} prefixed verbs of ${Object.keys(verbs.site.families).length} bases, ${count(morph.excluded)} excluded`);
+  console.log(`compound nouns: ${Object.keys(compounds.site.nouns).length} of ${Object.keys(compounds.site.parts).length} parts, ${count(nouns.excluded)} excluded`);
+  for (const [file, { unjudged }] of [['verbs', verbs], ['nouns', compounds]]) {
+    if (unjudged.length) console.log(`not judged yet, so not shown (add them to morph/${file}.json): ${unjudged.join(', ')}`);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) writeFamilies();

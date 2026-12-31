@@ -17,7 +17,7 @@ export function useLessonQuiz({ word, words, turn }) {
   const [loaded, setLoaded] = useState({ levels: [], details: {} });
   // Once the files failed, questions no longer wait for them; every new word tries again in the background.
   const [gaveUp, setGaveUp] = useState(false);
-  // Anew with every lexicon: the verb families, which decide what comes first, may arrive after the first questions.
+  // Anew with every lexicon: the word families, which decide what comes first, may arrive after the first questions.
   const pools = useMemo(() => new Map(), [lexicon]);
   const questions = useRef(new Map());
   const key = word ? wordKey(word) : '';

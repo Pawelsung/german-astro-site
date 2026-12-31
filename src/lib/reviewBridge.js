@@ -37,7 +37,7 @@ function loadIndex() {
 
 const loadResolver = () => loadIndex().then(() => resolver);
 
-// The verb families (wordParts.mjs) come with it. They only add to a question, so without them it still opens, and a
+// The word families (wordParts.mjs) come with it. They only add to a question, so without them it still opens, and a
 // connection that hangs holds it up once, for less than lesson 1's PATIENCE: `families` is then null and `familyOf`
 // empty. The next question of lesson 1 looks again.
 const FAMILIES_WAIT = 3000;

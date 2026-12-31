@@ -1,7 +1,7 @@
 // Lesson 1's multiple choice. The word asked is worded as in the bank being practised; the wrong answers come from the
 // lexicon, as in the daily review. Without the lexicon (offline) the bank supplies them itself. Pure functions.
 // `lexicon` is { rows, resolve, familyOf }: the index rows by id, which id a bank's word has (null for none), and the
-// verb family of an id (see wordParts.mjs).
+// word families of an id (see wordParts.mjs).
 import { buildQuizPool, optionText, quizOptions, quizPoolOf, quizWord } from './confusables.mjs';
 import { isWaiting } from './reviewStore.mjs';
 import { wordKey } from './vocabulary.mjs';

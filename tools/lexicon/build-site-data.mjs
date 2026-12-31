@@ -5,8 +5,9 @@
 //              variants is 0 when a row has only an altArticle (das Virus also takes der).
 // <level>.json { id: [plural, meaning, exampleDe, exampleZh, verb] }, verb = [present3, past, perfect] or 0
 // lists.json   word ids replaced by their row number in index.json
-// families.json verb families, see build-families.mjs
+// families.json verb families and compound nouns, see build-families.mjs
 import { writeFamilies } from './build-families.mjs';
+import { inPool } from './compounds.mjs';
 import { mergeSchritte } from './merge-schritte.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -14,9 +15,6 @@ const DATA = new URL('../../src/data/lexicon/', import.meta.url);
 const SITE = new URL('site/', DATA);
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const readJson = url => JSON.parse(readFileSync(url, 'utf8'));
-
-// Words that may be picked for daily review or notifications.
-export const inPool = e => e.push && e.kind !== 'term' && e.kind !== 'chunk';
 
 // present3 is the bare third person singular ("fährt ab", "erfüllt sich"). Bank present tables
 // write it with a pronoun ("er fährt ab", "es erfüllt sich"), so the pronoun is dropped.

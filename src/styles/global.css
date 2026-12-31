@@ -366,7 +366,7 @@ button:disabled { cursor: default; }
 .vocab-extras strong { color: var(--calm-ink); }
 .vocab-extras summary { width: fit-content; margin-inline: -8px auto; padding: 10px 8px; font-weight: 700; cursor: pointer; }
 .calm-card .vocab-extras summary { margin-inline: auto; }
-/* What a verb is made of, on the introduction and in the explanation: read from the left on both. */
+/* What a word is made of, on the introduction and in the explanation: read from the left on both. */
 .word-parts details[open] { padding-bottom: 6px; }
 /* Room for the focus ring, which would touch the first line. */
 .word-parts details[open] > summary { margin-bottom: 6px; }

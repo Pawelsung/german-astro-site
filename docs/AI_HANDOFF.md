@@ -36,11 +36,12 @@
 - [ ] 分層抽查已上線但沒抽查的內容：Menschen A2（247 筆）、課本全文（865 筆）、第 9 課（94 題）。建議比照 Schritte 6，每批抽 20–40 筆。
 - [ ] 對照原書紅筆確認 4 個 OCR 還原：geraten（可能是 raten）、rechten → rechts（最可疑）、spannt → entspannt、Bau。
 - [ ] iPhone 實機測一次（翻卡、滑動、音檔、登入同步，英文今日複習的 LangLoop 發音）；兩台裝置同步實測。
+- [ ] （不急）複合名詞校對時發現 5 筆字庫問題（Adventskalender、Geschenkpapier、Mietwagen、Handlung、Rundfunkgebühr，見 2026-12-31 M3 第二批的進度紀錄）。
 - [ ] （不急）字庫還有 43 筆「可以更好」的建議，使用者 2026-12-23 選擇先不改（`docs/reviews/2026-12-23-mindmap-shop-travel.md` 第 4 節）。
 - [ ] 決定：`/writing` 要不要給入口；遠端分支 `origin/chore/german-audit-agent-team-2026-10-30` 要不要留。
 
 ### 5. 之後的功能（依序）
-- [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0～M2 已於 2026-12-28 上線。M3 第一批（前綴動詞）2026-12-30 做完；第二批（複合名詞）開工前先開選單。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
+- [ ] 單字記憶提升（`docs/vocab-memory-plan.md`）：M0～M2 已於 2026-12-28 上線。M3 兩批都做完了（前綴動詞 2026-12-30、複合名詞 2026-12-31）；接著是 M4 句子站，開工前先開選單。等使用者：從第 1 課匯出一份備份（校正常忘字門檻）。
 - [ ] 英文區：E1、E2、E3 已於 2026-12-27 上線；接著等使用者用自己的帳號試用，再做 E4（練習題，先補規格）。見 `docs/英文區規劃書.md`。
 - [x] 主題心智圖 M3：2026-12-25 全部上線，正式站 16 個主題 187 張圖（見進度紀錄）。
 - [ ] （不急）M3 校對的字庫問題還有 334 條沒處理（建議 240、提醒 94；33 條錯誤已改），清單在 `docs/reviews/2026-12-25-mindmap-m3-lexicon.md`。另有 24 條釋義把說明括號放在義項開頭（例如 mal、genau、die-panne、das-gleis），還沒整理。
@@ -59,6 +60,8 @@
 - 心智圖只引用字庫 id、只唸字庫已有的純單字和例句；改完圖的資料跑 `node tools/mindmap/check-maps.mjs`。
 - 新增或修改任何會被 `speak()` 唸出的文字後，在主目錄執行 `npm run audio`（先用 `-- --dry-run` 看數量）。新增會唸出聲的欄位時，把它加進 `tools/audioTexts.mjs` 的 `collectTexts()`。
 - 改到有前綴的動詞（新增、改釋義、刪除）：看 `tools/lexicon/morph/verbs.json` 有沒有這個 id，再跑 `node tools/lexicon/build-families.mjs`，不然 `npm test` 會失敗。`verbs.json` 引用的那個意思如果被改掉，腳本會停下並指出是哪個字；`build-site-data.mjs` 最後才呼叫它，停下時其他檔案已經寫好。
+- 改到名詞（新增、改釋義、改冠詞或複數、刪除）：看 `tools/lexicon/morph/nouns.json` 有沒有這個 id（整個字或成分都算），再跑 `node tools/lexicon/build-families.mjs`。新的複合名詞如果剛好能拆成字庫裡的兩個字，腳本會列出來、`npm test` 會失敗，要補「接受」（寫明用到哪個意思）或「排除」（寫理由）。成分的釋義有好幾個，或有括號、分號時，要在 `parts` 另寫短釋義。
+- 同成分、同家族的字會優先當四選一的錯誤選項。新增判斷後，如果兩個字互相都說得通（Reisebüro／Reiseveranstalter），加進 `src/lib/meaningGroups.mjs` 的 `WORD_PAIRS`。
 - 新增進度文件時，`PROGRESS_KEYS` 和 `firestore.rules` 的 `progressDocs()` 要一起改。
 - 部署 Hosting：在主目錄 `npm test` → `npm run build` → `npm run check:deploy` → 部署。
 - 部署 LangLoop：推送不會自動上線，要在 `~/Codex/LangLoop` 主目錄跑 `npx vercel deploy --prod`。兩邊都有改時先部署 LangLoop。
@@ -159,6 +162,19 @@ CSS class（`src/styles/global.css` 檔尾）：
 建議順序：A1 冠詞顏色 → E 結算與今日複習 → A 圖解 → B → C/D → F/G。
 
 ## 進度紀錄
+
+### 2026-12-31 M3 構詞線索第二批：複合名詞（Claude Code；已校對、使用者已抽查；上線結果見本筆最後）
+- 位置：worktree `task-confirmation-055dc8`，分支 `claude/strange-mestorf-abb15c`，從 `bf9bbf3` 開始。由三個對話接力做完。
+- 畫面：今日複習和第 1 課的「字的組成」多了複合名詞（例如 Geburt ＋ s ＋ Tag），寫出成分在這裡的意思、連接字母、變形，再列同成分的其他名詞。清單 11 個以內全列，超過只列較簡單的 8 個。沿用原樣式，沒有新 CSS，儲存格式沒有改。
+- 資料：候選 590 個全部判斷過，接受 479、排除 111。判斷在 `tools/lexicon/morph/nouns.json`（`parts` 短釋義，結尾 `*` 的只在複合詞裡成立、不列進「也常表示」；`forms` 成分變形後的意思，例如 Kranken- 是病人；`hints` 一句提示，例如 Brückentag；`compounds`；`excluded`），規則在 `tools/lexicon/compounds.mjs`，由 `build-families.mjs` 寫進 `site/families.json`（94 KB，壓縮後約 32 KB；原本 30 KB／10 KB）。
+- 四選一：同成分的字優先當錯誤選項；`familyIndex` 改成一個字可以屬於多個家族。`WORD_PAIRS` 從 19 組加到 57 組，都是兩個答案都說得通的（同成分的近義詞，以及基本字單用就能指複合字的，例如 Karte／Kreditkarte、Stadt／Stadtzentrum、Maschine／Waschmaschine）。出題速度和原本一樣，每題約 4～6 毫秒。
+- 校對：兩位沒參與撰寫的 german-reviewer 各看一半，查證後套用，再交叉複查改過的 86 筆，意見都處理完。沒採用：Vorfahrt、Mittag 改接受（來源不確定／切法要特例）；Schlafmangel 暫留 schlafen（字庫沒有 Schlaf）；Heim／Wohnheim、Gespräch／Vorstellungsgespräch、Gespräch／Bewerbungsgespräch 不加配對（第一組規則已經擋掉，後兩組答案分得清楚）。
+- 介面檢查：ux-reviewer 沒有必修。已知限制：320 寬時長的德文字會把中文欄擠到約 3～5 個字；少數字（Studentenwohnheim）沒有同成分的錯誤選項。
+- 驗證：`npm test` 496 項、`npx astro build` 203 頁、`check-tags.mjs`、`check-maps.mjs`、`git diff --check` 通過，音檔要補 0 個。今日複習比對 33,352 題，每題都有四個選項、答案只出現一次；和 main 相比 2,378 題不同（316 個字），新配對逐一看過，沒有兩個都說得通的答案。320 深色看過 Krankenhaus、Altenheim、Frühstück、Brückentag、Großmutter 等 8 個字，沒有橫向捲動，測試資料已還原。
+- 沒驗證：最後一輪改的文字（Sache、spielen、unter、Karte、privat）只檢查資料，沒有看畫面；375 淺色沒有看；Safari／iPhone 實機、報讀軟體、登入後的同步沒有測（這次沒有改到同步）。
+- 另案（字庫，這批沒改）：Adventskalender「倒數聖誕月曆」語序、Geschenkpapier 應為「禮物包裝紙」、Mietwagen 的「租車」像動詞、Handlung 漏「行為」、Rundfunkgebühr 例句的「Bis 2013」。
+- 共用筆記（不在 repo，都在 `~/Library/Application Support/Claude/side-session-notes/`）：`local_1a49a192-34b1-4205-ab32-43d82d018177/` 有 `compare.mjs`（在 worktree 根目錄放背景跑）、`compare.log`、`pairs-added.txt`；`local_8eb8307d-ff02-4916-bf47-52d6b78d14d6/nouns-review/` 有校對表和兩份複查。
+- 下一步：M4 達標後的句子站（`docs/vocab-memory-plan.md`），開工前先開選單。
 
 ### 2026-12-31（續）第 1 課：開頁時每個字庫都換成最新內容（Claude Code；使用者選的；已推送、已部署）
 - 位置：worktree `festive-herschel-634819`，從 `5e431ab`（＝main）開始。

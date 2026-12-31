@@ -116,7 +116,7 @@ export function quizWord([id, article, word, level, topic, pos, , , altArticle],
 
 // Every word of the given level's range that can be asked or offered. `rows` is the lexicon index, `details` the
 // level files merged into one object; both levels of the range must be in it (see quizLevels). `families` says which
-// verb family a word belongs to (familyIndex in wordParts.mjs).
+// families a word belongs to (familyIndex in wordParts.mjs).
 export function buildQuizPool(rows, details, level, families) {
   const levels = new Set(quizLevels(level));
   return quizPoolOf(rows.filter(row => row[6] && levels.has(row[3]) && details[row[0]]?.[1]).map(row => quizWord(row, details[row[0]])), families);
@@ -156,14 +156,15 @@ function overlap(a, b, related) {
 export function quizOptions(pool, id, { day, box = 0, confused = [], target = pool.byId.get(id) }) {
   if (!target) return null;
   const close = box >= CLOSE_BOX;
-  const family = pool.families.get(id);
+  const family = pool.families.get(id) || [];
   const seed = close ? id : `${day}:${id}`;
   const ranked = [];
   for (const word of pool.words) {
     if (word.id === id) continue;
     const mixed = confused.indexOf(word.id);
-    // aufmachen, zumachen, ausmachen: the same verb with another prefix comes before any other lookalike.
-    const kin = !!family && pool.families.get(word.id) === family;
+    // aufmachen, zumachen, ausmachen or Geburtstag, Feiertag: another word made with the same part comes before any
+    // other lookalike.
+    const kin = family.some(key => pool.families.get(word.id)?.includes(key));
     const far = posDistance(target.pos, word.pos);
     const like = far < 2 || mixed >= 0 ? likeness(target, word) : 0;
     const sameTopic = target.topic === word.topic;

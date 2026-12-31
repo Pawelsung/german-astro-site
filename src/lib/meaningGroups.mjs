@@ -632,7 +632,9 @@ export const MEANING_GROUPS = `
 
 // Two German words of which one can also mean what the other one says, though its entry does not list it: ausstellen is
 // 關掉 as well, einen Brief in den Kasten werfen is 投進. By word, not by meaning, so no other question changes.
-// Found by the reviewers of the verb families (2026-12-30). Without sich.
+// Found by the reviewers of the verb families (2026-12-30) and among the nouns made with the same part (2026-12-31):
+// a Reisebüro is a 旅遊業者, too. The last ones are words that also stand for a compound made with them: mit Karte zahlen
+// is 信用卡, ins Heim kommen 養老院. Without sich.
 export const WORD_PAIRS = `
 beherrschen herrschen
 hinterlassen lassen
@@ -653,6 +655,44 @@ sprechen besprechen
 reichen erreichen
 abgeben anbieten
 abnehmen übernehmen
+arbeitsalltag arbeitsleben
+arbeitsplatz arbeitswelt
+arbeitsverhältnis arbeitsbedingungen
+hausaufgabe hausarbeit
+reisebüro reiseveranstalter
+putzfrau putzhilfe
+putzhilfe haushaltshilfe
+putzfrau haushaltshilfe
+ansprechpartner gesprächspartner
+hautarzt facharzt
+deutschkenntnisse sprachkenntnisse
+auslandssemester auslandsaufenthalt
+arbeit hausarbeit
+karte postkarte
+karte kreditkarte
+karte eckarte
+karte gesundheitskarte
+karte kundenkarte
+automat geldautomat
+bad schwimmbad
+kasse krankenkasse
+plan fahrplan
+plan stadtplan
+stück theaterstück
+zettel einkaufszettel
+heim altenheim
+heim kinderheim
+sonne sonnenschein
+wäsche unterwäsche
+wäsche bettwäsche
+kalender terminkalender
+kasten briefkasten
+block wohnblock
+heim studentenwohnheim
+stadt stadtzentrum
+platz sportplatz
+maschine waschmaschine
+maschine spülmaschine
 `.trim().split('\n').map(line => line.split(' '));
 
 // The other way round: verbs of one family that only sound alike in Chinese (上車／下車, 發明／發現) and are the very ones

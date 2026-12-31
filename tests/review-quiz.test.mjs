@@ -96,13 +96,13 @@ test('right, then 會了: nothing is written before the learner says so, and it 
   assert.equal(phone.review().settings.dayDone.done, 1);
 });
 
-test('the cards get the verb families, and the options prefer them', async t => {
+test('the cards get the word families, and the options prefer them', async t => {
   const review = learner({ due: 0 });
   review.words.schiefgehen = { ...emptyRecord(), b: 2, d: 19990, r: 3, t: 1 };
   const page = await device(t, { review }).open();
   assert.deepEqual([page.word(), page.quiz().families], ['schiefgehen', families]);
   // By spelling alone none of them would be offered.
-  const kin = page.quiz().options.filter(id => familyIndex(families).get(id) === 'gehen');
+  const kin = page.quiz().options.filter(id => familyIndex(families).get(id)?.includes('gehen'));
   assert.ok(kin.length > 2, kin.join());
   const start = await device(t, { review: learner({ due: 0, newPerDay: 1 }) }).open();
   assert.equal(start.intro().families, families);
