@@ -163,7 +163,7 @@ CSS class（`src/styles/global.css` 檔尾）：
 
 ## 進度紀錄
 
-### 2026-12-31 M3 構詞線索第二批：複合名詞（Claude Code；已校對、使用者已抽查；上線結果見本筆最後）
+### 2026-12-31 M3 構詞線索第二批：複合名詞（Claude Code；已校對、使用者已抽查、已推送、已部署）
 - 位置：worktree `task-confirmation-055dc8`，分支 `claude/strange-mestorf-abb15c`，從 `bf9bbf3` 開始。由三個對話接力做完。
 - 畫面：今日複習和第 1 課的「字的組成」多了複合名詞（例如 Geburt ＋ s ＋ Tag），寫出成分在這裡的意思、連接字母、變形，再列同成分的其他名詞。清單 11 個以內全列，超過只列較簡單的 8 個。沿用原樣式，沒有新 CSS，儲存格式沒有改。
 - 資料：候選 590 個全部判斷過，接受 479、排除 111。判斷在 `tools/lexicon/morph/nouns.json`（`parts` 短釋義，結尾 `*` 的只在複合詞裡成立、不列進「也常表示」；`forms` 成分變形後的意思，例如 Kranken- 是病人；`hints` 一句提示，例如 Brückentag；`compounds`；`excluded`），規則在 `tools/lexicon/compounds.mjs`，由 `build-families.mjs` 寫進 `site/families.json`（94 KB，壓縮後約 32 KB；原本 30 KB／10 KB）。
@@ -171,7 +171,9 @@ CSS class（`src/styles/global.css` 檔尾）：
 - 校對：兩位沒參與撰寫的 german-reviewer 各看一半，查證後套用，再交叉複查改過的 86 筆，意見都處理完。沒採用：Vorfahrt、Mittag 改接受（來源不確定／切法要特例）；Schlafmangel 暫留 schlafen（字庫沒有 Schlaf）；Heim／Wohnheim、Gespräch／Vorstellungsgespräch、Gespräch／Bewerbungsgespräch 不加配對（第一組規則已經擋掉，後兩組答案分得清楚）。
 - 介面檢查：ux-reviewer 沒有必修。已知限制：320 寬時長的德文字會把中文欄擠到約 3～5 個字；少數字（Studentenwohnheim）沒有同成分的錯誤選項。
 - 驗證：`npm test` 496 項、`npx astro build` 203 頁、`check-tags.mjs`、`check-maps.mjs`、`git diff --check` 通過，音檔要補 0 個。今日複習比對 33,352 題，每題都有四個選項、答案只出現一次；和 main 相比 2,378 題不同（316 個字），新配對逐一看過，沒有兩個都說得通的答案。320 深色看過 Krankenhaus、Altenheim、Frühstück、Brückentag、Großmutter 等 8 個字，沒有橫向捲動，測試資料已還原。
-- 沒驗證：最後一輪改的文字（Sache、spielen、unter、Karte、privat）只檢查資料，沒有看畫面；375 淺色沒有看；Safari／iPhone 實機、報讀軟體、登入後的同步沒有測（這次沒有改到同步）。
+- 上線檢查：release-checker 結論是可以上線、沒有必修。沒改的建議：`wordParts.mjs` 遇到沒有 `nouns` 的舊 `families.json` 會出錯；正式站的檔名帶內容雜湊，新程式不會讀到舊檔，日後再改檔案格式時要記得。
+- 上線：使用者看過 18 個例子後用選單同意。main 快轉到 `88fb6de` 並推送，GitHub 自動測試通過；主目錄 `npm test` 496 項、建置 203 頁、`check:deploy` 通過後部署 Hosting。正式站 76 個檔案（2 個頁面、全部程式、樣式和字庫資料）和本機建置逐位元相同。在正式站（沒登入）375 淺色看過 Sachbuch、Unterwäsche、Altenheim、Spielfilm、Privatleben、Kartenspiel：拆法、「也常表示」和同成分的選項都正確，沒有橫向捲動，主控台沒有錯誤，測試資料已還原。
+- 沒驗證：Safari／iPhone 實機、報讀軟體、登入後的同步（這次沒有改到同步）。
 - 另案（字庫，這批沒改）：Adventskalender「倒數聖誕月曆」語序、Geschenkpapier 應為「禮物包裝紙」、Mietwagen 的「租車」像動詞、Handlung 漏「行為」、Rundfunkgebühr 例句的「Bis 2013」。
 - 共用筆記（不在 repo，都在 `~/Library/Application Support/Claude/side-session-notes/`）：`local_1a49a192-34b1-4205-ab32-43d82d018177/` 有 `compare.mjs`（在 worktree 根目錄放背景跑）、`compare.log`、`pairs-added.txt`；`local_8eb8307d-ff02-4916-bf47-52d6b78d14d6/nouns-review/` 有校對表和兩份複查。
 - 下一步：M4 達標後的句子站（`docs/vocab-memory-plan.md`），開工前先開選單。
